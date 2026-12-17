@@ -207,7 +207,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.29</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.30</p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">공식 오케스트라 음원을 유튜브로 재생해요. 테오·루가 에알다만 오리지널 생성 루프예요.</span>
@@ -300,7 +300,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <div class="kpi"><div><b id="simTotal">0회</b>누적 뽑기</div><div><b id="simPity">0</b>SSR 천장 스택</div><div><b id="simPickup">0개</b>픽업 SSR</div></div>
 <p class="small" id="simStats"></p>
 <div id="simResult" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"></div>
-<div id="simLog" style="margin-top:10px"></div>
+<div id="simHistory" style="margin-top:14px"></div>
 </div>
 <p class="sec-title">예산별 추천</p>
 <div class="group flush">
@@ -745,7 +745,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 (function(){
  var total=0,pity=0,sincePickup=0,guaranteed=false,pickupGot=false;
  var counts={pickup:0,ssr:0,sr:0,r:0};
- var log=[];
+ var history=[];
  var SSR_POOL=["미도리","케레스","헤이즈","루카","페퍼","아케니아","엔쇼우","로드"];
  var SR_POOL=["폴리오","매들린","류노스케","브릭스","라야"];
  function el(id){return document.getElementById(id)}
@@ -769,19 +769,72 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
   var img=(typeof CHAR_IMG!=="undefined"&&CHAR_IMG[x.name])?'<img src="'+CHAR_IMG[x.name]+'" alt="'+x.name+'" style="width:56px;height:56px;object-fit:cover;border-radius:12px;display:block;margin:0 auto 4px">':"";
   return '<div style="background:var(--card2);border-radius:14px;padding:8px 6px;width:76px;text-align:center">'+img+'<b style="color:'+x.c+';font-size:12px">'+x.g+'</b><div style="font-size:13px;font-weight:600">'+x.name+'</div></div>';
  }
+ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+ function renderHistory(){
+  var box=el("simHistory");
+  if(!total){box.innerHTML='<p class="small">뽑으면 몇 회차에 누가 나왔는지 이력과 통계가 여기 쌓여요.</p>';return}
+  var ssrList=history.filter(function(x){return x.g.indexOf("SSR")===0});
+  var srList=history.filter(function(x){return x.g==="SR"});
+  var gaps=[],prev=0;
+  ssrList.forEach(function(x){gaps.push(x.n-prev);prev=x.n});
+  var avgGap=gaps.length?(gaps.reduce(function(a,b){return a+b},0)/gaps.length):0;
+  var firstPickup=history.filter(function(x){return x.g==="SSR 픽업"})[0];
+  var html='<p style="font-weight:700;margin:0 0 2px">이력 · 통계</p>';
+  html+='<div class="kpi"><div><b>'+(ssrList.length?(total/ssrList.length).toFixed(1)+"회":"-")+'</b>SSR 1개당 뽑기</div>'
+    +'<div><b>'+(gaps.length?avgGap.toFixed(1)+"회":"-")+'</b>평균 SSR 간격</div>'
+    +'<div><b>'+(firstPickup?firstPickup.n+"회차":"-")+'</b>첫 픽업</div></div>';
+  html+='<p class="small">SSR 실측 '+(total?(ssrList.length/total*100).toFixed(2):"0")+'% (표기 0.6%) · SR 실측 '+(total?(srList.length/total*100).toFixed(1):"0")+'% (표기 9.4%)'
+    +(gaps.length?' · 가장 빨리 SSR '+Math.min.apply(null,gaps)+'회 만에 · 가장 오래 걸린 SSR '+Math.max.apply(null,gaps)+'회 만':' · 아직 SSR 없음')
+    +' · 마지막 SSR 이후 '+pity+'회</p>';
+  // 캐릭터별 획득 횟수
+  var byChar={};
+  history.forEach(function(x){if(!x.name)return;if(!byChar[x.name])byChar[x.name]={name:x.name,g:x.g,count:0,first:x.n};byChar[x.name].count++});
+  var chars=Object.keys(byChar).map(function(k){return byChar[k]}).sort(function(a,b){
+    var rank=function(c){return c.g.indexOf("SSR")===0?0:1};
+    return rank(a)-rank(b)||b.count-a.count||a.first-b.first});
+  if(chars.length){
+   html+='<p class="small" style="margin:10px 0 6px;font-weight:700;color:var(--text)">캐릭터별 획득</p><div style="display:flex;flex-wrap:wrap;gap:6px">';
+   html+=chars.map(function(c){
+    var img=(typeof CHAR_IMG!=="undefined"&&CHAR_IMG[c.name])?'<img src="'+CHAR_IMG[c.name]+'" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:9px;vertical-align:middle;margin-right:6px">':"";
+    return '<span style="background:var(--card2);border-radius:12px;padding:5px 10px 5px 5px;font-size:13px;display:inline-flex;align-items:center">'+img+esc(c.name)+' <b style="margin-left:4px">×'+c.count+'</b><span class="small" style="margin-left:5px">'+c.g+'</span></span>';
+   }).join("")+'</div>';
+  }
+  // 10회 구간별 요약
+  var buckets=[];
+  history.forEach(function(x){var b=Math.floor((x.n-1)/10);if(!buckets[b])buckets[b]={ssr:0,sr:0,names:[]};
+   if(x.g.indexOf("SSR")===0){buckets[b].ssr++;buckets[b].names.push(x.name)}else if(x.g==="SR")buckets[b].sr++});
+  html+='<p class="small" style="margin:12px 0 6px;font-weight:700;color:var(--text)">10회 구간별</p><div style="display:flex;flex-wrap:wrap;gap:6px">';
+  html+=buckets.map(function(b,i){
+   var from=i*10+1,to=Math.min(total,(i+1)*10);
+   var hot=b.ssr>0;
+   return '<span class="chip'+(hot?" hot":"")+'" style="font-size:12.5px;padding:6px 10px" title="'+esc(b.names.join(", "))+'">'+from+'–'+to+'회 · SSR '+b.ssr+' · SR '+b.sr+(b.names.length?' ('+esc(b.names.join(", "))+')':'')+'</span>';
+  }).join("")+'</div>';
+  // 회차별 이력 (SSR·SR)
+  var notable=history.filter(function(x){return x.name}).slice().reverse();
+  var ssrGapAt={};prev=0;ssrList.forEach(function(x){ssrGapAt[x.n]=x.n-prev;prev=x.n});
+  html+='<p class="small" style="margin:12px 0 6px;font-weight:700;color:var(--text)">회차별 이력 (SSR·SR '+notable.length+'건, 최신순)</p>';
+  html+='<div style="max-height:264px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--card2);border-radius:12px;padding:4px 12px">';
+  html+=notable.length?notable.map(function(x){
+   var img=(typeof CHAR_IMG!=="undefined"&&CHAR_IMG[x.name])?'<img src="'+CHAR_IMG[x.name]+'" alt="" style="width:30px;height:30px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px">':"";
+   var gap=x.g.indexOf("SSR")===0?'<span class="small"> · '+ssrGapAt[x.n]+'회 만에 SSR</span>':"";
+   return '<p style="margin:7px 0;font-size:14px;display:flex;align-items:center;gap:2px"><b style="min-width:52px">'+x.n+'회차</b>'+img+'<span>'+esc(x.name)+' <b style="color:'+x.c+'">'+x.g+'</b>'+gap+'</span></p>';
+  }).join(""):'<p class="small" style="margin:8px 0">아직 SSR·SR이 없어요.</p>';
+  html+='</div>';
+  box.innerHTML=html;
+ }
  function render(batch){
   el("simTotal").textContent=total+"회";
   el("simPity").textContent=pity;
   el("simPickup").textContent=counts.pickup+"개";
   el("simStats").textContent="SSR "+(counts.pickup+counts.ssr)+"개 (픽업 "+counts.pickup+" · 비픽업 "+counts.ssr+") · SR "+counts.sr+"개 · R "+counts.r+"개 · 루타코인 환산 "+(total*150).toLocaleString()+"개"+(guaranteed?" · 다음 SSR 픽업 확정":"")+(!pickupGot&&el("simBanner").value?" · 첫 픽업 확정까지 "+Math.max(0,120-sincePickup)+"회":"");
   if(batch)el("simResult").innerHTML=batch.map(card).join("");
-  el("simLog").innerHTML=log.slice(0,8).map(function(x){return '<p class="small">'+x+'</p>'}).join("");
+  renderHistory();
  }
  function doPull(n){
-  var batch=[];for(var i=0;i<n;i++){var x=pull();batch.push(x);if(x.g.indexOf("SSR")===0)log.unshift(x.n+"회차에 "+x.name+" ("+x.g+") 획득");}
+  var batch=[];for(var i=0;i<n;i++){var x=pull();batch.push(x);history.push(x)}
   render(batch);
  }
- function reset(){total=0;pity=0;sincePickup=0;guaranteed=false;pickupGot=false;counts={pickup:0,ssr:0,sr:0,r:0};log=[];el("simResult").innerHTML="";render(null)}
+ function reset(){total=0;pity=0;sincePickup=0;guaranteed=false;pickupGot=false;counts={pickup:0,ssr:0,sr:0,r:0};history=[];el("simResult").innerHTML="";render(null)}
  el("sim1").addEventListener("click",function(){doPull(1)});
  el("sim10").addEventListener("click",function(){doPull(10)});
  el("simReset").addEventListener("click",reset);
