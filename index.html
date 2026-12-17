@@ -195,6 +195,8 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 @media(prefers-reduced-motion:reduce){body.themed #heroBg,#heroBg::before,#navRunner,#navRunner .bob,#navRunner .leg{animation:none}#navRunner{display:none}}
 img,iframe,table{max-width:100%}main,header{width:100%}
 .banner.event-hero{min-height:128px;background-size:cover;background-position:center right;color:#fff;border-radius:20px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.35)}.banner.event-hero b{color:#fff;font-size:19px;text-shadow:0 2px 10px rgba(0,0,0,.7)}.banner-sub{color:rgba(255,255,255,.9);font-size:13.5px;margin-top:4px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.sheet .panel{position:absolute}.sheet-x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:none;background:var(--card2);color:var(--text);font-size:17px;cursor:pointer;z-index:5}
+nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:translateX(-50%) translateY(140%);opacity:0;pointer-events:none}#navRunner{transition:opacity .28s ease}body.nav-hidden #navRunner{opacity:0}
 </style>
 </head>
 <body>
@@ -204,7 +206,7 @@ img,iframe,table{max-width:100%}main,header{width:100%}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.24</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.25</p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">공식 오케스트라 음원을 유튜브로 재생해요. 테오·루가 에알다만 오리지널 생성 루프예요.</span>
@@ -393,7 +395,7 @@ img,iframe,table{max-width:100%}main,header{width:100%}
 
 <div class="sheet" id="appSheet" role="dialog" aria-modal="true">
 <div class="dim" id="appDim"></div>
-<div class="panel"><div class="grab"></div>
+<div class="panel"><button class="sheet-x" id="appClose" aria-label="닫기">✕</button><div class="grab"></div>
 <div id="appBox">
 <div id="appDownload">
 <b>안드로이드 앱</b>
@@ -411,30 +413,30 @@ img,iframe,table{max-width:100%}main,header{width:100%}
 <p class="small" style="margin-top:10px">새 소식은 앱이 약 4시간마다 사이트를 확인해 알려줘요. 절전 정책에 따라 늦어질 수 있어요. 시간은 한국 서버 기준이에요.</p>
 </div>
 </div>
-<p style="margin-top:16px"><button class="btn ghost" id="appClose" style="width:100%">닫기</button></p></div>
+</div>
 </div>
 
 <div class="sheet" id="palSheet" role="dialog" aria-modal="true">
 <div class="dim" id="palDim"></div>
-<div class="panel"><div class="grab"></div>
+<div class="panel"><button class="sheet-x" id="palClose" aria-label="닫기">✕</button><div class="grab"></div>
 <b>색상 테마</b>
 <p class="small" style="margin-top:4px">고른 테마는 이 기기에 저장돼요. 기본값은 지금 이벤트 몬스터 테마예요.</p>
 <div class="pal-grid" id="palGrid"></div>
-<p style="margin-top:16px"><button class="btn ghost" id="palClose" style="width:100%">닫기</button></p></div>
+</div>
 </div>
 
 <div class="sheet" id="srcSheet" role="dialog" aria-modal="true">
 <div class="dim" id="srcDim"></div>
-<div class="panel"><div class="grab"></div>
+<div class="panel"><button class="sheet-x" id="srcClose" aria-label="닫기">✕</button><div class="grab"></div>
 <b>출처·안내</b>
 <div class="sources-box" id="sources" style="margin-top:8px;padding-top:0;border-top:none"></div>
-<p style="margin-top:16px"><button class="btn ghost" id="srcClose" style="width:100%">닫기</button></p></div>
+</div>
 </div>
 
 <div class="sheet" id="monSheet" role="dialog" aria-modal="true">
 <div class="dim" id="monDim"></div>
-<div class="panel"><div class="grab"></div><div id="monDetail"></div>
-<p style="margin-top:16px"><button class="btn ghost" id="monClose" style="width:100%">닫기</button></p></div>
+<div class="panel"><button class="sheet-x" id="monClose" aria-label="닫기">✕</button><div class="grab"></div><div id="monDetail"></div>
+</div>
 </div>
 
 <div id="navRunner" aria-hidden="true"><img class="bob" id="navRunnerImg" alt="" src="https://img.gamewith.jp/img/48747e0839e4b762fdedc76690d5e706.png"></div>
@@ -514,7 +516,7 @@ img,iframe,table{max-width:100%}main,header{width:100%}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.17.24", dismissed=null;
+ var SITE_VERSION="2026.12.17.25", dismissed=null;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function check(){
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
@@ -786,6 +788,12 @@ img,iframe,table{max-width:100%}main,header{width:100%}
  el("simBanner").addEventListener("change",reset);
  render(null);
 })();
+</script>
+<script>
+(function(){var lastY=window.scrollY,tick=false;
+window.addEventListener("scroll",function(){if(tick)return;tick=true;requestAnimationFrame(function(){var y=window.scrollY;var nav=document.querySelector("nav");
+if(nav){if(y>140&&y>lastY+6){nav.classList.add("nav-hidden");document.body.classList.add("nav-hidden")}else if(y<lastY-6||y<80){nav.classList.remove("nav-hidden");document.body.classList.remove("nav-hidden")}}
+lastY=y;tick=false})},{passive:true});})();
 </script>
 </body>
 </html>
