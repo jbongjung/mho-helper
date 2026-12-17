@@ -99,6 +99,19 @@ details[open] summary .chev{transform:rotate(90deg)}
 .sources-box{margin-top:18px;padding-top:14px;border-top:.5px solid var(--sep);font-size:12.5px;color:var(--muted)}
 .sources-box li{margin:4px 0 4px 16px}
 .del{background:none;border:none;color:var(--red);cursor:pointer;font-size:20px;padding:4px 8px;min-width:40px;min-height:40px}
+.pack-card{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border-radius:16px;padding:14px;margin-bottom:10px;min-width:0}
+.pack-card.top{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.pack-rank{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;background:var(--card);color:var(--muted)}
+.pack-rank.r1{background:#e8b93e;color:#3a2a00}.pack-rank.r2{background:#c9ced6;color:#333a44}.pack-rank.r3{background:#d08a4e;color:#3d2005}
+.pack-main{flex:1;min-width:0}
+.pack-name{font-weight:700;font-size:15.5px;line-height:1.35;word-break:keep-all}
+.pack-sub{font-size:13px;color:var(--muted);margin-top:3px;word-break:keep-all}
+.pack-bar{height:6px;background:rgba(118,118,128,.22);border-radius:3px;overflow:hidden;margin-top:9px}
+.pack-bar>div{height:100%;border-radius:3px;background:var(--accent)}
+.pack-bar>div.good{background:var(--green)}.pack-bar>div.bad{background:var(--red)}
+.pack-price{flex:none;text-align:right}
+.pack-price b{font-size:17px;display:block;letter-spacing:-.3px;white-space:nowrap}
+.pack-price span{font-size:11.5px;color:var(--muted)}
 .coupon{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:.5px solid var(--sep)}
 .coupon:last-child{border-bottom:none}
 .coupon code{font-size:15px;font-weight:700;color:var(--accent)}
@@ -207,7 +220,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.30</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.31</p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">공식 오케스트라 음원을 유튜브로 재생해요. 테오·루가 에알다만 오리지널 생성 루프예요.</span>
@@ -315,8 +328,8 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <div class="sub" id="sub-spend-packs">
 <p class="sec-title">팩 효율 순위</p>
 <p class="sec-note">MHO 과금 플래너(2026-11-30 업데이트) 기준. 한정 뽑기 1회당 환산가 낮은 순. 일부 가격은 추정이라 실제 결제액과 다를 수 있어요.</p>
-<div class="group flush"><div style="overflow-x:auto"><table id="packTable"><thead><tr><th>순위</th><th>상품</th><th>가격</th><th>환산</th><th>1회당</th><th>판정</th></tr></thead><tbody></tbody></table></div>
-<p class="small" style="margin-top:10px">계산 근거는 <a href="https://grasscat1204.github.io/MHO-calculator/" target="_blank" rel="noopener">MHO 과금 플래너</a>에서 볼 수 있어요.</p></div>
+<div id="packList"></div>
+<p class="small" style="margin:2px 4px 0">막대가 짧을수록 1회당 싸요. 계산 근거는 <a href="https://grasscat1204.github.io/MHO-calculator/" target="_blank" rel="noopener">MHO 과금 플래너</a>에서 볼 수 있어요.</p>
 </div>
 <div class="sub" id="sub-spend-log">
 <p class="sec-title">내 과금 기록</p>
