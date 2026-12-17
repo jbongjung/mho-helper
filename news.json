@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-17T13:19:15+09:00",
+ "checked_at": "2026-12-17T13:20:41+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -16,6 +16,10 @@
   "game8_dailies": {
    "status": 200,
    "bytes": 199585
+  },
+  "dc_recommend": {
+   "status": 200,
+   "new_candidates": 9
   }
  },
  "events": [
@@ -128,5 +132,192 @@
    "ended": false
   }
  ],
- "note": "GitHub Actions가 매일 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 일일 점검과 병행합니다."
+ "note": "GitHub Actions가 매일 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 일일 점검과 병행합니다.",
+ "dc_posts": [
+  {
+   "no": 37199,
+   "title": "모그이 리롤 공략 영상",
+   "date": "2026-12-17",
+   "recommend": "12",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37199",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 37186,
+   "title": "근데 아랜은 시즌제라기엔 좀...",
+   "date": "2026-12-16",
+   "recommend": "10",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37186",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 37102,
+   "title": "AI ㅎㅂ) 뭐 바니걸? 어휴 영포티 ㅋㅋㅋㅋ(풀과금을 하며)",
+   "date": "2026-12-16",
+   "recommend": "8",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37102",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 36297,
+   "title": "방금 거목의왕이 된자로써 ㅈ그이 팁 쓴다",
+   "date": "2026-12-13",
+   "recommend": "6",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36297",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 35811,
+   "title": "갤길 DC 자체 이벤트, 길드원 외에도 참여가능, ' 노도 딸@딸이 대회 '",
+   "date": "2026-12-12",
+   "recommend": "12",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35811",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 35641,
+   "title": "주인공대검 엄빙의시련10 클리어 공략 영상",
+   "date": "2026-12-12",
+   "recommend": "14",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35641",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 35510,
+   "title": "주인공대검 시련원정 150층 클리어 공략 영상",
+   "date": "2026-12-12",
+   "recommend": "11",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35510",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 34691,
+   "title": "636삽화 보고가라",
+   "date": "2026-12-10",
+   "recommend": "8",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=34691",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 34544,
+   "title": "주인공대검 화염의시련10 클리어 공략 영상",
+   "date": "2026-12-09",
+   "recommend": "16",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=34544",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 36680,
+   "title": "시즌0 대검 정보/공략 최종판",
+   "date": "2026-12-15",
+   "recommend": 15,
+   "summary": "대검 속성별 세팅(삽화·동반자·채색 포함). 지배자 무기는 불/얼음/번개 권장, 융광종 상대 시 삽화 채색 속성공격력이 중요하다는 정리.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36680"
+  },
+  {
+   "no": 36855,
+   "title": "교란형 모험가에 대해 알아보자.arabozi",
+   "date": "2026-12-15",
+   "recommend": 9,
+   "summary": "교란형(프레야·라야·페페·브릭스·케레스 등) 역할과 캐릭터별 세팅·운용. 프레야는 불속성 대미지%만큼 오의 다운 시간이 늘어 속성% 확보가 핵심.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36855"
+  },
+  {
+   "no": 36825,
+   "title": "[시련 원정 - 원정의 길] 124~150층 등장 몬스터 정리",
+   "date": "2026-12-15",
+   "recommend": 12,
+   "summary": "124~150층 등장 몬스터와 약점 속성 목록. 무기 제작·분해 전 참고용.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36825"
+  },
+  {
+   "no": 35476,
+   "title": "[초보공략] 헤보의 부무장 범용 해머 세팅에 대해 알아보자",
+   "date": "2026-12-11",
+   "recommend": 7,
+   "summary": "범용 해머 세팅(모으기7·속회심3)과 번개 해머 운용. 깨달음 노도의 내려치기+끊임없는 연격, 어퍼컷 반복 후 기절 시 내려치기.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35476"
+  },
+  {
+   "no": 35017,
+   "title": "[초보공략] 스티리아 소과금 A to Z",
+   "date": "2026-12-10",
+   "recommend": 19,
+   "summary": "스티리아 메인딜/서폿 장비·삽화·운용. 서폿은 가호 필수, 수면 활 담당. 1돌파 전제 운용 설명.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35017"
+  },
+  {
+   "no": 34182,
+   "title": "[정보] 삽화 메인 옵션 정리",
+   "date": "2026-12-09",
+   "recommend": 11,
+   "summary": "삽화 메인 옵션 종류 정리글. 옵션 선별 전 참고.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=34182"
+  },
+  {
+   "no": 32734,
+   "title": "경험에 기반한 삽화 팁들",
+   "date": "2026-12-06",
+   "recommend": 11,
+   "summary": "영웅 이하 삽화 강화 자제, 전설 삽화는 재료로 쓰지 말고 연금, 옵션 타협점 2/4·3/3, 무예 삽화 우선 파밍 등 실전 팁.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=32734"
+  },
+  {
+   "no": 27290,
+   "title": "소과금 추천 과금 효율 목록(계산기펌)",
+   "date": "2026-11-30",
+   "recommend": 13,
+   "summary": "과금 플래너 기준 소과금 추천. 초회 보너스+주간 팩으로 월 한정 뽑기 약 145회 수준이라는 계산.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=27290"
+  },
+  {
+   "no": 26765,
+   "title": "[초보공략] 프레야의 A to Z 모음",
+   "date": "2026-11-29",
+   "recommend": 9,
+   "summary": "프레야 장비·삽화·운용 모음. 핵심 딜은 염무 종식, 수면 시 회전 내려찍기 연계.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=26765"
+  },
+  {
+   "no": 22878,
+   "title": "헤보관련 계속 질문 반복되니 현시점 헤보 세팅 한번 정리해봄",
+   "date": "2026-11-26",
+   "recommend": 23,
+   "summary": "헤비보우건 속성별(물/불/얼음/번개) 무기·방어구 세팅 정리. 번개 헤보 평가가 특히 높음.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=22878"
+  },
+  {
+   "no": 22405,
+   "title": "아웃랜더스로 몬헌 입문한 사람들을 위한 초간단 태도 가이드",
+   "date": "2026-11-25",
+   "recommend": 24,
+   "summary": "태도 입문: 연기 게이지 관리, 빨강 코팅 유지, 카운터 노리기 3줄 요약과 운용 해설.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=22405"
+  },
+  {
+   "no": 21494,
+   "title": "융광+속7 세팅을 알아보자",
+   "date": "2026-11-24",
+   "recommend": 13,
+   "summary": "속성7 세팅을 속성별로 비교. 번개·얼음은 속7과 회심격3을 동시에 못 챙겨 속7 우선이라는 결론.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=21494"
+  },
+  {
+   "no": 23263,
+   "title": "시즌0 후반 이벤트 캘린더",
+   "date": "2026-11-26",
+   "recommend": 13,
+   "summary": "시즌0 후반 이벤트 일정 캘린더 정리글.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=23263"
+  },
+  {
+   "no": 21946,
+   "title": "일일숙제 저장용 보지맛",
+   "date": "2026-11-25",
+   "recommend": 12,
+   "summary": "일일숙제 체크리스트 저장용 이미지 글.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=21946"
+  }
+ ],
+ "dc_note": "디시인사이드 몬헌아웃랜더스 갤러리 개념글(추천글) 중 공략성 글만 추렸어요. 매일 워크플로우가 개념글 목록에서 새 공략글 후보를 수집하고, 요약은 Muse 일일 점검이 갱신합니다. 공지 공략도 같은 구조로 점검합니다."
 }
