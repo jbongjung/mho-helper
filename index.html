@@ -96,8 +96,8 @@ details[open] summary .chev{transform:rotate(90deg)}
 .filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
 .filters button{background:var(--card2);border:none;color:var(--muted);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:500;cursor:pointer;min-height:38px}
 .filters button.on{background:var(--accent);color:#fff;font-weight:700}
-footer{max-width:720px;margin:0 auto;padding:4px 20px 16px;font-size:12.5px;color:var(--muted)}
-footer li{margin:4px 0 4px 16px}
+.sources-box{margin-top:18px;padding-top:14px;border-top:.5px solid var(--sep);font-size:12.5px;color:var(--muted)}
+.sources-box li{margin:4px 0 4px 16px}
 .del{background:none;border:none;color:var(--red);cursor:pointer;font-size:20px;padding:4px 8px;min-width:40px;min-height:40px}
 .coupon{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:.5px solid var(--sep)}
 .coupon:last-child{border-bottom:none}
@@ -133,6 +133,8 @@ footer li{margin:4px 0 4px 16px}
 .switch-row input{width:30px;height:30px;accent-color:var(--accent);flex:none}
 .bell-btn{position:absolute;top:26px;right:16px;width:44px;height:44px;border-radius:50%;border:.5px solid rgba(255,255,255,.5);background:rgba(20,14,10,.45);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
 .bell-btn:active{opacity:.75}
+.src-btn{position:absolute;top:34px;right:70px;height:32px;padding:0 12px;border-radius:99px;border:.5px solid rgba(255,255,255,.5);background:rgba(20,14,10,.45);color:#fff;cursor:pointer;font-size:12.5px;font-weight:600;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.src-btn:active{opacity:.75}
 
 /* 이벤트 몬스터 테마 (데이터 기반, JS가 변수 교체) */
 body.themed{--bg:#141110;--card:#211b18;--card2:#2c2420;--text:#f5efe9;--muted:#b8a89c;--accent:#d92b2b;--accent-soft:#3d1712;--sep:rgba(255,220,200,.14)}
@@ -152,7 +154,8 @@ body.themed input[type=text],body.themed input[type=number],body.themed input[ty
 <div id="heroBg" aria-hidden="true"></div>
 <h1>몬헌 도우미</h1>
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.7</p>
+<button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.8</p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">테마 분위기를 본뜬 오리지널 생성 루프예요. 실제 게임 음원이 아니에요.</span>
 <div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
@@ -326,7 +329,6 @@ body.themed input[type=text],body.themed input[type=number],body.themed input[ty
 <p class="small" style="margin-top:14px">부위 파괴를 하면 해당 부위 소재가 나올 확률이 높아지고, 몬스터가 휘청이며 공격이 끊기기도 해요. 융광종은 약점 부위를 파괴하면 융광 폭주가 풀려요. 포획은 융광종·고룡종은 안 돼요.</p>
 </section>
 </main>
-<footer id="sources"></footer>
 
 <div class="sheet" id="appSheet" role="dialog" aria-modal="true">
 <div class="dim" id="appDim"></div>
@@ -349,6 +351,14 @@ body.themed input[type=text],body.themed input[type=number],body.themed input[ty
 </div>
 </div>
 <p style="margin-top:16px"><button class="btn ghost" id="appClose" style="width:100%">닫기</button></p></div>
+</div>
+
+<div class="sheet" id="srcSheet" role="dialog" aria-modal="true">
+<div class="dim" id="srcDim"></div>
+<div class="panel"><div class="grab"></div>
+<b>출처·안내</b>
+<div class="sources-box" id="sources" style="margin-top:8px;padding-top:0;border-top:none"></div>
+<p style="margin-top:16px"><button class="btn ghost" id="srcClose" style="width:100%">닫기</button></p></div>
 </div>
 
 <div class="sheet" id="monSheet" role="dialog" aria-modal="true">
@@ -376,6 +386,10 @@ body.themed input[type=text],body.themed input[type=number],body.themed input[ty
   document.getElementById('bellBtn').addEventListener('click',openApp);
   document.getElementById('appDim').addEventListener('click',closeApp);
   document.getElementById('appClose').addEventListener('click',closeApp);
+  var srcSheet=document.getElementById('srcSheet');
+  document.getElementById('srcBtn').addEventListener('click',function(){srcSheet.classList.add('on');});
+  document.getElementById('srcDim').addEventListener('click',function(){srcSheet.classList.remove('on');});
+  document.getElementById('srcClose').addEventListener('click',function(){srcSheet.classList.remove('on');});
   var dl=document.getElementById('apkDownload');
   if(dl)dl.addEventListener('click',function(e){
     e.preventDefault();
