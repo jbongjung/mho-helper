@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>몬헌 아웃랜더스 도우미</title>
+<meta name="description" content="몬스터헌터 아웃랜더스 일일숙제, 이벤트, 과금 효율, 모험가 장비·삽화 가이드. 체크 기록은 각자 브라우저에 저장됩니다.">
+<style>
+:root{--bg:#171310;--card:#241d18;--card2:#2e251e;--text:#f5ede4;--muted:#c9b8a6;--accent:#e86a2c;--accent2:#f2b04a;--green:#7fc97f;--red:#ef7d6b;--border:#45362a;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.55;padding-bottom:84px}
+a{color:var(--accent2)}
+header{padding:22px 16px 12px;background:linear-gradient(160deg,#3a2417,#171310)}
+header h1{font-size:24px;letter-spacing:-.5px}
+header p{color:var(--muted);font-size:13px;margin-top:4px}
+main{max-width:760px;margin:0 auto;padding:12px 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.card h2{font-size:17px;margin-bottom:8px}
+.card h3{font-size:15px;margin:12px 0 6px;color:var(--accent2)}
+.small{font-size:12.5px;color:var(--muted)}
+.banner{background:linear-gradient(90deg,#5a2c14,#3a2417);border:1px solid var(--accent);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px;cursor:pointer}
+.banner b{color:var(--accent2)}
+.progress{height:10px;background:#3a2e24;border-radius:5px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:var(--accent);transition:width .3s}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--border)}
+.task:last-child{border-bottom:none}
+.task input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none;margin-top:2px}
+.task .t{font-weight:600}
+.task.done .t{text-decoration:line-through;color:var(--muted)}
+.task .d{font-size:13px;color:var(--muted)}
+.chip{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:var(--card2);border:1px solid var(--border);color:var(--muted);margin-right:4px}
+.chip.hot{background:#5a2c14;color:var(--accent2);border-color:var(--accent)}
+.chip.good{background:#23401f;color:var(--green);border-color:#3c6636}
+.chip.bad{background:#4a211b;color:var(--red);border-color:#7a3a30}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(23,19,16,.96);border-top:1px solid var(--border);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:none;color:var(--muted);font-size:13px;padding:12px 2px;cursor:pointer}
+nav button.on{color:var(--accent2);font-weight:700}
+.tab{display:none}.tab.on{display:block}
+input[type=text],input[type=number],input[type=date],select,textarea{background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 10px;font-size:14px;width:100%}
+label{font-size:13px;color:var(--muted);display:block;margin:8px 0 4px}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.btn.small-btn{padding:6px 10px;font-size:12.5px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+details{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;overflow:hidden}
+summary{padding:13px 14px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.detail{padding:0 14px 14px;font-size:14px}
+.detail table td:first-child{color:var(--muted);width:86px;white-space:nowrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.filters button{background:var(--card2);border:1px solid var(--border);color:var(--muted);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+.filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+footer{max-width:760px;margin:0 auto;padding:6px 14px 20px;font-size:12.5px;color:var(--muted)}
+footer li{margin:3px 0 3px 16px}
+.kpi{display:flex;gap:8px;text-align:center}
+.kpi>div{flex:1;background:var(--card2);border-radius:10px;padding:10px 4px}
+.kpi b{font-size:19px;display:block;color:var(--accent2)}
+.del{background:none;border:none;color:var(--red);cursor:pointer;font-size:16px;padding:2px 6px}
+.coupon{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.coupon code{font-size:15px;color:var(--accent2)}
+@media(min-width:700px){header h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+<h1>몬헌 아웃랜더스 도우미</h1>
+<p>일일숙제 · 이벤트 · 과금 효율 · 모험가 장비/삽화 가이드<br>체크와 기록은 <b>각자 브라우저에만</b> 저장돼요. 서로 공유되지 않습니다.</p>
+</header>
+<main>
+<div id="urgent"></div>
+
+<section class="tab on" id="tab-today">
+<div class="card">
+<h2>오늘 숙제 <span class="small" id="todayLabel"></span></h2>
+<div class="kpi"><div><b id="dailyCount">0/12</b>일일 완료</div><div><b id="dailyPct">0%</b>진행률</div><div><b id="resetLeft">-</b>05:00 초기화까지</div></div>
+<div class="progress"><div id="dailyBar" style="width:0%"></div></div>
+<p class="small">초기화는 매일 05:00(KST) 기준. 서버 시간대가 다르면 인게임 타이머를 우선하세요.</p>
+<div id="dailyList"></div>
+<details style="margin-top:10px"><summary class="small">시간 남을 때 할 항목 더 보기</summary><div class="detail" id="dailyExtra"></div></details>
+</div>
+<div class="card">
+<h2>주간 숙제 <span class="small" id="weeklyCount"></span></h2>
+<p class="small">월요일 05:00 초기화</p>
+<div id="weeklyList"></div>
+</div>
+<div class="card">
+<h2>내 숙제 추가</h2>
+<div class="row"><input type="text" id="customName" placeholder="예: 모험단 카니발 19시"><select id="customPeriod" style="flex:0 0 96px"><option value="daily">일일</option><option value="weekly">주간</option></select></div>
+<p style="margin-top:8px"><button class="btn" id="customAdd">추가</button></p>
+</div>
+</section>
+
+<section class="tab" id="tab-events">
+<div class="card"><h2>지금 챙길 것</h2><p class="small">2026-12-17 확인 기준 · 마감은 KST 환산</p><div id="eventList"></div></div>
+<div class="card"><h2>시즌 로드맵</h2><div id="roadmap"></div></div>
+<div class="card"><h2>쿠폰</h2><p class="small">이벤트 센터 → 코드 교환(랭크 5 해금). 종료일 공지가 없어 만료됐을 수 있어요.</p><div id="coupons"></div></div>
+</section>
+
+<section class="tab" id="tab-spend">
+<div class="card">
+<h2>뽑기 천장 계산기</h2>
+<p class="small">루타코인 150개 = 1회 · SSR 확률 0.6% · 90회 안에 SSR 확정(50% 픽업) · 배너당 첫 픽업은 120회 확정 · 페스티벌/특별 모집 천장은 서로 이월 안 됨</p>
+<label>보유 루타코인</label><input type="number" id="calcRuta" min="0" value="0">
+<div class="row"><div><label>특별 모집권</label><input type="number" id="calcTicket" min="0" value="0"></div>
+<div><label>현재 천장 스택</label><input type="number" id="calcPity" min="0" max="119" value="0"></div></div>
+<div class="kpi" style="margin-top:12px"><div><b id="calcPulls">0회</b>지금 뽑기 가능</div><div><b id="calcTo90">90회</b>SSR 확정까지</div><div><b id="calcTo120">120회</b>첫 픽업 확정까지</div></div>
+<p class="small" id="calcNeed" style="margin-top:8px"></p>
+</div>
+<div class="card">
+<h2>예산별 추천</h2>
+<label>예산 성향</label>
+<select id="budgetSel">
+<option value="free">무과금</option><option value="monthly">월정액만</option>
+<option value="pass">월정액 + 패스</option><option value="weekly">주간 팩까지</option>
+</select>
+<p id="budgetText" style="margin-top:8px"></p>
+</div>
+<div class="card">
+<h2>팩 효율 순위</h2>
+<p class="small">MHO 과금 플래너(2026-11-30 업데이트) 기준. 한정 뽑기 1회당 환산가 낮은 순. 일부 가격은 추정이라 실제 결제액과 다를 수 있어요.</p>
+<div style="overflow-x:auto"><table id="packTable"><thead><tr><th>순위</th><th>상품</th><th>가격</th><th>환산</th><th>1회당</th><th>판정</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:8px">자세한 계산은 <a href="https://grasscat1204.github.io/MHO-calculator/" target="_blank" rel="noopener">MHO 과금 플래너</a>에서 확인할 수 있어요.</p>
+</div>
+<div class="card">
+<h2>내 과금 기록</h2>
+<div class="kpi"><div><b id="spendMonth">₩0</b>이번 달</div><div><b id="spendTotal">₩0</b>누적</div></div>
+<label>상품명</label><input type="text" id="spendName" placeholder="예: 월정액 플랜">
+<div class="row"><div><label>금액(원)</label><input type="number" id="spendAmt" min="0"></div>
+<div><label>날짜</label><input type="date" id="spendDate"></div></div>
+<p style="margin-top:10px"><button class="btn" id="spendAdd">기록 추가</button></p>
+<div id="spendList" style="margin-top:8px"></div>
+</div>
+</section>
+
+<section class="tab" id="tab-chars">
+<div class="card">
+<h2>모험가 육성 · 장비 · 삽화</h2>
+<p class="small">GameWith 무기별 최강 장비(2026-12-12 업데이트) 기준 기본 구성. 속성 특화 구성은 원문 탭을 확인하세요. 카드를 펼치면 방어구 5부위와 삽화 추천이 나와요.</p>
+<input type="text" id="charSearch" placeholder="이름·무기·속성·역할 검색" style="margin-top:10px">
+<div class="filters" id="charFilters"></div>
+<div id="charList"></div>
+</div>
+<div class="card"><h2>삽화 공통 가이드</h2><div id="visageGuide"></div>
+<h3>삽화 세트 효과표</h3>
+<div style="overflow-x:auto"><table id="visageTable"><thead><tr><th>세트</th><th>2세트</th><th>4세트</th></tr></thead><tbody></tbody></table></div>
+</div>
+</section>
+</main>
+<footer id="sources"></footer>
+<nav>
+<button data-tab="today" class="on">오늘 숙제</button>
+<button data-tab="events">이벤트</button>
+<button data-tab="spend">과금 효율</button>
+<button data-tab="chars">모험가</button>
+</nav>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
