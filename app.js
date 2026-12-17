@@ -144,24 +144,49 @@ function renderCharFilters(){
  $("charFilters").innerHTML=FILTERS.map(f=>'<button data-f="'+f+'" class="'+(f===charFilter?"on":"")+'">'+f+"</button>").join("");
  document.querySelectorAll("#charFilters button").forEach(b=>b.onclick=()=>{charFilter=b.dataset.f;renderChars()});
 }
+const STATUS_WP={"활":"합금궁Ⅵ (마비)","헤비보우건":"발킨캐논Ⅵ (수면)","쌍검":"다크리퍼Ⅵ (마비)","태도":"다크시미터Ⅵ (마비)","대검":"괴검라도바르크Ⅵ (수면)"};
+const EL_SET={"불":"삽화의 작염 4세트","물":"삽화의 수어 4세트","번개":"삽화의 용뢰 4세트","얼음":"삽화의 빙상 4세트","용":"삽화의 파룡 4세트"};
+function gearTable(g){
+ const parts=["머리","몸통","팔","허리","다리"];
+ return "<table><tr><td>추천 무기</td><td>"+esc(g.weapon)+"</td></tr>"
+  +"<tr><td>지배자 무기</td><td>"+esc(g.apex)+" (시즌 한정 목표)</td></tr>"
+  +g.armor.map((x,i)=>"<tr><td>"+parts[i]+"</td><td>"+esc(x)+"</td></tr>").join("")
+  +"<tr><td>핵심 스킬</td><td>"+esc(g.skills)+"</td></tr>"
+  +"<tr><td>삽화 코어</td><td>"+esc(g.core)+" — "+esc(g.coreEffect)+"</td></tr>"
+  +"<tr><td>삽화 세트</td><td>"+esc(g.set)+"</td></tr>"
+  +"<tr><td>옵션 우선순위</td><td>"+esc(g.options)+"</td></tr></table>"
+  +(g.note?'<p class="small" style="margin-top:6px">'+esc(g.note)+"</p>":"");
+}
+function dealerGear(c){
+ if(c.name==="스티리아")return {weapon:"광익 히포그리프 (지배자) / 융광종 스노우플레처Ⅵ (얼음)",apex:"광익 히포그리프",armor:["융광종 리오하트헬름Ⅵ","융광종 리오하트메일Ⅵ","융광종 푸케푸케암Ⅵ","푸케푸케코일Ⅵ","융광종 기에나그리브Ⅵ"],skills:"모으기 강사 Lv7 · 회심격【속성】 Lv3 · 앵화룡의 폭주",core:"삽화-크샬다오라",coreEffect:"속성 대미지 +10%, 파괴 부위에는 18% (S0 한정)",set:"강룡의 폭풍 위엄 2세트 + 삽화의 빙상 4세트",options:"얼음속성 대미지 · 회심률",note:"직접 조작 딜러 세팅. 마비활은 서폿 세팅에서만 써요."};
+ if(!c.gear.note.includes("서포트 특화"))return c.gear;
+ const g=Object.assign({},c.gear);
+ g.weapon="속성 무기 ("+c.element+") — 지배자 무기 "+c.gear.apex+" 목표";
+ g.armor=["융광종 리오하트헬름Ⅵ","융광종 리오하트메일Ⅵ",c.gear.armor[2],c.gear.armor[3],c.gear.armor[4]];
+ g.core="삽화-크샬다오라";g.coreEffect="속성 대미지 +10%, 파괴 부위에는 18% (S0 한정)";
+ g.set="강룡의 폭풍 위엄 2세트 + "+(EL_SET[c.element]||"속성 4세트");
+ g.options=c.element+"속성 대미지 · 회심률";
+ g.note="전용 딜러 세팅이 확인되지 않아 공통 딜러 패턴으로 표시해요.";
+ return g;
+}
+function supportGear(c){
+ if(c.gear.note.includes("서포트 특화")||c.role==="지원")return c.gear;
+ const g=Object.assign({},c.gear);
+ g.weapon=STATUS_WP[c.weapon]||"상태이상 무기 (확인된 전용 무기 없음)";
+ g.core="삽화-안쟈나프";g.coreEffect="멤버에게 버프 부여 시 전원 대미지 +3.5% (60초)";
+ g.set="삽화의 은혜 4세트 + 인도/수호 2세트";
+ g.options="오의 충전 효율 > 속성 대미지";
+ g.note="전용 서폿 세팅이 확인되지 않아 공통 서폿 패턴으로 표시해요.";
+ return g;
+}
 function charHTML(c){
  const st=state.chars[c.name]||{};
- const g=c.gear,parts=["머리","몸통","팔","허리","다리"];
  return '<details><summary><div class="card-head">'+avatarHTML(c)+'<div class="meta"><span class="chip hot">'+c.tier+'</span><b>'+esc(c.name)+'</b> '
   +'<span class="small">'+c.rarity+" · "+esc(c.weapon)+" · "+esc(c.element)+" · "+esc(c.role)+"</span>"
   +(st.owned?' <span class="chip good">보유</span>':"")
     +'<div class="small" style="margin-top:3px">'+esc(c.summary)+'</div></div><span class="chev">›</span></div></summary>'
-  +'<div class="detail"><h3>장비 세팅</h3><table>'
-  +"<tr><td>추천 무기</td><td>"+esc(g.weapon)+"</td></tr>"
-  +"<tr><td>지배자 무기</td><td>"+esc(g.apex)+" (시즌 한정 목표)</td></tr>"
-  +g.armor.map((a,i)=>"<tr><td>"+parts[i]+"</td><td>"+esc(a)+"</td></tr>").join("")
-  +"<tr><td>핵심 스킬</td><td>"+esc(g.skills)+"</td></tr></table>"
-  +"<h3>삽화 추천</h3><table>"
-  +"<tr><td>코어</td><td>"+esc(g.core)+"</td></tr>"
-  +"<tr><td>코어 효과</td><td>"+esc(g.coreEffect)+"</td></tr>"
-  +"<tr><td>세트 조합</td><td>"+esc(g.set)+"</td></tr>"
-  +"<tr><td>옵션 우선순위</td><td>"+esc(g.options)+"</td></tr></table>"
-  +(g.note?'<p class="small" style="margin-top:6px">'+esc(g.note)+"</p>":"")
+  +'<div class="detail"><h3>딜러 세팅 (직접 조작)</h3>'+gearTable(dealerGear(c))
+  +'<h3>서폿 세팅 (파티 보조)</h3>'+gearTable(supportGear(c))
   +'<h3>내 기록</h3><label><input type="checkbox" data-char-owned="'+esc(c.name)+'" '+(st.owned?"checked":"")+' style="width:auto"> 보유 중</label>'
   +'<div class="row"><div><label>레벨</label><input type="number" min="1" max="70" data-char-level="'+esc(c.name)+'" value="'+(st.level||"")+'"></div>'
   +'<div><label>돌파/깨달음 메모</label><input type="text" data-char-memo="'+esc(c.name)+'" value="'+esc(st.memo||"")+'" placeholder="예: 1돌파"></div></div>'
