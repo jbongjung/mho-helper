@@ -129,7 +129,7 @@ footer li{margin:4px 0 4px 16px}
 <body>
 <header>
 <h1>몬헌 도우미</h1>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요.</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.2</p>
 <div class="group flush" id="appBox" style="margin-top:16px;margin-bottom:0">
 <div id="appDownload">
 <b>안드로이드 앱</b>
@@ -380,6 +380,27 @@ footer li{margin:4px 0 4px 16px}
   document.addEventListener('visibilitychange',function(){if(!document.hidden)perm();});
   document.getElementById('permBtn').addEventListener('click',function(){MhoNative.requestPermissions();});
   document.getElementById('testAlarmBtn').addEventListener('click',function(){MhoNative.testAlarm();});
+})();
+</script>
+<div id="updatePop" style="display:none;position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.25);z-index:40">
+<b>새 버전이 나왔어요</b><p class="small" id="updateNote" style="margin:4px 0 12px">새로고침하면 최신 화면으로 바뀌어요.</p>
+<p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
+<script>
+(function(){
+ var SITE_VERSION="2026.12.17.2", dismissed=null;
+ try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
+ function check(){
+  fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
+   if(!v||!v.version||v.version===SITE_VERSION||v.version===dismissed)return;
+   if(v.notes)document.getElementById("updateNote").textContent=v.notes+" 새로고침하면 적용돼요.";
+   document.getElementById("updatePop").style.display="block";
+   document.getElementById("updateNow").onclick=function(){location.reload()};
+   document.getElementById("updateLater").onclick=function(){dismissed=v.version;try{localStorage.setItem("mho-dismissed-version",v.version)}catch(e){}document.getElementById("updatePop").style.display="none"};
+  }).catch(function(){});
+ }
+ setInterval(check,5*60*1000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+ setTimeout(check,3000);
 })();
 </script>
 </body>
