@@ -158,6 +158,7 @@ footer li{margin:4px 0 4px 16px}
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">테마 분위기를 본뜬 오리지널 생성 루프예요. 실제 게임 음원이 아니에요.</span>
 <div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
+<p class="small" id="bgmDesc" style="margin:8px 2px 0"></p>
 </div>
 </header>
 <main>
@@ -399,7 +400,7 @@ footer li{margin:4px 0 4px 16px}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.17.5", dismissed=null;
+ var SITE_VERSION="2026.12.17.6", dismissed=null;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function check(){
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
@@ -429,45 +430,154 @@ footer li{margin:4px 0 4px 16px}
   var el=document.getElementById("heroBg");
   if(el&&MON_IMG[hero])el.style.backgroundImage="url("+MON_IMG[hero]+")";
  }catch(e){}
- // BGM: 오리지널 WebAudio 생성 루프
+ // BGM: 오리지널 WebAudio 생성 루프 (테마마다 악기·리듬·멜로디가 다름. 실제 게임 음원 아님)
  var THEMES={
-  "오프닝 (영웅의 서막)":{root:196,scale:[0,2,4,7,9],tempo:420,wave:"triangle",chords:[[0,4,7],[5,9,12],[7,11,14],[4,7,11]]},
-  "엔딩 (귀환의 노을)":{root:174.61,scale:[0,2,4,7,9],tempo:560,wave:"sine",chords:[[0,4,7],[9,12,16],[5,9,12],[7,11,14]]},
-  "네르기간테 (멸진룡)":{root:146.83,scale:[0,1,5,7,8],tempo:300,wave:"sawtooth",chords:[[0,3,7],[1,5,8],[0,3,7],[6,10,13]]},
-  "크샬다오라 (강룡)":{root:220,scale:[0,2,3,7,9],tempo:380,wave:"triangle",chords:[[0,3,7],[8,12,15],[5,8,12],[7,10,14]]},
-  "테오-테스카토르 (염왕룡)":{root:164.81,scale:[0,1,4,7,8],tempo:330,wave:"sawtooth",chords:[[0,4,7],[1,5,8],[8,12,15],[7,11,14]]},
-  "리오레우스 (화룡)":{root:196,scale:[0,2,4,7,11],tempo:360,wave:"triangle",chords:[[0,4,7],[7,11,14],[9,12,16],[5,9,12]]},
-  "루가 에알다 (광릉룡)":{root:261.63,scale:[0,2,4,6,9],tempo:440,wave:"sine",chords:[[0,4,7],[6,10,14],[9,13,16],[7,11,14]]},
-  "마을 (캠프의 아침)":{root:261.63,scale:[0,2,4,7,9],tempo:500,wave:"sine",chords:[[0,4,7],[5,9,12],[9,12,16],[7,11,14]]}
+  "오프닝 (영웅의 서막)":{desc:"금관 팡파레와 행진 북 — 영웅적으로 출발해요.",bpm:112,root:196,pad:"strings",lead:"brass",bassType:"soft",chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],drums:{kick:"x...x...x...x...",snare:"....x.......x...",hat:"x.x.x.x.x.x.x.x.",tom:"..............xx"},bassPat:"x...x...x...x...",bassLine:[0,7,0,7],mel:[[0,12,4],[4,16,4],[8,19,4],[12,16,4],[16,17,4],[20,21,4],[24,19,8],[32,14,4],[36,19,4],[40,23,4],[44,19,4],[48,24,12],[60,19,4]]},
+  "엔딩 (귀환의 노을)":{desc:"피아노처럼 잔잔한 선율 — 사냥을 마치고 돌아오는 길이에요.",bpm:72,root:174.61,pad:"soft",lead:"piano",bassType:"soft",chords:[[0,4,7],[9,12,16],[5,9,12],[7,11,14]],drums:{kick:"x...............",snare:"................",hat:"..x...x...x...x.",tom:"................"},bassPat:"x.......x.......",bassLine:[0,7],mel:[[0,19,8],[8,16,8],[16,21,8],[24,19,8],[32,17,8],[40,21,8],[48,19,8],[56,12,8]]},
+  "네르기간테 (멸진룡)":{desc:"거친 북과 찢어지는 저음 리프 — 가시가 돋는 압박감이에요.",bpm:142,root:146.83,pad:"drone",lead:"stab",bassType:"dist",chords:[[0,3,7],[1,5,8],[0,3,7],[6,10,13]],drums:{kick:"x..x..x.x..x..x.",snare:"....x..x....x..x",hat:"xxxxxxxxxxxxxxxx",tom:"..x...x...x..x.x"},bassPat:"x.x.x.xxx.x.x.xx",bassLine:[0,0,1,0,0,6,5,1,0,0,1,3],mel:[[0,12,2],[3,13,2],[6,12,2],[10,18,2],[16,13,4],[22,12,2],[32,12,2],[35,13,2],[38,19,2],[42,18,2],[48,25,4],[56,13,8]]},
+  "크샬다오라 (강룡)":{desc:"바람 소리와 흐르는 아르페지오 — 폭풍 속을 맴돌아요.",bpm:96,root:220,pad:"soft",lead:"reed",bassType:"soft",wind:true,arp:true,chords:[[0,3,7],[8,12,15],[5,8,12],[7,10,14]],drums:{kick:"x.....x...x.....",snare:"....x.......x...",hat:"..x...x...x...x.",tom:"............x..."},bassPat:"x..x..x...x..x..",bassLine:[0,7,10,7],mel:[[0,19,4],[4,22,4],[8,24,8],[16,20,8],[24,19,8],[32,17,4],[36,20,4],[40,22,8],[48,24,8],[56,19,8]]},
+  "테오-테스카토르 (염왕룡)":{desc:"웅장한 금관과 합창 패드 — 염왕의 위엄이에요.",bpm:104,root:164.81,pad:"choir",lead:"brass",bassType:"saw",chords:[[0,4,7],[1,5,8],[8,12,16],[7,11,14]],drums:{kick:"x...x...x...x..x",snare:"....x.......x..x",hat:"x.x.x.x.x.x.x.xx",tom:"x..............x"},bassPat:"x...x..xx...x...",bassLine:[0,0,7,0,4],mel:[[0,12,4],[4,16,4],[8,19,8],[16,17,8],[24,20,8],[32,24,8],[40,20,8],[48,23,4],[52,19,4],[56,12,8]]},
+  "리오레우스 (화룡)":{desc:"몰아치는 현악 오스티나토 — 하늘의 왕이 날아올라요.",bpm:126,root:196,pad:"strings",lead:"brass",bassType:"saw",chords:[[0,4,7],[7,11,14],[9,12,16],[5,9,12]],drums:{kick:"x..x....x..x....",snare:"....x.......x...",hat:"x.xxx.x.x.xxx.x.",tom:"..............xx"},bassPat:"x.x.x.x.x.x.x.x.",bassLine:[0,0,7,0],mel:[[0,19,2],[2,19,2],[4,23,4],[8,19,4],[12,16,4],[16,14,4],[20,19,4],[24,23,8],[32,24,4],[36,19,4],[40,16,8],[48,17,4],[52,21,4],[56,19,8]]},
+  "루가 에알다 (광릉룡)":{desc:"신비로운 종소리와 빈 공간 — 정체를 알 수 없는 기척이에요.",bpm:84,root:261.63,pad:"soft",lead:"bell",bassType:"soft",arp:true,chords:[[0,4,8],[2,6,10],[4,8,12],[6,10,14]],drums:{kick:"x...............",snare:"................",hat:"....x.......x...",tom:"......x........."},bassPat:"x.......x.......",bassLine:[0,6],mel:[[0,24,8],[12,28,8],[24,26,8],[36,30,8],[48,28,8],[56,24,8]]},
+  "마을 (캠프의 아침)":{desc:"통통 튀는 현과 가벼운 리듬 — 캠프의 아침이에요.",bpm:94,root:261.63,pad:"none",lead:"pluck",bassType:"pluck",arp:true,chords:[[0,4,7],[5,9,12],[9,12,16],[7,11,14]],drums:{kick:"x...x...x...x...",snare:"....x.......x...",hat:"..x...x...x...x.",tom:"................"},bassPat:"x...x...x...x...",bassLine:[0,7,4,7],mel:[[0,12,2],[4,16,2],[8,19,2],[12,16,2],[16,17,2],[20,21,2],[24,19,4],[32,16,2],[36,19,2],[40,24,4],[48,19,2],[52,16,2],[56,12,4]]}
  };
- var sel=document.getElementById("bgmSel"),btn=document.getElementById("bgmBtn");
+ var sel=document.getElementById("bgmSel"),btn=document.getElementById("bgmBtn"),desc=document.getElementById("bgmDesc");
  if(!sel||!btn)return;
  Object.keys(THEMES).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});
  try{var saved=localStorage.getItem("mho-bgm-theme");if(saved&&THEMES[saved])sel.value=saved}catch(e){}
- var ctx=null,master=null,timer=null,step=0,playing=false;
- function note(freq,t,dur,type,vol){
-  var o=ctx.createOscillator(),g=ctx.createGain();
-  o.type=type;o.frequency.value=freq;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.04);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
+ function showDesc(){if(desc)desc.textContent=THEMES[sel.value].desc}
+ showDesc();
+ var ctx=null,master=null,noiseBuf=null,timer=null,step=0,nextT=0,playing=false,windNodes=null,bassIdx=0;
+ function f(root,semi){return root*Math.pow(2,semi/12)}
+ function env(g,t,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dec)}
+ function osc(type,freq,t,dur,peak,dest,slideTo){
+  var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  env(g,t,peak,dur);o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+dur+0.05);return o;
  }
- function tick(){
-  var th=THEMES[sel.value],t=ctx.currentTime+0.05;
-  var chord=th.chords[Math.floor(step/4)%th.chords.length];
-  if(step%4===0)chord.forEach(function(s){note(th.root*Math.pow(2,s/12)/2,t,th.tempo/1000*4,"sine",0.05)});
-  var mel=th.scale[(step*2+Math.floor(step/4))%th.scale.length]+12;
-  note(th.root*Math.pow(2,mel/12),t,th.tempo/1000*0.95,th.wave,0.035);
-  if(step%8===4)note(th.root*2,t,th.tempo/1000*2,"sine",0.02);
-  step++;
+ function noise(t,dur,peak,filterType,freq,q){
+  var s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=true;
+  var fl=ctx.createBiquadFilter();fl.type=filterType;fl.frequency.value=freq;fl.Q.value=q||0.8;
+  var g=ctx.createGain();env(g,t,peak,dur);
+  s.connect(fl);fl.connect(g);g.connect(master);s.start(t,Math.random()*1.5);s.stop(t+dur+0.05);
+ }
+ function kick(t,acc){osc("sine",acc?150:120,t,0.22,acc?0.5:0.38,master,42);noise(t,0.03,0.08,"lowpass",900)}
+ function tom(t,hi){osc("sine",hi?210:140,t,0.28,0.32,master,hi?110:72)}
+ function snare(t){noise(t,0.16,0.20,"bandpass",1900,0.7);osc("triangle",190,t,0.09,0.10,master,120)}
+ function hat(t,open){noise(t,open?0.18:0.05,open?0.07:0.05,"highpass",7500)}
+ function padChord(th,chord,t,barDur){
+  if(th.pad==="none")return;
+  chord.forEach(function(s){
+   var freq=f(th.root,s),type=th.pad==="soft"?"sine":(th.pad==="drone"?"sawtooth":"sawtooth");
+   [-6,6].forEach(function(det){
+    var o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();
+    o.type=type;o.frequency.value=freq;o.detune.value=det;
+    fl.type="lowpass";fl.frequency.value=th.pad==="choir"?900:(th.pad==="drone"?320:1400);
+    var peak=th.pad==="soft"?0.028:(th.pad==="drone"?0.045:0.022);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+barDur*0.3);
+    g.gain.setValueAtTime(peak,t+barDur*0.75);g.gain.exponentialRampToValueAtTime(0.0001,t+barDur*1.05);
+    o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+barDur*1.1);
+   });
+  });
+ }
+ function bassNote(th,freq,t,dur){
+  if(th.bassType==="dist"){
+   var o=ctx.createOscillator(),g=ctx.createGain(),ws=ctx.createWaveShaper(),fl=ctx.createBiquadFilter();
+   var curve=new Float32Array(64);for(var i=0;i<64;i++){var x=i/32-1;curve[i]=Math.tanh(3.2*x)}ws.curve=curve;
+   o.type="sawtooth";o.frequency.value=freq;fl.type="lowpass";fl.frequency.value=650;
+   env(g,t,0.20,dur);o.connect(ws);ws.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
+  }else if(th.bassType==="saw"){
+   var o2=ctx.createOscillator(),g2=ctx.createGain(),fl2=ctx.createBiquadFilter();
+   o2.type="sawtooth";o2.frequency.value=freq;fl2.type="lowpass";fl2.frequency.value=520;
+   env(g2,t,0.13,dur);o2.connect(fl2);fl2.connect(g2);g2.connect(master);o2.start(t);o2.stop(t+dur+0.05);
+  }else if(th.bassType==="pluck"){
+   osc("triangle",freq,t,dur,0.16);osc("sine",freq*2,t,dur*0.5,0.04);
+  }else{
+   osc("sine",freq,t,dur,0.20);osc("triangle",freq,t,dur*0.8,0.05);
+  }
+ }
+ function leadNote(th,freq,t,dur){
+  if(th.lead==="brass"){
+   [-5,5].forEach(function(det){
+    var o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();
+    o.type="sawtooth";o.frequency.value=freq;o.detune.value=det;fl.type="lowpass";
+    fl.frequency.setValueAtTime(700,t);fl.frequency.exponentialRampToValueAtTime(2600,t+Math.min(0.18,dur*0.5));
+    fl.frequency.exponentialRampToValueAtTime(900,t+dur);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.055,t+0.05);
+    g.gain.setValueAtTime(0.055,t+Math.max(0.06,dur-0.08));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
+   });
+  }else if(th.lead==="stab"){
+   [0,1].forEach(function(off){
+    var o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();
+    o.type="sawtooth";o.frequency.value=freq*Math.pow(2,off/12);fl.type="bandpass";fl.frequency.value=1400;fl.Q.value=1.1;
+    env(g,t,0.075,dur);o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
+   });
+   noise(t,0.08,0.06,"bandpass",2600,1);
+  }else if(th.lead==="bell"){
+   osc("sine",freq,t,dur,0.11);osc("sine",freq*2.76,t,dur*0.6,0.035);osc("sine",freq*5.4,t,dur*0.25,0.012);
+  }else if(th.lead==="piano"){
+   osc("triangle",freq,t,dur,0.13);osc("sine",freq*2,t,dur*0.55,0.045);osc("sine",freq*3,t,dur*0.25,0.015);
+  }else if(th.lead==="reed"){
+   var o=ctx.createOscillator(),g=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();
+   o.type="triangle";o.frequency.value=freq;lfo.frequency.value=5.2;lg.gain.value=freq*0.006;
+   lfo.connect(lg);lg.connect(o.frequency);
+   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.10,t+0.09);
+   g.gain.setValueAtTime(0.10,t+Math.max(0.1,dur-0.1));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+   o.connect(g);g.connect(master);o.start(t);lfo.start(t);o.stop(t+dur+0.05);lfo.stop(t+dur+0.05);
+  }else{ // pluck
+   osc("triangle",freq,t,dur,0.13);osc("square",freq,t,dur*0.35,0.018);
+  }
+ }
+ function startWind(){
+  stopWind();
+  var s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=true;
+  var fl=ctx.createBiquadFilter();fl.type="bandpass";fl.frequency.value=520;fl.Q.value=0.6;
+  var g=ctx.createGain();g.gain.value=0.055;
+  var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=0.11;lg.gain.value=340;
+  lfo.connect(lg);lg.connect(fl.frequency);
+  var lfo2=ctx.createOscillator(),lg2=ctx.createGain();lfo2.frequency.value=0.07;lg2.gain.value=0.028;
+  lfo2.connect(lg2);lg2.connect(g.gain);
+  s.connect(fl);fl.connect(g);g.connect(master);s.start();lfo.start();lfo2.start();
+  windNodes=[s,lfo,lfo2];
+ }
+ function stopWind(){if(windNodes){windNodes.forEach(function(n){try{n.stop()}catch(e){}});windNodes=null}}
+ function scheduleStep(s,t){
+  var th=THEMES[sel.value],stepDur=60/th.bpm/4,bar=Math.floor(s/16)%4,bs=s%16,chord=th.chords[bar];
+  if(bs===0)padChord(th,chord,t,stepDur*16);
+  var d=th.drums;
+  if(d.kick[bs]==="x")kick(t,bs%8===0);
+  if(d.tom[bs]==="x")tom(t,bs>11);
+  if(d.snare[bs]==="x")snare(t);
+  if(d.hat[bs]==="x")hat(t,bs%8===6);
+  if(th.bassPat[bs]==="x"){
+   bassNote(th,f(th.root,chord[0]+th.bassLine[bassIdx%th.bassLine.length])/2,t,stepDur*1.9);bassIdx++;
+  }
+  if(th.arp&&bs%2===0){
+   var arpSemi=chord[(s/2)%chord.length]+12;
+   osc("sine",f(th.root,arpSemi),t,stepDur*2.2,0.035);
+  }
+  th.mel.forEach(function(m){if(m[0]===s)leadNote(th,f(th.root,m[1]),t,stepDur*m[2]*0.98)});
+ }
+ function scheduler(){
+  var th=THEMES[sel.value],stepDur=60/th.bpm/4;
+  while(nextT<ctx.currentTime+0.14){scheduleStep(step,nextT);nextT+=stepDur;step=(step+1)%64}
  }
  function start(){
-  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0.5;master.connect(ctx.destination)}
-  ctx.resume();step=0;tick();timer=setInterval(tick,THEMES[sel.value].tempo);playing=true;btn.textContent="정지";
+  if(!ctx){
+   ctx=new (window.AudioContext||window.webkitAudioContext)();
+   master=ctx.createGain();master.gain.value=0.55;
+   var comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);
+   noiseBuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
+   var data=noiseBuf.getChannelData(0);for(var i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  }
+  ctx.resume();step=0;bassIdx=0;nextT=ctx.currentTime+0.06;
+  if(THEMES[sel.value].wind)startWind();
+  scheduler();timer=setInterval(scheduler,27);playing=true;btn.textContent="정지";
  }
- function stop(){if(timer)clearInterval(timer);timer=null;playing=false;btn.textContent="재생"}
+ function stop(){if(timer)clearInterval(timer);timer=null;stopWind();playing=false;btn.textContent="재생"}
  btn.onclick=function(){playing?stop():start()};
- sel.onchange=function(){try{localStorage.setItem("mho-bgm-theme",sel.value)}catch(e){} if(playing){stop();start()}};
+ sel.onchange=function(){try{localStorage.setItem("mho-bgm-theme",sel.value)}catch(e){}showDesc();if(playing){stop();start()}};
 })();
 </script>
 </body>
