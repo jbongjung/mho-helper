@@ -231,6 +231,9 @@ const WP_SVG={
 "차지액스":'<path d="M6 4h8l-2 8H6Z" fill="currentColor"/><path d="m11 11 7 8-2.5 2L9 14Z" fill="currentColor"/>'};
 function avatarHTML(c){
  const col=EL_COLOR[c.element]||"#e86a2c";
+ const src=(typeof CHAR_IMG!=="undefined")?CHAR_IMG[c.name]:null;
+ if(src)return '<div class="avatar img" style="background:'+col+'22" aria-hidden="true"><img src="'+src+'" alt="'+esc(c.name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
+  +'<span class="wp" style="color:'+col+'"><svg width="14" height="14" viewBox="0 0 24 24">'+(WP_SVG[c.weapon]||WP_SVG["대검"])+'</svg></span></div>';
  return '<div class="avatar" style="background:'+col+'" aria-hidden="true">'+esc(c.name[0])
   +'<span class="wp" style="color:'+col+'"><svg width="14" height="14" viewBox="0 0 24 24">'+(WP_SVG[c.weapon]||WP_SVG["대검"])+'</svg></span></div>';
 }
@@ -272,9 +275,16 @@ function renderMonsters(){
   return '<button class="mon" data-mon="'+i+'">'+monImg(m,'card')
    +'<b>'+esc(m.name)+'</b><span class="chip">'+esc(m.kind)+'</span>'
    +'<div class="weak">약점 <span class="el-'+esc(m.weak.split(/[\s·(]/)[0])+'">'+esc(m.weak)+'</span></div>'
+   +hitzLine(m)
    +'<div class="parts">상태이상: '+esc(m.status)+'</div><div class="parts">파괴: '+esc(m.parts)+'</div></button>'}).join("")
   :'<p class="small">조건에 맞는 몬스터가 없어요.</p>';
  document.querySelectorAll("[data-mon]").forEach(b=>b.onclick=()=>openMonster(+b.dataset.mon));
+}
+function hitzOf(m){return (typeof MON_HITZ!=="undefined")?MON_HITZ[m.name]:null}
+function hitzLine(m){
+ const h=hitzOf(m);
+ if(!h)return '<div class="parts">육질: 확인된 자료 없음</div>';
+ return '<div class="parts">칼 '+esc(h.slash)+' · 둔기 '+esc(h.blunt)+' · 탄 '+esc(h.shot)+'</div>';
 }
 function openMonster(i){
  const m=MONSTERS[i];
@@ -282,6 +292,12 @@ function openMonster(i){
   +'<div class="meta"><h2 style="margin:0">'+esc(m.name)+'</h2><span class="chip">'+esc(m.kind)+'</span></div></div>'
   +'<table style="margin-top:14px">'
   +'<tr><td style="color:var(--muted);width:92px">약점 속성</td><td><b class="el-'+esc(m.weak.split(/[\s·(]/)[0])+'">'+esc(m.weak)+'</b></td></tr>'
+  +(hitzOf(m)
+   ?'<tr><td style="color:var(--muted)">칼(절단) 약점</td><td>'+esc(hitzOf(m).slash)+'</td></tr>'
+   +'<tr><td style="color:var(--muted)">둔기(타격) 약점</td><td>'+esc(hitzOf(m).blunt)+'</td></tr>'
+   +'<tr><td style="color:var(--muted)">탄(사격) 약점</td><td>'+esc(hitzOf(m).shot)+'</td></tr>'
+   +(hitzOf(m).note?'<tr><td style="color:var(--muted)">육질 메모</td><td>'+esc(hitzOf(m).note)+'</td></tr>':"")
+   :'<tr><td style="color:var(--muted)">부위별 육질</td><td>확인된 자료가 없어요. 인게임 도감을 확인하세요.</td></tr>')
   +'<tr><td style="color:var(--muted)">잘 듣는 상태이상</td><td>'+esc(m.status)+'</td></tr>'
   +'<tr><td style="color:var(--muted)">파괴 부위</td><td>'+esc(m.parts)+'</td></tr>'
   +'<tr><td style="color:var(--muted)">부위 파괴 소재</td><td>'+esc(m.mats)+'</td></tr></table>'
