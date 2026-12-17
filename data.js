@@ -58,7 +58,7 @@ const EVENTS=[
 // 이벤트 배너 배경: 이벤트마다 미리 골라 둔 아트워크 URL 연결 (2026-12-17 핫링크 200 확인, © CAPCOM / Proxima Beta)
 const EVENT_BG=[
 ["네르기간테 습격","https://www.jagatreview.com/wp-content/webp-express/webp-images/uploads/2026/11/359d9ee5ae0217fbf4f62aad9346d447.jpg.webp","center 38%"],
-["스티리아 특별 모집","https://gamenavi.net/_astro/mho-char-stylia.-ntW45ay_ZGU7N0.webp","72% center"],
+["스티리아 특별 모집","https://epicgeek.com.br/wp-content/uploads/2026/11/Monster-Hunter-Outlanders-Stylia-400x240.jpg","center"],
 ["스티리아 체험","https://epicgeek.com.br/wp-content/uploads/2026/11/Monster-Hunter-Outlanders-Stylia-400x240.jpg","center"],
 ["활활 화로: 이스타브","https://monsterhunteroutlanders.com/assets/part2_1-KI09mmAl.jpg","center"],
 ["캠프 보급 계획","https://www.4gamer.net/games/667/G066758/20261022012/TN/028.jpg","center"],
@@ -70,7 +70,7 @@ const EVENT_BG=[
 ["Molten Sun","https://monsterhunter.fr/wp-content/uploads/2026/02/main-scaled.jpg","center"],
 ["Azure Thunder","https://www.gamespark.jp/imgs/zoom/1212944.jpg","center"],
 ["네르기간테","https://www.jagatreview.com/wp-content/webp-express/webp-images/uploads/2026/11/359d9ee5ae0217fbf4f62aad9346d447.jpg.webp","center 38%"],
-["스티리아","https://gamenavi.net/_astro/mho-char-stylia.-ntW45ay_ZGU7N0.webp","72% center"],
+["스티리아","https://epicgeek.com.br/wp-content/uploads/2026/11/Monster-Hunter-Outlanders-Stylia-400x240.jpg","center"],
 ["프레야","https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority-768x432.jpg","72% center"],
 ["캠프","https://www.4gamer.net/games/667/G066758/20261022012/TN/028.jpg","center"],
 ["화로","https://monsterhunteroutlanders.com/assets/part2_1-KI09mmAl.jpg","center"],
