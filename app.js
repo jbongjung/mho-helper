@@ -18,7 +18,7 @@ function resetLeftText(){const d=kstNow();const next=new Date(Date.UTC(d.getUTCF
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="tab-"+b.dataset.tab));
- window.scrollTo(0,0)});
+ window.scrollTo({top:0,behavior:"instant"})});
 function goTab(name){document.querySelector('nav button[data-tab="'+name+'"]').click()}
 function goEvent(i){
  goTab("events");
