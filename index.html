@@ -68,6 +68,23 @@ footer li{margin:3px 0 3px 16px}
 <header>
 <h1>몬헌 아웃랜더스 도우미</h1>
 <p>일일숙제 · 이벤트 · 과금 효율 · 모험가 장비/삽화 가이드<br>체크와 기록은 <b>각자 브라우저에만</b> 저장돼요. 서로 공유되지 않습니다.</p>
+<div id="appBox" style="margin-top:12px;background:rgba(36,29,24,.85);border:1px solid var(--border);border-radius:14px;padding:12px 14px">
+<div id="appDownload">
+<b>안드로이드 앱으로 받기</b>
+<p class="small" style="margin:4px 0 8px">앱으로 설치하면 새 소식 팝업 알림과 길드 시간 알람(모험단 파티 12·18시, 토요일 20:15 격투장, 시작 5분 전)이 화면이 꺼져 있어도 울려요.</p>
+<a class="btn" href="./mho-app.apk?v=1" style="display:inline-block;text-decoration:none">안드로이드 앱 다운로드</a>
+<p class="small" style="margin-top:8px">받은 파일을 열어 설치하세요. "알 수 없는 앱" 허용을 물으면 허용해 주세요. 스토어 밖 설치라 플레이 프로텍트 유해 앱 경고가 뜰 수 있는데, 이 페이지에서 받은 파일이면 세부정보 → 무시하고 설치를 누르면 돼요.</p>
+</div>
+<div id="appSettings" style="display:none">
+<b>앱 알림·알람 설정</b> <span class="small" id="appVer"></span>
+<label style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">새 소식 팝업 알림<input type="checkbox" id="setNews" style="width:24px;height:24px;accent-color:var(--accent)"></label>
+<label style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">모험단 파티 알람 (매일 12·18시, 5분 전)<input type="checkbox" id="setCarnival" style="width:24px;height:24px;accent-color:var(--accent)"></label>
+<label style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">모험단 격투장 알람 (토 20:15, 5분 전)<input type="checkbox" id="setClash" style="width:24px;height:24px;accent-color:var(--accent)"></label>
+<p class="small" id="permStatus" style="margin:8px 0"></p>
+<p><button class="btn" id="permBtn">알람 울리게 허용하기</button> <button class="btn" id="testAlarmBtn">알람 테스트</button></p>
+<p class="small" style="margin-top:8px">새 소식은 서버 푸시가 아니라 앱이 약 4시간마다 사이트를 확인해 알려줘요. 절전 정책에 따라 늦어질 수 있어요. 시간은 한국 서버 기준이에요.</p>
+</div>
+</div>
 </header>
 <main>
 <div id="urgent"></div>
@@ -174,5 +191,37 @@ footer li{margin:3px 0 3px 16px}
 </nav>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>
+(function(){
+  if(!window.MhoNative) return;
+  document.getElementById('appDownload').style.display='none';
+  var box=document.getElementById('appSettings');
+  box.style.display='block';
+  document.getElementById('appVer').textContent='v'+MhoNative.getVersion();
+  var map={setNews:'news_push',setCarnival:'alarm_carnival',setClash:'alarm_clash'};
+  Object.keys(map).forEach(function(id){
+    var el=document.getElementById(id);
+    el.checked=MhoNative.getSetting(map[id]);
+    el.addEventListener('change',function(){MhoNative.setSetting(map[id],el.checked);});
+  });
+  function perm(){
+    try{
+      var p=JSON.parse(MhoNative.permissionStatus());
+      var miss=[];
+      if(!p.notification)miss.push('알림');
+      if(!p.exactAlarm)miss.push('정확한 알람');
+      if(!p.battery)miss.push('배터리 최적화 제외');
+      document.getElementById('permStatus').textContent=miss.length?
+        '아직 허용 안 된 것: '+miss.join(', ')+' — 아래 버튼으로 하나씩 허용해 주세요.':
+        '알림·정확한 알람·배터리 제외가 모두 허용돼 있어요. 앱을 닫아도 알람이 울려요.';
+      document.getElementById('permBtn').style.display=miss.length?'':'none';
+    }catch(e){}
+  }
+  perm();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)perm();});
+  document.getElementById('permBtn').addEventListener('click',function(){MhoNative.requestPermissions();});
+  document.getElementById('testAlarmBtn').addEventListener('click',function(){MhoNative.testAlarm();});
+})();
+</script>
 </body>
 </html>
