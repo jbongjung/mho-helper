@@ -202,10 +202,11 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.13</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.14</p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
-<b>배경 BGM</b> <span class="small">테마 분위기를 본뜬 오리지널 생성 루프예요. 실제 게임 음원이 아니에요.</span>
+<b>배경 BGM</b> <span class="small">공식 오케스트라 음원을 유튜브로 재생해요. 테오·루가 에알다만 오리지널 생성 루프예요.</span>
 <div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
+<div id="bgmEmbed" style="margin-top:10px;display:none"></div>
 <p class="small" id="bgmDesc" style="margin:8px 2px 0"></p>
 </div>
 </header>
@@ -506,7 +507,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.17.13", dismissed=null;
+ var SITE_VERSION="2026.12.17.14", dismissed=null;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function check(){
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
@@ -569,12 +570,34 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
   "루가 에알다 (광릉룡)":{desc:"신비로운 종소리와 빈 공간 — 정체를 알 수 없는 기척이에요.",bpm:84,root:261.63,pad:"soft",lead:"bell",bassType:"soft",arp:true,chords:[[0,4,8],[2,6,10],[4,8,12],[6,10,14]],drums:{kick:"x...............",snare:"................",hat:"....x.......x...",tom:"......x........."},bassPat:"x.......x.......",bassLine:[0,6],mel:[[0,24,8],[12,28,8],[24,26,8],[36,30,8],[48,28,8],[56,24,8]]},
   "마을 (캠프의 아침)":{desc:"통통 튀는 현과 가벼운 리듬 — 캠프의 아침이에요.",bpm:94,root:261.63,pad:"none",lead:"pluck",bassType:"pluck",arp:true,chords:[[0,4,7],[5,9,12],[9,12,16],[7,11,14]],drums:{kick:"x...x...x...x...",snare:"....x.......x...",hat:"..x...x...x...x.",tom:"................"},bassPat:"x...x...x...x...",bassLine:[0,7,4,7],mel:[[0,12,2],[4,16,2],[8,19,2],[12,16,2],[16,17,2],[20,21,2],[24,19,4],[32,16,2],[36,19,2],[40,24,4],[48,19,2],[52,16,2],[56,12,4]]}
  };
- var sel=document.getElementById("bgmSel"),btn=document.getElementById("bgmBtn"),desc=document.getElementById("bgmDesc");
+ var OFFICIAL={
+  "오프닝 (영웅의 서막)":"D9Y-o_mcEDQ",
+  "엔딩 (귀환의 노을)":"xi6Iq0dlNVA",
+  "네르기간테 (멸진룡)":"sQCdkkFSjPk",
+  "크샬다오라 (강룡)":"aVWQdt_1kGk",
+  "리오레우스 (화룡)":"AlX4NADcGfk",
+  "마을 (캠프의 아침)":"DQvWk1ILa4E"
+ };
+ var sel=document.getElementById("bgmSel"),btn=document.getElementById("bgmBtn"),desc=document.getElementById("bgmDesc"),embed=document.getElementById("bgmEmbed");
  if(!sel||!btn)return;
  Object.keys(THEMES).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});
  try{var saved=localStorage.getItem("mho-bgm-theme");if(saved&&THEMES[saved])sel.value=saved}catch(e){}
- function showDesc(){if(desc)desc.textContent=THEMES[sel.value].desc}
- showDesc();
+ function showDesc(){
+  if(!desc)return;
+  desc.textContent=THEMES[sel.value].desc+(OFFICIAL[sel.value]?" 공식 오케스트라 음원(Hirofumi Kurita - Topic, © CAPCOM)이에요. 플레이어에서 재생을 눌러주세요.":" 공식 음원이 없어 오리지널 생성 루프로 재생해요.");
+ }
+ function refreshEmbed(){
+  var id=OFFICIAL[sel.value];
+  if(id&&embed){
+   embed.style.display="block";
+   embed.innerHTML='<iframe title="공식 BGM 플레이어" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+   btn.style.display="none";
+  }else{
+   if(embed){embed.style.display="none";embed.innerHTML=""}
+   btn.style.display="";
+  }
+ }
+ showDesc();refreshEmbed();
  var ctx=null,master=null,noiseBuf=null,timer=null,step=0,nextT=0,playing=false,windNodes=null,bassIdx=0;
  function f(root,semi){return root*Math.pow(2,semi/12)}
  function env(g,t,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dec)}
@@ -705,7 +728,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
  }
  function stop(){if(timer)clearInterval(timer);timer=null;stopWind();playing=false;btn.textContent="재생"}
  btn.onclick=function(){playing?stop():start()};
- sel.onchange=function(){try{localStorage.setItem("mho-bgm-theme",sel.value)}catch(e){}showDesc();if(playing){stop();start()}};
+ sel.onchange=function(){try{localStorage.setItem("mho-bgm-theme",sel.value)}catch(e){}showDesc();if(playing)stop();refreshEmbed();};
 })();
 </script>
 <script>
