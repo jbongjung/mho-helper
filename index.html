@@ -202,7 +202,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.12</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.13</p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">테마 분위기를 본뜬 오리지널 생성 루프예요. 실제 게임 음원이 아니에요.</span>
 <div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
@@ -506,7 +506,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.17.11", dismissed=null;
+ var SITE_VERSION="2026.12.17.13", dismissed=null;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function check(){
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
@@ -543,7 +543,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
   var savedPal=null;try{savedPal=localStorage.getItem("mho-palette")}catch(e){}
   var curPal=(savedPal&&PALETTES.some(function(x){return x[0]===savedPal}))?savedPal:(EVENT_PAL[hero]||"nergi");
   var PAL_MON={"nergi":"네르기간테","kushala":"크샬다오라","teo":"테오-테스카토르","rathalos":"리오레우스","village":"푸케푸케","light":"안쟈나프"};
-  var TEO_IMG="https://monsterhunterwiki.org/images/thumb/5/57/MHRS-Teostra_Render.png/300px-MHRS-Teostra_Render.png.webp";
+  var TEO_IMG="https://lh3.googleusercontent.com/TTX2GHKWdFVTlt6VraFLpuXcVl0d1bqhylFaapsRKOH7KfNOdApQrXorCsgOdDZkzdpv3qUfs0I1IAdOIVtIQDyfRAL6Mv6PiJM=s0-e365";
   function monImg(name){return name==="테오-테스카토르"?TEO_IMG:(typeof MON_IMG!=="undefined"?MON_IMG[name]:null)}
   function applyPal(id){curPal=id;document.body.setAttribute("data-palette",id);document.body.style.removeProperty("--accent");
    var mon=PAL_MON[id],img=monImg(mon);
