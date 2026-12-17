@@ -2,7 +2,7 @@
 const KEY="mho-helper-v1";
 let state=JSON.parse(localStorage.getItem(KEY)||"{}");
 state.checks=state.checks||{};state.custom=state.custom||[];state.spend=state.spend||[];
-state.chars=state.chars||{};state.calc=state.calc||{};state.budget=state.budget||"monthly";
+state.chars=state.chars||{};state.hero=state.hero||{};state.calc=state.calc||{};state.budget=state.budget||"monthly";
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -60,14 +60,18 @@ function ddayText(ends){if(!ends)return "예정";const ms=new Date(ends)-Date.no
  if(ms<0)return "종료";const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000);
  return d>0?"D-"+d:(h>0?h+"시간 남음":"곧 종료")}
 function fmtDate(iso){if(!iso)return "";const d=new Date(iso);return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" 종료"}
+let NEWS_EVENTS=null;
 function renderEvents(){
- const sorted=[...EVENTS].sort((a,b)=>(a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity));
- $("eventList").innerHTML=sorted.map(e=>'<div class="task"><div style="flex:1">'
+ const sorted=[...(NEWS_EVENTS||EVENTS)].sort((a,b)=>(a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity));
+ const live=sorted.filter(e=>!e.ends||new Date(e.ends)>Date.now());
+ const ended=sorted.filter(e=>e.ends&&new Date(e.ends)<=Date.now());
+ $("eventEnded").innerHTML=ended.length?ended.map(e=>'<div class="task"><div style="flex:1"><span class="chip">종료</span><span class="t">'+esc(e.title)+'</span><div class="d">'+fmtDate(e.ends)+'</div></div></div>').join(""):'<p class="small">종료된 이벤트가 없어요.</p>';
+ $("eventList").innerHTML=live.map(e=>'<div class="task"><div style="flex:1">'
   +'<span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
   +'<span class="t">'+esc(e.title)+'</span><div class="d">'+esc(e.detail)+'</div>'
   +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")
   +'<div class="d">'+fmtDate(e.ends)+' · <a href="'+e.src+'" target="_blank" rel="noopener">출처</a></div></div></div>').join("");
- const urgent=sorted.find(e=>e.ends&&new Date(e.ends)>Date.now());
+ const urgent=live.find(e=>e.ends&&new Date(e.ends)>Date.now());
  if(urgent)$("urgent").innerHTML='<div class="banner" onclick="goTab(\'events\')">⏰ <b>'+esc(urgent.title)+'</b> '+esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기</div>';
  $("roadmap").innerHTML=ROADMAP.map(r=>'<div class="task"><div><span class="t">'+esc(r[0])+'</span> <span class="chip">'+esc(r[1])+'</span><div class="d">'+esc(r[2])+'</div></div></div>').join("");
  $("coupons").innerHTML=COUPONS.map(c=>'<div class="coupon"><div><code>'+esc(c[0])+'</code><div class="small">'+esc(c[1])+'</div></div>'
@@ -160,6 +164,31 @@ function renderChars(){
  bind("data-char-memo",(s,el)=>s.memo=el.value);
 }
 $("charSearch").addEventListener("input",renderChars);
+
+function renderHero(){
+ $("heroBreak").innerHTML=HERO_BREAK.map(b=>'<p style="margin:6px 0"><b>'+esc(b[0])+'</b><br><span class="small">'+esc(b[1])+'</span></p>').join("");
+ const parts=["머리","몸통","팔","허리","다리"];
+ $("heroWeapons").innerHTML=HERO_WEAPONS.map(w=>'<details><summary><span class="chip hot">'+w.tier+'</span><b>'+esc(w.name)+'</b><div class="small" style="margin-top:4px">'+esc(w.note)+'</div></summary>'
+  +'<div class="detail"><table>'
+  +"<tr><td>최종 무기</td><td>"+esc(w.final)+"</td></tr>"
+  +"<tr><td>지배자 무기</td><td>"+esc(w.apex)+" (시즌 한정, 속성 선택 가능)</td></tr>"
+  +w.armor.map((a,i)=>"<tr><td>"+parts[i]+"</td><td>"+esc(a)+"</td></tr>").join("")
+  +"<tr><td>핵심 스킬</td><td>"+esc(w.skills)+"</td></tr>"
+  +"<tr><td>삽화</td><td>"+esc(w.visage)+"</td></tr>"
+  +"<tr><td>돌파·딜러</td><td>"+esc(w.dealer)+"</td></tr>"
+  +"<tr><td>돌파·서폿</td><td>"+esc(w.support)+"</td></tr>"
+  +"</table></div></details>").join("");
+ document.querySelector("#heroElements tbody").innerHTML=HERO_ELEMENTS.map(e=>
+  "<tr><td><b>"+esc(e[0])+"</b></td><td>"+esc(e[1])+"</td><td>"+esc(e[2])+"</td><td>"+esc(e[3])+"</td></tr>").join("");
+ const sel=$("heroWeapon");
+ sel.innerHTML=HERO_WEAPONS.map(w=>'<option>'+esc(w.name)+"</option>").join("");
+ if(state.hero.weapon)sel.value=state.hero.weapon;
+ if(state.hero.role)$("heroRole").value=state.hero.role;
+ if(state.hero.brk)$("heroBreakSel").value=state.hero.brk;
+ sel.onchange=()=>{state.hero.weapon=sel.value;save()};
+ $("heroRole").onchange=e=>{state.hero.role=e.target.value;save()};
+ $("heroBreakSel").onchange=e=>{state.hero.brk=e.target.value;save()};
+}
 function renderVisage(){
  $("visageGuide").innerHTML=VISAGE_GUIDE.map(g=>'<p style="margin:6px 0">· '+esc(g)+"</p>").join("");
  document.querySelector("#visageTable tbody").innerHTML=VISAGE_SETS.map(s=>
@@ -171,5 +200,10 @@ $("sources").innerHTML="<p>숙제·이벤트·티어·장비·삽화 세팅은 2
 // 초기화
 if(state.calc.ruta!=null){$("calcRuta").value=state.calc.ruta;$("calcTicket").value=state.calc.ticket||0;$("calcPity").value=state.calc.pity||0}
 $("spendDate").value=new Date().toISOString().slice(0,10);
-renderTasks();renderEvents();renderCalc();renderBudget();renderPacks();renderSpend();renderChars();renderVisage();
+renderTasks();renderEvents();renderCalc();
+fetch("news.json").then(r=>r.ok?r.json():null).then(n=>{if(!n)return;NEWS_EVENTS=n.events;
+ const ok=Object.values(n.source_status||{}).filter(s=>s.status===200).length;
+ const total=Object.keys(n.source_status||{}).length;
+ $("newsFresh").textContent="데이터 확인: "+String(n.checked_at||"").replace("T"," ").slice(0,16)+" KST · 공개 소스 "+ok+"/"+total+" 접근 가능 · 종료 이벤트는 자동으로 접혀요";
+ renderEvents()}).catch(()=>{});renderBudget();renderPacks();renderSpend();renderChars();renderVisage();renderHero();
 setInterval(()=>{renderTasks();renderEvents()},60000);

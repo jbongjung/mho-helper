@@ -94,7 +94,7 @@ footer li{margin:3px 0 3px 16px}
 </section>
 
 <section class="tab" id="tab-events">
-<div class="card"><h2>지금 챙길 것</h2><p class="small">2026-12-17 확인 기준 · 마감은 KST 환산</p><div id="eventList"></div></div>
+<div class="card"><h2>지금 챙길 것</h2><p class="small" id="newsFresh">2026-12-17 확인 기준 · 마감은 KST 환산</p><div id="eventList"></div><details style="margin-top:10px"><summary class="small">종료된 이벤트 보기</summary><div class="detail" id="eventEnded"></div></details></div>
 <div class="card"><h2>시즌 로드맵</h2><div id="roadmap"></div></div>
 <div class="card"><h2>쿠폰</h2><p class="small">이벤트 센터 → 코드 교환(랭크 5 해금). 종료일 공지가 없어 만료됐을 수 있어요.</p><div id="coupons"></div></div>
 </section>
@@ -136,6 +136,21 @@ footer li{margin:3px 0 3px 16px}
 </section>
 
 <section class="tab" id="tab-chars">
+<div class="card">
+<h2>주인공(운명의 모험가) 최종 세팅</h2>
+<p class="small">2026-12-17 확인 · GameWith 무기 티어(12/8 기준)·무기별 최강 장비(12/11 업데이트) 기준. 주인공은 무기·속성·타입(돌격/교란/지원)을 자유롭게 바꿀 수 있어, 최종은 "주력 무기 1종 + 약점 속성 교체"가 정석이에요.</p>
+<div id="heroBreak"></div>
+<h3>내 주인공 기록</h3>
+<div class="row"><div><label>주력 무기</label><select id="heroWeapon"></select></div>
+<div><label>역할</label><select id="heroRole"><option>딜러</option><option>서폿</option></select></div>
+<div><label>돌파</label><select id="heroBreakSel"><option>0돌파</option><option>1돌파</option><option>2돌파</option></select></div></div>
+<p class="small">기록은 각자 브라우저에만 저장돼요.</p>
+<h3>무기별 최종 세팅 (카드 펼치기)</h3>
+<div id="heroWeapons"></div>
+<h3>속성별 세팅</h3>
+<div style="overflow-x:auto"><table id="heroElements"><thead><tr><th>속성</th><th>삽화 세트</th><th>공명 파트너</th><th>메모</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:6px">속성 특화 구성은 융광종 약점 속성에 맞추는 용도예요. 방어구 골격은 무기 카드의 범용 구성을 유지하고 무기와 삽화 4세트만 속성으로 바꾸는 방식이 기본이며, 세부 방어구 교체는 GameWith 원문 속성 탭을 확인하세요.</p>
+</div>
 <div class="card">
 <h2>모험가 육성 · 장비 · 삽화</h2>
 <p class="small">GameWith 무기별 최강 장비(2026-12-12 업데이트) 기준 기본 구성. 속성 특화 구성은 원문 탭을 확인하세요. 카드를 펼치면 방어구 5부위와 삽화 추천이 나와요.</p>

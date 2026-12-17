@@ -1,0 +1,132 @@
+{
+ "checked_at": "2026-12-17T13:19:15+09:00",
+ "source_status": {
+  "gamewith_events": {
+   "status": 200,
+   "bytes": 199845
+  },
+  "gamewith_latest": {
+   "status": 200,
+   "bytes": 176955
+  },
+  "gamenavi_events": {
+   "status": 200,
+   "bytes": 150664
+  },
+  "game8_dailies": {
+   "status": 200,
+   "bytes": 199585
+  }
+ },
+ "events": [
+  {
+   "kind": "이벤트",
+   "title": "네르기간테 습격 (Nergigante Approaches)",
+   "ends": "2026-12-17T23:59:00+09:00",
+   "detail": "난이도를 설정해 네르기간테 토벌. 기간 한정 챌린지는 모험 랭크 40 해금.",
+   "reward": "루타코인 · 휘광 코인 · 네르기간테 인형",
+   "src": "https://gamenavi.net/monster-hunter-outlanders/guides/events/",
+   "ended": false
+  },
+  {
+   "kind": "모집",
+   "title": "스티리아 특별 모집 ‘눈 녹는 마음’",
+   "ends": "2026-12-25T04:59:00+09:00",
+   "detail": "얼음 활 지원형 SSR. 시즌 0 종료와 함께 마감, 종료 후 상시 편입 예정 없음.",
+   "reward": "스티리아",
+   "src": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update",
+   "ended": false
+  },
+  {
+   "kind": "이벤트",
+   "title": "스티리아 체험 ‘눈 녹는 마음’",
+   "ends": "2026-12-25T04:59:00+09:00",
+   "detail": "체험 스티리아로 스테이지 클리어.",
+   "reward": "루타코인 · 육성 재료",
+   "src": "https://gamenavi.net/monster-hunter-outlanders/guides/events/",
+   "ended": false
+  },
+  {
+   "kind": "이벤트",
+   "title": "활활 화로: 이스타브",
+   "ends": "2026-12-25T04:59:00+09:00",
+   "detail": "퀘스트로 화로 레벨을 올려 보상 수령.",
+   "reward": "지원형 SSR 동반자 이스타브 · 육성 보상",
+   "src": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update",
+   "ended": false
+  },
+  {
+   "kind": "이벤트",
+   "title": "캠프 보급 계획",
+   "ends": "2026-12-25T04:59:00+09:00",
+   "detail": "로그인 체크인 보상이 날짜별로 개방.",
+   "reward": "상시 모집권 총 10장",
+   "src": "https://gamenavi.net/monster-hunter-outlanders/guides/events/",
+   "ended": false
+  },
+  {
+   "kind": "공지",
+   "title": "시즌 0 종료 임박",
+   "ends": "2026-12-25T04:59:00+09:00",
+   "detail": "스티리아 모집·체험, 캠프 보급 계획 등이 시즌 0과 함께 종료. 남은 보상은 종료 전에 수령.",
+   "reward": "-",
+   "src": "https://gamenavi.net/monster-hunter-outlanders/guides/events/",
+   "ended": false
+  },
+  {
+   "kind": "모집",
+   "title": "프레야 페스티벌 모집 ‘Crimson Authority’",
+   "ends": "2027-01-22T11:59:00+09:00",
+   "detail": "불 대검 교란형 SSR. 페스티벌 천장은 특별 모집과 이월 안 됨.",
+   "reward": "프레야",
+   "src": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update",
+   "ended": false
+  },
+  {
+   "kind": "이벤트",
+   "title": "프레야 체험 ‘Crimson Authority’",
+   "ends": "2027-01-22T11:59:00+09:00",
+   "detail": "체험 프레야로 스테이지 클리어.",
+   "reward": "루타코인 · 육성 재료",
+   "src": "https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list",
+   "ended": false
+  },
+  {
+   "kind": "이벤트",
+   "title": "검을 든 자의 시련 (Trial of the Blade)",
+   "ends": "2027-01-22T11:59:00+09:00",
+   "detail": "시련 퀘스트로 용염 코인을 모아 이벤트 상점에서 교환.",
+   "reward": "특별 모집권 10장 · 제스처 2종 · 육성 재료",
+   "src": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update",
+   "ended": false
+  },
+  {
+   "kind": "이벤트",
+   "title": "잔불을 다스리는 기교",
+   "ends": "2027-01-22T11:59:00+09:00",
+   "detail": "활활 화로 Lv.60, 펑펑 화로·쾅쾅 화로 보유 조건마다 보상.",
+   "reward": "교란형 SSR 동반자 제르타 최대 3개",
+   "src": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update",
+   "ended": false
+  },
+  {
+   "kind": "업데이트",
+   "title": "S1 ‘Molten Sun & Spark of Blue’",
+   "ends": null,
+   "detail": "2026-12-25 시작 예정(정확한 시각 미발표). 신규 모험가 2명, 새 지역 Magma Lake, 융광종 포함 몬스터 10종+.",
+   "reward": "-",
+   "src": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update",
+   "ended": false
+  },
+  {
+   "kind": "업데이트",
+   "title": "S2 ‘Azure Thunder Dance’",
+   "ends": null,
+   "detail": "2027년 2월 하순 예정. 새 무기 건랜스, 신규 모험가·몬스터·융광종.",
+   "reward": "-",
+   "src": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update",
+   "ended": false
+  }
+ ],
+ "note": "GitHub Actions가 매일 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 일일 점검과 병행합니다."
+}
