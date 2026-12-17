@@ -230,6 +230,11 @@ brute:'<path d="M3 14c0-4 3-7 8-7l4-3 2 3c2.5.5 4 2.5 4 5l-3 1v7h-3.5v-5h-5v5H6v
 fanged:'<path d="M4 10c2-3 6-4 9-3l5-3-1 4c2.5 1 4 3 4 6l-4-1-1 7h-3l-1-5H8l-1 5H4l1-6c-1.5-1-2-2.5-1-4Z"/>',
 piscine:'<path d="M2 13c4-5 10-7 15-5l4-3-1 6c1 2 1 4 0 6l-4-3c-5 2-11 1-14-1Z"/><circle cx="7" cy="11" r="1.4" fill="#fff"/>',
 elder:'<path d="M12 4c-2-2-5-3-8-2 1 3 2 5 4 6-3 2-4 6-3 9l4-3c1 2 2 3 3 3s2-1 3-3l4 3c1-3 0-7-3-9 2-1 3-3 4-6-3-1-6 0-8 2Z"/>'};
+function monImg(m,cls){
+ const src=(typeof MON_IMG!=="undefined")?MON_IMG[m.name]:null;
+ if(!src)return monIcon(m,cls==="big"?120:64);
+ return '<div class="mon-img '+cls+'"><img src="'+src+'" alt="'+esc(m.name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>';
+}
 function monIcon(m,size){
  const first=m.weak.split(/[\s·(]/)[0];
  const col=EL_COLOR[first]||"#8e8e93";
@@ -251,16 +256,16 @@ function renderMonsters(){
   return true});
  $("monGrid").innerHTML=list.length?list.map(m=>{
   const i=MONSTERS.indexOf(m);
-  return '<button class="mon" data-mon="'+i+'">'+monIcon(m,64)
+  return '<button class="mon" data-mon="'+i+'">'+monImg(m,'card')
    +'<b>'+esc(m.name)+'</b><span class="chip">'+esc(m.kind)+'</span>'
    +'<div class="weak">약점 <span class="el-'+esc(m.weak.split(/[\s·(]/)[0])+'">'+esc(m.weak)+'</span></div>'
-   +'<div class="parts">파괴: '+esc(m.parts)+'</div></button>'}).join("")
+   +'<div class="parts">상태이상: '+esc(m.status)+'</div><div class="parts">파괴: '+esc(m.parts)+'</div></button>'}).join("")
   :'<p class="small">조건에 맞는 몬스터가 없어요.</p>';
  document.querySelectorAll("[data-mon]").forEach(b=>b.onclick=()=>openMonster(+b.dataset.mon));
 }
 function openMonster(i){
  const m=MONSTERS[i];
- $("monDetail").innerHTML='<div class="card-head">'+monIcon(m,72)
+ $("monDetail").innerHTML=monImg(m,'big')+'<div class="card-head" style="margin-top:12px">'
   +'<div class="meta"><h2 style="margin:0">'+esc(m.name)+'</h2><span class="chip">'+esc(m.kind)+'</span></div></div>'
   +'<table style="margin-top:14px">'
   +'<tr><td style="color:var(--muted);width:92px">약점 속성</td><td><b class="el-'+esc(m.weak.split(/[\s·(]/)[0])+'">'+esc(m.weak)+'</b></td></tr>'
