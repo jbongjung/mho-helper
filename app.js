@@ -189,16 +189,35 @@ $("charSearch").addEventListener("input",renderChars);
 function renderHero(){
  $("heroBreak").innerHTML=HERO_BREAK.map(b=>'<details><summary><b>'+esc(b[0])+'</b><span class="chev">›</span></summary><div class="detail"><p class="small" style="font-size:14px;color:var(--text)">'+esc(b[1])+'</p></div></details>').join("");
  const parts=["머리","몸통","팔","허리","다리"];
- $("heroWeapons").innerHTML=HERO_WEAPONS.map(w=>'<details><summary><span class="chip hot">'+w.tier+'</span><b>'+esc(w.name)+'</b><div class="small" style="margin-top:4px">'+esc(w.note)+'</div><span class="chev">›</span></summary>'
-  +'<div class="detail"><table>'
-  +"<tr><td>최종 무기</td><td>"+esc(w.final)+"</td></tr>"
-  +"<tr><td>지배자 무기</td><td>"+esc(w.apex)+" (시즌 한정, 속성 선택 가능)</td></tr>"
-  +w.armor.map((a,i)=>"<tr><td>"+parts[i]+"</td><td>"+esc(a)+"</td></tr>").join("")
-  +"<tr><td>핵심 스킬</td><td>"+esc(w.skills)+"</td></tr>"
-  +"<tr><td>삽화</td><td>"+esc(w.visage)+"</td></tr>"
-  +"<tr><td>돌파·딜러</td><td>"+esc(w.dealer)+"</td></tr>"
-  +"<tr><td>돌파·서폿</td><td>"+esc(w.support)+"</td></tr>"
-  +"</table></div></details>").join("");
+ let bw=state.hero.weapon&&HERO_BUILDS[state.hero.weapon]?state.hero.weapon:"헤비보우건", be="범용";
+ const els=["범용","불","물","번개","얼음","용"];
+ function drawBuild(){
+  $("heroBuildWeapons").innerHTML=HERO_WEAPONS.map(w=>'<button data-bw="'+esc(w.name)+'" class="'+(w.name===bw?"on":"")+'">'+esc(w.name)+"</button>").join("");
+  $("heroBuildElements").innerHTML=els.map(e=>'<button data-be="'+e+'" class="'+(e===be?"on":"")+'">'+e+"</button>").join("");
+  document.querySelectorAll("[data-bw]").forEach(b=>b.onclick=()=>{bw=b.getAttribute("data-bw");drawBuild()});
+  document.querySelectorAll("[data-be]").forEach(b=>b.onclick=()=>{be=b.getAttribute("data-be");drawBuild()});
+  const w=HERO_WEAPONS.find(x=>x.name===bw);
+  let rows;
+  if(be==="범용"){
+   rows="<tr><td>최종 무기</td><td>"+esc(w.final)+"</td></tr>"
+    +"<tr><td>지배자 무기</td><td>"+esc(w.apex)+" (시즌 한정, 속성 선택 가능)</td></tr>"
+    +w.armor.map((x,i)=>"<tr><td>"+parts[i]+"</td><td>"+esc(x)+"</td></tr>").join("")
+    +"<tr><td>핵심 스킬</td><td>"+esc(w.skills)+"</td></tr>"
+    +"<tr><td>삽화</td><td>코어 크샬다오라 + 강룡 2세트 + 맹력 4세트</td></tr>";
+  }else{
+   const b=HERO_BUILDS[bw][be];
+   rows="<tr><td>최종 무기</td><td>"+esc(b.weapon)+" ("+be+")</td></tr>"
+    +"<tr><td>지배자 무기</td><td>"+esc(w.apex)+" ("+be+" 속성 선택 시 대체 가능)</td></tr>"
+    +b.armor.map((x,i)=>"<tr><td>"+parts[i]+"</td><td>"+esc(x)+"</td></tr>").join("")
+    +"<tr><td>핵심 스킬</td><td>"+esc(b.skills)+"</td></tr>"
+    +"<tr><td>삽화</td><td>"+esc(b.visage)+"</td></tr>";
+  }
+  rows+="<tr><td>돌파·딜러</td><td>"+esc(w.dealer)+"</td></tr>"
+   +"<tr><td>돌파·서폿</td><td>"+esc(w.support)+"</td></tr>";
+  $("heroBuildDetail").innerHTML='<p style="margin-bottom:8px"><span class="chip hot">'+w.tier+'</span><b>'+esc(bw)+" · "+be+"</b></p>"
+   +'<p class="small" style="margin-bottom:8px">'+esc(w.note)+'</p><table>'+rows+"</table>";
+ }
+ drawBuild();
  document.querySelector("#heroElements tbody").innerHTML=HERO_ELEMENTS.map(e=>
   "<tr><td><b>"+esc(e[0])+"</b></td><td>"+esc(e[1])+"</td><td>"+esc(e[2])+"</td><td>"+esc(e[3])+"</td></tr>").join("");
  const sel=$("heroWeapon");

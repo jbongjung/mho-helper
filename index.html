@@ -131,30 +131,28 @@ footer li{margin:4px 0 4px 16px}
 .switch-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:.5px solid var(--sep);font-size:15px;color:var(--text);margin:0}
 .switch-row:last-of-type{border-bottom:none}
 .switch-row input{width:30px;height:30px;accent-color:var(--accent);flex:none}
+.bell-btn{position:absolute;top:26px;right:16px;width:44px;height:44px;border-radius:50%;border:.5px solid rgba(255,255,255,.5);background:rgba(20,14,10,.45);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.bell-btn:active{opacity:.75}
+
+/* 이벤트 몬스터 테마 (데이터 기반, JS가 변수 교체) */
+body.themed{--bg:#141110;--card:#211b18;--card2:#2c2420;--text:#f5efe9;--muted:#b8a89c;--accent:#d92b2b;--accent-soft:#3d1712;--sep:rgba(255,220,200,.14)}
+body.themed .group,body.themed .mon{border:1px solid rgba(255,210,190,.10);box-shadow:0 6px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,210,.06);background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 7px)}
+body.themed nav{background:rgba(24,18,16,.86);border-color:rgba(255,120,100,.25)}
+body.themed .seg{background:rgba(255,235,220,.10)}
+body.themed .seg button.on{background:#33261f;color:#fff}
+body.themed .banner{background:linear-gradient(120deg,#3d1712,#2a1a14);border:1px solid rgba(217,43,43,.45)}
+body.themed .chip.hot{background:#3d1712;color:#ff7a6b}
+body.themed .mon-img{background:radial-gradient(circle at 50% 35%,#3a2a22,#1c1410)}
+body.themed .sheet .panel{background:#211b18}
+body.themed input[type=text],body.themed input[type=number],body.themed input[type=date],body.themed select,body.themed textarea{background:#2c2420;color:#f5efe9}
 </style>
 </head>
 <body>
 <header>
 <div id="heroBg" aria-hidden="true"></div>
 <h1>몬헌 도우미</h1>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.5</p>
-<div class="group flush" id="appBox" style="margin-top:16px;margin-bottom:0">
-<div id="appDownload">
-<b>안드로이드 앱</b>
-<p class="small" style="margin:4px 0 10px">설치하면 새 소식 알림과 길드 시간 알람(모험단 파티 12·18시, 토요일 20:15 격투장 — 시작 5분 전)이 화면이 꺼져 있어도 울려요.</p>
-<a class="btn" id="apkDownload" href="./mho-app.b64.txt" style="display:inline-block;text-decoration:none">앱 다운로드</a>
-<p class="small" style="margin-top:10px">받은 파일을 열어 설치하세요. “알 수 없는 앱” 허용을 물으면 허용해 주세요. 스토어 밖 설치라 플레이 프로텍트 경고가 뜰 수 있는데, 이 페이지에서 받은 파일이면 세부정보 → 무시하고 설치를 누르면 돼요.</p>
-</div>
-<div id="appSettings" style="display:none">
-<b>알림·알람 설정</b> <span class="small" id="appVer"></span>
-<label class="switch-row">새 소식 팝업 알림<input type="checkbox" id="setNews"></label>
-<label class="switch-row">모험단 파티 알람 (매일 12·18시, 5분 전)<input type="checkbox" id="setCarnival"></label>
-<label class="switch-row">모험단 격투장 알람 (토 20:15, 5분 전)<input type="checkbox" id="setClash"></label>
-<p class="small" id="permStatus" style="margin:10px 0"></p>
-<p class="row"><button class="btn" id="permBtn">알람 울리게 허용하기</button><button class="btn ghost" id="testAlarmBtn">알람 테스트</button></p>
-<p class="small" style="margin-top:10px">새 소식은 앱이 약 4시간마다 사이트를 확인해 알려줘요. 절전 정책에 따라 늦어질 수 있어요. 시간은 한국 서버 기준이에요.</p>
-</div>
-</div>
+<button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.7</p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">테마 분위기를 본뜬 오리지널 생성 루프예요. 실제 게임 음원이 아니에요.</span>
 <div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
@@ -268,7 +266,7 @@ footer li{margin:4px 0 4px 16px}
 
 <section class="tab" id="tab-hero">
 <div class="seg" data-seg="hero">
-<button data-sub="tier" class="on">티어·돌파</button><button data-sub="weapons">무기별</button><button data-sub="elements">속성별</button>
+<button data-sub="tier" class="on">티어·돌파</button><button data-sub="builds">무기×속성 세팅</button>
 </div>
 <div class="sub on" id="sub-hero-tier">
 <p class="sec-title">주인공 무기 티어표</p>
@@ -289,15 +287,14 @@ footer li{margin:4px 0 4px 16px}
 <p class="small" style="margin-top:8px">돌파 최대는 6돌파로 알려져 있고, 시즌 0 주인공은 시련 원정 60층까지라 현재 2돌파까지만 얻을 수 있어요.</p>
 </div>
 </div>
-<div class="sub" id="sub-hero-weapons">
-<p class="sec-title">무기별 최종 세팅</p>
-<p class="sec-note">GameWith 무기별 최강 장비(2026-12-11 업데이트) 기준. 카드를 눌러 펼치세요.</p>
-<div class="group" id="heroWeapons"></div>
-</div>
-<div class="sub" id="sub-hero-elements">
-<p class="sec-title">속성별 세팅</p>
-<div class="group flush"><div style="overflow-x:auto"><table id="heroElements"><thead><tr><th>속성</th><th>삽화 세트</th><th>공명 파트너</th><th>메모</th></tr></thead><tbody></tbody></table></div>
-<p class="small" style="margin-top:10px">방어구 골격은 무기 카드의 범용 구성을 유지하고, 무기와 삽화 4세트만 약점 속성으로 바꾸는 게 기본이에요. 세부 교체는 GameWith 원문 속성 탭을 확인하세요.</p></div>
+<div class="sub" id="sub-hero-builds">
+<p class="sec-title">주인공 무기×속성 세팅</p>
+<p class="sec-note">무기를 고르고 속성을 바꾸면 그 조합 세팅만 나와요. 범용은 GameWith(2026-12-11) Ⅵ 구성, 속성별 방어구는 Game8(2026-11-25 갱신) Ⅴ 표기 기준이라 등급 표기가 달라요. 속성 무기는 Ⅵ 기준이에요.</p>
+<div class="filters" id="heroBuildWeapons"></div>
+<div class="seg" id="heroBuildElements"></div>
+<div class="group flush" id="heroBuildDetail"></div>
+<p class="sec-title">속성별 공명·메모</p>
+<div class="group flush"><div style="overflow-x:auto"><table id="heroElements"><thead><tr><th>속성</th><th>삽화 세트</th><th>공명 파트너</th><th>메모</th></tr></thead><tbody></tbody></table></div></div>
 </div>
 </section>
 
@@ -331,6 +328,29 @@ footer li{margin:4px 0 4px 16px}
 </main>
 <footer id="sources"></footer>
 
+<div class="sheet" id="appSheet" role="dialog" aria-modal="true">
+<div class="dim" id="appDim"></div>
+<div class="panel"><div class="grab"></div>
+<div id="appBox">
+<div id="appDownload">
+<b>안드로이드 앱</b>
+<p class="small" style="margin:4px 0 10px">설치하면 새 소식 알림과 길드 시간 알람(모험단 파티 12·18시, 토요일 20:15 격투장 — 시작 5분 전)이 화면이 꺼져 있어도 울려요.</p>
+<a class="btn" id="apkDownload" href="./mho-app.b64.txt" style="display:inline-block;text-decoration:none">앱 다운로드</a>
+<p class="small" style="margin-top:10px">받은 파일을 열어 설치하세요. “알 수 없는 앱” 허용을 물으면 허용해 주세요. 스토어 밖 설치라 플레이 프로텍트 경고가 뜰 수 있는데, 이 페이지에서 받은 파일이면 세부정보 → 무시하고 설치를 누르면 돼요.</p>
+</div>
+<div id="appSettings" style="display:none">
+<b>알림·알람 설정</b> <span class="small" id="appVer"></span>
+<label class="switch-row">새 소식 팝업 알림<input type="checkbox" id="setNews"></label>
+<label class="switch-row">모험단 파티 알람 (매일 12·18시, 5분 전)<input type="checkbox" id="setCarnival"></label>
+<label class="switch-row">모험단 격투장 알람 (토 20:15, 5분 전)<input type="checkbox" id="setClash"></label>
+<p class="small" id="permStatus" style="margin:10px 0"></p>
+<p class="row"><button class="btn" id="permBtn">알람 울리게 허용하기</button><button class="btn ghost" id="testAlarmBtn">알람 테스트</button></p>
+<p class="small" style="margin-top:10px">새 소식은 앱이 약 4시간마다 사이트를 확인해 알려줘요. 절전 정책에 따라 늦어질 수 있어요. 시간은 한국 서버 기준이에요.</p>
+</div>
+</div>
+<p style="margin-top:16px"><button class="btn ghost" id="appClose" style="width:100%">닫기</button></p></div>
+</div>
+
 <div class="sheet" id="monSheet" role="dialog" aria-modal="true">
 <div class="dim" id="monDim"></div>
 <div class="panel"><div class="grab"></div><div id="monDetail"></div>
@@ -350,6 +370,12 @@ footer li{margin:4px 0 4px 16px}
 <script src="app.js"></script>
 <script>
 (function(){
+  var appSheet=document.getElementById('appSheet');
+  function openApp(){appSheet.classList.add('on');}
+  function closeApp(){appSheet.classList.remove('on');}
+  document.getElementById('bellBtn').addEventListener('click',openApp);
+  document.getElementById('appDim').addEventListener('click',closeApp);
+  document.getElementById('appClose').addEventListener('click',closeApp);
   var dl=document.getElementById('apkDownload');
   if(dl)dl.addEventListener('click',function(e){
     e.preventDefault();
@@ -400,7 +426,7 @@ footer li{margin:4px 0 4px 16px}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.17.6", dismissed=null;
+ var SITE_VERSION="2026.12.17.7", dismissed=null;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function check(){
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
@@ -429,6 +455,10 @@ footer li{margin:4px 0 4px 16px}
   if(!hero)hero="네르기간테";
   var el=document.getElementById("heroBg");
   if(el&&MON_IMG[hero])el.style.backgroundImage="url("+MON_IMG[hero]+")";
+  var THEME={"네르기간테":"#d92b2b","크샬다오라":"#2fa8a0","테오-테스카토르":"#e86a2c","리오레우스":"#e2483d","레이기에나":"#5cc6d6","루가 에알다":"#a583e8"};
+  document.body.classList.add("themed");
+  document.body.setAttribute("data-event-monster",hero);
+  if(THEME[hero])document.body.style.setProperty("--accent",THEME[hero]);
  }catch(e){}
  // BGM: 오리지널 WebAudio 생성 루프 (테마마다 악기·리듬·멜로디가 다름. 실제 게임 음원 아님)
  var THEMES={
