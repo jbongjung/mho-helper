@@ -4,85 +4,141 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>몬헌 아웃랜더스 도우미</title>
-<meta name="description" content="몬스터헌터 아웃랜더스 일일숙제, 이벤트, 과금 효율, 모험가 장비·삽화 가이드. 체크 기록은 각자 브라우저에 저장됩니다.">
+<meta name="description" content="몬스터헌터 아웃랜더스 숙제, 이벤트, 개념글 공략, 과금, 주인공·모험가 세팅, 몬스터 도감. 기록은 각자 브라우저에 저장됩니다.">
 <style>
-:root{--bg:#171310;--card:#241d18;--card2:#2e251e;--text:#f5ede4;--muted:#c9b8a6;--accent:#e86a2c;--accent2:#f2b04a;--green:#7fc97f;--red:#ef7d6b;--border:#45362a;--radius:14px}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.55;padding-bottom:84px}
-a{color:var(--accent2)}
-header{padding:22px 16px 12px;background:linear-gradient(160deg,#3a2417,#171310)}
-header h1{font-size:24px;letter-spacing:-.5px}
-header p{color:var(--muted);font-size:13px;margin-top:4px}
-main{max-width:760px;margin:0 auto;padding:12px 14px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px}
-.card h2{font-size:17px;margin-bottom:8px}
-.card h3{font-size:15px;margin:12px 0 6px;color:var(--accent2)}
-.small{font-size:12.5px;color:var(--muted)}
-.banner{background:linear-gradient(90deg,#5a2c14,#3a2417);border:1px solid var(--accent);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px;cursor:pointer}
-.banner b{color:var(--accent2)}
-.progress{height:10px;background:#3a2e24;border-radius:5px;overflow:hidden;margin:8px 0}
-.progress>div{height:100%;background:var(--accent);transition:width .3s}
-.task{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--border)}
-.task:last-child{border-bottom:none}
-.task input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none;margin-top:2px}
-.task .t{font-weight:600}
-.task.done .t{text-decoration:line-through;color:var(--muted)}
-.task .d{font-size:13px;color:var(--muted)}
-.chip{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:var(--card2);border:1px solid var(--border);color:var(--muted);margin-right:4px}
-.chip.hot{background:#5a2c14;color:var(--accent2);border-color:var(--accent)}
-.chip.good{background:#23401f;color:var(--green);border-color:#3c6636}
-.chip.bad{background:#4a211b;color:var(--red);border-color:#7a3a30}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(23,19,16,.96);border-top:1px solid var(--border);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:none;color:var(--muted);font-size:12.5px;padding:12px 1px;cursor:pointer;white-space:nowrap;min-width:0}
-nav button.on{color:var(--accent2);font-weight:700}
-.tab{display:none}.tab.on{display:block}
-input[type=text],input[type=number],input[type=date],select,textarea{background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 10px;font-size:14px;width:100%}
-label{font-size:13px;color:var(--muted);display:block;margin:8px 0 4px}
-.btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer}
-.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
-.btn.small-btn{padding:6px 10px;font-size:12.5px}
-.row{display:flex;gap:8px}.row>*{flex:1}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:7px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-th{color:var(--muted);font-weight:600}
-details{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;overflow:hidden}
-summary{padding:13px 14px;cursor:pointer;list-style:none}
+:root{
+--bg:#f2f2f7;--card:#fff;--card2:#f2f2f7;--text:#1c1c1e;--muted:#6e6e73;
+--accent:#e86a2c;--accent-soft:#fdeee3;--green:#248a3d;--green-soft:#e3f4e7;
+--red:#d70015;--red-soft:#fde8e9;--sep:rgba(60,60,67,.14);--radius:16px;
+--fire:#e2483d;--water:#2f7fd0;--thunder:#c9930a;--ice:#3aa6b9;--dragon:#7a4fd0;
+}
+@media(prefers-color-scheme:dark){:root{
+--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--text:#f5f5f7;--muted:#98989f;
+--accent:#ff8a3d;--accent-soft:#3a2413;--green:#30d158;--green-soft:#12351c;
+--red:#ff453a;--red-soft:#3d1512;--sep:rgba(84,84,88,.4);
+--fire:#ff6b5e;--water:#5aa9e6;--thunder:#e8b93e;--ice:#5cc6d6;--dragon:#a583e8;
+}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5;padding-bottom:104px;word-break:keep-all}
+a{color:var(--accent);text-decoration:none}
+button{font-family:inherit}
+header{max-width:720px;margin:0 auto;padding:28px 20px 4px}
+header h1{font-size:32px;font-weight:800;letter-spacing:-.8px}
+header p{color:var(--muted);font-size:14px;margin-top:4px}
+main{max-width:720px;margin:0 auto;padding:14px 16px}
+.group{background:var(--card);border-radius:var(--radius);padding:6px 16px;margin-bottom:22px}
+.group.flush{padding:14px 16px}
+.sec-title{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:22px 4px 8px}
+.sec-title:first-child{margin-top:4px}
+.sec-note{font-size:13px;color:var(--muted);margin:-2px 4px 10px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.4px;margin-bottom:6px}
+h3{font-size:15px;font-weight:700;margin:16px 0 6px}
+.small{font-size:13px;color:var(--muted)}
+.banner{display:flex;gap:10px;align-items:center;background:var(--accent-soft);border-radius:var(--radius);padding:13px 16px;margin-bottom:16px;cursor:pointer;font-size:14px;min-height:52px}
+.banner b{color:var(--accent)}
+.banner .chev{margin-left:auto;color:var(--muted)}
+.seg{display:flex;background:rgba(118,118,128,.14);border-radius:10px;padding:2px;margin-bottom:14px}
+.seg button{flex:1;border:none;background:none;color:var(--text);font-size:13.5px;font-weight:500;padding:7px 2px;border-radius:8px;cursor:pointer;min-height:36px;white-space:nowrap}
+.seg button.on{background:var(--card);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.sub{display:none}.sub.on{display:block}
+.progress{height:8px;background:rgba(118,118,128,.18);border-radius:4px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:var(--accent);border-radius:4px;transition:width .3s}
+.kpi{display:flex;gap:10px;text-align:center;margin:10px 0 4px}
+.kpi>div{flex:1;background:var(--card2);border-radius:12px;padding:12px 4px;font-size:12.5px;color:var(--muted)}
+.kpi b{font-size:20px;display:block;color:var(--text);letter-spacing:-.4px}
+.row-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid var(--sep)}
+.row-item:last-child{border-bottom:none}
+.row-item input[type=checkbox]{width:26px;height:26px;accent-color:var(--accent);flex:none;margin-top:1px;cursor:pointer}
+.row-item .t{font-weight:600;font-size:15.5px}
+.row-item.done .t{text-decoration:line-through;color:var(--muted)}
+.row-item .d{font-size:13px;color:var(--muted)}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--card2);color:var(--muted);margin-right:5px;vertical-align:1px}
+.chip.hot{background:var(--accent-soft);color:var(--accent)}
+.chip.good{background:var(--green-soft);color:var(--green)}
+.chip.bad{background:var(--red-soft);color:var(--red)}
+.el-불{color:var(--fire)}.el-물{color:var(--water)}.el-번개{color:var(--thunder)}.el-얼음{color:var(--ice)}.el-용{color:var(--dragon)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:696px;margin:0 auto;
+background:rgba(250,250,252,.82);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+border:.5px solid var(--sep);border-radius:26px;display:flex;z-index:20;padding:6px 4px;box-shadow:0 8px 28px rgba(0,0,0,.14)}
+@media(prefers-color-scheme:dark){nav{background:rgba(28,28,30,.82)}}
+nav button{flex:1;background:none;border:none;color:var(--muted);font-size:10.5px;font-weight:500;padding:5px 0 3px;cursor:pointer;border-radius:18px;min-height:50px}
+nav button svg{display:block;margin:0 auto 2px}
+nav button.on{color:var(--accent);font-weight:700;background:var(--accent-soft)}
+.tab{display:none;animation:fade .18s ease}.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tab{animation:none}html{scroll-behavior:auto}}
+input[type=text],input[type=number],input[type=date],select,textarea{background:var(--card2);border:none;color:var(--text);border-radius:10px;padding:11px 12px;font-size:16px;width:100%;min-height:46px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-2px}
+label{font-size:13px;color:var(--muted);display:block;margin:10px 0 5px}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:48px}
+.btn:active{opacity:.75}
+.btn.ghost{background:var(--card2);color:var(--text)}
+.btn.small-btn{padding:7px 12px;font-size:13px;min-height:38px;border-radius:10px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 6px;border-bottom:.5px solid var(--sep);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{color:var(--muted);font-weight:600;font-size:12.5px}
+details{border-bottom:.5px solid var(--sep)}
+details:last-child{border-bottom:none}
+summary{padding:13px 0;cursor:pointer;list-style:none;min-height:52px}
 summary::-webkit-details-marker{display:none}
-.detail{padding:0 14px 14px;font-size:14px}
-.detail table td:first-child{color:var(--muted);width:86px;white-space:nowrap}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.filters button{background:var(--card2);border:1px solid var(--border);color:var(--muted);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
-.filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-footer{max-width:760px;margin:0 auto;padding:6px 14px 20px;font-size:12.5px;color:var(--muted)}
-footer li{margin:3px 0 3px 16px}
-.kpi{display:flex;gap:8px;text-align:center}
-.kpi>div{flex:1;background:var(--card2);border-radius:10px;padding:10px 4px}
-.kpi b{font-size:19px;display:block;color:var(--accent2)}
-.del{background:none;border:none;color:var(--red);cursor:pointer;font-size:16px;padding:2px 6px}
-.coupon{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
-.coupon code{font-size:15px;color:var(--accent2)}
-@media(min-width:700px){header h1{font-size:30px}}
+summary .chev{float:right;color:var(--muted);transition:transform .2s}
+details[open] summary .chev{transform:rotate(90deg)}
+.detail{padding:2px 0 16px;font-size:14px}
+.detail table td:first-child{color:var(--muted);width:92px;white-space:nowrap}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.filters button{background:var(--card2);border:none;color:var(--muted);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:500;cursor:pointer;min-height:38px}
+.filters button.on{background:var(--accent);color:#fff;font-weight:700}
+footer{max-width:720px;margin:0 auto;padding:4px 20px 16px;font-size:12.5px;color:var(--muted)}
+footer li{margin:4px 0 4px 16px}
+.del{background:none;border:none;color:var(--red);cursor:pointer;font-size:20px;padding:4px 8px;min-width:40px;min-height:40px}
+.coupon{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:.5px solid var(--sep)}
+.coupon:last-child{border-bottom:none}
+.coupon code{font-size:15px;font-weight:700;color:var(--accent)}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px;position:relative}
+.avatar .wp{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.card-head{display:flex;gap:12px;align-items:center}
+.card-head .meta{min-width:0;flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+.mon{background:var(--card);border-radius:var(--radius);padding:14px;cursor:pointer;border:none;text-align:left;color:var(--text);font-family:inherit;width:100%}
+.mon:active{opacity:.75}
+.mon .icon{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.mon b{font-size:15.5px;display:block;letter-spacing:-.3px}
+.mon .weak{font-size:13px;font-weight:700;margin-top:2px}
+.mon .parts{font-size:12.5px;color:var(--muted);margin-top:3px}
+.sheet{position:fixed;inset:0;z-index:30;display:none}
+.sheet.on{display:block}
+.sheet .dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;background:var(--card);border-radius:22px 22px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));max-height:86vh;overflow-y:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:rgba(118,118,128,.4);margin:4px auto 14px}
+.switch-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:.5px solid var(--sep);font-size:15px;color:var(--text);margin:0}
+.switch-row:last-of-type{border-bottom:none}
+.switch-row input{width:30px;height:30px;accent-color:var(--accent);flex:none}
 </style>
 </head>
 <body>
 <header>
-<h1>몬헌 아웃랜더스 도우미</h1>
-<p>일일숙제 · 이벤트 · 개념글 공략 · 과금 효율 · 모험가 장비/삽화 가이드<br>체크와 기록은 <b>각자 브라우저에만</b> 저장돼요. 서로 공유되지 않습니다.</p>
-<div id="appBox" style="margin-top:12px;background:rgba(36,29,24,.85);border:1px solid var(--border);border-radius:14px;padding:12px 14px">
+<h1>몬헌 도우미</h1>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요.</p>
+<div class="group flush" id="appBox" style="margin-top:16px;margin-bottom:0">
 <div id="appDownload">
-<b>안드로이드 앱으로 받기</b>
-<p class="small" style="margin:4px 0 8px">앱으로 설치하면 새 소식 팝업 알림과 길드 시간 알람(모험단 파티 12·18시, 토요일 20:15 격투장, 시작 5분 전)이 화면이 꺼져 있어도 울려요.</p>
-<a class="btn" id="apkDownload" href="./mho-app.b64.txt" style="display:inline-block;text-decoration:none">안드로이드 앱 다운로드</a>
-<p class="small" style="margin-top:8px">받은 파일을 열어 설치하세요. "알 수 없는 앱" 허용을 물으면 허용해 주세요. 스토어 밖 설치라 플레이 프로텍트 유해 앱 경고가 뜰 수 있는데, 이 페이지에서 받은 파일이면 세부정보 → 무시하고 설치를 누르면 돼요.</p>
+<b>안드로이드 앱</b>
+<p class="small" style="margin:4px 0 10px">설치하면 새 소식 알림과 길드 시간 알람(모험단 파티 12·18시, 토요일 20:15 격투장 — 시작 5분 전)이 화면이 꺼져 있어도 울려요.</p>
+<a class="btn" id="apkDownload" href="./mho-app.b64.txt" style="display:inline-block;text-decoration:none">앱 다운로드</a>
+<p class="small" style="margin-top:10px">받은 파일을 열어 설치하세요. “알 수 없는 앱” 허용을 물으면 허용해 주세요. 스토어 밖 설치라 플레이 프로텍트 경고가 뜰 수 있는데, 이 페이지에서 받은 파일이면 세부정보 → 무시하고 설치를 누르면 돼요.</p>
 </div>
 <div id="appSettings" style="display:none">
-<b>앱 알림·알람 설정</b> <span class="small" id="appVer"></span>
-<label style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">새 소식 팝업 알림<input type="checkbox" id="setNews" style="width:24px;height:24px;accent-color:var(--accent)"></label>
-<label style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">모험단 파티 알람 (매일 12·18시, 5분 전)<input type="checkbox" id="setCarnival" style="width:24px;height:24px;accent-color:var(--accent)"></label>
-<label style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">모험단 격투장 알람 (토 20:15, 5분 전)<input type="checkbox" id="setClash" style="width:24px;height:24px;accent-color:var(--accent)"></label>
-<p class="small" id="permStatus" style="margin:8px 0"></p>
-<p><button class="btn" id="permBtn">알람 울리게 허용하기</button> <button class="btn" id="testAlarmBtn">알람 테스트</button></p>
-<p class="small" style="margin-top:8px">새 소식은 서버 푸시가 아니라 앱이 약 4시간마다 사이트를 확인해 알려줘요. 절전 정책에 따라 늦어질 수 있어요. 시간은 한국 서버 기준이에요.</p>
+<b>알림·알람 설정</b> <span class="small" id="appVer"></span>
+<label class="switch-row">새 소식 팝업 알림<input type="checkbox" id="setNews"></label>
+<label class="switch-row">모험단 파티 알람 (매일 12·18시, 5분 전)<input type="checkbox" id="setCarnival"></label>
+<label class="switch-row">모험단 격투장 알람 (토 20:15, 5분 전)<input type="checkbox" id="setClash"></label>
+<p class="small" id="permStatus" style="margin:10px 0"></p>
+<p class="row"><button class="btn" id="permBtn">알람 울리게 허용하기</button><button class="btn ghost" id="testAlarmBtn">알람 테스트</button></p>
+<p class="small" style="margin-top:10px">새 소식은 앱이 약 4시간마다 사이트를 확인해 알려줘요. 절전 정책에 따라 늦어질 수 있어요. 시간은 한국 서버 기준이에요.</p>
 </div>
 </div>
 </header>
@@ -90,122 +146,186 @@ footer li{margin:3px 0 3px 16px}
 <div id="urgent"></div>
 
 <section class="tab on" id="tab-today">
-<div class="card">
-<h2>오늘 숙제 <span class="small" id="todayLabel"></span></h2>
-<div class="kpi"><div><b id="dailyCount">0/12</b>일일 완료</div><div><b id="dailyPct">0%</b>진행률</div><div><b id="resetLeft">-</b>05:00 초기화까지</div></div>
+<div class="seg" data-seg="today">
+<button data-sub="daily" class="on">일일</button><button data-sub="weekly">주간</button><button data-sub="custom">내 숙제</button>
+</div>
+<div class="sub on" id="sub-today-daily">
+<p class="sec-title">오늘 숙제 <span id="todayLabel"></span></p>
+<div class="group flush">
+<div class="kpi"><div><b id="dailyCount">0/12</b>완료</div><div><b id="dailyPct">0%</b>진행률</div><div><b id="resetLeft">-</b>05:00 초기화까지</div></div>
 <div class="progress"><div id="dailyBar" style="width:0%"></div></div>
-<p class="small">초기화는 매일 05:00(KST) 기준. 서버 시간대가 다르면 인게임 타이머를 우선하세요.</p>
-<div id="dailyList"></div>
-<details style="margin-top:10px"><summary class="small">시간 남을 때 할 항목 더 보기</summary><div class="detail" id="dailyExtra"></div></details>
+<p class="small">초기화는 매일 05:00(KST). 서버가 다르면 인게임 타이머를 보세요.</p>
 </div>
-<div class="card">
-<h2>주간 숙제 <span class="small" id="weeklyCount"></span></h2>
-<p class="small">월요일 05:00 초기화</p>
-<div id="weeklyList"></div>
+<p class="sec-title">필수·중요</p>
+<div class="group" id="dailyList"></div>
+<p class="sec-title">시간 남을 때</p>
+<div class="group" id="dailyExtra"></div>
 </div>
-<div class="card">
-<h2>내 숙제 추가</h2>
-<div class="row"><input type="text" id="customName" placeholder="예: 모험단 카니발 19시"><select id="customPeriod" style="flex:0 0 96px"><option value="daily">일일</option><option value="weekly">주간</option></select></div>
-<p style="margin-top:8px"><button class="btn" id="customAdd">추가</button></p>
+<div class="sub" id="sub-today-weekly">
+<p class="sec-title">주간 숙제 <span id="weeklyCount"></span></p>
+<p class="sec-note">월요일 05:00 초기화</p>
+<div class="group" id="weeklyList"></div>
+</div>
+<div class="sub" id="sub-today-custom">
+<p class="sec-title">내 숙제 추가</p>
+<div class="group flush">
+<div class="row"><input type="text" id="customName" placeholder="예: 모험단 파티 챙기기"><select id="customPeriod" style="flex:0 0 92px"><option value="daily">일일</option><option value="weekly">주간</option></select></div>
+<p style="margin-top:10px"><button class="btn" id="customAdd" style="width:100%">추가</button></p>
+<p class="small" style="margin-top:8px">추가한 숙제는 일일·주간 목록에 같이 나와요. 삭제는 목록에서 × 버튼으로.</p>
+</div>
 </div>
 </section>
 
 <section class="tab" id="tab-events">
-<div class="card"><h2>지금 챙길 것</h2><p class="small" id="newsFresh">2026-12-17 확인 기준 · 마감은 KST 환산</p><div id="eventList"></div><details style="margin-top:10px"><summary class="small">종료된 이벤트 보기</summary><div class="detail" id="eventEnded"></div></details></div>
-<div class="card"><h2>시즌 로드맵</h2><div id="roadmap"></div></div>
-<div class="card"><h2>쿠폰</h2><p class="small">이벤트 센터 → 코드 교환(랭크 5 해금). 종료일 공지가 없어 만료됐을 수 있어요.</p><div id="coupons"></div></div>
+<div class="seg" data-seg="events">
+<button data-sub="live" class="on">진행 중</button><button data-sub="roadmap">로드맵</button><button data-sub="coupons">쿠폰</button>
+</div>
+<div class="sub on" id="sub-events-live">
+<p class="sec-title">지금 챙길 것</p>
+<p class="sec-note" id="newsFresh">2026-12-17 확인 기준 · 마감은 KST</p>
+<div class="group" id="eventList"></div>
+<p class="sec-title">종료된 이벤트</p>
+<div class="group"><details><summary><span class="small">종료된 이벤트 보기</span><span class="chev">›</span></summary><div class="detail" id="eventEnded"></div></details></div>
+</div>
+<div class="sub" id="sub-events-roadmap">
+<p class="sec-title">시즌 로드맵</p>
+<div class="group" id="roadmap"></div>
+</div>
+<div class="sub" id="sub-events-coupons">
+<p class="sec-title">쿠폰</p>
+<p class="sec-note">이벤트 센터 → 코드 교환(랭크 5 해금). 종료일 공지가 없어 만료됐을 수 있어요.</p>
+<div class="group" id="coupons"></div>
+</div>
 </section>
 
 <section class="tab" id="tab-dc">
-<div class="card"><h2>디시 갤러리 개념글 공략</h2><p class="small" id="dcNote">개념글 중 공략성 글만 추렸어요. 매일 최신화 대상이에요.</p><div id="dcPosts"></div></div>
+<p class="sec-title">디시 개념글 공략</p>
+<p class="sec-note" id="dcNote">개념글 중 공략성 글만 추렸어요. 매일 최신화해요.</p>
+<div class="group" id="dcPosts"></div>
 </section>
 
 <section class="tab" id="tab-spend">
-<div class="card">
-<h2>뽑기 천장 계산기</h2>
-<p class="small">루타코인 150개 = 1회 · SSR 확률 0.6% · 90회 안에 SSR 확정(50% 픽업) · 배너당 첫 픽업은 120회 확정 · 페스티벌/특별 모집 천장은 서로 이월 안 됨</p>
+<div class="seg" data-seg="spend">
+<button data-sub="calc" class="on">천장 계산</button><button data-sub="packs">팩 효율</button><button data-sub="log">내 기록</button>
+</div>
+<div class="sub on" id="sub-spend-calc">
+<p class="sec-title">뽑기 천장 계산기</p>
+<div class="group flush">
+<p class="small">루타코인 150개 = 1회 · SSR 0.6% · 90회 안에 SSR 확정(50% 픽업) · 배너 첫 픽업은 120회 확정 · 페스티벌/특별 모집 천장은 이월 안 됨</p>
 <label>보유 루타코인</label><input type="number" id="calcRuta" min="0" value="0">
 <div class="row"><div><label>특별 모집권</label><input type="number" id="calcTicket" min="0" value="0"></div>
 <div><label>현재 천장 스택</label><input type="number" id="calcPity" min="0" max="119" value="0"></div></div>
-<div class="kpi" style="margin-top:12px"><div><b id="calcPulls">0회</b>지금 뽑기 가능</div><div><b id="calcTo90">90회</b>SSR 확정까지</div><div><b id="calcTo120">120회</b>첫 픽업 확정까지</div></div>
-<p class="small" id="calcNeed" style="margin-top:8px"></p>
+<div class="kpi"><div><b id="calcPulls">0회</b>지금 가능</div><div><b id="calcTo90">90회</b>SSR 확정까지</div><div><b id="calcTo120">120회</b>첫 픽업까지</div></div>
+<p class="small" id="calcNeed"></p>
 </div>
-<div class="card">
-<h2>예산별 추천</h2>
-<label>예산 성향</label>
+<p class="sec-title">예산별 추천</p>
+<div class="group flush">
+<label style="margin-top:0">예산 성향</label>
 <select id="budgetSel">
 <option value="free">무과금</option><option value="monthly">월정액만</option>
 <option value="pass">월정액 + 패스</option><option value="weekly">주간 팩까지</option>
 </select>
-<p id="budgetText" style="margin-top:8px"></p>
+<p id="budgetText" style="margin-top:10px;font-size:14.5px"></p>
 </div>
-<div class="card">
-<h2>팩 효율 순위</h2>
-<p class="small">MHO 과금 플래너(2026-11-30 업데이트) 기준. 한정 뽑기 1회당 환산가 낮은 순. 일부 가격은 추정이라 실제 결제액과 다를 수 있어요.</p>
-<div style="overflow-x:auto"><table id="packTable"><thead><tr><th>순위</th><th>상품</th><th>가격</th><th>환산</th><th>1회당</th><th>판정</th></tr></thead><tbody></tbody></table></div>
-<p class="small" style="margin-top:8px">자세한 계산은 <a href="https://grasscat1204.github.io/MHO-calculator/" target="_blank" rel="noopener">MHO 과금 플래너</a>에서 확인할 수 있어요.</p>
 </div>
-<div class="card">
-<h2>내 과금 기록</h2>
-<div class="kpi"><div><b id="spendMonth">₩0</b>이번 달</div><div><b id="spendTotal">₩0</b>누적</div></div>
+<div class="sub" id="sub-spend-packs">
+<p class="sec-title">팩 효율 순위</p>
+<p class="sec-note">MHO 과금 플래너(2026-11-30 업데이트) 기준. 한정 뽑기 1회당 환산가 낮은 순. 일부 가격은 추정이라 실제 결제액과 다를 수 있어요.</p>
+<div class="group flush"><div style="overflow-x:auto"><table id="packTable"><thead><tr><th>순위</th><th>상품</th><th>가격</th><th>환산</th><th>1회당</th><th>판정</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:10px">계산 근거는 <a href="https://grasscat1204.github.io/MHO-calculator/" target="_blank" rel="noopener">MHO 과금 플래너</a>에서 볼 수 있어요.</p></div>
+</div>
+<div class="sub" id="sub-spend-log">
+<p class="sec-title">내 과금 기록</p>
+<div class="group flush">
+<div class="kpi" style="margin-top:0"><div><b id="spendMonth">₩0</b>이번 달</div><div><b id="spendTotal">₩0</b>누적</div></div>
 <label>상품명</label><input type="text" id="spendName" placeholder="예: 월정액 플랜">
 <div class="row"><div><label>금액(원)</label><input type="number" id="spendAmt" min="0"></div>
 <div><label>날짜</label><input type="date" id="spendDate"></div></div>
-<p style="margin-top:10px"><button class="btn" id="spendAdd">기록 추가</button></p>
-<div id="spendList" style="margin-top:8px"></div>
+<p style="margin-top:12px"><button class="btn" id="spendAdd" style="width:100%">기록 추가</button></p>
+</div>
+<div class="group" id="spendList"></div>
 </div>
 </section>
 
 <section class="tab" id="tab-hero">
-<div class="card">
-<h2>주인공 무기 티어표</h2>
-<p class="small">GameWith 무기 티어(2026-12-08 기준) · 2026-12-17 확인. 주인공은 전 무기·전 속성을 바꿀 수 있어 SS 헤비보우건이 최종 1순위예요.</p>
-<div style="overflow-x:auto"><table>
+<div class="seg" data-seg="hero">
+<button data-sub="tier" class="on">티어·돌파</button><button data-sub="weapons">무기별</button><button data-sub="elements">속성별</button>
+</div>
+<div class="sub on" id="sub-hero-tier">
+<p class="sec-title">주인공 무기 티어표</p>
+<p class="sec-note">GameWith 무기 티어(2026-12-08 기준) · 2026-12-17 확인. 주인공은 전 무기·전 속성을 바꿀 수 있어 SS 헤비보우건이 최종 1순위예요.</p>
+<div class="group flush"><table>
 <tr><th style="width:52px">티어</th><th>무기</th></tr>
-<tr style="background:#5a2c14"><td><b style="color:var(--accent2)">SS</b></td><td><b>주인공 헤비보우건</b> — 모든 탄 사용, 자동 가드, 약점 속성 교체</td></tr>
+<tr><td><b style="color:var(--accent)">SS</b></td><td><b>주인공 헤비보우건</b> — 모든 탄 사용, 자동 가드, 약점 속성 교체</td></tr>
 <tr><td>S</td><td>쌍검 · 활 · 차지액스 · 해머</td></tr>
 <tr><td>A</td><td>대검 · 태도 · 랜스</td></tr>
 </table></div>
+<p class="sec-title">한계돌파 · 역할별 추천</p>
+<div class="group" id="heroBreak"></div>
+<p class="sec-title">내 주인공 기록</p>
+<div class="group flush">
+<div class="row"><div><label style="margin-top:0">주력 무기</label><select id="heroWeapon"></select></div>
+<div><label style="margin-top:0">역할</label><select id="heroRole"><option>딜러</option><option>서폿</option></select></div>
+<div><label style="margin-top:0">돌파</label><select id="heroBreakSel"><option>0돌파</option><option>1돌파</option><option>2돌파</option><option>3돌파</option><option>4돌파</option><option>5돌파</option><option>6돌파</option></select></div></div>
+<p class="small" style="margin-top:8px">돌파 최대는 6돌파로 알려져 있고, 시즌 0 주인공은 시련 원정 60층까지라 현재 2돌파까지만 얻을 수 있어요.</p>
 </div>
-<div class="card">
-<h2>주인공(운명의 모험가) 최종 세팅</h2>
-<p class="small">2026-12-17 확인 · GameWith 무기 티어(12/8 기준)·무기별 최강 장비(12/11 업데이트) 기준. 주인공은 무기·속성·타입(돌격/교란/지원)을 자유롭게 바꿀 수 있어, 최종은 "주력 무기 1종 + 약점 속성 교체"가 정석이에요.</p>
-<div id="heroBreak"></div>
-<h3>내 주인공 기록</h3>
-<div class="row"><div><label>주력 무기</label><select id="heroWeapon"></select></div>
-<div><label>역할</label><select id="heroRole"><option>딜러</option><option>서폿</option></select></div>
-<div><label>돌파</label><select id="heroBreakSel"><option>0돌파</option><option>1돌파</option><option>2돌파</option><option>3돌파</option><option>4돌파</option><option>5돌파</option><option>6돌파</option></select></div></div>
-<p class="small">돌파 최대는 6돌파로 알려져 있고, 시즌 0 주인공은 시련 원정 60층까지라 현재 2돌파까지만 획득 가능해요. 기록은 각자 브라우저에만 저장돼요.</p>
-<h3>무기별 최종 세팅 (카드 펼치기)</h3>
-<div id="heroWeapons"></div>
-<h3>속성별 세팅</h3>
-<div style="overflow-x:auto"><table id="heroElements"><thead><tr><th>속성</th><th>삽화 세트</th><th>공명 파트너</th><th>메모</th></tr></thead><tbody></tbody></table></div>
-<p class="small" style="margin-top:6px">속성 특화 구성은 융광종 약점 속성에 맞추는 용도예요. 방어구 골격은 무기 카드의 범용 구성을 유지하고 무기와 삽화 4세트만 속성으로 바꾸는 방식이 기본이며, 세부 방어구 교체는 GameWith 원문 속성 탭을 확인하세요.</p>
+</div>
+<div class="sub" id="sub-hero-weapons">
+<p class="sec-title">무기별 최종 세팅</p>
+<p class="sec-note">GameWith 무기별 최강 장비(2026-12-11 업데이트) 기준. 카드를 눌러 펼치세요.</p>
+<div class="group" id="heroWeapons"></div>
+</div>
+<div class="sub" id="sub-hero-elements">
+<p class="sec-title">속성별 세팅</p>
+<div class="group flush"><div style="overflow-x:auto"><table id="heroElements"><thead><tr><th>속성</th><th>삽화 세트</th><th>공명 파트너</th><th>메모</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:10px">방어구 골격은 무기 카드의 범용 구성을 유지하고, 무기와 삽화 4세트만 약점 속성으로 바꾸는 게 기본이에요. 세부 교체는 GameWith 원문 속성 탭을 확인하세요.</p></div>
 </div>
 </section>
 
 <section class="tab" id="tab-chars">
-<div class="card">
-<h2>모험가 육성 · 장비 · 삽화</h2>
-<p class="small">GameWith 무기별 최강 장비(2026-12-12 업데이트) 기준 기본 구성. 속성 특화 구성은 원문 탭을 확인하세요. 카드를 펼치면 방어구 5부위와 삽화 추천이 나와요.</p>
-<input type="text" id="charSearch" placeholder="이름·무기·속성·역할 검색" style="margin-top:10px">
+<div class="seg" data-seg="chars">
+<button data-sub="list" class="on">모험가</button><button data-sub="visage">삽화 가이드</button>
+</div>
+<div class="sub on" id="sub-chars-list">
+<p class="sec-title">모험가 육성 · 장비 · 삽화</p>
+<p class="sec-note">GameWith 무기별 최강 장비(2026-12-12 업데이트) 기준 기본 구성. 카드를 눌러 펼치면 방어구 5부위와 삽화 추천이 나와요.</p>
+<input type="text" id="charSearch" placeholder="이름·무기·속성·역할 검색">
 <div class="filters" id="charFilters"></div>
-<div id="charList"></div>
+<div class="group" id="charList"></div>
 </div>
-<div class="card"><h2>삽화 공통 가이드</h2><div id="visageGuide"></div>
-<h3>삽화 세트 효과표</h3>
-<div style="overflow-x:auto"><table id="visageTable"><thead><tr><th>세트</th><th>2세트</th><th>4세트</th></tr></thead><tbody></tbody></table></div>
+<div class="sub" id="sub-chars-visage">
+<p class="sec-title">삽화 공통 가이드</p>
+<div class="group" id="visageGuide"></div>
+<p class="sec-title">삽화 세트 효과표</p>
+<div class="group flush"><div style="overflow-x:auto"><table id="visageTable"><thead><tr><th>세트</th><th>2세트</th><th>4세트</th></tr></thead><tbody></tbody></table></div></div>
 </div>
+</section>
+
+<section class="tab" id="tab-monsters">
+<p class="sec-title">몬스터 도감</p>
+<p class="sec-note">대형 몬스터 38종 + 네르기간테. 약점·부위는 2026-12-17 확인 기준(GameWith 몬스터 목록, 카제나 약점표 11/20 갱신). 카드를 누르면 상세가 열려요. 아이콘은 오리지널 그림이에요.</p>
+<input type="text" id="monSearch" placeholder="몬스터 이름 검색">
+<div class="filters" id="monFilters"></div>
+<div class="grid" id="monGrid"></div>
+<p class="small" style="margin-top:14px">부위 파괴를 하면 해당 부위 소재가 나올 확률이 높아지고, 몬스터가 휘청이며 공격이 끊기기도 해요. 융광종은 약점 부위를 파괴하면 융광 폭주가 풀려요. 포획은 융광종·고룡종은 안 돼요.</p>
 </section>
 </main>
 <footer id="sources"></footer>
+
+<div class="sheet" id="monSheet" role="dialog" aria-modal="true">
+<div class="dim" id="monDim"></div>
+<div class="panel"><div class="grab"></div><div id="monDetail"></div>
+<p style="margin-top:16px"><button class="btn ghost" id="monClose" style="width:100%">닫기</button></p></div>
+</div>
+
 <nav>
-<button data-tab="today" class="on">숙제</button>
-<button data-tab="events">이벤트</button>
-<button data-tab="dc">개념글</button>
-<button data-tab="spend">과금</button>
-<button data-tab="hero">주인공</button>
-<button data-tab="chars">모험가</button>
+<button data-tab="today" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>숙제</button>
+<button data-tab="events"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>이벤트</button>
+<button data-tab="dc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg>개념글</button>
+<button data-tab="spend"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg>과금</button>
+<button data-tab="hero"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>주인공</button>
+<button data-tab="chars"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>모험가</button>
+<button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <script src="data.js"></script>
 <script src="app.js"></script>
@@ -223,7 +343,7 @@ footer li{margin:3px 0 3px 16px}
       a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
       a.download='mho-app.apk';
       document.body.appendChild(a);a.click();a.remove();
-      dl.textContent='안드로이드 앱 다운로드';
+      dl.textContent='앱 다운로드';
     }).catch(function(){dl.textContent='다운로드 실패 — 다시 눌러 주세요';});
   });
   if(!window.MhoNative) return;
