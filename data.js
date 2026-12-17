@@ -20,6 +20,28 @@ const WEEKLY_TASKS=[
 {id:"w5",p:2,t:"필드 사냥 강화 묘사 횟수 소진",d:"주간 횟수 안에 삽화 확정 획득 노리기",r:"삽화"},
 {id:"w6",p:2,t:"융광종 토벌",d:"금~일 하루 1회",r:"사냥 코인 → 육성 재료 · 공명 결정"},
 {id:"w7",p:3,t:"주간 교환소·상점 확인",d:"협동 포인트 주간 상한 12,600, 상점 무료 팩 수령",r:"코스메틱 · 재료 · 제니"}];
+// 숙제 항목별 배경: 항목마다 다른 아트워크/스크린샷 URL 연결 (2026-12-17 핫링크 200 확인, © CAPCOM / Proxima Beta)
+const TASK_BG={
+d1:"https://www.gamespark.jp/imgs/zoom/1212944.jpg",
+d2:"https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1000/2025/09/Screenshot-9.jpg",
+d3:"https://www.4gamer.net/games/667/G066758/20261022012/TN/027.jpg",
+d4:"https://monsterhunteroutlanders.com/assets/part2_1-KI09mmAl.jpg",
+d5:"https://www.4gamer.net/games/667/G066758/20261022012/TN/028.jpg",
+d6:"https://onemoregame.ph/wp-content/uploads/2025/09/monster-hunter-outlanders-screenshot-4-760x567.jpg",
+d7:"https://automaton-media.com/wp-content/uploads/2026/09/20260929-470503-005-1080x498.jpg",
+d8:"https://monsterhunterhq.com/wp-content/uploads/2026/10/gatheringhall-outlanders-05-1024x576.jpg",
+d9:"https://www.gamechosun.co.kr/dataroom/article/20261105/227260/904108_1793869539.jpg",
+d10:"https://gamenavi.net/_astro/mho-char-freya.DufhxP6W_1IO3o6.webp",
+d11:"https://www.pockettactics.com/wp-content/sites/pockettactics/2025/09/monster-hunter-outlanders-monsters-legiana-550x309.jpg",
+d12:"https://game.takatumuri.com/wp-content/uploads/2026/11/IMG_4511-1024x471.png",
+w1:"https://gamehall.com.br/wp-content/uploads/2025/09/monster-hunter-outlanders.webp",
+w2:"https://www.pockettactics.com/wp-content/sites/pockettactics/2026/09/monster-hunter-outlanders-preview-1-550x309.jpg",
+w3:"https://cdn.gamerch.com/contents/wiki/5772/entry/QDXHfYxi.jpg",
+w4:"https://www.4gamer.net/games/667/G066758/20261022012/TN/016.jpg",
+w5:"https://www.jagatreview.com/wp-content/webp-express/webp-images/uploads/2026/11/359d9ee5ae0217fbf4f62aad9346d447.jpg.webp",
+w6:"https://monsterhunter.fr/wp-content/uploads/2026/02/main-scaled.jpg",
+w7:"https://media.pocketgamer.com/artwork/na-36903-1787698988/monster-hunter-outlanders-ios-android-ruger-cover_jpg_640.webp"};
+const TASK_BG_POOL=[TASK_BG.d2,TASK_BG.d11,TASK_BG.d8,TASK_BG.d4,TASK_BG.d1];
 const EVENTS=[
 {kind:"이벤트",title:"네르기간테 습격 (Nergigante Approaches)",ends:"2026-12-17T23:59:00+09:00",detail:"난이도를 설정해 네르기간테 토벌. 기간 한정 챌린지는 모험 랭크 40 해금.",reward:"루타코인 · 휘광 코인 · 네르기간테 인형",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/"},
 {kind:"모집",title:"스티리아 특별 모집 ‘눈 녹는 마음’",ends:"2026-12-25T04:59:00+09:00",detail:"얼음 활 지원형 SSR. 시즌 0 종료와 함께 마감, 종료 후 상시 편입 예정 없음.",reward:"스티리아",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},

@@ -44,7 +44,8 @@ document.querySelectorAll(".seg").forEach(seg=>{
 // 숙제
 function taskHTML(t,period){
  const key=period+":"+t.id,checked=!!state.checks[key];
- return '<div class="row-item'+(checked?" done":"")+'"><input type="checkbox" data-check="'+key+'" '+(checked?"checked":"")+'>'
+ const bg=(typeof TASK_BG!=="undefined"&&TASK_BG[t.id])||(typeof TASK_BG_POOL!=="undefined"?TASK_BG_POOL[Math.abs([...String(t.id)].reduce((a,c)=>a+c.charCodeAt(0),0))%TASK_BG_POOL.length]:null);
+ return '<div class="row-item task-card'+(checked?" done":"")+'"'+(bg?' style="background-image:linear-gradient(90deg,rgba(10,6,4,.86) 34%,rgba(10,6,4,.45) 68%,rgba(10,6,4,.12)),url('+bg+')"':"")+'><input type="checkbox" data-check="'+key+'" '+(checked?"checked":"")+'>'
  +'<div style="flex:1"><span class="chip '+(t.p===1?"hot":"")+'">'+(t.p===1?"필수":t.p===2?"중요":"여유")+'</span><span class="t">'+esc(t.t)+'</span>'
  +(t.d?'<div class="d">'+esc(t.d)+'</div>':"")+(t.r?'<div class="d">보상: '+esc(t.r)+'</div>':"")+'</div>'
  +(t.custom?'<button class="del" data-delcustom="'+t.id+'" title="삭제">×</button>':"")+'</div>'}
