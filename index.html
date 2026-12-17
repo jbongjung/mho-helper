@@ -202,7 +202,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.15</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.16</p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">공식 오케스트라 음원을 유튜브로 재생해요. 테오·루가 에알다만 오리지널 생성 루프예요.</span>
 <div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
@@ -584,18 +584,19 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
  try{var saved=localStorage.getItem("mho-bgm-theme");if(saved&&THEMES[saved])sel.value=saved}catch(e){}
  function showDesc(){
   if(!desc)return;
-  desc.textContent=THEMES[sel.value].desc+(OFFICIAL[sel.value]?" 공식 오케스트라 음원(Hirofumi Kurita - Topic, © CAPCOM)이에요. 플레이어에서 재생을 눌러주세요.":" 공식 음원이 없어 오리지널 생성 루프로 재생해요.");
+  desc.textContent=THEMES[sel.value].desc+(OFFICIAL[sel.value]?" 공식 오케스트라 음원(Hirofumi Kurita - Topic, © CAPCOM)이에요. 재생 버튼을 눌러주세요.":" 공식 음원이 없어 오리지널 생성 루프로 재생해요.");
  }
+ var embedOn=false;
  function refreshEmbed(){
-  var id=OFFICIAL[sel.value];
-  if(id&&embed){
-   embed.style.display="block";
-   embed.innerHTML='<iframe title="공식 BGM 플레이어" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
-   btn.style.display="none";
-  }else{
-   if(embed){embed.style.display="none";embed.innerHTML=""}
-   btn.style.display="";
-  }
+  embedOn=false;
+  if(embed){embed.style.display="none";embed.innerHTML=""}
+  btn.style.display="";btn.textContent="재생";
+ }
+ function toggleEmbed(id){
+  if(embedOn){refreshEmbed();return}
+  embedOn=true;btn.textContent="정지";
+  embed.style.display="block";
+  embed.innerHTML='<iframe title="공식 BGM 플레이어" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&autoplay=1" style="width:240px;max-width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block" allow="autoplay; accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
  }
  showDesc();refreshEmbed();
  var ctx=null,master=null,noiseBuf=null,timer=null,step=0,nextT=0,playing=false,windNodes=null,bassIdx=0;
@@ -727,7 +728,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
   scheduler();timer=setInterval(scheduler,27);playing=true;btn.textContent="정지";
  }
  function stop(){if(timer)clearInterval(timer);timer=null;stopWind();playing=false;btn.textContent="재생"}
- btn.onclick=function(){playing?stop():start()};
+ btn.onclick=function(){var id=OFFICIAL[sel.value];if(id){toggleEmbed(id)}else{playing?stop():start()}};
  sel.onchange=function(){try{localStorage.setItem("mho-bgm-theme",sel.value)}catch(e){}showDesc();if(playing)stop();refreshEmbed();};
 })();
 </script>
