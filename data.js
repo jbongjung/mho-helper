@@ -57,7 +57,7 @@ const EVENTS=[
 {kind:"업데이트",title:"S2 ‘Azure Thunder Dance’",ends:null,detail:"2027년 2월 하순 예정. 새 무기 건랜스, 신규 모험가·몬스터·융광종.",reward:"-",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"}];
 // 이벤트 배너 배경: 이벤트마다 미리 골라 둔 아트워크 URL 연결 (2026-12-17 핫링크 200 확인, © CAPCOM / Proxima Beta)
 const EVENT_BG=[
-["네르기간테 습격","https://www.jagatreview.com/wp-content/webp-express/webp-images/uploads/2026/11/359d9ee5ae0217fbf4f62aad9346d447.jpg.webp","center 38%"],
+["네르기간테 습격","https://pixeltwelve.com/media/sanity/2559645aa17ad8240ed069f010ed746612ea5aa4-1920x1080.jpg?fm=webp&fit=max&w=3840&q=75","left 55%","150% auto"],
 ["스티리아 특별 모집","https://epicgeek.com.br/wp-content/uploads/2026/11/Monster-Hunter-Outlanders-Stylia-400x240.jpg","center"],
 ["스티리아 체험","https://epicgeek.com.br/wp-content/uploads/2026/11/Monster-Hunter-Outlanders-Stylia-400x240.jpg","center"],
 ["활활 화로: 이스타브","https://monsterhunteroutlanders.com/assets/part2_1-KI09mmAl.jpg","center"],
@@ -69,7 +69,7 @@ const EVENT_BG=[
 ["잔불을 다스리는 기교","https://www.pockettactics.com/wp-content/sites/pockettactics/2026/09/monster-hunter-outlanders-preview-1-550x309.jpg","center 30%"],
 ["Molten Sun","https://monsterhunter.fr/wp-content/uploads/2026/02/main-scaled.jpg","center"],
 ["Azure Thunder","https://www.gamespark.jp/imgs/zoom/1212944.jpg","center"],
-["네르기간테","https://www.jagatreview.com/wp-content/webp-express/webp-images/uploads/2026/11/359d9ee5ae0217fbf4f62aad9346d447.jpg.webp","center 38%"],
+["네르기간테","https://pixeltwelve.com/media/sanity/2559645aa17ad8240ed069f010ed746612ea5aa4-1920x1080.jpg?fm=webp&fit=max&w=3840&q=75","left 55%","150% auto"],
 ["스티리아","https://epicgeek.com.br/wp-content/uploads/2026/11/Monster-Hunter-Outlanders-Stylia-400x240.jpg","center"],
 ["프레야","https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority-768x432.jpg","72% center"],
 ["캠프","https://www.4gamer.net/games/667/G066758/20261022012/TN/028.jpg","center"],
