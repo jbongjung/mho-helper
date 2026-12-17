@@ -206,7 +206,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.25</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.26</p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">공식 오케스트라 음원을 유튜브로 재생해요. 테오·루가 에알다만 오리지널 생성 루프예요.</span>
@@ -385,7 +385,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 
 <section class="tab" id="tab-monsters">
 <p class="sec-title">몬스터 도감</p>
-<p class="sec-note">대형 몬스터 38종 + 네르기간테. 약점·부위는 2026-12-17 확인 기준(GameWith 몬스터 목록, 카제나 약점표 11/20 갱신). 카드를 누르면 상세가 열려요. 이미지는 GameWith 도감 원본을 연결했어요(© CAPCOM / Proxima Beta). 루가 에알다는 이미지 확인이 안 돼 아이콘으로 표시해요.</p>
+<p class="sec-note">대형 몬스터 38종 + 네르기간테. 약점·부위는 2026-12-17 확인 기준(GameWith 몬스터 목록, 카제나 약점표 11/20 갱신). 카드를 누르면 상세가 열려요. 이미지는 GameWith 도감 원본을 연결했어요(© CAPCOM / Proxima Beta).</p>
 <input type="text" id="monSearch" placeholder="몬스터 이름 검색">
 <div class="filters" id="monFilters"></div>
 <div class="grid" id="monGrid"></div>
@@ -516,7 +516,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.17.25", dismissed=null;
+ var SITE_VERSION="2026.12.17.26", dismissed=null;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function check(){
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
