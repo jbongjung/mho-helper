@@ -34,14 +34,17 @@ def main():
         for r in re.findall(r'<tr class="ub-content[^"]*".*?</tr>',page,re.S):
             m=re.search(r'no=(\d+)',r); t=re.search(r'class="gall_tit[^"]*">.*?<a[^>]*>(.*?)</a>',r,re.S)
             if not m or not t: continue
+            subj=re.search(r'class="gall_subject"[^>]*>(.*?)</td>',r,re.S)
+            category=re.sub(r'[^가-힣]','',htmlmod.unescape(re.sub("<[^>]+>","",subj.group(1)))) if subj else ""
+            if category not in ("정보","공략"): continue
             title=htmlmod.unescape(re.sub("<[^>]+>","",t.group(1))).strip()
             no=int(m.group(1))
             if no in known or not any(k in title for k in kw): continue
             d=re.search(r'class="gall_date"[^>]*title="([^"]*)"',r)
             rec=re.search(r'class="gall_recommend">([^<]*)',r)
-            cand.append({"no":no,"title":title,"date":(d.group(1)[:10] if d else ""),"recommend":(rec.group(1).strip() if rec else ""),"url":f"https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no={no}","summary":"새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."})
+            cand.append({"no":no,"title":title,"date":(d.group(1)[:10] if d else ""),"recommend":(rec.group(1).strip() if rec else ""),"url":f"https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no={no}","category":category,"summary":"새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."})
         if cand:
-            news["dc_posts"]=(cand+news.get("dc_posts",[]))[:30]
+            news["dc_posts"]=(cand+[x for x in news.get("dc_posts",[]) if x.get("category") in ("정보","공략")])[:30]
         news["source_status"]["dc_recommend"]={"status":200,"new_candidates":len(cand)}
     except Exception as e:
         news["source_status"]["dc_recommend"]={"status":"error","error":str(e)[:200]}
