@@ -33,6 +33,28 @@ const EVENTS=[
 {kind:"이벤트",title:"잔불을 다스리는 기교",ends:"2027-01-22T11:59:00+09:00",detail:"활활 화로 Lv.60, 펑펑 화로·쾅쾅 화로 보유 조건마다 보상.",reward:"교란형 SSR 동반자 제르타 최대 3개",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
 {kind:"업데이트",title:"S1 ‘Molten Sun & Spark of Blue’",ends:null,detail:"2026-12-25 시작 예정(정확한 시각 미발표). 신규 모험가 2명, 새 지역 Magma Lake, 융광종 포함 몬스터 10종+.",reward:"-",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
 {kind:"업데이트",title:"S2 ‘Azure Thunder Dance’",ends:null,detail:"2027년 2월 하순 예정. 새 무기 건랜스, 신규 모험가·몬스터·융광종.",reward:"-",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"}];
+// 이벤트 배너 배경: 이벤트마다 미리 골라 둔 아트워크 URL 연결 (2026-12-17 핫링크 200 확인, © CAPCOM / Proxima Beta)
+const EVENT_BG=[
+["네르기간테 습격","https://www.jagatreview.com/wp-content/webp-express/webp-images/uploads/2026/11/359d9ee5ae0217fbf4f62aad9346d447.jpg.webp","center 38%"],
+["스티리아 특별 모집","https://gamenavi.net/_astro/mho-char-stylia.-ntW45ay_ZGU7N0.webp","72% center"],
+["스티리아 체험","https://epicgeek.com.br/wp-content/uploads/2026/11/Monster-Hunter-Outlanders-Stylia-400x240.jpg","center"],
+["활활 화로: 이스타브","https://monsterhunteroutlanders.com/assets/part2_1-KI09mmAl.jpg","center"],
+["캠프 보급 계획","https://www.4gamer.net/games/667/G066758/20261022012/TN/028.jpg","center"],
+["시즌 0 종료","https://mhosokuho.com/wp-content/uploads/2026/11/rugaearudas0.jpg","center"],
+["프레야 페스티벌 모집","https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority-768x432.jpg","72% center"],
+["프레야 체험","https://gamenavi.net/_astro/mho-char-freya.DufhxP6W_1IO3o6.webp","72% center"],
+["검을 든 자의 시련","https://www.4gamer.net/games/667/G066758/20261022012/TN/027.jpg","center"],
+["잔불을 다스리는 기교","https://www.pockettactics.com/wp-content/sites/pockettactics/2026/09/monster-hunter-outlanders-preview-1-550x309.jpg","center 30%"],
+["Molten Sun","https://monsterhunter.fr/wp-content/uploads/2026/02/main-scaled.jpg","center"],
+["Azure Thunder","https://www.gamespark.jp/imgs/zoom/1212944.jpg","center"],
+["네르기간테","https://www.jagatreview.com/wp-content/webp-express/webp-images/uploads/2026/11/359d9ee5ae0217fbf4f62aad9346d447.jpg.webp","center 38%"],
+["스티리아","https://gamenavi.net/_astro/mho-char-stylia.-ntW45ay_ZGU7N0.webp","72% center"],
+["프레야","https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority-768x432.jpg","72% center"],
+["캠프","https://www.4gamer.net/games/667/G066758/20261022012/TN/028.jpg","center"],
+["화로","https://monsterhunteroutlanders.com/assets/part2_1-KI09mmAl.jpg","center"],
+["시련","https://www.4gamer.net/games/667/G066758/20261022012/TN/027.jpg","center"],
+["시즌","https://mhosokuho.com/wp-content/uploads/2026/11/rugaearudas0.jpg","center"]];
+const EVENT_BG_DEFAULT=["https://media.techz.vn/resize_x700x/media2019/source/0-GiaKhang/thang9/tuan4/mon-5.jpg","center"];
 const ROADMAP=[
 ["S0 후반","~2026-12-25 04:59 KST","스티리아 모집·캠프 보급 계획 등 마감"],
 ["S1 Molten Sun & Spark of Blue","2026-12-25 예정","신규 모험가 2명 · Magma Lake · 몬스터 10종+"],

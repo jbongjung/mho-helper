@@ -81,20 +81,22 @@ function ddayText(ends){if(!ends)return "예정";const ms=new Date(ends)-Date.no
  return d>0?"D-"+d:(h>0?h+"시간 남음":"곧 종료")}
 function fmtDate(iso){if(!iso)return "";const d=new Date(iso);return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" 종료"}
 let NEWS_EVENTS=null;
+function eventBg(e){const hit=(typeof EVENT_BG!=="undefined"?EVENT_BG:[]).find(x=>e.title.includes(x[0]));return hit?[hit[1],hit[2]]:(typeof EVENT_BG_DEFAULT!=="undefined"?EVENT_BG_DEFAULT:null)}
 function renderEvents(){
  const sorted=[...(NEWS_EVENTS||EVENTS)].sort((a,b)=>(a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity));
  const live=sorted.filter(e=>!e.ends||new Date(e.ends)>Date.now());
  const ended=sorted.filter(e=>e.ends&&new Date(e.ends)<=Date.now());
  $("eventEnded").innerHTML=ended.length?ended.map(e=>'<div class="row-item"><div style="flex:1"><span class="chip">종료</span><span class="t">'+esc(e.title)+'</span><div class="d">'+fmtDate(e.ends)+'</div></div></div>').join(""):'<p class="small">종료된 이벤트가 없어요.</p>';
- $("eventList").innerHTML=live.map((e,i)=>'<div class="row-item" id="event-'+i+'"><div style="flex:1">'
+ $("eventList").innerHTML=live.map((e,i)=>{const bg=eventBg(e);return '<div class="row-item" id="event-'+i+'"><div style="flex:1;min-width:0">'
+  +(bg?'<div class="event-card-bg" style="background-image:url('+bg[0]+');background-position:'+bg[1]+'" aria-hidden="true"></div>':"")
   +'<span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
   +'<span class="t">'+esc(e.title)+'</span><div class="d">'+esc(e.detail)+'</div>'
   +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")
-  +'<div class="d">'+fmtDate(e.ends)+' · <a href="'+e.src+'" target="_blank" rel="noopener">출처</a></div></div></div>').join("");
+  +'<div class="d">'+fmtDate(e.ends)+' · <a href="'+e.src+'" target="_blank" rel="noopener">출처</a></div></div></div>'}).join("");
  const urgentIdx=live.findIndex(e=>e.ends&&new Date(e.ends)>Date.now());
  const urgent=urgentIdx>=0?live[urgentIdx]:null;
- if(urgent){const monName=Object.keys(typeof MON_IMG!=="undefined"?MON_IMG:{}).find(n=>urgent.title.includes(n));const img=monName?MON_IMG[monName]:null;
-  $("urgent").innerHTML='<div class="banner event-hero" role="button" tabindex="0" onclick="goEvent('+urgentIdx+')" onkeydown="if(event.key===\'Enter\')goEvent('+urgentIdx+')"'+(img?' style="background-image:linear-gradient(90deg,rgba(12,6,4,.88) 30%,rgba(12,6,4,.35) 65%,rgba(12,6,4,.05)),url('+img+')"':"")+'><div><b>'+esc(urgent.title)+'</b><div class="banner-sub">'+esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기</div></div></div>';}
+ if(urgent){const bg=eventBg(urgent);
+  $("urgent").innerHTML='<div class="banner event-hero" role="button" tabindex="0" onclick="goEvent('+urgentIdx+')" onkeydown="if(event.key===\'Enter\')goEvent('+urgentIdx+')"'+(bg?' style="background-image:linear-gradient(90deg,rgba(12,6,4,.88) 30%,rgba(12,6,4,.35) 65%,rgba(12,6,4,.05)),url('+bg[0]+');background-position:'+bg[1]+'"':"")+'><div><b>'+esc(urgent.title)+'</b><div class="banner-sub">'+esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기</div></div></div>';}
  $("roadmap").innerHTML=ROADMAP.map(r=>'<div class="row-item"><div><span class="t">'+esc(r[0])+'</span> <span class="chip">'+esc(r[1])+'</span><div class="d">'+esc(r[2])+'</div></div></div>').join("");
  $("coupons").innerHTML=COUPONS.map(c=>'<div class="coupon"><div><code>'+esc(c[0])+'</code><div class="small">'+esc(c[1])+'</div></div>'
   +'<button class="btn ghost small-btn" data-copy="'+esc(c[0])+'">복사</button></div>').join("");
