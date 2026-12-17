@@ -93,7 +93,8 @@ function renderEvents(){
   +'<div class="d">'+fmtDate(e.ends)+' · <a href="'+e.src+'" target="_blank" rel="noopener">출처</a></div></div></div>').join("");
  const urgentIdx=live.findIndex(e=>e.ends&&new Date(e.ends)>Date.now());
  const urgent=urgentIdx>=0?live[urgentIdx]:null;
- if(urgent)$("urgent").innerHTML='<div class="banner" role="button" tabindex="0" onclick="goEvent('+urgentIdx+')" onkeydown="if(event.key===\'Enter\')goEvent('+urgentIdx+')"><b>'+esc(urgent.title)+'</b> '+esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기</div>';
+ if(urgent){const monName=Object.keys(typeof MON_IMG!=="undefined"?MON_IMG:{}).find(n=>urgent.title.includes(n));const img=monName?MON_IMG[monName]:null;
+  $("urgent").innerHTML='<div class="banner event-hero" role="button" tabindex="0" onclick="goEvent('+urgentIdx+')" onkeydown="if(event.key===\'Enter\')goEvent('+urgentIdx+')"'+(img?' style="background-image:linear-gradient(90deg,rgba(12,6,4,.88) 30%,rgba(12,6,4,.35) 65%,rgba(12,6,4,.05)),url('+img+')"':"")+'><div><b>'+esc(urgent.title)+'</b><div class="banner-sub">'+esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기</div></div></div>';}
  $("roadmap").innerHTML=ROADMAP.map(r=>'<div class="row-item"><div><span class="t">'+esc(r[0])+'</span> <span class="chip">'+esc(r[1])+'</span><div class="d">'+esc(r[2])+'</div></div></div>').join("");
  $("coupons").innerHTML=COUPONS.map(c=>'<div class="coupon"><div><code>'+esc(c[0])+'</code><div class="small">'+esc(c[1])+'</div></div>'
   +'<button class="btn ghost small-btn" data-copy="'+esc(c[0])+'">복사</button></div>').join("");
