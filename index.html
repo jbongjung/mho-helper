@@ -23,7 +23,11 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5;padding-bottom:104px;word-break:keep-all}
 a{color:var(--accent);text-decoration:none}
 button{font-family:inherit}
-header{max-width:720px;margin:0 auto;padding:28px 20px 4px}
+header{max-width:720px;margin:0 auto;padding:28px 20px 4px;position:relative}
+#heroBg{position:absolute;inset:0 -8px auto -8px;height:230px;border-radius:0 0 28px 28px;background:#1c1410 center 30%/contain no-repeat;opacity:.92;z-index:-1}
+#heroBg::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(10,6,4,.25),rgba(10,6,4,.78) 78%,var(--bg))}
+header h1,header>p{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+header>p{color:rgba(255,255,255,.88)}
 header h1{font-size:32px;font-weight:800;letter-spacing:-.8px}
 header p{color:var(--muted);font-size:14px;margin-top:4px}
 main{max-width:720px;margin:0 auto;padding:14px 16px}
@@ -128,8 +132,9 @@ footer li{margin:4px 0 4px 16px}
 </head>
 <body>
 <header>
+<div id="heroBg" aria-hidden="true"></div>
 <h1>몬헌 도우미</h1>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.2</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.3</p>
 <div class="group flush" id="appBox" style="margin-top:16px;margin-bottom:0">
 <div id="appDownload">
 <b>안드로이드 앱</b>
@@ -146,6 +151,10 @@ footer li{margin:4px 0 4px 16px}
 <p class="row"><button class="btn" id="permBtn">알람 울리게 허용하기</button><button class="btn ghost" id="testAlarmBtn">알람 테스트</button></p>
 <p class="small" style="margin-top:10px">새 소식은 앱이 약 4시간마다 사이트를 확인해 알려줘요. 절전 정책에 따라 늦어질 수 있어요. 시간은 한국 서버 기준이에요.</p>
 </div>
+</div>
+<div class="group flush" style="margin-top:12px;margin-bottom:0">
+<b>배경 BGM</b> <span class="small">테마 분위기를 본뜬 오리지널 생성 루프예요. 실제 게임 음원이 아니에요.</span>
+<div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
 </div>
 </header>
 <main>
@@ -387,7 +396,7 @@ footer li{margin:4px 0 4px 16px}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.17.2", dismissed=null;
+ var SITE_VERSION="2026.12.17.3", dismissed=null;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function check(){
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
@@ -401,6 +410,61 @@ footer li{margin:4px 0 4px 16px}
  setInterval(check,5*60*1000);
  document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
  setTimeout(check,3000);
+})();
+</script>
+
+<script>
+(function(){
+ // 이벤트 몬스터 히어로 배경 (데이터 기반: 진행 중 이벤트 제목에서 몬스터 이름 매칭)
+ try{
+  var now=new Date(), hero=null;
+  (typeof EVENTS!=="undefined"?EVENTS:[]).forEach(function(e){
+   if(hero||!e.ends||new Date(e.ends)<now)return;
+   Object.keys(typeof MON_IMG!=="undefined"?MON_IMG:{}).forEach(function(n){if(!hero&&e.title.indexOf(n)>=0)hero=n});
+  });
+  if(!hero)hero="네르기간테";
+  var el=document.getElementById("heroBg");
+  if(el&&MON_IMG[hero])el.style.backgroundImage="url("+MON_IMG[hero]+")";
+ }catch(e){}
+ // BGM: 오리지널 WebAudio 생성 루프
+ var THEMES={
+  "오프닝 (영웅의 서막)":{root:196,scale:[0,2,4,7,9],tempo:420,wave:"triangle",chords:[[0,4,7],[5,9,12],[7,11,14],[4,7,11]]},
+  "엔딩 (귀환의 노을)":{root:174.61,scale:[0,2,4,7,9],tempo:560,wave:"sine",chords:[[0,4,7],[9,12,16],[5,9,12],[7,11,14]]},
+  "네르기간테 (멸진룡)":{root:146.83,scale:[0,1,5,7,8],tempo:300,wave:"sawtooth",chords:[[0,3,7],[1,5,8],[0,3,7],[6,10,13]]},
+  "크샬다오라 (강룡)":{root:220,scale:[0,2,3,7,9],tempo:380,wave:"triangle",chords:[[0,3,7],[8,12,15],[5,8,12],[7,10,14]]},
+  "테오-테스카토르 (염왕룡)":{root:164.81,scale:[0,1,4,7,8],tempo:330,wave:"sawtooth",chords:[[0,4,7],[1,5,8],[8,12,15],[7,11,14]]},
+  "리오레우스 (화룡)":{root:196,scale:[0,2,4,7,11],tempo:360,wave:"triangle",chords:[[0,4,7],[7,11,14],[9,12,16],[5,9,12]]},
+  "루가 에알다 (광릉룡)":{root:261.63,scale:[0,2,4,6,9],tempo:440,wave:"sine",chords:[[0,4,7],[6,10,14],[9,13,16],[7,11,14]]},
+  "마을 (캠프의 아침)":{root:261.63,scale:[0,2,4,7,9],tempo:500,wave:"sine",chords:[[0,4,7],[5,9,12],[9,12,16],[7,11,14]]}
+ };
+ var sel=document.getElementById("bgmSel"),btn=document.getElementById("bgmBtn");
+ if(!sel||!btn)return;
+ Object.keys(THEMES).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});
+ try{var saved=localStorage.getItem("mho-bgm-theme");if(saved&&THEMES[saved])sel.value=saved}catch(e){}
+ var ctx=null,master=null,timer=null,step=0,playing=false;
+ function note(freq,t,dur,type,vol){
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.04);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
+ }
+ function tick(){
+  var th=THEMES[sel.value],t=ctx.currentTime+0.05;
+  var chord=th.chords[Math.floor(step/4)%th.chords.length];
+  if(step%4===0)chord.forEach(function(s){note(th.root*Math.pow(2,s/12)/2,t,th.tempo/1000*4,"sine",0.05)});
+  var mel=th.scale[(step*2+Math.floor(step/4))%th.scale.length]+12;
+  note(th.root*Math.pow(2,mel/12),t,th.tempo/1000*0.95,th.wave,0.035);
+  if(step%8===4)note(th.root*2,t,th.tempo/1000*2,"sine",0.02);
+  step++;
+ }
+ function start(){
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0.5;master.connect(ctx.destination)}
+  ctx.resume();step=0;tick();timer=setInterval(tick,THEMES[sel.value].tempo);playing=true;btn.textContent="정지";
+ }
+ function stop(){if(timer)clearInterval(timer);timer=null;playing=false;btn.textContent="재생"}
+ btn.onclick=function(){playing?stop():start()};
+ sel.onchange=function(){try{localStorage.setItem("mho-bgm-theme",sel.value)}catch(e){} if(playing){stop();start()}};
 })();
 </script>
 </body>
