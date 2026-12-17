@@ -202,7 +202,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.18</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.19</p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">공식 오케스트라 음원을 유튜브로 재생해요. 테오·루가 에알다만 오리지널 생성 루프예요.</span>
 <div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
@@ -289,6 +289,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 <p class="sec-title">뽑기 시뮬레이터</p>
 <div class="group flush">
 <p class="small">SSR 0.6%(픽업 0.3%) · SR 9.4% · R 90% · 90회 SSR 확정, 픽업 실패 시 다음 SSR 픽업 확정 · 배너 첫 픽업 120회 확정. 실제 게임과 같은 규칙으로 돌려봐요.</p>
+<label>모집 배너</label><select id="simBanner"><option value="스티리아">스티리아 특별 모집</option><option value="프레야">프레야 페스티벌 모집</option><option value="">상시 모집</option></select>
 <div class="row" style="margin-top:10px"><button class="btn ghost" id="sim1">1회 뽑기</button><button class="btn" id="sim10">10연차</button><button class="btn ghost" id="simReset">초기화</button></div>
 <div class="kpi"><div><b id="simTotal">0회</b>누적 뽑기</div><div><b id="simPity">0</b>SSR 천장 스택</div><div><b id="simPickup">0개</b>픽업 SSR</div></div>
 <p class="small" id="simStats"></p>
@@ -507,7 +508,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.17.14", dismissed=null;
+ var SITE_VERSION="2026.12.17.19", dismissed=null;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function check(){
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
@@ -737,37 +738,48 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
  var total=0,pity=0,sincePickup=0,guaranteed=false,pickupGot=false;
  var counts={pickup:0,ssr:0,sr:0,r:0};
  var log=[];
+ var SSR_POOL=["미도리","케레스","헤이즈","루카","페퍼","아케니아","엔쇼우","로드"];
+ var SR_POOL=["폴리오","매들린","류노스케","브릭스","라야"];
  function el(id){return document.getElementById(id)}
+ function pick(a){return a[Math.floor(Math.random()*a.length)]}
  function pull(){
   total++;pity++;sincePickup++;
+  var banner=el("simBanner").value;
   var r=Math.random(),res;
-  var forceSSR=pity>=90, forcePickup=(!pickupGot&&sincePickup>=120);
+  var forceSSR=pity>=90, forcePickup=(!pickupGot&&sincePickup>=120&&banner);
   if(forcePickup||forceSSR||r<0.006){
-   var isPickup=forcePickup||guaranteed||Math.random()<0.5;
-   if(isPickup){res={g:"SSR 픽업",c:"var(--accent)"};counts.pickup++;pickupGot=true;guaranteed=false;}
-   else{res={g:"SSR",c:"#e8b93e"};counts.ssr++;guaranteed=true;}
+   var isPickup=banner&&(forcePickup||guaranteed||Math.random()<0.5);
+   if(isPickup){res={g:"SSR 픽업",name:banner,c:"var(--accent)"};counts.pickup++;pickupGot=true;guaranteed=false;}
+   else{res={g:"SSR",name:pick(SSR_POOL),c:"#e8b93e"};counts.ssr++;if(banner)guaranteed=true;}
    pity=0;
-  }else if(r<0.006+0.094){res={g:"SR",c:"#a583e8"};counts.sr++;}
-  else{res={g:"R",c:"var(--muted)"};counts.r++;}
+  }else if(r<0.006+0.094){res={g:"SR",name:pick(SR_POOL),c:"#a583e8"};counts.sr++;}
+  else{res={g:"R",name:null,c:"var(--muted)"};counts.r++;}
   res.n=total;return res;
+ }
+ function card(x){
+  if(!x.name)return '<span class="chip" style="background:var(--card2);color:'+x.c+';font-size:13px;padding:6px 10px;align-self:center">R</span>';
+  var img=(typeof CHAR_IMG!=="undefined"&&CHAR_IMG[x.name])?'<img src="'+CHAR_IMG[x.name]+'" alt="'+x.name+'" style="width:56px;height:56px;object-fit:cover;border-radius:12px;display:block;margin:0 auto 4px">':"";
+  return '<div style="background:var(--card2);border-radius:14px;padding:8px 6px;width:76px;text-align:center">'+img+'<b style="color:'+x.c+';font-size:12px">'+x.g+'</b><div style="font-size:13px;font-weight:600">'+x.name+'</div></div>';
  }
  function render(batch){
   el("simTotal").textContent=total+"회";
   el("simPity").textContent=pity;
   el("simPickup").textContent=counts.pickup+"개";
-  el("simStats").textContent="SSR "+(counts.pickup+counts.ssr)+"개 (픽업 "+counts.pickup+" · 비픽업 "+counts.ssr+") · SR "+counts.sr+"개 · R "+counts.r+"개 · 루타코인 환산 "+(total*150).toLocaleString()+"개"+(guaranteed?" · 다음 SSR 픽업 확정":"")+(!pickupGot?" · 첫 픽업 확정까지 "+Math.max(0,120-sincePickup)+"회":"");
-  if(batch)el("simResult").innerHTML=batch.map(function(x){return '<span class="chip" style="background:var(--card2);color:'+x.c+';font-size:13px;padding:6px 10px">'+x.g+'</span>'}).join("");
+  el("simStats").textContent="SSR "+(counts.pickup+counts.ssr)+"개 (픽업 "+counts.pickup+" · 비픽업 "+counts.ssr+") · SR "+counts.sr+"개 · R "+counts.r+"개 · 루타코인 환산 "+(total*150).toLocaleString()+"개"+(guaranteed?" · 다음 SSR 픽업 확정":"")+(!pickupGot&&el("simBanner").value?" · 첫 픽업 확정까지 "+Math.max(0,120-sincePickup)+"회":"");
+  if(batch)el("simResult").innerHTML=batch.map(card).join("");
   el("simLog").innerHTML=log.slice(0,8).map(function(x){return '<p class="small">'+x+'</p>'}).join("");
  }
  function doPull(n){
-  var batch=[];for(var i=0;i<n;i++){var x=pull();batch.push(x);if(x.g.indexOf("SSR")===0)log.unshift(x.n+"회차에 "+x.g+" 획득");}
+  var batch=[];for(var i=0;i<n;i++){var x=pull();batch.push(x);if(x.g.indexOf("SSR")===0)log.unshift(x.n+"회차에 "+x.name+" ("+x.g+") 획득");}
   render(batch);
  }
+ function reset(){total=0;pity=0;sincePickup=0;guaranteed=false;pickupGot=false;counts={pickup:0,ssr:0,sr:0,r:0};log=[];el("simResult").innerHTML="";render(null)}
  el("sim1").addEventListener("click",function(){doPull(1)});
  el("sim10").addEventListener("click",function(){doPull(10)});
- el("simReset").addEventListener("click",function(){total=0;pity=0;sincePickup=0;guaranteed=false;pickupGot=false;counts={pickup:0,ssr:0,sr:0,r:0};log=[];el("simResult").innerHTML="";render(null)});
+ el("simReset").addEventListener("click",reset);
+ el("simBanner").addEventListener("change",reset);
  render(null);
 })();
-</script>
+
 </body>
 </html>
