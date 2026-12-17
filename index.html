@@ -20,7 +20,7 @@
 }}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px));word-break:keep-all}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5;padding-bottom:calc(176px + env(safe-area-inset-bottom,0px));word-break:keep-all}
 a{color:var(--accent);text-decoration:none}
 button{font-family:inherit}
 header{max-width:720px;margin:0 auto;padding:28px 20px 4px;position:relative}
@@ -63,9 +63,9 @@ h3{font-size:15px;font-weight:700;margin:16px 0 6px}
 .chip.good{background:var(--green-soft);color:var(--green)}
 .chip.bad{background:var(--red-soft);color:var(--red)}
 .el-불{color:var(--fire)}.el-물{color:var(--water)}.el-번개{color:var(--thunder)}.el-얼음{color:var(--ice)}.el-용{color:var(--dragon)}
-nav{position:fixed;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 28px));bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:0;
+nav{position:fixed;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 28px));bottom:calc(58px + env(safe-area-inset-bottom,0px));margin:0;
 background:rgba(250,250,252,.82);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
-border:.5px solid rgba(255,255,255,.55);border-radius:32px;display:flex;z-index:40;padding:7px 5px;box-shadow:0 14px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.6)}
+border:.5px solid rgba(255,255,255,.55);border-radius:32px;display:flex;z-index:60;padding:7px 5px;box-shadow:0 14px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.6)}
 @media(prefers-color-scheme:dark){nav{background:rgba(28,28,30,.82)}}
 nav button{flex:1;background:none;border:none;color:var(--muted);font-size:10.5px;font-weight:500;padding:5px 0 3px;cursor:pointer;border-radius:18px;min-height:50px}
 nav button svg{display:block;margin:0 auto 2px}
@@ -185,7 +185,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 @keyframes heroRoar{0%,100%{transform:scale(1.02) translateY(0);filter:saturate(1.05) contrast(1.05)}42%{transform:scale(1.07) translateY(-4px);filter:saturate(1.25) contrast(1.14)}52%{transform:scale(1.09) translateY(1px);filter:saturate(1.35) contrast(1.18)}62%{transform:scale(1.06) translateY(-2px)}}
 #heroBg::before{content:"";position:absolute;left:0;right:0;bottom:-2px;height:34px;z-index:1;background:linear-gradient(180deg,#9a938a,#5d564f);clip-path:polygon(0 100%,3% 35%,6% 100%,10% 15%,14% 100%,19% 40%,23% 100%,28% 10%,33% 100%,38% 38%,42% 100%,47% 18%,52% 100%,57% 42%,61% 100%,66% 12%,71% 100%,76% 36%,80% 100%,85% 16%,90% 100%,94% 40%,97% 100%,100% 55%,100% 100%);opacity:.5;transform-origin:50% 100%;animation:spikeGrow 4.5s ease-in-out infinite}
 @keyframes spikeGrow{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1.12)}}
-#navRunner{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom,0px));left:8%;width:76px;height:52px;z-index:41;pointer-events:none;animation:runnerRun 11s ease-in-out infinite;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
+#navRunner{position:fixed;bottom:calc(126px + env(safe-area-inset-bottom,0px));left:8%;width:76px;height:52px;z-index:41;pointer-events:none;animation:runnerRun 11s ease-in-out infinite;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
 #navRunner img{width:100%;height:100%;object-fit:contain;animation:runnerBob .38s ease-in-out infinite alternate}
 #navRunner .leg{transform-origin:top center;animation:legSwing .38s ease-in-out infinite alternate}
 #navRunner .leg.b{animation-delay:-.19s}
@@ -202,7 +202,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.14</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.15</p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">공식 오케스트라 음원을 유튜브로 재생해요. 테오·루가 에알다만 오리지널 생성 루프예요.</span>
 <div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
@@ -502,7 +502,7 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
   document.getElementById('testAlarmBtn').addEventListener('click',function(){MhoNative.testAlarm();});
 })();
 </script>
-<div id="updatePop" style="display:none;position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.25);z-index:40">
+<div id="updatePop" style="display:none;position:fixed;left:16px;right:16px;bottom:calc(140px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.25);z-index:40">
 <b>새 버전이 나왔어요</b><p class="small" id="updateNote" style="margin:4px 0 12px">새로고침하면 최신 화면으로 바뀌어요.</p>
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
