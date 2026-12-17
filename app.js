@@ -20,6 +20,18 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="tab-"+b.dataset.tab));
  window.scrollTo(0,0)});
 function goTab(name){document.querySelector('nav button[data-tab="'+name+'"]').click()}
+function goEvent(i){
+ goTab("events");
+ const segBtn=document.querySelector('.seg[data-seg="events"] button[data-sub="live"]');
+ if(segBtn)segBtn.click();
+ setTimeout(()=>{
+  const el=document.getElementById("event-"+i);
+  if(!el)return;
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  el.classList.add("flash");
+  setTimeout(()=>el.classList.remove("flash"),1800);
+ },60);
+}
 
 
 // 하위 탭 (세그먼트)
@@ -74,13 +86,14 @@ function renderEvents(){
  const live=sorted.filter(e=>!e.ends||new Date(e.ends)>Date.now());
  const ended=sorted.filter(e=>e.ends&&new Date(e.ends)<=Date.now());
  $("eventEnded").innerHTML=ended.length?ended.map(e=>'<div class="row-item"><div style="flex:1"><span class="chip">종료</span><span class="t">'+esc(e.title)+'</span><div class="d">'+fmtDate(e.ends)+'</div></div></div>').join(""):'<p class="small">종료된 이벤트가 없어요.</p>';
- $("eventList").innerHTML=live.map(e=>'<div class="row-item"><div style="flex:1">'
+ $("eventList").innerHTML=live.map((e,i)=>'<div class="row-item" id="event-'+i+'"><div style="flex:1">'
   +'<span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
   +'<span class="t">'+esc(e.title)+'</span><div class="d">'+esc(e.detail)+'</div>'
   +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")
   +'<div class="d">'+fmtDate(e.ends)+' · <a href="'+e.src+'" target="_blank" rel="noopener">출처</a></div></div></div>').join("");
- const urgent=live.find(e=>e.ends&&new Date(e.ends)>Date.now());
- if(urgent)$("urgent").innerHTML='<div class="banner" onclick="goTab(\'events\')"><b>'+esc(urgent.title)+'</b> '+esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기</div>';
+ const urgentIdx=live.findIndex(e=>e.ends&&new Date(e.ends)>Date.now());
+ const urgent=urgentIdx>=0?live[urgentIdx]:null;
+ if(urgent)$("urgent").innerHTML='<div class="banner" role="button" tabindex="0" onclick="goEvent('+urgentIdx+')" onkeydown="if(event.key===\'Enter\')goEvent('+urgentIdx+')"><b>'+esc(urgent.title)+'</b> '+esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기</div>';
  $("roadmap").innerHTML=ROADMAP.map(r=>'<div class="row-item"><div><span class="t">'+esc(r[0])+'</span> <span class="chip">'+esc(r[1])+'</span><div class="d">'+esc(r[2])+'</div></div></div>').join("");
  $("coupons").innerHTML=COUPONS.map(c=>'<div class="coupon"><div><code>'+esc(c[0])+'</code><div class="small">'+esc(c[1])+'</div></div>'
   +'<button class="btn ghost small-btn" data-copy="'+esc(c[0])+'">복사</button></div>').join("");
