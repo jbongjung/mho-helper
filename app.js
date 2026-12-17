@@ -123,8 +123,8 @@ function renderPacks(){
   const cls=p[5]==="최우선"||p[5]==="추천"?"good":(p[5]==="비추천"?"bad":"");
   const v=num(p[4]);
   const bar=v?'<div class="pack-bar"><div class="'+cls+'" style="width:'+Math.max(4,Math.round(v/max*100))+'%"></div></div>':"";
-  return '<div class="pack-card'+(p[0]<=3?" top":"")+'">'
-   +'<div class="pack-rank'+(p[0]<=3?" r"+p[0]:"")+'">'+p[0]+'</div>'
+  return '<div class="pack-card'+(p[0]>=1&&p[0]<=3?" top":"")+'">'
+   +'<div class="pack-rank'+(p[0]>=1&&p[0]<=3?" r"+p[0]:"")+'">'+(p[0]||"·")+'</div>'
    +'<div class="pack-main"><div class="pack-name">'+esc(p[1])+' <span class="chip '+cls+'">'+esc(p[5])+'</span></div>'
    +'<div class="pack-sub">가격 '+esc(p[2])+' · 환산 '+esc(p[3])+'</div>'+bar+'</div>'
    +'<div class="pack-price"><b>'+esc(p[4])+'</b><span>1회당</span></div></div>'}).join("");
