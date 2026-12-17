@@ -135,6 +135,26 @@ details[open] summary .chev{transform:rotate(90deg)}
 .bell-btn:active{opacity:.75}
 .src-btn{position:absolute;top:34px;right:70px;height:32px;padding:0 12px;border-radius:99px;border:.5px solid rgba(255,255,255,.5);background:rgba(20,14,10,.45);color:#fff;cursor:pointer;font-size:12.5px;font-weight:600;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
 .src-btn:active{opacity:.75}
+.pal-btn{position:absolute;top:28px;right:126px;width:44px;height:44px;border-radius:50%;border:.5px solid rgba(255,255,255,.5);background:rgba(20,14,10,.45);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.pal-btn:active{opacity:.75}
+.pal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pal-opt{border:1px solid var(--sep);background:var(--card2);color:var(--text);border-radius:16px;padding:12px;text-align:left;cursor:pointer;font-size:14px;font-weight:700;min-height:64px}
+.pal-opt .dots{display:flex;gap:5px;margin-bottom:8px}
+.pal-opt .dots i{width:18px;height:18px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.35)}
+.pal-opt.on{outline:2px solid var(--accent);outline-offset:-2px}
+body[data-palette="kushala"]{--bg:#16211f;--card:#22322f;--card2:#2f443f;--text:#eef7f2;--muted:#b9d2c8;--accent:#2fa8a0;--accent-soft:#173f3a;--sep:rgba(190,230,220,.18);background-image:radial-gradient(720px 380px at 85% -60px,rgba(47,168,160,.26),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(140,160,155,.20),transparent 65%),linear-gradient(180deg,#1c2b28,#16211f 320px,#121a18)}
+body[data-palette="teo"]{--bg:#26170f;--card:#3a2517;--card2:#4d3320;--text:#fff3e2;--muted:#e3c39c;--accent:#e86a2c;--accent-soft:#5c2f14;--sep:rgba(255,214,170,.20);background-image:radial-gradient(720px 380px at 85% -60px,rgba(232,106,44,.30),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(190,60,35,.22),transparent 65%),linear-gradient(180deg,#33200f,#26170f 320px,#1d120b)}
+body[data-palette="rathalos"]{--bg:#241a18;--card:#372622;--card2:#4a332c;--text:#fdf0e6;--muted:#dcbda9;--accent:#e2483d;--accent-soft:#5a2721;--sep:rgba(255,220,200,.18);background-image:radial-gradient(720px 380px at 85% -60px,rgba(226,72,61,.28),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(120,140,150,.18),transparent 65%),linear-gradient(180deg,#2e201c,#241a18 320px,#1a1210)}
+body[data-palette="village"]{--bg:#1d2417;--card:#2b3622;--card2:#3a4a2e;--text:#f4f7e8;--muted:#c8d6ae;--accent:#7fb069;--accent-soft:#33491f;--sep:rgba(220,240,190,.18);background-image:radial-gradient(720px 380px at 85% -60px,rgba(127,176,105,.28),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(230,190,110,.18),transparent 65%),linear-gradient(180deg,#26301d,#1d2417 320px,#151b10)}
+body[data-palette="light"]{--bg:#f4efe6;--card:#fffaf0;--card2:#efe4d2;--text:#2b2118;--muted:#7a6a58;--accent:#d92b2b;--accent-soft:#f6ddd2;--sep:rgba(90,70,50,.16);background-image:radial-gradient(720px 380px at 85% -60px,rgba(224,50,42,.14),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(150,116,78,.16),transparent 65%),linear-gradient(180deg,#f8f2e6,#f4efe6 320px,#ece2d2)}
+body[data-palette="light"] .group,body[data-palette="light"] .mon{border-color:rgba(90,70,50,.16);box-shadow:0 8px 24px rgba(90,70,50,.14)}
+body[data-palette="light"] nav{background:rgba(255,250,240,.88);border-color:rgba(90,70,50,.22)}
+body[data-palette="light"] .seg button.on{background:#fffaf0;color:#2b2118}
+body[data-palette="light"] .chip{background:#efe4d2;color:#7a6a58}
+body[data-palette="light"] .sheet .panel{background:#fffaf0}
+body[data-palette="light"] input[type=text],body[data-palette="light"] input[type=number],body[data-palette="light"] input[type=date],body[data-palette="light"] select,body[data-palette="light"] textarea{background:#efe4d2;color:#2b2118}
+body[data-palette="light"] .sec-title{color:#7a6a58}
+
 
 /* 이벤트 몬스터 테마 (데이터 기반, JS가 변수 교체) */
 body.themed{--bg:#221a14;--card:#31271e;--card2:#43352a;--text:#f7efe2;--muted:#d3bda3;--accent:#e0322a;--accent-soft:#54231a;--sep:rgba(232,213,183,.18);background-image:radial-gradient(720px 380px at 85% -60px,rgba(224,50,42,.22),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(150,116,78,.20),transparent 65%),radial-gradient(560px 360px at 105% 72%,rgba(105,98,92,.22),transparent 65%),linear-gradient(180deg,#2a1e16,#221a14 320px,#1d1712)}
@@ -169,8 +189,9 @@ body.themed #heroBg{animation:heroRoar 9s ease-in-out infinite;transform-origin:
 <div id="heroBg" aria-hidden="true"></div>
 <h1>몬헌 도우미</h1>
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+<button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.9</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.10</p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">테마 분위기를 본뜬 오리지널 생성 루프예요. 실제 게임 음원이 아니에요.</span>
 <div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
@@ -368,6 +389,15 @@ body.themed #heroBg{animation:heroRoar 9s ease-in-out infinite;transform-origin:
 <p style="margin-top:16px"><button class="btn ghost" id="appClose" style="width:100%">닫기</button></p></div>
 </div>
 
+<div class="sheet" id="palSheet" role="dialog" aria-modal="true">
+<div class="dim" id="palDim"></div>
+<div class="panel"><div class="grab"></div>
+<b>색상 테마</b>
+<p class="small" style="margin-top:4px">고른 테마는 이 기기에 저장돼요. 기본값은 지금 이벤트 몬스터 테마예요.</p>
+<div class="pal-grid" id="palGrid"></div>
+<p style="margin-top:16px"><button class="btn ghost" id="palClose" style="width:100%">닫기</button></p></div>
+</div>
+
 <div class="sheet" id="srcSheet" role="dialog" aria-modal="true">
 <div class="dim" id="srcDim"></div>
 <div class="panel"><div class="grab"></div>
@@ -488,7 +518,20 @@ body.themed #heroBg{animation:heroRoar 9s ease-in-out infinite;transform-origin:
   var THEME={"네르기간테":"#d92b2b","크샬다오라":"#2fa8a0","테오-테스카토르":"#e86a2c","리오레우스":"#e2483d","레이기에나":"#5cc6d6","루가 에알다":"#a583e8"};
   document.body.classList.add("themed");
   document.body.setAttribute("data-event-monster",hero);
-  if(THEME[hero])document.body.style.setProperty("--accent",THEME[hero]);
+  var PALETTES=[["nergi","네르기간테",["#221a14","#e0322a","#e8d5b7","#6f6862"]],["kushala","쿠샬다오라",["#16211f","#2fa8a0","#b9d2c8","#8ca09b"]],["teo","테오-테스카토르",["#26170f","#e86a2c","#e3c39c","#be3c23"]],["rathalos","리오레우스",["#241a18","#e2483d","#dcbda9","#788c96"]],["village","마을",["#1d2417","#7fb069","#c8d6ae","#e6be6e"]],["light","밝은 테마",["#f4efe6","#d92b2b","#e8d5b7","#7a6a58"]]];
+  var EVENT_PAL={"네르기간테":"nergi","크샬다오라":"kushala","테오-테스카토르":"teo","리오레우스":"rathalos"};
+  var savedPal=null;try{savedPal=localStorage.getItem("mho-palette")}catch(e){}
+  var curPal=(savedPal&&PALETTES.some(function(x){return x[0]===savedPal}))?savedPal:(EVENT_PAL[hero]||"nergi");
+  function applyPal(id){curPal=id;document.body.setAttribute("data-palette",id);document.body.style.removeProperty("--accent");
+   document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
+  var grid=document.getElementById("palGrid");
+  if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
+   grid.querySelectorAll(".pal-opt").forEach(function(b){b.addEventListener("click",function(){applyPal(b.getAttribute("data-pal"));try{localStorage.setItem("mho-palette",curPal)}catch(e){}})});}
+  applyPal(curPal);
+  var palSheet=document.getElementById("palSheet");
+  document.getElementById("palBtn").addEventListener("click",function(){palSheet.classList.add("on")});
+  document.getElementById("palDim").addEventListener("click",function(){palSheet.classList.remove("on")});
+  document.getElementById("palClose").addEventListener("click",function(){palSheet.classList.remove("on")});
  }catch(e){}
  // BGM: 오리지널 WebAudio 생성 루프 (테마마다 악기·리듬·멜로디가 다름. 실제 게임 음원 아님)
  var THEMES={
