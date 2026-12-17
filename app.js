@@ -382,20 +382,24 @@ function renderDcPosts(){
  $("dcPosts").innerHTML=DC_POSTS.map((x,i)=>'<div class="row-item" role="button" tabindex="0" data-dc="'+i+'" style="cursor:pointer"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span><b>'+esc(x.title)+'</b><div class="d">'+esc(dcPending(x)?"요약 준비 중 — 눌러서 확인":x.summary)+'</div></div><div aria-hidden="true" style="align-self:center;color:var(--muted)">›</div></div>').join("");
  document.querySelectorAll("[data-dc]").forEach(el=>{el.addEventListener("click",()=>openDc(+el.dataset.dc));el.addEventListener("keydown",e=>{if(e.key==="Enter")openDc(+el.dataset.dc)})});
 }
+function dcMobileUrl(u){
+ const m=String(u||"").match(/[?&]no=(\d+)/);
+ return m?"https://m.dcinside.com/board/mhmobile/"+m[1]:u;
+}
 function openDc(i){
  const x=DC_POSTS[i];if(!x)return;
  const pending=dcPending(x);
  const points=(x.points&&x.points.length)?x.points:(pending?[]:String(x.summary).split(/(?<=[.。])\s+/).filter(s=>s.trim().length>4));
  $("dcDetail").innerHTML='<p class="sec-title" style="padding-right:44px">'+esc(x.title)+'</p>'
  +'<p><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span></p>'
- +(pending?'<p class="sec-note">이 글은 아직 요약이 준비 중이에요. 매일 점검에서 핵심 정리를 채워 넣어요. 급하면 아래 원문에서 먼저 확인하세요.</p>'
- :'<p class="sec-note" style="font-size:15px;color:var(--text)">'+esc(x.summary)+'</p>'
- +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>')
- +'<p class="small" style="margin-top:16px">원문 전체를 옮기지 않고 요약·핵심만 정리했어요. 표·이미지·세부 수치는 원문에서 확인하세요.</p>'
- +'<p style="margin-top:10px"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">디시 원문 보기 ›</a></p>';
+ +'<iframe class="dc-frame" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="no-referrer"></iframe>'
+ +'<p class="small" style="margin-top:8px">원문이 안 보이면 <a href="'+esc(x.url)+'" target="_blank" rel="noopener">여기서 열어주세요 ›</a></p>'
+ +(pending?'<p class="sec-note" style="margin-top:14px">요약은 아직 준비 중이에요. 위 원문을 바로 보세요.</p>'
+ :'<p class="sec-title" style="font-size:16px;margin-top:16px">요약</p><p class="sec-note" style="font-size:15px;color:var(--text)">'+esc(x.summary)+'</p>'
+ +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>');
  $("dcSheet").classList.add("on");document.body.style.overflow="hidden";
 }
-function closeDc(){$("dcSheet").classList.remove("on");document.body.style.overflow=""}
+function closeDc(){$("dcSheet").classList.remove("on");document.body.style.overflow="";$("dcDetail").innerHTML=""}
 $("dcClose").addEventListener("click",closeDc);$("dcDim").addEventListener("click",closeDc);
 
 // 초기화
