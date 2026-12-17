@@ -209,8 +209,18 @@ body.themed[data-palette="light"] .sec-title{color:#7a6a58}
 img,iframe,table{max-width:100%}main,header{width:100%}
 .banner.event-hero{min-height:128px;background-size:cover;background-position:center right;color:#fff;border-radius:20px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.35)}.banner.event-hero b{color:#fff;font-size:19px;text-shadow:0 2px 10px rgba(0,0,0,.7)}.banner-sub{color:rgba(255,255,255,.9);font-size:13.5px;margin-top:4px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .sheet .panel{position:absolute}.sheet-x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:none;background:var(--card2);color:var(--text);font-size:17px;cursor:pointer;z-index:5}
-.dc-frame{width:100%;height:62vh;border:1px solid var(--sep);border-radius:16px;background:#fff;margin-top:10px}
-#dcSheet .panel{max-height:94vh}
+#dcSheet .panel{height:94dvh;max-height:94dvh;display:flex;flex-direction:column;overflow:hidden;padding:0}
+#dcSheet .grab{flex:0 0 auto;margin:10px auto 4px}
+#dcClose{top:10px;right:12px;width:44px;height:44px;font-size:19px;z-index:30;background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#dcDetail{flex:1;min-height:0;display:flex;flex-direction:column}
+.dc-head{flex:0 0 auto;padding:2px 68px 8px 20px}
+.dc-tabs{flex:0 0 auto;display:flex;gap:8px;padding:4px 20px 0}
+.dc-tabs button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--sep);background:var(--card2);color:var(--muted);font-weight:700;font-size:15px;cursor:pointer}
+.dc-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dc-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 12px 12px}
+.dc-frame{flex:1;min-height:0;width:100%;height:auto;border:1px solid var(--sep);border-radius:16px;background:#fff;overscroll-behavior:contain}
+.dc-summary{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 8px 24px}
+.dc-foot{flex:0 0 auto;padding:8px 20px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--sep)}
 nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:translateX(-50%) translateY(140%);opacity:0;pointer-events:none}#navRunner{transition:opacity .28s ease}body.nav-hidden #navRunner{opacity:0}
 </style>
 </head>
@@ -222,7 +232,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.37</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.38</p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">공식 오케스트라 음원을 유튜브로 재생해요. 테오·루가 에알다만 오리지널 생성 루프예요.</span>
@@ -470,8 +480,8 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button data-tab="chars"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>모험가</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.17.37"></script>
-<script src="app.js?v=2026.12.17.37"></script>
+<script src="data.js?v=2026.12.17.38"></script>
+<script src="app.js?v=2026.12.17.38"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -537,7 +547,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.17.37", dismissed=null;
+ var SITE_VERSION="2026.12.17.38", dismissed=null;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function check(){
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){

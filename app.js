@@ -390,17 +390,23 @@ function openDc(i){
  const x=DC_POSTS[i];if(!x)return;
  const pending=dcPending(x);
  const points=(x.points&&x.points.length)?x.points:(pending?[]:String(x.summary).split(/(?<=[.。])\s+/).filter(s=>s.trim().length>4));
- $("dcDetail").innerHTML='<p class="sec-title" style="padding-right:44px">'+esc(x.title)+'</p>'
- +'<p><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span></p>'
- +'<iframe class="dc-frame" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="no-referrer"></iframe>'
- +'<p class="small" style="margin-top:8px">원문이 안 보이면 <a href="'+esc(x.url)+'" target="_blank" rel="noopener">여기서 열어주세요 ›</a></p>'
- +(pending?'<p class="sec-note" style="margin-top:14px">요약은 아직 준비 중이에요. 위 원문을 바로 보세요.</p>'
- :'<p class="sec-title" style="font-size:16px;margin-top:16px">요약</p><p class="sec-note" style="font-size:15px;color:var(--text)">'+esc(x.summary)+'</p>'
- +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>');
+ const summaryHtml=pending?'<p class="sec-note">요약은 아직 준비 중이에요. 원문 탭에서 바로 보세요.</p>'
+ :'<p class="sec-title" style="font-size:16px">요약</p><p class="sec-note" style="font-size:15px;color:var(--text)">'+esc(x.summary)+'</p>'
+ +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>';
+ $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(x.title)+'</p>'
+ +'<p style="margin:6px 0 0"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span></p></div>'
+ +'<div class="dc-tabs" role="tablist"><button type="button" class="on" data-dctab="orig">원문</button><button type="button" data-dctab="sum">요약·핵심</button></div>'
+ +'<div class="dc-body"><iframe class="dc-frame" data-dcpane="orig" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="no-referrer"></iframe>'
+ +'<div class="dc-summary" data-dcpane="sum" hidden>'+summaryHtml+'</div></div>'
+ +'<p class="small dc-foot" style="margin:0">원문이 안 보이면 <a href="'+esc(x.url)+'" target="_blank" rel="noopener">여기서 열어주세요 ›</a></p>';
+ document.querySelectorAll("[data-dctab]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-dctab]").forEach(b=>b.classList.toggle("on",b===btn));
+  document.querySelectorAll("[data-dcpane]").forEach(pane=>{pane.hidden=pane.dataset.dcpane!==btn.dataset.dctab});
+ }));
  $("dcSheet").classList.add("on");document.body.style.overflow="hidden";
 }
 function closeDc(){$("dcSheet").classList.remove("on");document.body.style.overflow="";$("dcDetail").innerHTML=""}
-$("dcClose").addEventListener("click",closeDc);$("dcDim").addEventListener("click",closeDc);
+$("dcClose").addEventListener("click",closeDc);$("dcDim").addEventListener("click",closeDc);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("dcSheet").classList.contains("on"))closeDc()});
 
 // 초기화
 if(state.calc.ruta!=null){$("calcRuta").value=state.calc.ruta;$("calcTicket").value=state.calc.ticket||0;$("calcPity").value=state.calc.pity||0}
