@@ -220,12 +220,12 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.33</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.17.34</p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <div class="group flush" style="margin-top:12px;margin-bottom:0">
 <b>배경 BGM</b> <span class="small">공식 오케스트라 음원을 유튜브로 재생해요. 테오·루가 에알다만 오리지널 생성 루프예요.</span>
 <div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
-<div id="bgmEmbed" style="margin-top:10px;display:none"></div>
+<div id="bgmEmbed" style="display:none"></div>
 <p class="small" id="bgmDesc" style="margin:8px 2px 0"></p>
 </div>
 </header>
@@ -462,8 +462,8 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button data-tab="chars"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>모험가</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=2026.12.17.34"></script>
+<script src="app.js?v=2026.12.17.34"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -529,7 +529,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.17.28", dismissed=null;
+ var SITE_VERSION="2026.12.17.34", dismissed=null;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function check(){
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
@@ -608,17 +608,53 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
   if(!desc)return;
   desc.textContent=THEMES[sel.value].desc+(OFFICIAL[sel.value]?" 공식 오케스트라 음원(Hirofumi Kurita - Topic, © CAPCOM)이에요. 재생 버튼을 눌러주세요.":" 공식 음원이 없어 오리지널 생성 루프로 재생해요.");
  }
- var embedOn=false;
+ var embedOn=false,ytPlayer=null,ytTimer=null,ytPending=null;
  function refreshEmbed(){
-  embedOn=false;
+  embedOn=false;ytPending=null;
+  if(ytTimer){clearTimeout(ytTimer);ytTimer=null}
+  if(ytPlayer){try{ytPlayer.destroy()}catch(e){}ytPlayer=null}
   if(embed){embed.style.display="none";embed.innerHTML=""}
   btn.style.display="";btn.textContent="재생";
+ }
+ function createYt(id){
+  if(!embedOn)return;
+  ytPlayer=new YT.Player("bgmYt",{width:"320",height:"180",videoId:id,
+   playerVars:{autoplay:1,mute:0,playsinline:1,rel:0,loop:1,playlist:id,controls:0},
+   events:{
+    onReady:function(e){try{e.target.unMute();e.target.setVolume(80);e.target.playVideo()}catch(err){}},
+    onStateChange:function(e){
+     var st=document.getElementById("bgmStatus");
+     if(e.data===1){if(ytTimer){clearTimeout(ytTimer);ytTimer=null}if(st)st.textContent="재생 중이에요. 정지를 누르면 멈춰요."}
+    }
+   }});
+  ytTimer=setTimeout(function(){
+   var playing=false;
+   try{playing=ytPlayer&&ytPlayer.getPlayerState()===1}catch(e){}
+   if(embedOn&&!playing){
+    var st=document.getElementById("bgmStatus");
+    if(st){st.innerHTML="소리가 안 나면 <button class=\"btn ghost small-btn\" id=\"bgmShow\" type=\"button\">플레이어 열기</button>";
+     document.getElementById("bgmShow").onclick=function(){
+      var w=document.getElementById("bgmWrap");
+      if(w){w.style.height="180px";w.style.opacity="1";w.style.pointerEvents="auto"}
+      try{ytPlayer.unMute();ytPlayer.playVideo()}catch(e){}
+     };}
+   }
+  },4000);
  }
  function toggleEmbed(id){
   if(embedOn){refreshEmbed();return}
   embedOn=true;btn.textContent="정지";
-  embed.style.display="block";embed.style.height="";embed.style.overflow="";embed.style.opacity="1";embed.style.pointerEvents="auto";
-  embed.innerHTML='<iframe title="공식 BGM 플레이어" src="https://www.youtube.com/embed/'+id+'?rel=0&autoplay=1&mute=0&playsinline=1" style="width:100%;max-width:320px;height:180px;border:0;display:block;border-radius:12px" allow="autoplay; accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe><p class="small" style="margin:6px 2px 0">소리가 안 나면 플레이어를 한 번 눌러주세요. 앱에서는 업데이트 후 재생 버튼 한 번으로 나와요.</p>';
+  embed.style.display="block";
+  embed.innerHTML='<div id="bgmWrap" style="height:0;overflow:hidden;opacity:.01;pointer-events:none"><div id="bgmYt"></div></div><p class="small" id="bgmStatus" style="margin:6px 2px 0">재생을 시작하고 있어요…</p>';
+  if(window.YT&&YT.Player){createYt(id)}
+  else{
+   ytPending=id;
+   var prev=window.onYouTubeIframeAPIReady;
+   window.onYouTubeIframeAPIReady=function(){if(prev)prev();if(ytPending)createYt(ytPending)};
+   if(!document.getElementById("ytApiScript")){
+    var sc=document.createElement("script");sc.id="ytApiScript";sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc);
+   }
+  }
  }
  showDesc();refreshEmbed();
  var ctx=null,master=null,noiseBuf=null,timer=null,step=0,nextT=0,playing=false,windNodes=null,bassIdx=0;

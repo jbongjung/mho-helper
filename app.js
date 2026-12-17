@@ -379,12 +379,15 @@ renderMonsters();
 if(state.calc.ruta!=null){$("calcRuta").value=state.calc.ruta;$("calcTicket").value=state.calc.ticket||0;$("calcPity").value=state.calc.pity||0}
 $("spendDate").value=new Date().toISOString().slice(0,10);
 renderTasks();renderEvents();renderCalc();
-fetch("news.json").then(r=>r.ok?r.json():null).then(n=>{if(!n)return;NEWS_EVENTS=n.events;
+fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(n=>{if(!n)return;NEWS_EVENTS=n.events;
  const ok=Object.values(n.source_status||{}).filter(s=>s.status===200).length;
  const total=Object.keys(n.source_status||{}).length;
- if(n.dc_posts)$("dcPosts").innerHTML=n.dc_posts.map(x=>'<div class="row-item"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.date)+'</span><a href="'+x.url+'" target="_blank" rel="noopener"><b>'+esc(x.title)+'</b></a><div class="d">'+esc(x.summary||"")+'</div></div></div>').join("");
+ if(n.dc_posts)$("dcPosts").innerHTML=n.dc_posts.filter(x=>x.category==="정보"||x.category==="공략").map(x=>'<div class="row-item"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.date)+'</span><a href="'+x.url+'" target="_blank" rel="noopener"><b>'+esc(x.title)+'</b></a><div class="d">'+esc(x.summary||"")+'</div></div></div>').join("");
  if(n.dc_note)$("dcNote").textContent=n.dc_note;
- $("newsFresh").textContent="데이터 확인: "+String(n.checked_at||"").replace("T"," ").slice(0,16)+" KST · 공개 소스 "+ok+"/"+total+" 접근 가능 · 종료 이벤트는 자동으로 접혀요";
+ const ageH=n.checked_at?(Date.now()-new Date(n.checked_at))/3600000:999;
+ const stale=ageH>36?" · ⚠ 확인이 오래됐어요. 다음 자동 점검에서 갱신돼요":"";
+ const changed=(n.changed_sources&&n.changed_sources.length)?" · 소스 변경 감지 "+n.changed_sources.length+"곳(다음 점검에서 반영)":"";
+ $("newsFresh").textContent="데이터 확인: "+String(n.checked_at||"").replace("T"," ").slice(0,16)+" KST · 공개 소스 "+ok+"/"+total+" 접근 가능 · 종료 이벤트는 자동으로 접혀요"+stale+changed;
  renderEvents()}).catch(()=>{});renderBudget();renderPacks();renderSpend();renderChars();renderVisage();renderHero();
 setInterval(()=>{renderTasks();renderEvents()},60000);
 

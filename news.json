@@ -1,25 +1,66 @@
 {
- "checked_at": "2026-12-17T13:20:41+09:00",
+ "checked_at": "2026-12-17T19:21:24+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
-   "bytes": 199845
+   "bytes": 212938,
+   "hash": "659cd29134d43cb4"
   },
   "gamewith_latest": {
    "status": 200,
-   "bytes": 176955
+   "bytes": 293335,
+   "hash": "4343bb656c85744a"
   },
   "gamenavi_events": {
    "status": 200,
-   "bytes": 150664
+   "bytes": 152935,
+   "hash": "7e63ec5cdee5cbb5"
   },
   "game8_dailies": {
    "status": 200,
-   "bytes": 199585
+   "bytes": 236631,
+   "hash": "bca557a20fc4ccaa"
+  },
+  "gamewith_monsters": {
+   "status": 200,
+   "bytes": 567880,
+   "hash": "8692e1de9e5ad35c"
+  },
+  "gamewith_adventurers": {
+   "status": 200,
+   "bytes": 252819,
+   "hash": "164d869301e43426"
+  },
+  "gamewith_best_builds": {
+   "status": 200,
+   "bytes": 528494,
+   "hash": "a4ca9d1468ee0159"
+  },
+  "gamewith_hero_build": {
+   "status": 200,
+   "bytes": 265294,
+   "hash": "31aa85331f2a4d77"
+  },
+  "gamewith_gacha": {
+   "status": 200,
+   "bytes": 186009,
+   "hash": "866d653939ce1109"
+  },
+  "gamewith_visage": {
+   "status": 200,
+   "bytes": 200748,
+   "hash": "2f4943927ac7aa05"
+  },
+  "mho_planner": {
+   "status": 200,
+   "bytes": 549929,
+   "hash": "2984de683ad8d25c"
   },
   "dc_recommend": {
    "status": 200,
-   "new_candidates": 9
+   "new_candidates": 11,
+   "pages": 3,
+   "total": 28
   }
  },
  "events": [
@@ -144,6 +185,33 @@
    "category": "정보"
   },
   {
+   "no": 36680,
+   "title": "시즌0 대검 정보/공략 최종판",
+   "date": "2026-12-15",
+   "recommend": "15",
+   "summary": "대검 속성별 세팅(삽화·동반자·채색 포함). 지배자 무기는 불/얼음/번개 권장, 융광종 상대 시 삽화 채색 속성공격력이 중요하다는 정리.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36680",
+   "category": "정보"
+  },
+  {
+   "no": 36825,
+   "title": "[시련 원정 - 원정의 길] 124~150층 등장 몬스터 정리",
+   "date": "2026-12-15",
+   "recommend": "12",
+   "summary": "124~150층 등장 몬스터와 약점 속성 목록. 무기 제작·분해 전 참고용.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36825",
+   "category": "정보"
+  },
+  {
+   "no": 36855,
+   "title": "교란형 모험가에 대해 알아보자.arabozi",
+   "date": "2026-12-15",
+   "recommend": "9",
+   "summary": "교란형(프레야·라야·페페·브릭스·케레스 등) 역할과 캐릭터별 세팅·운용. 프레야는 불속성 대미지%만큼 오의 다운 시간이 늘어 속성% 확보가 핵심.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36855",
+   "category": "정보"
+  },
+  {
    "no": 36297,
    "title": "방금 거목의왕이 된자로써 ㅈ그이 팁 쓴다",
    "date": "2026-12-13",
@@ -171,6 +239,33 @@
    "category": "공략"
   },
   {
+   "no": 35476,
+   "title": "[초보공략] 헤보의 부무장 범용 해머 세팅에 대해 알아보자",
+   "date": "2026-12-11",
+   "recommend": "7",
+   "summary": "범용 해머 세팅(모으기7·속회심3)과 번개 해머 운용. 깨달음 노도의 내려치기+끊임없는 연격, 어퍼컷 반복 후 기절 시 내려치기.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35476",
+   "category": "정보"
+  },
+  {
+   "no": 35017,
+   "title": "[초보공략] 스티리아 소과금 A to Z",
+   "date": "2026-12-10",
+   "recommend": "19",
+   "summary": "스티리아 메인딜/서폿 장비·삽화·운용. 서폿은 가호 필수, 수면 활 담당. 1돌파 전제 운용 설명.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35017",
+   "category": "정보"
+  },
+  {
+   "no": 34095,
+   "title": "주인공대검 광뢰의시련10 클리어 공략 영상",
+   "date": "2026-12-09",
+   "recommend": "17",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=34095",
+   "category": "공략",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
    "no": 34544,
    "title": "주인공대검 화염의시련10 클리어 공략 영상",
    "date": "2026-12-09",
@@ -180,58 +275,103 @@
    "category": "공략"
   },
   {
-   "no": 36680,
-   "title": "시즌0 대검 정보/공략 최종판",
-   "date": "2026-12-15",
-   "recommend": 15,
-   "summary": "대검 속성별 세팅(삽화·동반자·채색 포함). 지배자 무기는 불/얼음/번개 권장, 융광종 상대 시 삽화 채색 속성공격력이 중요하다는 정리.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36680",
-   "category": "정보"
-  },
-  {
-   "no": 36855,
-   "title": "교란형 모험가에 대해 알아보자.arabozi",
-   "date": "2026-12-15",
-   "recommend": 9,
-   "summary": "교란형(프레야·라야·페페·브릭스·케레스 등) 역할과 캐릭터별 세팅·운용. 프레야는 불속성 대미지%만큼 오의 다운 시간이 늘어 속성% 확보가 핵심.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36855",
-   "category": "정보"
-  },
-  {
-   "no": 36825,
-   "title": "[시련 원정 - 원정의 길] 124~150층 등장 몬스터 정리",
-   "date": "2026-12-15",
-   "recommend": 12,
-   "summary": "124~150층 등장 몬스터와 약점 속성 목록. 무기 제작·분해 전 참고용.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36825",
-   "category": "정보"
-  },
-  {
-   "no": 35476,
-   "title": "[초보공략] 헤보의 부무장 범용 해머 세팅에 대해 알아보자",
-   "date": "2026-12-11",
-   "recommend": 7,
-   "summary": "범용 해머 세팅(모으기7·속회심3)과 번개 해머 운용. 깨달음 노도의 내려치기+끊임없는 연격, 어퍼컷 반복 후 기절 시 내려치기.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35476",
-   "category": "정보"
-  },
-  {
-   "no": 35017,
-   "title": "[초보공략] 스티리아 소과금 A to Z",
-   "date": "2026-12-10",
-   "recommend": 19,
-   "summary": "스티리아 메인딜/서폿 장비·삽화·운용. 서폿은 가호 필수, 수면 활 담당. 1돌파 전제 운용 설명.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35017",
-   "category": "정보"
-  },
-  {
    "no": 34182,
    "title": "[정보] 삽화 메인 옵션 정리",
    "date": "2026-12-09",
-   "recommend": 11,
+   "recommend": "11",
    "summary": "삽화 메인 옵션 종류 정리글. 옵션 선별 전 참고.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=34182",
    "category": "정보"
+  },
+  {
+   "no": 33598,
+   "title": "정신병 컨텐츠 네르기간테 TA 공략",
+   "date": "2026-12-08",
+   "recommend": "8",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=33598",
+   "category": "공략",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 33889,
+   "title": "익스 융흑디아 공략",
+   "date": "2026-12-08",
+   "recommend": "7",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=33889",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 32493,
+   "title": "시련 원정 150층 해머 클리어 공략",
+   "date": "2026-12-06",
+   "recommend": "10",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=32493",
+   "category": "공략",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 32542,
+   "title": "익스 36퀀커 달성으로 써보는 팁",
+   "date": "2026-12-06",
+   "recommend": "5",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=32542",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 30553,
+   "title": "프레야 깨달음 딜증가 수치",
+   "date": "2026-12-03",
+   "recommend": "10",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=30553",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 30245,
+   "title": "몬붕쿤 케레스 가이드 쪄왔우",
+   "date": "2026-12-03",
+   "recommend": "8",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=30245",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 29959,
+   "title": "숙제체크리스트 다크모드로 보지용 저장맛",
+   "date": "2026-12-03",
+   "recommend": "8",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=29959",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 29233,
+   "title": "융광삽화 보고 이후 신캐들 예상하는 법....jpg",
+   "date": "2026-12-02",
+   "recommend": "5",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=29233",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 28151,
+   "title": "♿️♿️♿️오늘 떡밥 정리♿️♿️♿️",
+   "date": "2026-11-30",
+   "recommend": "30",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=28151",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
+  },
+  {
+   "no": 27552,
+   "title": "핫산해왔음. (과금플래너 업데이트)",
+   "date": "2026-11-30",
+   "recommend": "9",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=27552",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다."
   },
   {
    "no": 26765,
@@ -252,24 +392,6 @@
    "category": "정보"
   },
   {
-   "no": 22405,
-   "title": "아웃랜더스로 몬헌 입문한 사람들을 위한 초간단 태도 가이드",
-   "date": "2026-11-25",
-   "recommend": 24,
-   "summary": "태도 입문: 연기 게이지 관리, 빨강 코팅 유지, 카운터 노리기 3줄 요약과 운용 해설.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=22405",
-   "category": "공략"
-  },
-  {
-   "no": 21494,
-   "title": "융광+속7 세팅을 알아보자",
-   "date": "2026-11-24",
-   "recommend": 13,
-   "summary": "속성7 세팅을 속성별로 비교. 번개·얼음은 속7과 회심격3을 동시에 못 챙겨 속7 우선이라는 결론.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=21494",
-   "category": "정보"
-  },
-  {
    "no": 23263,
    "title": "시즌0 후반 이벤트 캘린더",
    "date": "2026-11-26",
@@ -279,6 +401,15 @@
    "category": "정보"
   },
   {
+   "no": 22405,
+   "title": "아웃랜더스로 몬헌 입문한 사람들을 위한 초간단 태도 가이드",
+   "date": "2026-11-25",
+   "recommend": 24,
+   "summary": "태도 입문: 연기 게이지 관리, 빨강 코팅 유지, 카운터 노리기 3줄 요약과 운용 해설.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=22405",
+   "category": "공략"
+  },
+  {
    "no": 21946,
    "title": "일일숙제 저장용 보지맛",
    "date": "2026-11-25",
@@ -286,7 +417,17 @@
    "summary": "일일숙제 체크리스트 저장용 이미지 글.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=21946",
    "category": "정보"
+  },
+  {
+   "no": 21494,
+   "title": "융광+속7 세팅을 알아보자",
+   "date": "2026-11-24",
+   "recommend": 13,
+   "summary": "속성7 세팅을 속성별로 비교. 번개·얼음은 속7과 회심격3을 동시에 못 챙겨 속7 우선이라는 결론.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=21494",
+   "category": "정보"
   }
  ],
- "dc_note": "디시인사이드 몬헌아웃랜더스 갤러리 개념글 중 정보·공략 카테고리만 추렸어요. 매일 워크플로우가 새 정보·공략 개념글을 수집하고, 요약은 Muse 일일 점검이 갱신합니다."
+ "dc_note": "디시인사이드 몬헌아웃랜더스 갤러리 개념글 중 정보·공략 카테고리만 추렸어요. 매일 워크플로우가 새 정보·공략 개념글을 수집하고, 요약은 Muse 일일 점검이 갱신합니다.",
+ "changed_sources": []
 }
