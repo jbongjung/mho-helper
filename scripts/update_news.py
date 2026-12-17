@@ -3,7 +3,7 @@
 
 - 이벤트/모집/업데이트, 도감, 모험가·주인공 세팅, 과금 소스의 접근 가능 여부와
   내용 해시를 기록해, 소스가 바뀌면 changed_sources로 표시한다.
-  (본문 반영은 Muse 일일 점검이 담당하는 이중 구조)
+  (본문 반영은 Muse 4시간 점검이 담당하는 이중 구조)
 - 디시 개념글은 정보·공략 카테고리만, 최근 3페이지에서 수집해
   기존 글의 추천수·날짜를 갱신하고 날짜순으로 정렬한다. 요약은 보존한다.
 - 종료된 이벤트는 삭제하지 않고 ended 플래그를 달아 화면에서 접어 숨긴다.
@@ -94,7 +94,7 @@ def collect_dc(existing):
                     "no": no, "title": title, "date": date, "recommend": recommend,
                     "url": f"https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no={no}",
                     "category": category,
-                    "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 일일 점검에서 추가됩니다.",
+                    "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
                 }
                 new_count += 1
     posts = sorted(by_no.values(),
