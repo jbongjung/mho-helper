@@ -229,14 +229,23 @@ function renderHero(){
     +"<tr><td>지배자 무기</td><td>"+esc(w.apex)+" (시즌 한정, 속성 선택 가능)</td></tr>"
     +w.armor.map((x,i)=>"<tr><td>"+parts[i]+"</td><td>"+esc(x)+"</td></tr>").join("")
     +"<tr><td>핵심 스킬</td><td>"+esc(w.skills)+"</td></tr>"
-    +"<tr><td>삽화</td><td>코어 크샬다오라 + 강룡 2세트 + 맹력 4세트</td></tr>";
+    +"<tr><td>삽화</td><td>코어 크샬다오라 + 강룡 2세트 + 맹력 4세트</td></tr>"
+    +"<tr><td>출처 확인</td><td>"+(bw==="헤비보우건"?"디시 개념글 확인 (헤보 세팅 정리 · 융광+속성7)":"디시 교복 글 미확인 · 기존 출처 유지")+"</td></tr>";
   }else{
    const b=HERO_BUILDS[bw][be];
    rows="<tr><td>최종 무기</td><td>"+esc(b.weapon)+" ("+be+")</td></tr>"
-    +"<tr><td>지배자 무기</td><td>"+esc(w.apex)+" ("+be+" 속성 선택 시 대체 가능)</td></tr>"
-    +b.armor.map((x,i)=>"<tr><td>"+parts[i]+"</td><td>"+esc(x)+"</td></tr>").join("")
-    +"<tr><td>핵심 스킬</td><td>"+esc(b.skills)+"</td></tr>"
-    +"<tr><td>삽화</td><td>"+esc(b.visage)+"</td></tr>";
+    +"<tr><td>지배자 무기</td><td>"+esc(b.apexNote||(w.apex+" ("+be+" 속성 선택 시 대체 가능)"))+"</td></tr>";
+   if(b.stages){
+    rows+=b.stages.map(s=>'<tr><td colspan="2"><b>'+esc(s[0])+"</b></td></tr>"
+     +s[1].map((x,i)=>"<tr><td>"+parts[i]+"</td><td>"+esc(x)+"</td></tr>").join("")
+     +"<tr><td>핵심 스킬</td><td>"+esc(s[2])+"</td></tr>").join("");
+   }else{
+    rows+=b.armor.map((x,i)=>"<tr><td>"+parts[i]+"</td><td>"+esc(x)+"</td></tr>").join("")
+     +"<tr><td>핵심 스킬</td><td>"+esc(b.skills)+"</td></tr>";
+   }
+   if(b.note)rows+="<tr><td>메모</td><td>"+esc(b.note)+"</td></tr>";
+   rows+="<tr><td>삽화</td><td>"+esc(b.visage)+"</td></tr>"
+    +"<tr><td>출처 확인</td><td>"+esc(b.src||"디시 교복 글 미확인 · 기존 출처 유지")+"</td></tr>";
   }
   rows+="<tr><td>돌파·딜러</td><td>"+esc(w.dealer)+"</td></tr>"
    +"<tr><td>돌파·서폿</td><td>"+esc(w.support)+"</td></tr>";
