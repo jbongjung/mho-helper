@@ -375,6 +375,29 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMonster()});
 $("monSearch").addEventListener("input",renderMonsters);
 renderMonsters();
 
+
+let DC_POSTS=[];
+function dcPending(x){return !x.summary||x.summary.includes("요약은 다음")}
+function renderDcPosts(){
+ $("dcPosts").innerHTML=DC_POSTS.map((x,i)=>'<div class="row-item" role="button" tabindex="0" data-dc="'+i+'" style="cursor:pointer"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span><b>'+esc(x.title)+'</b><div class="d">'+esc(dcPending(x)?"요약 준비 중 — 눌러서 확인":x.summary)+'</div></div><div aria-hidden="true" style="align-self:center;color:var(--muted)">›</div></div>').join("");
+ document.querySelectorAll("[data-dc]").forEach(el=>{el.addEventListener("click",()=>openDc(+el.dataset.dc));el.addEventListener("keydown",e=>{if(e.key==="Enter")openDc(+el.dataset.dc)})});
+}
+function openDc(i){
+ const x=DC_POSTS[i];if(!x)return;
+ const pending=dcPending(x);
+ const points=(x.points&&x.points.length)?x.points:(pending?[]:String(x.summary).split(/(?<=[.。])\s+/).filter(s=>s.trim().length>4));
+ $("dcDetail").innerHTML='<p class="sec-title" style="padding-right:44px">'+esc(x.title)+'</p>'
+ +'<p><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span></p>'
+ +(pending?'<p class="sec-note">이 글은 아직 요약이 준비 중이에요. 매일 점검에서 핵심 정리를 채워 넣어요. 급하면 아래 원문에서 먼저 확인하세요.</p>'
+ :'<p class="sec-note" style="font-size:15px;color:var(--text)">'+esc(x.summary)+'</p>'
+ +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>')
+ +'<p class="small" style="margin-top:16px">원문 전체를 옮기지 않고 요약·핵심만 정리했어요. 표·이미지·세부 수치는 원문에서 확인하세요.</p>'
+ +'<p style="margin-top:10px"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">디시 원문 보기 ›</a></p>';
+ $("dcSheet").classList.add("on");document.body.style.overflow="hidden";
+}
+function closeDc(){$("dcSheet").classList.remove("on");document.body.style.overflow=""}
+$("dcClose").addEventListener("click",closeDc);$("dcDim").addEventListener("click",closeDc);
+
 // 초기화
 if(state.calc.ruta!=null){$("calcRuta").value=state.calc.ruta;$("calcTicket").value=state.calc.ticket||0;$("calcPity").value=state.calc.pity||0}
 $("spendDate").value=new Date().toISOString().slice(0,10);
@@ -382,7 +405,7 @@ renderTasks();renderEvents();renderCalc();
 fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(n=>{if(!n)return;NEWS_EVENTS=n.events;
  const ok=Object.values(n.source_status||{}).filter(s=>s.status===200).length;
  const total=Object.keys(n.source_status||{}).length;
- if(n.dc_posts)$("dcPosts").innerHTML=n.dc_posts.filter(x=>x.category==="정보"||x.category==="공략").map(x=>'<div class="row-item"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.date)+'</span><a href="'+x.url+'" target="_blank" rel="noopener"><b>'+esc(x.title)+'</b></a><div class="d">'+esc(x.summary||"")+'</div></div></div>').join("");
+ if(n.dc_posts){DC_POSTS=n.dc_posts.filter(x=>x.category==="정보"||x.category==="공략");renderDcPosts()}
  if(n.dc_note)$("dcNote").textContent=n.dc_note;
  const ageH=n.checked_at?(Date.now()-new Date(n.checked_at))/3600000:999;
  const stale=ageH>36?" · ⚠ 확인이 오래됐어요. 다음 자동 점검에서 갱신돼요":"";
