@@ -33,7 +33,7 @@ main{max-width:760px;margin:0 auto;padding:12px 14px}
 .chip.good{background:#23401f;color:var(--green);border-color:#3c6636}
 .chip.bad{background:#4a211b;color:var(--red);border-color:#7a3a30}
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(23,19,16,.96);border-top:1px solid var(--border);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:none;color:var(--muted);font-size:13px;padding:12px 2px;cursor:pointer}
+nav button{flex:1;background:none;border:none;color:var(--muted);font-size:12.5px;padding:12px 1px;cursor:pointer;white-space:nowrap;min-width:0}
 nav button.on{color:var(--accent2);font-weight:700}
 .tab{display:none}.tab.on{display:block}
 input[type=text],input[type=number],input[type=date],select,textarea{background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 10px;font-size:14px;width:100%}
@@ -67,7 +67,7 @@ footer li{margin:3px 0 3px 16px}
 <body>
 <header>
 <h1>몬헌 아웃랜더스 도우미</h1>
-<p>일일숙제 · 이벤트 · 과금 효율 · 모험가 장비/삽화 가이드<br>체크와 기록은 <b>각자 브라우저에만</b> 저장돼요. 서로 공유되지 않습니다.</p>
+<p>일일숙제 · 이벤트 · 개념글 공략 · 과금 효율 · 모험가 장비/삽화 가이드<br>체크와 기록은 <b>각자 브라우저에만</b> 저장돼요. 서로 공유되지 않습니다.</p>
 <div id="appBox" style="margin-top:12px;background:rgba(36,29,24,.85);border:1px solid var(--border);border-radius:14px;padding:12px 14px">
 <div id="appDownload">
 <b>안드로이드 앱으로 받기</b>
@@ -112,9 +112,12 @@ footer li{margin:3px 0 3px 16px}
 
 <section class="tab" id="tab-events">
 <div class="card"><h2>지금 챙길 것</h2><p class="small" id="newsFresh">2026-12-17 확인 기준 · 마감은 KST 환산</p><div id="eventList"></div><details style="margin-top:10px"><summary class="small">종료된 이벤트 보기</summary><div class="detail" id="eventEnded"></div></details></div>
-<div class="card"><h2>디시 갤러리 개념글 공략</h2><p class="small" id="dcNote">개념글 중 공략성 글만 추렸어요. 매일 최신화 대상이에요.</p><div id="dcPosts"></div></div>
 <div class="card"><h2>시즌 로드맵</h2><div id="roadmap"></div></div>
 <div class="card"><h2>쿠폰</h2><p class="small">이벤트 센터 → 코드 교환(랭크 5 해금). 종료일 공지가 없어 만료됐을 수 있어요.</p><div id="coupons"></div></div>
+</section>
+
+<section class="tab" id="tab-dc">
+<div class="card"><h2>디시 갤러리 개념글 공략</h2><p class="small" id="dcNote">개념글 중 공략성 글만 추렸어요. 매일 최신화 대상이에요.</p><div id="dcPosts"></div></div>
 </section>
 
 <section class="tab" id="tab-spend">
@@ -186,6 +189,7 @@ footer li{margin:3px 0 3px 16px}
 <nav>
 <button data-tab="today" class="on">오늘 숙제</button>
 <button data-tab="events">이벤트</button>
+<button data-tab="dc">개념글</button>
 <button data-tab="spend">과금 효율</button>
 <button data-tab="chars">모험가</button>
 </nav>
