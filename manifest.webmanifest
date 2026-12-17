@@ -1,0 +1,26 @@
+{
+  "name": "몬헌 DR",
+  "short_name": "몬헌 DR",
+  "description": "몬스터헌터 아웃랜더스 숙제, 이벤트, 개념글 공략, 과금, 주인공·모험가 세팅, 몬스터 도감",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17100c",
+  "theme_color": "#17100c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "https://img.gamewith.jp/img/48747e0839e4b762fdedc76690d5e706.png",
+      "sizes": "148x148",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
