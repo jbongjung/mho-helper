@@ -504,7 +504,7 @@ function renderEndemic(q){
   const got=state.endemicGot.includes(x.name);
   return '<div class="endemic-row'+(got?" got":"")+'">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'<div class="noimg" aria-hidden="true">🐟</div>')
   +'<div class="endemic-main"><b>'+esc(x.name)+'</b> <span class="chip">'+esc(x.kind)+'</span>'+(endemicWeatherLimited(x)?'<span class="chip hot">날씨 한정</span>':"")
-  +'<div class="parts">서식지: '+esc(x.habitat)+'</div><div class="parts">출현: '+esc(x.time)+'</div>'
+  +'<div class="parts">서식지: '+esc(x.habitat)+'</div><div class="parts">출현 시간·날씨: '+esc(x.time)+(x.kind==="수중 생물"?" (시간·날씨 조건 출처에 없음)":"")+'</div>'
   +(x.effect?'<div class="parts">효과: '+esc(x.effect)+'</div>':"")+(x.bait?'<div class="parts">미끼: '+esc(x.bait)+' · 연금 조사 포인트 '+x.points+'</div>':"")+'</div>'
   +'<div class="endemic-actions"><button class="map-btn" data-map="'+esc(x.name)+'">'+(ENDEMIC_MAP8[x.name]?"위치 지도 보기":"전체 지도에서 찾기")+'</button>'
   +'<button class="got-btn'+(got?" on":"")+'" data-got="'+esc(x.name)+'">'+(got?"수집 완료":"수집 체크")+'</button></div></div>'}).join("")
@@ -519,7 +519,7 @@ function openEndemicMap(name){
  const url=ENDEMIC_MAP8[name]?"https://game8.co/games/Monster-Hunter-Outlanders/archives/"+ENDEMIC_MAP8[name]:ENDEMIC_MAP_ALL;
  const x=ENDEMIC.find(e=>e.name===name)||{};
  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' 위치 지도</p>'
- +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+' · 출현: '+esc(x.time||"")+(ENDEMIC_MAP8[name]?"":" · 종별 핀 지도가 없어 전체 지도를 열어요")+'</p></div>'
+ +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+' · 출현 시간·날씨: '+esc(x.time||"")+(ENDEMIC_MAP8[name]?"":" · 종별 핀 지도가 없어 전체 지도를 열어요")+'</p></div>'
  +'<div class="dc-body"><iframe class="dc-frame" src="'+esc(url)+'" title="'+esc(name)+' 위치 지도" loading="lazy" referrerpolicy="no-referrer"></iframe></div>'
  +'<p class="small dc-foot" style="margin:0">지도가 안 보이면 <a href="'+esc(url)+'" target="_blank" rel="noopener">여기서 열어주세요 ›</a></p>';
  $("dcSheet").classList.add("on");document.body.style.overflow="hidden";
