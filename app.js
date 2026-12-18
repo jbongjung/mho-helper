@@ -477,6 +477,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMonster()});
 const ENDEMIC_MAP8={"별이슬 꿀벌레": 636261, "권갑게": 636271, "작은진주휘파람새": 636276, "햇살머금새": 636277, "잿빛나루새": 636278, "철갑 투구게": 636281, "모래갑옷 뿔도마뱀": 636282, "푸른잎 도마뱀붙이": 636283, "폭신폭신 뜸부기": 636284, "뻣뻣 뜸부기": 636285, "도스헤라클레스": 636286, "황제 메뚜기": 636287, "장사개미": 636288, "오렌지모그이": 636289, "형광 호박 나비": 636292, "구리 비늘 나비": 636293, "수면가스 두꺼비": 636294, "마비가스 두꺼비": 636295, "니트로가스 두꺼비": 636296, "섬광 날개벌레": 636297, "대회복 꿀벌레": 636298, "회복 꿀벌레": 636299, "큰귀 도깨비 박쥐": 636300, "네잎클로버모그이": 636301, "환영거미": 636275, "붉은 수염 청룡새우": 636270, "예언자 왕잠자리": 636291, "고요한 산호새": 636290, "질주 토끼": 636280, "숲 시조새": 636279, "떠돌이구피": 636274, "질긴쇠줄거미": 636273};
 let endemicRegion="전체",endemicCond="전체";
 const FISH_MAP_URL="https://gamewith.ai/monster-hunter-outlanders/ko/articles/fishing-guide";
+const FISH_SPOTS=[
+["거목의 벌판",["eb8f3b4d08f5062e0f49d7fa27ade7db.png","868404ba9afa2864a8c4ca0e053e4717.png","7a7aef0ca1866538a582482168f3c368.png","d0e0be0adbb6a12dfabd04a441a40d78.png","ae4aee63387db6030b9df7b6d7503865.jpg","eb6a08854ad8525a0644ea68855f9b6a.png","d041799ac1f8bfa2b9998d66a000e692.png","1be023599f7cc33387bf3ab875648fa8.png","1ea08952bd796c002783f65b4e6affd7.png"]],
+["열사 평원",["e43a6ab3d54a2d392923870fb188c2ba.png","a7a346f0364bd4b9e27495c1145a17bb.png","fd44058c07736d3211dc38d5c0f29445.png","d04b13c41a424b46c2424febc1158969.png","6d5a00727fa397d878e079c2c9171407.png","fca30d11392713abc8f03c2e85dec521.png"]],
+["부패의 심연",["697e0bea3a122c073dbabbedc95aeb6f.png","c2824e8d1551fc37deb49847e243bd46.png","e121f528e90dcdc2f03ad5b3cabc532c.png","9bfdfa1c0444818530d9c2cfcfb2e5d9.png"]]];
 function endemicWeatherLimited(x){return /뇌우|먼지바람|모래 폭풍|광무|자광무|강풍|악천후|맑지 않은|맑은 날 외|비 오는/.test(x.time)}
 function renderEndemic(q,kind){
  const isFish=kind==="물고기";
@@ -523,6 +527,23 @@ function openEndemicMap(name){
  const pinUrl=isFish?FISH_MAP_URL:(ENDEMIC_MAP8[name]?"https://game8.co/games/Monster-Hunter-Outlanders/archives/"+ENDEMIC_MAP8[name]:null);
  if(!pinUrl)return;
  const mapLabel=isFish?"낚시터 지도":"종별 핀 지도";
+ if(isFish){
+  // 낚시 가이드는 지도 위젯이 없는 글이라 지도만 띄우기가 빈 화면이 됐다.
+  // 낚시터 19곳 위치 사진을 앱 안 시트에 바로 보여준다.
+  const regs=FISH_SPOTS.filter(r=>(x.habitat||"").includes(r[0]));
+  const show=regs.length?regs:FISH_SPOTS;
+  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' 낚시터 지도</p>'
+  +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+(x.bait?' · 미끼: '+esc(x.bait):"")+'</p></div>'
+  +'<div class="dc-body"><div class="dc-summary">'
+  +'<p class="sec-note">낚시터는 모두 19곳이에요(거목 9·열사 6·부패 4). 아래는 이 물고기가 나오는 지역의 낚시터 위치 사진이에요. 번호는 가까운 곳부터 도는 순서예요. 사진을 누르면 크게 봐요.</p>'
+  +show.map(r=>'<h3 class="fish-region">'+esc(r[0])+' ('+r[1].length+'곳)</h3><div class="fish-spots">'
+    +r[1].map((f,i)=>{const u="https://img.gamewith.jp/img/"+f;return '<a class="fish-spot" href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="'+esc(r[0])+' 낚시터 '+(i+1)+'번" loading="lazy"><span>'+(i+1)+'번</span></a>'}).join("")
+    +'</div>').join("")
+  +((x.habitat||"").includes("찬란한 군도")?'<p class="sec-note">찬란한 군도 낚시터는 출처 가이드에 번호 지도가 없어요. 위 지역 낚시터에서 먼저 시도해 보세요.</p>':"")
+  +'</div></div>'
+  +'<p class="small dc-foot" style="margin:0">출처: GameWith 낚시 가이드 · <a href="'+FISH_MAP_URL+'" target="_blank" rel="noopener">원문 열기 ›</a></p>';
+  $("dcSheet").classList.add("on");document.body.style.overflow="hidden";return;
+ }
  // 안드로이드 앱 1.12+: Game8 사이트 전체가 아니라 지도 화면만 앱 안에서 띄운다.
  if(window.MhoNative&&typeof MhoNative.openMapOnly==="function"){MhoNative.openMapOnly(pinUrl,name);return}
  if(window.MhoNative){
