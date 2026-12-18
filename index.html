@@ -73,9 +73,9 @@ h3{font-size:15px;font-weight:700;margin:16px 0 6px}
 .chip.bad{background:var(--red-soft);color:var(--red)}
 .el-불{color:var(--fire)}.el-물{color:var(--water)}.el-번개{color:var(--thunder)}.el-얼음{color:var(--ice)}.el-용{color:var(--dragon)}
 nav{position:fixed;will-change:transform;backface-visibility:hidden;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 28px));bottom:calc(58px + env(safe-area-inset-bottom,0px));margin:0;
-background:rgba(250,250,252,.82);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
-border:.5px solid rgba(255,255,255,.55);border-radius:32px;display:flex;z-index:60;padding:7px 5px;box-shadow:0 14px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.6)}
-@media(prefers-color-scheme:dark){nav{background:rgba(28,28,30,.82)}}
+background:rgba(250,250,252,.58);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);
+border:.5px solid rgba(255,255,255,.45);border-radius:32px;display:flex;z-index:60;padding:7px 5px;box-shadow:0 14px 36px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12)}
+@media(prefers-color-scheme:dark){nav{background:rgba(28,28,30,.58)}}
 nav button{flex:1;background:none;border:none;color:var(--muted);font-size:10.5px;font-weight:500;padding:5px 0 3px;cursor:pointer;border-radius:18px;min-height:50px}
 nav button svg{display:block;margin:0 auto 2px}
 nav button.on{color:#fff;font-weight:700;background:var(--accent);box-shadow:0 4px 14px rgba(232,106,44,.4)}
@@ -171,7 +171,7 @@ body.themed{--bg:#221a14;--card:#31271e;--card2:#43352a;--text:#f7efe2;--muted:#
 body.themed .group,body.themed .mon{border:1px solid rgba(232,213,183,.20);box-shadow:0 8px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(247,239,226,.09);background-image:linear-gradient(150deg,rgba(247,239,226,.055),transparent 42%),repeating-linear-gradient(115deg,rgba(255,255,255,.02) 0 2px,transparent 2px 7px)}
 body.themed .sec-title{color:#e8d5b7}
 body.themed .sec-title::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;background:var(--accent);clip-path:polygon(50% 0,100% 100%,0 100%);vertical-align:1px}
-body.themed nav{background:linear-gradient(120deg,rgba(58,42,32,.90),rgba(38,32,30,.90) 55%,rgba(74,35,26,.90));border-color:rgba(255,150,120,.35)}
+body.themed nav{background:linear-gradient(120deg,rgba(58,42,32,.58),rgba(38,32,30,.55) 55%,rgba(74,35,26,.58));border-color:rgba(255,180,150,.40)}
 body.themed .seg{background:rgba(232,213,183,.13)}
 body.themed .seg button.on{background:#574334;color:#fff}
 body.themed .banner{background:linear-gradient(120deg,#5c241b,#3d2a1e 60%,#2e2a28);border:1px solid rgba(224,50,42,.55)}
@@ -188,13 +188,13 @@ body.themed[data-palette="rathalos"]{--bg:#241a18;--card:#372622;--card2:#4a332c
 body.themed[data-palette="village"]{--bg:#1d2417;--card:#2b3622;--card2:#3a4a2e;--text:#f4f7e8;--muted:#c8d6ae;--accent:#7fb069;--accent-soft:#33491f;--sep:rgba(220,240,190,.18);background-image:radial-gradient(720px 380px at 85% -60px,rgba(127,176,105,.28),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(230,190,110,.18),transparent 65%),linear-gradient(180deg,#26301d,#1d2417 320px,#151b10)}
 body.themed[data-palette="light"]{--bg:#f4efe6;--card:#fffaf0;--card2:#efe4d2;--text:#2b2118;--muted:#7a6a58;--accent:#d92b2b;--accent-soft:#f6ddd2;--sep:rgba(90,70,50,.16);background-image:radial-gradient(720px 380px at 85% -60px,rgba(224,50,42,.14),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(150,116,78,.16),transparent 65%),linear-gradient(180deg,#f8f2e6,#f4efe6 320px,#ece2d2)}
 body.themed[data-palette="light"] .group,body.themed[data-palette="light"] .mon{border-color:rgba(90,70,50,.16);box-shadow:0 8px 24px rgba(90,70,50,.14)}
-body.themed[data-palette="light"] nav{background:rgba(255,250,240,.88);border-color:rgba(90,70,50,.22)}
+body.themed[data-palette="light"] nav{background:rgba(255,250,240,.60);border-color:rgba(255,255,255,.65)}
 body.themed[data-palette="light"] .seg button.on{background:#fffaf0;color:#2b2118}
 body.themed[data-palette="light"] .chip{background:#efe4d2;color:#7a6a58}
 body.themed[data-palette="light"] .sheet .panel{background:#fffaf0}
 body.themed[data-palette="light"] input[type=text],body.themed[data-palette="light"] input[type=number],body.themed[data-palette="light"] input[type=date],body.themed[data-palette="light"] select,body.themed[data-palette="light"] textarea{background:#efe4d2;color:#2b2118}
 body.themed[data-palette="light"] .sec-title{color:#7a6a58}
-body.themed[data-palette] nav{background:color-mix(in srgb,var(--card) 88%,transparent);border-color:var(--sep)}
+body.themed[data-palette] nav{background:color-mix(in srgb,var(--card) 58%,transparent);border-color:color-mix(in srgb,var(--sep) 70%,rgba(255,255,255,.35))}
 body.themed[data-palette] .seg{background:color-mix(in srgb,var(--card2) 70%,transparent)}
 body.themed[data-palette] .seg button.on{background:var(--card2);color:var(--text)}
 body.themed[data-palette] .banner{background:var(--accent-soft);border:1px solid var(--accent)}
@@ -243,7 +243,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.18.5</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.18.6</p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";var w=document.getElementById("webDownload");if(w)w.style.display="none";}})();</script>
@@ -512,8 +512,8 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button data-tab="chars"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>모험가</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.18.5"></script>
-<script src="app.js?v=2026.12.18.5"></script>
+<script src="data.js?v=2026.12.18.6"></script>
+<script src="app.js?v=2026.12.18.6"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -585,7 +585,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.18.5", dismissed=null;
+ var SITE_VERSION="2026.12.18.6", dismissed=null;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function check(){
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
