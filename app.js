@@ -475,7 +475,6 @@ $("monDim").onclick=closeMonster;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMonster()});
 
 const ENDEMIC_MAP8={"별이슬 꿀벌레": 636261, "권갑게": 636271, "작은진주휘파람새": 636276, "햇살머금새": 636277, "잿빛나루새": 636278, "철갑 투구게": 636281, "모래갑옷 뿔도마뱀": 636282, "푸른잎 도마뱀붙이": 636283, "폭신폭신 뜸부기": 636284, "뻣뻣 뜸부기": 636285, "도스헤라클레스": 636286, "황제 메뚜기": 636287, "장사개미": 636288, "오렌지모그이": 636289, "형광 호박 나비": 636292, "구리 비늘 나비": 636293, "수면가스 두꺼비": 636294, "마비가스 두꺼비": 636295, "니트로가스 두꺼비": 636296, "섬광 날개벌레": 636297, "대회복 꿀벌레": 636298, "회복 꿀벌레": 636299, "큰귀 도깨비 박쥐": 636300, "네잎클로버모그이": 636301, "환영거미": 636275, "붉은 수염 청룡새우": 636270, "예언자 왕잠자리": 636291, "고요한 산호새": 636290, "질주 토끼": 636280, "숲 시조새": 636279, "떠돌이구피": 636274, "질긴쇠줄거미": 636273};
-const ENDEMIC_MAP_ALL="https://gamewith.ai/monster-hunter-outlanders/ko/interactive/map";
 let endemicRegion="전체",endemicCond="전체";
 function endemicWeatherLimited(x){return /뇌우|먼지바람|모래 폭풍|광무|자광무|강풍|악천후|맑지 않은|맑은 날 외|비 오는/.test(x.time)}
 function renderEndemic(q){
@@ -506,7 +505,7 @@ function renderEndemic(q){
   +'<div class="endemic-main"><b>'+esc(x.name)+'</b> <span class="chip">'+esc(x.kind)+'</span>'+(endemicWeatherLimited(x)?'<span class="chip hot">날씨 한정</span>':"")
   +'<div class="parts">서식지: '+esc(x.habitat)+'</div><div class="parts">출현 시간·날씨: '+esc(x.time)+(x.kind==="수중 생물"?" (시간·날씨 조건 출처에 없음)":"")+'</div>'
   +(x.effect?'<div class="parts">효과: '+esc(x.effect)+'</div>':"")+(x.bait?'<div class="parts">미끼: '+esc(x.bait)+' · 연금 조사 포인트 '+x.points+'</div>':"")+'</div>'
-  +'<div class="endemic-actions"><button class="map-btn" data-map="'+esc(x.name)+'">'+"위치 지도 보기"+'</button>'
+  +'<div class="endemic-actions">'+(ENDEMIC_MAP8[x.name]?'<button class="map-btn" data-map="'+esc(x.name)+'">종별 핀 지도 보기</button>':"")
   +'<button class="got-btn'+(got?" on":"")+'" data-got="'+esc(x.name)+'">'+(got?"수집 완료":"수집 체크")+'</button></div></div>'}).join("")
   :'<p class="small">조건에 맞는 환경생물이 없어요.</p>';
  document.querySelectorAll("[data-map]").forEach(b=>b.onclick=()=>openEndemicMap(b.dataset.map));
@@ -517,12 +516,20 @@ function renderEndemic(q){
 }
 function openEndemicMap(name){
  const pinUrl=ENDEMIC_MAP8[name]?"https://game8.co/games/Monster-Hunter-Outlanders/archives/"+ENDEMIC_MAP8[name]:null;
+ if(!pinUrl)return;
  const x=ENDEMIC.find(e=>e.name===name)||{};
- $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' 위치 지도</p>'
- +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+' · 출현 시간·날씨: '+esc(x.time||"")+' · 앱 안에서는 GameWith 전체 지도를 열어요'+(pinUrl?"":" · 종별 핀 지도는 없어요")+'</p></div>'
- +'<div class="dc-body"><iframe class="dc-frame" src="'+esc(ENDEMIC_MAP_ALL)+'" title="'+esc(name)+' 위치 지도" loading="lazy" referrerpolicy="no-referrer"></iframe></div>'
- +'<p class="small dc-foot" style="margin:0">'+(pinUrl?'종별 핀 지도는 <a href="'+esc(pinUrl)+'" target="_blank" rel="noopener">Game8에서 열어주세요 ›</a>':'지도가 안 보이면 <a href="'+esc(ENDEMIC_MAP_ALL)+'" target="_blank" rel="noopener">여기서 열어주세요 ›</a>')+'</p>';
- $("dcSheet").classList.add("on");document.body.style.overflow="hidden";
+ // 안드로이드 앱 1.10+: iframe 끼워넣기는 Game8이 막지만, 앱 화면 자체를 그 페이지로 바꾸는 건 막지 않아 앱 안에서 열린다. 뒤로가기로 돌아온다.
+ if(window.MhoNative&&typeof MhoNative.openInAppUrl==="function"){MhoNative.openInAppUrl(pinUrl);return}
+ if(window.MhoNative){
+  // 구버전 앱: 업데이트 안내 + 외부 링크 폴백
+  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' 종별 핀 지도</p>'
+  +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+' · 출현 시간·날씨: '+esc(x.time||"")+'</p></div>'
+  +'<div class="dc-body"><div class="dc-summary"><p class="sec-note" style="font-size:15px;color:var(--text)">앱을 1.10으로 업데이트하면 종별 핀 지도가 앱 안에서 바로 열려요. 지금은 아래 링크로 열어 주세요.</p></div></div>'
+  +'<p class="small dc-foot" style="margin:0"><a href="'+esc(pinUrl)+'" target="_blank" rel="noopener">Game8 종별 핀 지도 열기 ›</a></p>';
+  $("dcSheet").classList.add("on");document.body.style.overflow="hidden";return;
+ }
+ // 웹·아이폰: 끼워넣기가 막혀 있어 새 창으로 연다
+ window.open(pinUrl,"_blank","noopener");
 }
 $("monSearch").addEventListener("input",renderMonsters);
 renderMonsters();
