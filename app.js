@@ -23,7 +23,7 @@ function showSettings(which){
  document.querySelectorAll("#settingsSeg button").forEach(x=>x.classList.toggle("on",x.dataset.settings===which));
  document.querySelectorAll(".settings-panel").forEach(p=>p.classList.toggle("on",p.id==="settings-"+which));
 }
-document.querySelectorAll("#settingsSeg button").forEach(b=>b.onclick=()=>showSettings(b.dataset.settings));
+document.querySelectorAll("#settingsSeg button").forEach(b=>b.addEventListener("click",()=>showSettings(b.dataset.settings)));
 function goTab(name){
  if(name==="hero"||name==="chars"){document.querySelector('nav button[data-tab="settings"]').click();showSettings(name);return}
  document.querySelector('nav button[data-tab="'+name+'"]').click()}
@@ -42,7 +42,7 @@ function goEvent(i){
 
 
 // 하위 탭 (세그먼트)
-document.querySelectorAll(".seg").forEach(seg=>{
+document.querySelectorAll(".seg[data-seg]").forEach(seg=>{
  seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
   seg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll('[id^="sub-'+seg.dataset.seg+'-"]').forEach(p=>p.classList.toggle("on",p.id==="sub-"+seg.dataset.seg+"-"+b.dataset.sub));
