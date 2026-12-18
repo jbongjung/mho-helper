@@ -1,15 +1,15 @@
 {
- "checked_at": "2026-12-18T10:07:43+09:00",
+ "checked_at": "2026-12-18T16:09:07+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
-   "bytes": 212938,
-   "hash": "659cd29134d43cb4"
+   "bytes": 212901,
+   "hash": "f4478b5c9853686b"
   },
   "gamewith_latest": {
    "status": 200,
-   "bytes": 293335,
-   "hash": "4343bb656c85744a"
+   "bytes": 292396,
+   "hash": "26c7f49b2be162d0"
   },
   "gamenavi_events": {
    "status": 200,
@@ -18,38 +18,38 @@
   },
   "game8_dailies": {
    "status": 200,
-   "bytes": 236462,
-   "hash": "e76eb1cedb7d39d5"
+   "bytes": 236345,
+   "hash": "15639d57e7ca5eb6"
   },
   "gamewith_monsters": {
    "status": 200,
-   "bytes": 567880,
-   "hash": "8692e1de9e5ad35c"
+   "bytes": 567294,
+   "hash": "58db194cafcc21a1"
   },
   "gamewith_adventurers": {
    "status": 200,
-   "bytes": 252819,
-   "hash": "164d869301e43426"
+   "bytes": 252233,
+   "hash": "8cfedde99aa89c3b"
   },
   "gamewith_best_builds": {
    "status": 200,
-   "bytes": 528494,
-   "hash": "a4ca9d1468ee0159"
+   "bytes": 528550,
+   "hash": "f7dff1aeb24a1b76"
   },
   "gamewith_hero_build": {
    "status": 200,
-   "bytes": 265294,
-   "hash": "31aa85331f2a4d77"
+   "bytes": 268804,
+   "hash": "40c1ba6867b8ddbe"
   },
   "gamewith_gacha": {
    "status": 200,
-   "bytes": 186009,
-   "hash": "866d653939ce1109"
+   "bytes": 185423,
+   "hash": "68a4fc471d21485c"
   },
   "gamewith_visage": {
    "status": 200,
-   "bytes": 200748,
-   "hash": "2f4943927ac7aa05"
+   "bytes": 200162,
+   "hash": "795276719008f4eb"
   },
   "mho_planner": {
    "status": 200,
@@ -60,9 +60,9 @@
    "status": 200,
    "new_candidates": 0,
    "pages": 3,
-   "total": 28,
-   "leak_new": 14,
-   "leak_total": 14,
+   "total": 30,
+   "leak_new": 2,
+   "leak_total": 10,
    "leak_errors": []
   }
  },
@@ -182,7 +182,7 @@
    "no": 37623,
    "title": "둥지사냥 대풍작 꿀팁",
    "date": "2026-12-18",
-   "recommend": "6",
+   "recommend": "7",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37623",
    "category": "정보",
    "summary": "둥지사냥에서 잡은 다른 몬스터 소재도 2배로 뻥튀기된다는 팁. 소재 파밍할 때 둥지사냥을 같이 돌리면 이득."
@@ -245,7 +245,7 @@
    "no": 36656,
    "title": "모르는 애들이 많은거 같은데 넬기 업적은 이거로 해라",
    "date": "2026-12-14",
-   "recommend": "5",
+   "recommend": "8",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36656",
    "category": "정보",
    "summary": "네르기간테 업적 달성 방법을 다룬 글. 세부 조건은 원문에서 확인하세요."
@@ -447,29 +447,19 @@
    "summary": "태도 입문: 연기 게이지 관리, 빨강 코팅 유지, 카운터 노리기 3줄 요약과 운용 해설.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=22405",
    "category": "공략"
-  },
-  {
-   "no": 21946,
-   "title": "일일숙제 저장용 보지맛",
-   "date": "2026-11-25",
-   "recommend": 12,
-   "summary": "일일숙제 체크리스트 저장용 이미지 글.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=21946",
-   "category": "정보"
-  },
-  {
-   "no": 21494,
-   "title": "융광+속7 세팅을 알아보자",
-   "date": "2026-11-24",
-   "recommend": 13,
-   "summary": "속성7 세팅을 속성별로 비교. 번개·얼음은 속7과 회심격3을 동시에 못 챙겨 속7 우선이라는 결론.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=21494",
-   "category": "정보"
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
  "changed_sources": [
-  "game8_dailies"
+  "gamewith_events",
+  "gamewith_latest",
+  "game8_dailies",
+  "gamewith_monsters",
+  "gamewith_adventurers",
+  "gamewith_best_builds",
+  "gamewith_hero_build",
+  "gamewith_gacha",
+  "gamewith_visage"
  ],
  "dc_leaks": [
   {
@@ -572,6 +562,29 @@
    "unofficial": true,
    "summary": "유출 기반 추측 글(비공식). 볼가노스·창화·우라간킨 등 신규 몬스터가 융광종 포함 14종 안팎 추가될 수 있다는 내용이라 공식 발표와 다를 수 있어요.",
    "spoiler": true
+  },
+  {
+   "no": 37775,
+   "title": "이겜 미래시 궁금",
+   "date": "2026-12-18",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37775",
+   "category": "일반",
+   "unofficial": true,
+   "spoiler": false,
+   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다."
+  },
+  {
+   "no": 37747,
+   "title": "스포) 그래도 신캐 디자인 좀 맘에드네",
+   "date": "2026-12-18",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37747",
+   "category": "일반",
+   "unofficial": true,
+   "spoiler": true,
+   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다."
   }
- ]
+ ],
+ "last_attempt_at": "2026-12-18T16:09:07+09:00"
 }
