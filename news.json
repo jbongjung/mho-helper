@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T16:09:07+09:00",
+ "checked_at": "2026-12-19T00:56:26+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -17,9 +17,9 @@
    "hash": "7e63ec5cdee5cbb5"
   },
   "game8_dailies": {
-   "status": 200,
-   "bytes": 236345,
-   "hash": "15639d57e7ca5eb6"
+   "status": 202,
+   "bytes": 0,
+   "hash": "e3b0c44298fc1c14"
   },
   "gamewith_monsters": {
    "status": 200,
@@ -61,8 +61,8 @@
    "new_candidates": 0,
    "pages": 3,
    "total": 30,
-   "leak_new": 2,
-   "leak_total": 10,
+   "leak_new": 0,
+   "leak_total": 8,
    "leak_errors": []
   }
  },
@@ -191,7 +191,7 @@
    "no": 37623,
    "title": "둥지사냥 대풍작 꿀팁",
    "date": "2026-12-18",
-   "recommend": "7",
+   "recommend": "9",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37623",
    "category": "정보",
    "summary": "둥지사냥에서 잡은 다른 몬스터 소재도 2배로 뻥튀기된다는 팁. 소재 파밍할 때 둥지사냥을 같이 돌리면 이득."
@@ -218,7 +218,7 @@
    "no": 37433,
    "title": "오 헤보 기관용탄 후딜 줄이는 법 있네",
    "date": "2026-12-17",
-   "recommend": "9",
+   "recommend": "11",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37433",
    "category": "정보",
    "summary": "헤비보우건 기관용탄 후딜을 줄이는 법을 다룬 글. 세부 동작은 원문에서 확인하세요."
@@ -459,7 +459,9 @@
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [],
+ "changed_sources": [
+  "game8_dailies"
+ ],
  "dc_leaks": [
   {
    "no": 37533,
@@ -563,5 +565,5 @@
    "spoiler": true
   }
  ],
- "last_attempt_at": "2026-12-18T16:09:07+09:00"
+ "last_attempt_at": "2026-12-19T00:56:26+09:00"
 }
