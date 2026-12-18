@@ -474,6 +474,8 @@ $("monClose").onclick=closeMonster;
 $("monDim").onclick=closeMonster;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMonster()});
 
+const ENDEMIC_MAP8={"별이슬 꿀벌레": 636261, "권갑게": 636271, "작은진주휘파람새": 636276, "햇살머금새": 636277, "잿빛나루새": 636278, "철갑 투구게": 636281, "모래갑옷 뿔도마뱀": 636282, "푸른잎 도마뱀붙이": 636283, "폭신폭신 뜸부기": 636284, "뻣뻣 뜸부기": 636285, "도스헤라클레스": 636286, "황제 메뚜기": 636287, "장사개미": 636288, "오렌지모그이": 636289, "형광 호박 나비": 636292, "구리 비늘 나비": 636293, "수면가스 두꺼비": 636294, "마비가스 두꺼비": 636295, "니트로가스 두꺼비": 636296, "섬광 날개벌레": 636297, "대회복 꿀벌레": 636298, "회복 꿀벌레": 636299, "큰귀 도깨비 박쥐": 636300, "네잎클로버모그이": 636301, "환영거미": 636275, "붉은 수염 청룡새우": 636270, "예언자 왕잠자리": 636291, "고요한 산호새": 636290, "질주 토끼": 636280, "숲 시조새": 636279, "떠돌이구피": 636274, "질긴쇠줄거미": 636273};
+const ENDEMIC_MAP_ALL="https://gamewith.ai/monster-hunter-outlanders/ko/interactive/map";
 let endemicRegion="전체",endemicCond="전체";
 function endemicWeatherLimited(x){return /뇌우|먼지바람|모래 폭풍|광무|자광무|강풍|악천후|맑지 않은|맑은 날 외|비 오는/.test(x.time)}
 function renderEndemic(q){
@@ -503,8 +505,9 @@ function renderEndemic(q){
   return '<div class="endemic-row'+(got?" got":"")+'">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'<div class="noimg" aria-hidden="true">🐟</div>')
   +'<div class="endemic-main"><b>'+esc(x.name)+'</b> <span class="chip">'+esc(x.kind)+'</span>'+(endemicWeatherLimited(x)?'<span class="chip hot">날씨 한정</span>':"")
   +'<div class="parts">서식지: '+esc(x.habitat)+'</div><div class="parts">출현: '+esc(x.time)+'</div>'
-  +(x.effect?'<div class="parts">효과: '+esc(x.effect)+'</div>':"")+'</div>'
-  +'<button class="got-btn'+(got?" on":"")+'" data-got="'+esc(x.name)+'">'+(got?"수집 완료":"수집 체크")+'</button></div>'}).join("")
+  +(x.effect?'<div class="parts">효과: '+esc(x.effect)+'</div>':"")+(x.bait?'<div class="parts">미끼: '+esc(x.bait)+' · 연금 조사 포인트 '+x.points+'</div>':"")+'</div>'
+  +'<div class="endemic-actions"><a class="map-btn" href="'+(ENDEMIC_MAP8[x.name]?"https://game8.co/games/Monster-Hunter-Outlanders/archives/"+ENDEMIC_MAP8[x.name]:ENDEMIC_MAP_ALL)+'" target="_blank" rel="noopener">'+(ENDEMIC_MAP8[x.name]?"위치 지도 보기":"전체 지도에서 찾기")+'</a>'
+  +'<button class="got-btn'+(got?" on":"")+'" data-got="'+esc(x.name)+'">'+(got?"수집 완료":"수집 체크")+'</button></div></div>'}).join("")
   :'<p class="small">조건에 맞는 환경생물이 없어요.</p>';
  document.querySelectorAll("[data-got]").forEach(b=>b.onclick=()=>{
   const n=b.dataset.got;
