@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T04:49:42+09:00",
+ "checked_at": "2026-12-18T08:49:32+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -18,8 +18,8 @@
   },
   "game8_dailies": {
    "status": 200,
-   "bytes": 236297,
-   "hash": "cc37176071de1b77"
+   "bytes": 236283,
+   "hash": "30e294de06801e29"
   },
   "gamewith_monsters": {
    "status": 200,
@@ -58,9 +58,9 @@
   },
   "dc_recommend": {
    "status": 200,
-   "new_candidates": 0,
+   "new_candidates": 2,
    "pages": 3,
-   "total": 28
+   "total": 29
   }
  },
  "events": [
@@ -175,6 +175,15 @@
  ],
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
+  {
+   "no": 37623,
+   "title": "둥지사냥 대풍작 꿀팁",
+   "date": "2026-12-18",
+   "recommend": "5",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37623",
+   "category": "정보",
+   "summary": "둥지사냥에서 잡은 다른 몬스터 소재도 2배로 뻥튀기된다는 팁. 소재 파밍할 때 둥지사냥을 같이 돌리면 이득."
+  },
   {
    "no": 37199,
    "title": "모그이 리롤 공략 영상",

@@ -24,6 +24,7 @@ SOURCES = {
     "gamewith_visage": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/visage-guide",
     "mho_planner": "https://grasscat1204.github.io/MHO-calculator/",
 }
+DC_EXCLUDE = {28151}  # 정보 말머리지만 갤러리 운영 드라마 글이라 제외
 DC_KEYWORDS = ["공략", "정리", "가이드", "정보", "티어", "세팅", "빌드", "알아보자",
                "팁", "과금", "삽화", "장비", "무기", "시즌", "이벤트", "쿠폰",
                "숙제", "돌파", "깨달음", "교복", "모험가", "주인공"]
@@ -81,6 +82,8 @@ def collect_dc(existing):
                 continue
             title = htmlmod.unescape(re.sub("<[^>]+>", "", t.group(1))).strip()
             no = int(m.group(1))
+            if no in DC_EXCLUDE:
+                continue
             d = re.search(r'class="gall_date"[^>]*title="([^"]*)"', row)
             rec = re.search(r'class="gall_recommend">([^<]*)', row)
             date = d.group(1)[:10] if d else ""
