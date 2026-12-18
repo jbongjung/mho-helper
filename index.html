@@ -269,7 +269,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.18.19</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.18.20</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-18 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
@@ -557,8 +557,8 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.18.19"></script>
-<script src="app.js?v=2026.12.18.19"></script>
+<script src="data.js?v=2026.12.18.20"></script>
+<script src="app.js?v=2026.12.18.20"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -578,22 +578,46 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
   document.getElementById('srcDim').addEventListener('click',function(){srcSheet.classList.remove('on');});
   document.getElementById('srcClose').addEventListener('click',function(){srcSheet.classList.remove('on');});
   var dl=document.getElementById('apkDownload');
-  if(dl)dl.addEventListener('click',function(e){
-    e.preventDefault();
-    dl.textContent='앱 파일 준비 중…';
-    fetch('./mho-app.b64.txt').then(function(r){return r.text();}).then(function(t){
-      var bin=atob(t.replace(/\s/g,''));
-      var bytes=new Uint8Array(bin.length);
-      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-      var a=document.createElement('a');
-      a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-      a.download='mho-app.apk';
-      document.body.appendChild(a);a.click();a.remove();
-      dl.textContent='앱 다운로드';
-    }).catch(function(){dl.textContent='다운로드 실패 — 다시 눌러 주세요';});
-  });
   var wd=document.getElementById('webDownloadBtn');
-  if(wd)wd.addEventListener('click',function(){if(dl)dl.click();});
+  var dlBusy=false;
+  function startApkDownload(){
+    if(dlBusy)return; dlBusy=true;
+    if(dl)dl.textContent='앱 파일 준비 중…';
+    if(wd)wd.textContent='앱 파일 다운로드 중…';
+    fetch('./mho-app.b64.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+      // 새 앱(1.11+)에서는 네이티브가 바로 저장·설치 안내까지 한다.
+      if(window.MhoNative&&typeof MhoNative.downloadApk==='function'){
+        MhoNative.downloadApk(t.replace(/\s/g,''));
+      }else{
+        var bin=atob(t.replace(/\s/g,''));
+        var bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        var a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+        a.download='mho-app.apk';
+        document.body.appendChild(a);a.click();a.remove();
+      }
+      if(dl)dl.textContent='앱 다운로드';
+      if(wd)wd.textContent='안드로이드 앱 다운로드';
+      dlBusy=false;
+    }).catch(function(){
+      if(dl)dl.textContent='다운로드 실패 — 다시 눌러 주세요';
+      if(wd)wd.textContent='다운로드 실패 — 다시 눌러 주세요';
+      dlBusy=false;
+    });
+  }
+  window.__mhoStartApkDownload=startApkDownload;
+  if(dl)dl.addEventListener('click',function(e){e.preventDefault();startApkDownload();});
+  if(wd)wd.addEventListener('click',function(){startApkDownload();});
+  // 업데이트 팝업에서 넘어온 경우(?appupdate=) 다시 누를 필요 없이 바로 다운로드한다.
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.has('appupdate')&&!window.MhoNative){
+      q.delete('appupdate');
+      history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():''));
+      setTimeout(startApkDownload,300);
+    }
+  }catch(e){}
   if(!window.MhoNative) return;
   var wdp=document.getElementById('webDownload');if(wdp)wdp.style.display='none';
   document.getElementById('appDownload').style.display='none';
@@ -628,13 +652,13 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <div id="appUpdatePop" style="display:none;position:fixed;left:16px;right:16px;bottom:calc(140px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.25);z-index:41">
 <b id="appUpdateTitle">새 앱 버전이 나왔어요</b><p class="small" id="appUpdateNote" style="margin:4px 0 12px">앱을 업데이트하면 새 기능을 쓸 수 있어요.</p>
 <p class="row"><a class="btn" id="appUpdateNow" href="https://jbongjung.github.io/mho-helper?appupdate=1" style="display:inline-block;text-decoration:none">다운로드해서 업데이트</a><button class="btn ghost" id="appUpdateLater">나중에</button></p>
-<p class="small" style="margin:8px 0 0">브라우저가 열리면 맨 위 ‘안드로이드 앱 다운로드’를 눌러 설치해 주세요. 기록은 그대로 남아요.</p></div>
+<p class="small" style="margin:8px 0 0">누르면 앱 파일이 바로 다운로드돼요. 받은 파일을 열어 설치해 주세요. 기록은 그대로 남아요.</p></div>
 <div id="updatePop" style="display:none;position:fixed;left:16px;right:16px;bottom:calc(140px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.25);z-index:40">
 <b>새 버전이 나왔어요</b><p class="small" id="updateNote" style="margin:4px 0 12px">새로고침하면 최신 화면으로 바뀌어요.</p>
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.18.19", dismissed=null, appUpdateShown=false;
+ var SITE_VERSION="2026.12.18.20", dismissed=null, appUpdateShown=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -653,7 +677,17 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
    document.getElementById("updatePop").style.display="none";
    document.getElementById("appUpdateTitle").textContent="새 앱 버전 "+(v.versionName||"")+"이 나왔어요";
    document.getElementById("appUpdateNote").textContent=(v.notes?v.notes+" ":"")+"지금 앱은 v"+(function(){try{return MhoNative.getVersion()}catch(e){return installed}})()+"이에요.";
-   document.getElementById("appUpdateNow").href="https://jbongjung.github.io/mho-helper?appupdate="+v.versionCode;
+   var nowBtn=document.getElementById("appUpdateNow");
+   // 구버전 앱에서는 끝 슬래시 없는 주소라 브라우저로 열리고, 열린 페이지가 ?appupdate를 보고 바로 다운로드한다.
+   nowBtn.href="https://jbongjung.github.io/mho-helper?appupdate="+v.versionCode;
+   nowBtn.onclick=function(e){
+     if(window.MhoNative&&typeof MhoNative.downloadApk==="function"&&window.__mhoStartApkDownload){
+       e.preventDefault();
+       nowBtn.textContent="다운로드 중…";
+       window.__mhoStartApkDownload();
+       document.getElementById("appUpdatePop").style.display="none";appUpdateShown=false;
+     }
+   };
    document.getElementById("appUpdatePop").style.display="block";
    document.getElementById("appUpdateLater").onclick=function(){
     try{localStorage.setItem("mho-app-update-snooze",JSON.stringify({code:v.versionCode,until:Date.now()+24*60*60*1000}))}catch(e){}
