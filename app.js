@@ -379,25 +379,27 @@ $("monSearch").addEventListener("input",renderMonsters);
 renderMonsters();
 
 
-let DC_POSTS=[];
+let DC_POSTS=[],DC_LEAKS=[];
 function dcPending(x){return !x.summary||x.summary.includes("요약은 다음")}
-function renderDcPosts(){
- $("dcPosts").innerHTML=DC_POSTS.map((x,i)=>'<div class="row-item" role="button" tabindex="0" data-dc="'+i+'" style="cursor:pointer"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span><b>'+esc(x.title)+'</b><div class="d">'+esc(dcPending(x)?"요약 준비 중 — 눌러서 확인":x.summary)+'</div></div><div aria-hidden="true" style="align-self:center;color:var(--muted)">›</div></div>').join("");
- document.querySelectorAll("[data-dc]").forEach(el=>{el.addEventListener("click",()=>openDc(+el.dataset.dc));el.addEventListener("keydown",e=>{if(e.key==="Enter")openDc(+el.dataset.dc)})});
+function renderDcList(elId,list,attr){
+ const el=$(elId);if(!el)return;
+ el.innerHTML=list.length?list.map((x,i)=>'<div class="row-item" role="button" tabindex="0" '+attr+'="'+i+'" style="cursor:pointer"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'<b>'+esc(x.title)+'</b><div class="d">'+esc(dcPending(x)?"요약 준비 중 — 눌러서 확인":x.summary)+'</div></div><div aria-hidden="true" style="align-self:center;color:var(--muted)">›</div></div>').join(""):'<div class="row-item"><div class="d">아직 수집된 글이 없어요.</div></div>';
+ el.querySelectorAll("["+attr+"]").forEach(node=>{const open=()=>openDc(list,+node.getAttribute(attr));node.addEventListener("click",open);node.addEventListener("keydown",e=>{if(e.key==="Enter")open()})});
 }
+function renderDcPosts(){renderDcList("dcPosts",DC_POSTS,"data-dc");renderDcList("dcLeaks",DC_LEAKS,"data-dcleak")}
 function dcMobileUrl(u){
  const m=String(u||"").match(/[?&]no=(\d+)/);
  return m?"https://m.dcinside.com/board/mhmobile/"+m[1]:u;
 }
-function openDc(i){
- const x=DC_POSTS[i];if(!x)return;
+function openDc(list,i){
+ const x=(list||DC_POSTS)[i];if(!x)return;
  const pending=dcPending(x);
  const points=(x.points&&x.points.length)?x.points:(pending?[]:String(x.summary).split(/(?<=[.。])\s+/).filter(s=>s.trim().length>4));
  const summaryHtml=pending?'<p class="sec-note">요약은 아직 준비 중이에요. 원문 탭에서 바로 보세요.</p>'
  :'<p class="sec-title" style="font-size:16px">요약</p><p class="sec-note" style="font-size:15px;color:var(--text)">'+esc(x.summary)+'</p>'
  +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>';
  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(x.title)+'</p>'
- +'<p style="margin:6px 0 0"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span></p></div>'
+ +'<p style="margin:6px 0 0"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식 데이터 마이닝</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'</p></div>'
  +'<div class="dc-tabs" role="tablist"><button type="button" class="on" data-dctab="orig">원문</button><button type="button" data-dctab="sum">요약·핵심</button></div>'
  +'<div class="dc-body"><iframe class="dc-frame" data-dcpane="orig" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="no-referrer"></iframe>'
  +'<div class="dc-summary" data-dcpane="sum" hidden>'+summaryHtml+'</div></div>'
@@ -418,7 +420,7 @@ renderTasks();renderEvents();renderCalc();
 fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(n=>{if(!n)return;NEWS_EVENTS=n.events;
  const ok=Object.values(n.source_status||{}).filter(s=>s.status===200).length;
  const total=Object.keys(n.source_status||{}).length;
- if(n.dc_posts){DC_POSTS=n.dc_posts.filter(x=>x.category==="정보"||x.category==="공략");renderDcPosts()}
+ if(n.dc_posts){DC_POSTS=n.dc_posts.filter(x=>x.category==="정보"||x.category==="공략")} if(n.dc_leaks){DC_LEAKS=n.dc_leaks} renderDcPosts()
  if(n.dc_note)$("dcNote").textContent=n.dc_note;
  const ageH=n.checked_at?(Date.now()-new Date(n.checked_at))/3600000:999;
  const stale=ageH>36?" · ⚠ 확인이 오래됐어요. 다음 자동 점검에서 갱신돼요":"";

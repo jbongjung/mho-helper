@@ -6,6 +6,8 @@
   (본문 반영은 Muse 4시간 점검이 담당하는 이중 구조)
 - 디시 개념글은 정보·공략 카테고리만, 최근 3페이지에서 수집해
   기존 글의 추천수·날짜를 갱신하고 날짜순으로 정렬한다. 요약은 보존한다.
+- 데이터 마이닝(신캐·시즌 업데이트 등 비공식 정보) 글은 개념글이 아니어도
+  일반 목록 최근 5페이지에서 제목 키워드로 수집해 dc_leaks에 따로 모은다.
 - 종료된 이벤트는 삭제하지 않고 ended 플래그를 달아 화면에서 접어 숨긴다.
 스크래핑이 막힌 소스는 우회하지 않고 상태만 기록한다."""
 import json, urllib.request, datetime, pathlib, re, html as htmlmod, hashlib
@@ -106,6 +108,81 @@ def collect_dc(existing):
     return posts, new_count, errors
 
 
+LEAK_SEASON = ["S1", "S2", "시즌1", "시즌 1", "시즌2", "시즌 2"]
+LEAK_SEASON_WITH = ["정보", "업데이트", "신규", "캐릭터", "모험가", "일정"]
+
+
+def is_leak_title(title):
+    # 잡담 글까지 긁지 않게 정보성 제목만: 마이닝 자체, 유출/스포+대상,
+    # 신캐+구체 정보, 시즌+정보성 단어 조합
+    if any(k in title for k in ("없음", "만보면", "안뽑고")):
+        return False
+    if "마이닝" in title or "미래시" in title:
+        return True
+    if any(k in title for k in ("유출", "스포")) and any(
+            k in title for k in ("신캐", "시즌", "S1", "S2", "신몹", "레딧", "신규")):
+        return True
+    if "신캐" in title and any(k in title for k in (
+            "스킨", "모습", "속성", "장비", "정보", "공개", "출시", "모티브")):
+        return True
+    if any(k in title for k in ("신규 SSR", "신규 모험가", "신규 캐릭터")):
+        return True
+    return (any(k in title for k in LEAK_SEASON)
+            and any(k in title for k in LEAK_SEASON_WITH))
+
+
+def collect_dc_leaks(existing):
+    by_no = {}
+    for x in existing or []:
+        if x.get("no"):
+            by_no[int(x["no"])] = dict(x)
+    new_count, errors = 0, []
+    for page_no in (1, 2, 3, 4, 5):
+        url = ("https://gall.dcinside.com/mgallery/board/lists/"
+               f"?id=mhmobile&page={page_no}")
+        try:
+            _, page = fetch(url, ua="Mozilla/5.0 mho-helper")
+        except Exception as e:
+            errors.append(str(e)[:120])
+            continue
+        for row in re.findall(r'<tr class="ub-content[^"]*".*?</tr>', page, re.S):
+            m = re.search(r'no=(\d+)', row)
+            t = re.search(r'class="gall_tit[^"]*">.*?<a[^>]*>(.*?)</a>', row, re.S)
+            if not m or not t:
+                continue
+            title = htmlmod.unescape(re.sub("<[^>]+>", "", t.group(1))).strip()
+            no = int(m.group(1))
+            if no in DC_EXCLUDE or not is_leak_title(title):
+                continue
+            subj = re.search(r'class="gall_subject"[^>]*>(.*?)</td>', row, re.S)
+            category = ""
+            if subj:
+                category = re.sub(r'[^가-힣]', '',
+                                  htmlmod.unescape(re.sub("<[^>]+>", "", subj.group(1))))
+            d = re.search(r'class="gall_date"[^>]*title="([^"]*)"', row)
+            rec = re.search(r'class="gall_recommend">([^<]*)', row)
+            date = d.group(1)[:10] if d else ""
+            recommend = rec.group(1).strip() if rec else ""
+            if no in by_no:
+                by_no[no].update({"title": title, "date": date or by_no[no].get("date", ""),
+                                  "recommend": recommend or by_no[no].get("recommend", ""),
+                                  "category": category or by_no[no].get("category", ""),
+                                  "unofficial": True, "spoiler": "스포" in title})
+            else:
+                by_no[no] = {
+                    "no": no, "title": title, "date": date, "recommend": recommend,
+                    "url": f"https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no={no}",
+                    "category": category or "일반", "unofficial": True,
+                    "spoiler": "스포" in title,
+                    "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+                }
+                new_count += 1
+    posts = sorted(by_no.values(),
+                   key=lambda x: (x.get("date") or "", int(x["recommend"]) if str(x.get("recommend", "")).isdigit() else 0),
+                   reverse=True)[:20]
+    return posts, new_count, errors
+
+
 def main():
     news = json.loads((ROOT / "news.json").read_text(encoding="utf-8"))
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
@@ -114,20 +191,28 @@ def main():
     posts, new_count, dc_errors = collect_dc(news.get("dc_posts"))
     if posts:
         news["dc_posts"] = posts
+    leaks, leak_new, leak_errors = collect_dc_leaks(news.get("dc_leaks"))
+    if leaks:
+        news["dc_leaks"] = leaks
     status["dc_recommend"] = ({"status": "error", "error": dc_errors[0]}
                               if dc_errors and not posts
                               else {"status": 200, "new_candidates": new_count,
-                                    "pages": 3, "total": len(posts)})
+                                    "pages": 3, "total": len(posts),
+                                    "leak_new": leak_new, "leak_total": len(leaks),
+                                    "leak_errors": leak_errors[:1]})
     news["checked_at"] = now.isoformat(timespec="seconds")
     news["source_status"] = status
     news["changed_sources"] = changed
     for e in news.get("events", []):
         ends = e.get("ends")
         e["ended"] = bool(ends and datetime.datetime.fromisoformat(ends) < now)
+    news["dc_note"] = ("개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 "
+                       "개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.")
     (ROOT / "news.json").write_text(
         json.dumps(news, ensure_ascii=False, indent=1), encoding="utf-8")
     print("checked_at", news["checked_at"], "changed", changed,
-          "dc_new", new_count, "dc_total", len(posts))
+          "dc_new", new_count, "dc_total", len(posts),
+          "leak_new", leak_new, "leak_total", len(leaks))
 
 
 if __name__ == "__main__":
