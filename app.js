@@ -170,7 +170,7 @@ function gearTable(g){
   +(g.note?'<p class="small" style="margin-top:6px">'+esc(g.note)+"</p>":"");
 }
 function dealerGear(c){
- if(c.name==="스티리아")return {weapon:"광익 히포그리프 (지배자) / 융광종 스노우플레처Ⅵ (얼음)",apex:"광익 히포그리프",armor:["융광종 리오하트헬름Ⅵ","융광종 리오하트메일Ⅵ","융광종 푸케푸케암Ⅵ","푸케푸케코일Ⅵ","융광종 기에나그리브Ⅵ"],skills:"모으기 강사 Lv7 · 회심격【속성】 Lv3 · 앵화룡의 폭주",core:"삽화-크샬다오라",coreEffect:"속성 대미지 +10%, 파괴 부위에는 18% (S0 한정)",set:"강룡의 폭풍 위엄 2세트 + 삽화의 빙상 4세트",options:"얼음속성 대미지 · 회심률",note:"직접 조작 딜러 세팅. 마비활은 서폿 세팅에서만 써요."};
+ if(c.name==="스티리아")return {weapon:"광익 히포그리프 (지배자) / 융광종 스노우플레처Ⅵ (얼음)",apex:"광익 히포그리프",armor:["융광종 기에나헬름Ⅵ","융광종 기에나메일Ⅵ","융광종 우르무암Ⅵ","체인벨트Ⅵ","하이메탈그리브Ⅵ"],skills:"얼음속성 대미지 UP Lv7 · 모으기 강사 Lv5 · 탄도 강화 Lv1",core:"삽화-크샬다오라",coreEffect:"속성 대미지 +10%, 파괴 부위에는 18% (S0 한정)",set:"강룡의 폭풍 위엄 2세트 + 삽화의 빙상 4세트",options:"얼음속성 대미지 · 회심률",note:"DC 교복 기준 직접 조작 딜러 세팅. 마비활은 서폿 세팅에서만 써요. 모으기 강사 Lv7·회심격【속성】 Lv3 구성은 Game8 범용 대안이에요."};
  if(!c.gear.note.includes("서포트 특화"))return c.gear;
  const g=Object.assign({},c.gear);
  g.weapon="속성 무기 ("+c.element+") — 지배자 무기 "+c.gear.apex+" 목표";
@@ -339,11 +339,24 @@ function renderMonsters(){
   const i=MONSTERS.indexOf(m);
   return '<button class="mon" data-mon="'+i+'">'+monImg(m,'card')
    +'<b>'+esc(m.name)+'</b><span class="chip">'+esc(m.kind)+'</span>'
-   +'<div class="weak">약점 <span class="el-'+esc(m.weak.split(/[\s·(]/)[0])+'">'+esc(m.weak)+'</span></div>'
+   +weakStars(m)
    +hitzLine(m)
-   +'<div class="parts">상태이상: '+esc(m.status)+'</div><div class="parts">파괴: '+esc(m.parts)+'</div></button>'}).join("")
+   +'<div class="parts">파괴: '+esc(m.parts)+'</div></button>'}).join("")
   :'<p class="small">조건에 맞는 몬스터가 없어요.</p>';
  document.querySelectorAll("[data-mon]").forEach(b=>b.onclick=()=>openMonster(+b.dataset.mon));
+}
+
+const WEAK_ICON={"불":"attr1","물":"attr2","번개":"attr3","얼음":"attr4","용":"attr5","독":"attr6","마비":"attr7","수면":"attr8","폭파":"attr9"};
+function weakStars(m){
+const raw=(typeof MON_WEAK!=="undefined")?MON_WEAK[m.name]:null;
+if(!raw)return "";
+const seg=raw.split("|");
+const chip=t=>{const mm=t.match(/^(.+?)([23])$/);if(!mm)return esc(t);const name=mm[1],stars="★".repeat(+mm[2]);
+const icon=WEAK_ICON[name]?'<img src="https://img.gamewith.jp/article_tools/mhoutlanders/gacha/'+WEAK_ICON[name]+'.png" alt="" loading="lazy">':'<span class="weak-name">'+esc(name)+'</span>';
+return '<span class="weak-chip" title="'+esc(name)+' '+stars+'" aria-label="'+esc(name)+' 약점 '+stars+'">'+icon+'<span aria-hidden="true">'+stars+'</span></span>'};
+return '<div class="weak-stars">'+seg[0].split(" ").map(chip).join("")+'</div>'
++'<div class="weak-stars status">'+seg[1].split(" ").map(chip).join("")+'</div>'
++'<div class="parts">약점 부위: '+esc(seg[2])+'</div>';
 }
 function hitzOf(m){return (typeof MON_HITZ!=="undefined")?MON_HITZ[m.name]:null}
 function hitzLine(m){
@@ -356,14 +369,13 @@ function openMonster(i){
  $("monDetail").innerHTML=monImg(m,'big')+'<div class="card-head" style="margin-top:12px">'
   +'<div class="meta"><h2 style="margin:0">'+esc(m.name)+'</h2><span class="chip">'+esc(m.kind)+'</span></div></div>'
   +'<table style="margin-top:14px">'
-  +'<tr><td style="color:var(--muted);width:92px">약점 속성</td><td><b class="el-'+esc(m.weak.split(/[\s·(]/)[0])+'">'+esc(m.weak)+'</b></td></tr>'
+  +'<tr><td style="color:var(--muted);width:92px">약점 별점</td><td>'+weakStars(m)+'</td></tr>'
   +(hitzOf(m)
    ?'<tr><td style="color:var(--muted)">칼(절단) 약점</td><td>'+esc(hitzOf(m).slash)+'</td></tr>'
    +'<tr><td style="color:var(--muted)">둔기(타격) 약점</td><td>'+esc(hitzOf(m).blunt)+'</td></tr>'
    +'<tr><td style="color:var(--muted)">탄(사격) 약점</td><td>'+esc(hitzOf(m).shot)+'</td></tr>'
    +(hitzOf(m).note?'<tr><td style="color:var(--muted)">육질 메모</td><td>'+esc(hitzOf(m).note)+'</td></tr>':"")
    :'<tr><td style="color:var(--muted)">부위별 육질</td><td>확인된 자료가 없어요. 인게임 도감을 확인하세요.</td></tr>')
-  +'<tr><td style="color:var(--muted)">잘 듣는 상태이상</td><td>'+esc(m.status)+'</td></tr>'
   +'<tr><td style="color:var(--muted)">파괴 부위</td><td>'+esc(m.parts)+'</td></tr>'
   +'<tr><td style="color:var(--muted)">부위 파괴 소재</td><td>'+esc(m.mats)+'</td></tr></table>'
   +'<p style="margin-top:12px;font-size:14.5px">'+esc(m.note)+'</p>'

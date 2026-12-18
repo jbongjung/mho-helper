@@ -21,26 +21,27 @@ const WEEKLY_TASKS=[
 {id:"w6",p:2,t:"융광종 토벌",d:"금~일 하루 1회",r:"사냥 코인 → 육성 재료 · 공명 결정"},
 {id:"w7",p:3,t:"주간 교환소·상점 확인",d:"협동 포인트 주간 상한 12,600, 상점 무료 팩 수령",r:"코스메틱 · 재료 · 제니"}];
 // 숙제 항목별 배경: 항목마다 다른 아트워크/스크린샷 URL 연결 (2026-12-17 핫링크 200 확인, © CAPCOM / Proxima Beta)
+// 2026-12-18 고화질 교체(v2026.12.18.8): 4gamer TN(512)→SS(1200), WP -550/-768/-760 접미사 제거해 원본, pocketgamer _640→원본 jpg(1010), d1은 640뿐이라 공식 part1 키아트(1920)로 교체. 전부 핫링크(github.io referer) 200·실측 확인
 const TASK_BG={
-d1:"https://www.gamespark.jp/imgs/zoom/1212944.jpg",
+d1:"https://monsterhunteroutlanders.com/assets/part1-DEIszGO_.jpg?v=1.1",
 d2:"https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1000/2025/09/Screenshot-9.jpg",
-d3:"https://www.4gamer.net/games/667/G066758/20261022012/TN/027.jpg",
+d3:"https://www.4gamer.net/games/667/G066758/20261022012/SS/027.jpg",
 d4:"https://monsterhunteroutlanders.com/assets/part2_1-KI09mmAl.jpg",
-d5:"https://www.4gamer.net/games/667/G066758/20261022012/TN/028.jpg",
-d6:"https://onemoregame.ph/wp-content/uploads/2025/09/monster-hunter-outlanders-screenshot-4-760x567.jpg",
+d5:"https://www.4gamer.net/games/667/G066758/20261022012/SS/028.jpg",
+d6:"https://onemoregame.ph/wp-content/uploads/2025/09/monster-hunter-outlanders-screenshot-4.jpg",
 d7:"https://automaton-media.com/wp-content/uploads/2026/09/20260929-470503-005-1080x498.jpg",
 d8:"https://monsterhunterhq.com/wp-content/uploads/2026/10/gatheringhall-outlanders-05-1024x576.jpg",
 d9:"https://www.gamechosun.co.kr/dataroom/article/20261105/227260/904108_1793869539.jpg",
-d10:"https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority-768x432.jpg",
-d11:"https://www.pockettactics.com/wp-content/sites/pockettactics/2025/09/monster-hunter-outlanders-monsters-legiana-550x309.jpg",
+d10:"https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority.jpg",
+d11:"https://www.pockettactics.com/wp-content/sites/pockettactics/2025/09/monster-hunter-outlanders-monsters-legiana.jpg",
 d12:"https://game.takatumuri.com/wp-content/uploads/2026/11/IMG_4511-1024x471.png",
 w1:"https://gamehall.com.br/wp-content/uploads/2025/09/monster-hunter-outlanders.webp",
-w2:"https://www.pockettactics.com/wp-content/sites/pockettactics/2026/09/monster-hunter-outlanders-preview-1-550x309.jpg",
+w2:"https://www.pockettactics.com/wp-content/sites/pockettactics/2026/09/monster-hunter-outlanders-preview-1.jpg",
 w3:"https://cdn.gamerch.com/contents/wiki/5772/entry/QDXHfYxi.jpg",
-w4:"https://www.4gamer.net/games/667/G066758/20261022012/TN/016.jpg",
+w4:"https://www.4gamer.net/games/667/G066758/20261022012/SS/016.jpg",
 w5:"https://www.jagatreview.com/wp-content/webp-express/webp-images/uploads/2026/11/359d9ee5ae0217fbf4f62aad9346d447.jpg.webp",
 w6:"https://monsterhunter.fr/wp-content/uploads/2026/02/main-scaled.jpg",
-w7:"https://media.pocketgamer.com/artwork/na-36903-1787698988/monster-hunter-outlanders-ios-android-ruger-cover_jpg_640.webp"};
+w7:"https://media.pocketgamer.com/artwork/na-36903-1787698988/monster-hunter-outlanders-ios-android-ruger-cover.jpg"};
 const TASK_BG_POOL=[TASK_BG.d2,TASK_BG.d11,TASK_BG.d8,TASK_BG.d4,TASK_BG.d1];
 const EVENTS=[
 {kind:"이벤트",title:"네르기간테 습격 (Nergigante Approaches)",ends:"2026-12-17T23:59:00+09:00",detail:"난이도를 설정해 네르기간테 토벌. 기간 한정 챌린지는 모험 랭크 40 해금.",reward:"루타코인 · 휘광 코인 · 네르기간테 인형",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/"},
@@ -56,28 +57,29 @@ const EVENTS=[
 {kind:"업데이트",title:"S1 ‘Molten Sun & Spark of Blue’",ends:null,detail:"2026-12-25 시작 예정(정확한 시각 미발표). 신규 모험가 2명, 새 지역 Magma Lake, 융광종 포함 몬스터 10종+.",reward:"-",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
 {kind:"업데이트",title:"S2 ‘Azure Thunder Dance’",ends:null,detail:"2027년 2월 하순 예정. 새 무기 건랜스, 신규 모험가·몬스터·융광종.",reward:"-",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"}];
 // 이벤트 배너 배경: 이벤트마다 미리 골라 둔 아트워크 URL 연결 (2026-12-17 핫링크 200 확인, © CAPCOM / Proxima Beta)
+// 2026-12-18 고화질 교체: 캠프/시련 SS(1200), 프레야 원본(1280), 잔불 원본(1920), 기본 배경 resize_x700 제거해 원본(1920). Azure는 같은 그림 고화질 핫링크가 막혀(640만 가능) 앱에서 쓰는 main 아트워크의 파란 용 오른쪽을 170%·right 35%로 표시
 // 스티리아는 400x240 썸네일이 흐려서 2026-12-18에 같은 아트워크 1200x630 원본(오른쪽 절반이 스티리아)으로 교체, 240%·right 35%로 로고 없이 스티리아 쪽만 표시
 const EVENT_BG=[
 ["네르기간테 습격","https://pixeltwelve.com/media/sanity/2559645aa17ad8240ed069f010ed746612ea5aa4-1920x1080.jpg?fm=webp&fit=max&w=3840&q=75","left 55%","150% auto"],
 ["스티리아 특별 모집","https://thisisgamethailand.com/wp-content/uploads/2026/11/Monster-Hunter-Outlanders_main.jpg","right 35%","240% auto"],
 ["스티리아 체험","https://thisisgamethailand.com/wp-content/uploads/2026/11/Monster-Hunter-Outlanders_main.jpg","right 35%","240% auto"],
 ["활활 화로: 이스타브","https://monsterhunteroutlanders.com/assets/part2_1-KI09mmAl.jpg","center"],
-["캠프 보급 계획","https://www.4gamer.net/games/667/G066758/20261022012/TN/028.jpg","center"],
+["캠프 보급 계획","https://www.4gamer.net/games/667/G066758/20261022012/SS/028.jpg","center"],
 ["시즌 0 종료","https://mhosokuho.com/wp-content/uploads/2026/11/rugaearudas0.jpg","center"],
-["프레야 페스티벌 모집","https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority-768x432.jpg","72% center"],
-["프레야 체험","https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority-768x432.jpg","72% center"],
-["검을 든 자의 시련","https://www.4gamer.net/games/667/G066758/20261022012/TN/027.jpg","center"],
-["잔불을 다스리는 기교","https://www.pockettactics.com/wp-content/sites/pockettactics/2026/09/monster-hunter-outlanders-preview-1-550x309.jpg","center 30%"],
+["프레야 페스티벌 모집","https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority.jpg","72% center"],
+["프레야 체험","https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority.jpg","72% center"],
+["검을 든 자의 시련","https://www.4gamer.net/games/667/G066758/20261022012/SS/027.jpg","center"],
+["잔불을 다스리는 기교","https://www.pockettactics.com/wp-content/sites/pockettactics/2026/09/monster-hunter-outlanders-preview-1.jpg","center 30%"],
 ["Molten Sun","https://monsterhunter.fr/wp-content/uploads/2026/02/main-scaled.jpg","center"],
-["Azure Thunder","https://www.gamespark.jp/imgs/zoom/1212944.jpg","center"],
+["Azure Thunder","https://monsterhunter.fr/wp-content/uploads/2026/02/main-scaled.jpg","right 35%","170% auto"],
 ["네르기간테","https://pixeltwelve.com/media/sanity/2559645aa17ad8240ed069f010ed746612ea5aa4-1920x1080.jpg?fm=webp&fit=max&w=3840&q=75","left 55%","150% auto"],
 ["스티리아","https://thisisgamethailand.com/wp-content/uploads/2026/11/Monster-Hunter-Outlanders_main.jpg","right 35%","240% auto"],
-["프레야","https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority-768x432.jpg","72% center"],
-["캠프","https://www.4gamer.net/games/667/G066758/20261022012/TN/028.jpg","center"],
+["프레야","https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority.jpg","72% center"],
+["캠프","https://www.4gamer.net/games/667/G066758/20261022012/SS/028.jpg","center"],
 ["화로","https://monsterhunteroutlanders.com/assets/part2_1-KI09mmAl.jpg","center"],
-["시련","https://www.4gamer.net/games/667/G066758/20261022012/TN/027.jpg","center"],
+["시련","https://www.4gamer.net/games/667/G066758/20261022012/SS/027.jpg","center"],
 ["시즌","https://mhosokuho.com/wp-content/uploads/2026/11/rugaearudas0.jpg","center"]];
-const EVENT_BG_DEFAULT=["https://media.techz.vn/resize_x700x/media2019/source/0-GiaKhang/thang9/tuan4/mon-5.jpg","center"];
+const EVENT_BG_DEFAULT=["https://media.techz.vn/media2019/source/0-GiaKhang/thang9/tuan4/mon-5.jpg","center"];
 const ROADMAP=[
 ["S0 후반","~2026-12-25 04:59 KST","스티리아 모집·캠프 보급 계획 등 마감"],
 ["S1 Molten Sun & Spark of Blue","2026-12-25 예정","신규 모험가 2명 · Magma Lake · 몬스터 10종+"],
@@ -280,7 +282,48 @@ const CHAR_IMG={
 "브릭스":"https://img.gamewith.jp/img/acf40125ac8531df471d64c15aaa7799.png",
 "라야":"https://img.gamewith.jp/img/44bdfe618d56832ab23b27546f9224c8.png"};
 SOURCES.push(["모험가 이미지 출처 GameWith 모험가 목록","https://gamewith.ai/monster-hunter-outlanders/ko/adventurers"]);
-// 부위별 육질 (Game8 부위별 표 기준, ◎ 가장 잘 들어감 ○ 잘 들어감 △ 덜 들어감, 2026-12-17 확인)
+// 속성·상태이상 약점 별점 + 약점 부위 (GameWith 몬스터 목록 2026-12-05 수정, 2026-12-18 확인)
+const MON_WEAK={
+"도스쟈그라스":"불3 번개2 얼음2|독3 수면3 마비3 폭파3 기절3|머리·배",
+"토비카가치":"불2 물2 얼음2|독3 수면2 마비2 폭파2 기절2|꼬리",
+"도스기르오스":"물3 불2 얼음2|수면3 독2 폭파2 기절2|머리",
+"오도가론":"얼음3 번개2|마비3 수면2 폭파2 기절2|머리",
+"쿠루루야크":"물3 불2 번개2 얼음2 용2|독2 수면2 마비2 폭파2 기절2|머리",
+"푸케푸케":"번개3 불2 얼음2|수면3 마비3 폭파2 기절2|머리",
+"치치야크":"번개3 얼음3 불2 물2 용2|독2 수면2 마비2 폭파2 기절2|발광기관",
+"볼보로스":"불3 물3 얼음2|독3 마비3 폭파3 수면2|앞다리 (일반)",
+"안쟈나프":"물3 번개2 얼음2|독2 수면2 마비2 기절2|머리",
+"라도발킨":"용3 불2 물2 번개2 얼음2|폭파3 독2 마비2 기절2|머리",
+"리오레이아":"용3 번개2|기절3 수면2 마비2|머리",
+"리오레이아 아종":"용3 번개2|기절3 수면2 마비2|머리",
+"리오레우스":"용3 번개2|수면2 마비2 기절2|머리",
+"디아블로스":"얼음3 물2 용2|마비3 독2 수면2 폭파2|머리·배·날개",
+"디아블로스 아종":"얼음3 물2|마비3 독2 수면2 폭파2|머리·배·날개",
+"파오우르무":"불3 번개2|폭파3 기절3 독2 수면2 마비2|목주머니",
+"레이기에나":"번개3 불2|독3 수면2 마비2 폭파2 기절2|머리",
+"쥬라토도스":"물3 번개3|기절3 독2 마비2|머리·꼬리",
+"융광종 도스쟈그라스":"불3|독3 수면3 마비3 폭파3 기절3|배",
+"융광종 쿠루루야크":"물3|독2 수면2 마비2 폭파2 기절2|머리·앞다리",
+"융광종 푸케푸케":"번개3|수면3 마비3 폭파2 기절2|머리",
+"융광종 쥬라토도스":"얼음3|기절3 독2 마비2|머리·몸통",
+"융광종 볼보로스":"불3|독3 마비3 폭파3 수면2|머리·앞다리 (일반)",
+"융광종 안쟈나프":"물3|독2 수면2 마비2 기절2|머리",
+"융광종 리오레이아":"번개3|기절3 수면2 마비2|머리·꼬리",
+"융광종 디아블로스":"얼음3|마비3 독2 수면2 폭파2|머리·배",
+"융광종 레이기에나":"불3|독3 수면2 마비2 폭파2 기절2|머리·날개",
+"융광종 파오우르무":"불3|폭파3 기절3 독2 수면2 마비2|머리·목주머니",
+"융광종 리오레우스":"번개3|수면2 마비2 기절2|머리",
+"크샬다오라":"번개3 용2|독3 폭파3 기절2|머리·꼬리",
+"네르기간테":"번개3 용2|폭파3 독2 수면2 마비2 기절2|머리·앞다리",
+"융광종 리오레이아 아종":"용3|기절3 수면2 마비2|머리·꼬리",
+"융광종 디아블로스 아종":"얼음3|마비3 독2 수면2 폭파2|머리·배",
+"융광종 라도발킨":"용3|폭파3 독2 마비2 기절2|머리·몸통",
+"융광종 도스기르오스":"용3|수면3 독2 폭파2 기절2|머리",
+"융광종 토비카가치":"물3|독3 수면2 마비2 폭파2 기절2|꼬리",
+"융광종 치치야크":"용3|독2 수면2 마비2 폭파2 기절2|발광기관",
+"융광종 오도가론":"얼음3|마비3 수면2 폭파2 기절2|머리·앞다리",
+"루가 에알다":"불3 얼음3 용2|폭파3|꼬리"};
+// 부위별 육질 (◎ 가장 잘 들어감 ○ 잘 들어감 △ 덜 들어감. 원종 18종 Game8, 나머지 21종 카제나 약점표 2026-11-20 갱신, 2026-12-18 확인)
 const MON_HITZ={
 "도스쟈그라스":{slash:"머리◎ 배◎ 앞다리○",blunt:"머리◎ 배◎ 앞다리○",shot:"머리◎ 배◎ 앞다리○"},
 "쿠루루야크":{slash:"머리◎",blunt:"머리◎",shot:"머리◎"},
@@ -299,7 +342,28 @@ const MON_HITZ={
 "파오우르무":{slash:"목주머니◎ 머리○",blunt:"목주머니◎ 머리○",shot:"목주머니◎ 머리○"},
 "레이기에나":{slash:"머리◎ 날개○ 꼬리○",blunt:"머리◎ 날개○ 꼬리○",shot:"머리◎ 날개○ 꼬리○"},
 "라도발킨":{slash:"머리◎ 뒷다리○",blunt:"머리◎ 뒷다리○",shot:"머리◎ 뒷다리○"},
-"크샬다오라":{slash:"머리◎ 꼬리○ 앞다리○",blunt:"머리◎ 꼬리○ 앞다리○",shot:"꼬리◎ 머리○ 앞다리○"}};
-SOURCES.push(["부위별 육질 출처 Game8 몬스터 공략","https://game8.jp/mhoutlanders/"]);
+"크샬다오라":{slash:"머리◎ 꼬리○ 앞다리○",blunt:"머리◎ 꼬리○ 앞다리○",shot:"꼬리◎ 머리○ 앞다리○"},
+"리오레이아 아종":{slash:"머리◎ 날개○ 꼬리○",blunt:"머리◎ 날개○ 꼬리○",shot:"머리◎ 날개○ 꼬리○"},
+"디아블로스 아종":{slash:"배◎ 머리○ 날개○",blunt:"머리◎ 배◎ 날개△",shot:"날개◎ 배○ 머리○"},
+"루가 에알다":{slash:"꼬리◎ 날개○ 앞다리○ 머리△",blunt:"앞다리○ 머리○ 날개△ 꼬리△",shot:"앞다리○ 머리○ 날개○ 꼬리△"},
+"융광종 도스쟈그라스":{slash:"배○",blunt:"배◎",shot:"배△"},
+"융광종 쿠루루야크":{slash:"머리◎ 앞다리○",blunt:"머리◎ 앞다리◎",shot:"머리◎ 앞다리△"},
+"융광종 푸케푸케":{slash:"머리◎",blunt:"머리○",shot:"머리△"},
+"융광종 도스기르오스":{slash:"머리○",blunt:"머리◎",shot:"머리△"},
+"융광종 볼보로스":{slash:"앞다리◎ 머리○",blunt:"앞다리◎ 머리◎",shot:"앞다리◎ 머리△"},
+"융광종 쥬라토도스":{slash:"머리◎ 몸통◎",blunt:"머리◎ 몸통◎",shot:"머리◎ 몸통○"},
+"융광종 안쟈나프":{slash:"머리◎",blunt:"머리◎",shot:"머리○"},
+"융광종 토비카가치":{slash:"꼬리◎",blunt:"꼬리◎",shot:"꼬리○"},
+"융광종 치치야크":{slash:"발광기관◎",blunt:"발광기관△",shot:"발광기관○"},
+"융광종 파오우르무":{slash:"머리◎ 목주머니◎",blunt:"머리◎ 목주머니◎",shot:"머리○ 목주머니○"},
+"융광종 레이기에나":{slash:"머리◎ 날개◎",blunt:"머리◎ 날개○",shot:"머리◎ 날개△"},
+"융광종 오도가론":{slash:"머리◎ 앞다리◎",blunt:"머리◎ 앞다리○",shot:"머리◎ 앞다리△"},
+"융광종 라도발킨":{slash:"머리◎ 몸통◎",blunt:"머리◎ 몸통◎",shot:"머리◎ 몸통◎"},
+"융광종 리오레이아":{slash:"머리◎ 꼬리◎",blunt:"머리◎ 꼬리○",shot:"머리◎ 꼬리△"},
+"융광종 리오레이아 아종":{slash:"머리◎ 꼬리◎",blunt:"머리◎ 꼬리○",shot:"머리◎ 꼬리△"},
+"융광종 리오레우스":{slash:"머리○",blunt:"머리◎",shot:"머리△"},
+"융광종 디아블로스":{slash:"배◎ 머리○",blunt:"머리◎ 배◎",shot:"배○ 머리△"},
+"융광종 디아블로스 아종":{slash:"배◎ 머리○",blunt:"머리◎ 배◎",shot:"배○ 머리△"}};
+SOURCES.push(["부위별 육질 출처 Game8 몬스터 공략","https://game8.jp/mhoutlanders/"],["부위별 육질 출처 카제나 몬스터 약점표","https://kazena.co.kr/monster-hunter-outlanders/monsters"],["약점 별점 출처 GameWith 몬스터 목록","https://gamewith.ai/monster-hunter-outlanders/ko/monsters"]);
 
 const HERO_BUILDS={"헤비보우건": {"불": {"weapon": "파워슈터Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 리오레우스암Ⅴ", "쟈나프코일Ⅴ", "융광종 리오레우스그리브Ⅴ"], "skills": "불속성 대미지 UP Lv7 · 장전 강화 · 회심격【속성】 Lv3 · 불굴의 의지 Lv3 · 융광활성 Lv1", "visage": "코어 크샬다오라 + 강룡 2세트 + 작염 4세트", "src": "디시 개념글 확인"}, "물": {"weapon": "융광종 워터캐논Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 쥬라암Ⅴ", "치치코일Ⅴ", "융광종 치치그리브Ⅴ"], "skills": "물속성 대미지 UP Lv7 · 장전 강화 · 회심격【속성】 Lv3 · 불굴의 의지 Lv3 · 융광활성 Lv1", "visage": "코어 크샬다오라 + 강룡 2세트 + 수어 4세트", "src": "디시 개념글 확인"}, "번개": {"weapon": "융광종 카가치의사자Ⅵ", "armor": ["카가치헬름Ⅴ", "왕풍뎅이토락스Ⅴ (킹비트페트)", "기르오스암Ⅴ", "융광종 기르오스코일Ⅴ", "융광종 리오하트그리브Ⅴ"], "skills": "번개속성 대미지 UP Lv7 · 장전 강화 Lv6 (회심격 Lv3 불가)", "visage": "코어 크샬다오라 + 강룡 2세트 + 용뢰 4세트", "note": "탄 구성 관통 11 · 산탄 11 · 철갑 5 · 참렬 6. 아르마데스테리오가 아니라 융광종 카가치의사자를 써요.", "src": "디시 개념글 확인"}, "얼음": {"weapon": "로제테스Ⅵ", "armor": ["융광종 기에나헬름Ⅴ", "킹비트페트Ⅴ (왕풍뎅이토락스)", "기에나암Ⅴ", "체인벨트Ⅴ", "융광종 리오하트그리브Ⅴ"], "skills": "얼음속성 대미지 UP Lv7 · 장전 강화 Lv6", "visage": "코어 크샬다오라 + 강룡 2세트 + 빙상 4세트", "note": "빙결 헤보는 디시 개념글에서 비추 평가예요. 얼음이 꼭 필요할 때만 이 구성을 보세요.", "src": "디시 개념글 확인"}, "용": {"weapon": "용골포Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "타로스암Ⅴ", "디아네로코일Ⅴ", "본그리브Ⅴ"], "skills": "용속성 대미지 UP Lv7 · 회심격【속성】 Lv3 · 불굴의 의지 Lv3 · 융광활성 Lv1", "visage": "코어 크샬다오라 + 강룡 2세트 + 파룡 4세트", "apexNote": "지배자 무기 광벌 바야르 (용 속성 선택)가 0순위 권장 — 만들 수 있으면 용골포보다 먼저예요", "stages": [["디아네로 제작 전", ["우르므헬름Ⅴ", "디아블로메일Ⅴ", "타로스암Ⅴ", "모험가코일Ⅴ", "본그리브Ⅴ"], "용속성 대미지 UP Lv7 · 발리스타 Lv4"], ["디아네로 제작 후", ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "타로스암Ⅴ", "디아네로코일Ⅴ", "본그리브Ⅴ"], "용속성 대미지 UP Lv7 · 회심격【속성】 Lv3 · 불굴의 의지 Lv3 · 융광활성 Lv1"]], "src": "디시 개념글 확인"}}, "쌍검": {"불": {"weapon": "흡혈의사슬낫Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 리오레우스암Ⅴ", "쟈나프코일Ⅴ", "융광종 리오레우스그리브Ⅴ"], "skills": "불속성 대미지 UP Lv7 · 귀인의 수라", "visage": "코어 크샬다오라 + 강룡 2세트 + 작염 4세트"}, "물": {"weapon": "융광종 슈람해체트Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 쥬라암Ⅴ", "치치코일Ⅴ", "융광종 치치그리브Ⅴ"], "skills": "물속성 대미지 UP Lv7 · 귀인의 수라", "visage": "코어 크샬다오라 + 강룡 2세트 + 수어 4세트"}, "번개": {"weapon": "융광종 듀얼데스테리오Ⅵ", "armor": ["카가치헬름Ⅴ", "오도가론메일Ⅴ", "기르오스암Ⅴ", "융광종 기르오스코일Ⅴ", "쿠루루그리브Ⅴ"], "skills": "번개속성 대미지 UP Lv7 · 귀인의 수라", "visage": "코어 크샬다오라 + 강룡 2세트 + 용뢰 4세트"}, "얼음": {"weapon": "융광종 프리즈체인Ⅵ", "armor": ["융광종 쿠루루헤드Ⅴ", "하이메탈메일Ⅴ", "레이기에나암Ⅴ", "융광종 오도가론코일Ⅴ", "하이메탈그리브Ⅴ"], "skills": "얼음속성 대미지 UP Lv7 · 귀인의 수라", "visage": "코어 크샬다오라 + 강룡 2세트 + 빙상 4세트"}, "용": {"weapon": "융광종 흡혈의사슬낫Ⅵ", "armor": ["융광종 쿠루루헤드Ⅴ", "디아블로스메일Ⅴ", "호넷타우르암Ⅴ", "융광종 오도가론코일Ⅴ", "본그리브Ⅴ"], "skills": "용속성 대미지 UP Lv7 · 귀인의 수라", "visage": "코어 크샬다오라 + 강룡 2세트 + 파룡 4세트"}}, "활": {"불": {"weapon": "융광종 화룡의강궁Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 리오레우스암Ⅴ", "쟈나프코일Ⅴ", "융광종 리오레우스그리브Ⅴ"], "skills": "불속성 대미지 UP Lv7 · Bow Skill Boost", "visage": "코어 크샬다오라 + 강룡 2세트 + 작염 4세트"}, "물": {"weapon": "융광종 워터슛Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 쥬라암Ⅴ", "치치코일Ⅴ", "융광종 치치그리브Ⅴ"], "skills": "물속성 대미지 UP Lv7 · Bow Skill Boost", "visage": "코어 크샬다오라 + 강룡 2세트 + 수어 4세트"}, "번개": {"weapon": "융광종 비뢰궁이테카가치Ⅵ", "armor": ["카가치헬름Ⅴ", "융광종 기르오스메일Ⅴ", "융광종 카가치암Ⅴ", "카가치코일Ⅴ", "융광종 푸케그리브Ⅴ"], "skills": "번개속성 대미지 UP Lv7 · Bow Skill Boost", "visage": "코어 크샬다오라 + 강룡 2세트 + 용뢰 4세트"}, "얼음": {"weapon": "융광종 펀라이크Ⅵ", "armor": ["푸케후드Ⅴ", "하이메탈메일Ⅴ", "레이기에나암Ⅴ", "체인메일벨트Ⅴ", "융광종 푸케그리브Ⅴ"], "skills": "얼음속성 대미지 UP Lv7 · Bow Skill Boost", "visage": "코어 크샬다오라 + 강룡 2세트 + 빙상 4세트"}, "용": {"weapon": "로제스애로우Ⅵ", "armor": ["푸케후드Ⅴ", "디아블로스메일Ⅴ", "호넷타우르암Ⅴ", "융광종 카가치코일Ⅴ", "본그리브Ⅴ"], "skills": "용속성 대미지 UP Lv7 · Bow Skill Boost", "visage": "코어 크샬다오라 + 강룡 2세트 + 파룡 4세트"}}, "차지액스": {"불": {"weapon": "융광종 염부 액셀리온Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 리오레우스암Ⅴ", "쟈나프코일Ⅴ", "융광종 리오레우스그리브Ⅴ"], "skills": "불속성 대미지 UP Lv7 · Morph Boost", "visage": "코어 크샬다오라 + 강룡 2세트 + 작염 4세트"}, "물": {"weapon": "융광종 딥슈람Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 쥬라암Ⅴ", "치치코일Ⅴ", "융광종 치치그리브Ⅴ"], "skills": "물속성 대미지 UP Lv7 · Morph Boost", "visage": "코어 크샬다오라 + 강룡 2세트 + 수어 4세트"}, "번개": {"weapon": "융광종 카가치의팔Ⅵ", "armor": ["본헬름Ⅴ", "융광종 기르오스메일Ⅴ", "기르오스암Ⅴ", "융광종 기르오스코일Ⅴ", "루가 에알다 리졸브Ⅴ"], "skills": "번개속성 대미지 UP Lv7 · Morph Boost", "visage": "코어 크샬다오라 + 강룡 2세트 + 용뢰 4세트"}, "얼음": {"weapon": "융광종 기가프로스트Ⅵ", "armor": ["본헬름Ⅴ", "하이메탈메일Ⅴ", "레이기에나암Ⅴ", "체인메일벨트Ⅴ", "루가 에알다 리졸브Ⅴ"], "skills": "얼음속성 대미지 UP Lv7 · Morph Boost", "visage": "코어 크샬다오라 + 강룡 2세트 + 빙상 4세트"}, "용": {"weapon": "융광종 증오의불꽃Ⅵ", "armor": ["본헬름Ⅴ", "디아블로스메일Ⅴ", "호넷타우르암Ⅴ", "하이메탈코일Ⅴ", "본그리브Ⅴ"], "skills": "용속성 대미지 UP Lv7 · Morph Boost", "visage": "코어 크샬다오라 + 강룡 2세트 + 파룡 4세트"}}, "해머": {"불": {"weapon": "쟈나프스트라이크Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 리오레우스암Ⅴ", "쟈나프코일Ⅴ", "융광종 리오레우스그리브Ⅴ"], "skills": "불속성 대미지 UP Lv7 · Intimidation", "visage": "코어 크샬다오라 + 강룡 2세트 + 작염 4세트"}, "물": {"weapon": "융광종 워터배시Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 쥬라암Ⅴ", "치치코일Ⅴ", "융광종 치치그리브Ⅴ"], "skills": "물속성 대미지 UP Lv7 · Intimidation", "visage": "코어 크샬다오라 + 강룡 2세트 + 수어 4세트"}, "번개": {"weapon": "융광종 라이트닝배시Ⅵ", "armor": ["주철헬름Ⅴ", "융광종 기르오스메일Ⅴ", "융광종 라도발킨암Ⅴ", "융광종 기르오스코일Ⅴ", "주철그리브Ⅴ"], "skills": "번개속성 대미지 UP Lv7 · Intimidation", "visage": "코어 크샬다오라 + 강룡 2세트 + 용뢰 4세트"}, "얼음": {"weapon": "블로스헤드Ⅵ", "armor": ["주철헬름Ⅴ", "하이메탈메일Ⅴ", "레이기에나암Ⅴ", "체인메일벨트Ⅴ", "체인메일트라우저Ⅴ"], "skills": "얼음속성 대미지 UP Lv7 · Intimidation", "visage": "코어 크샬다오라 + 강룡 2세트 + 빙상 4세트"}, "용": {"weapon": "융광종 발킨스트라이크Ⅵ", "armor": ["주철헬름Ⅴ", "디아블로스메일Ⅴ", "호넷타우르암Ⅴ", "융광종 라도발킨코일Ⅴ", "본그리브Ⅴ"], "skills": "용속성 대미지 UP Lv7 · Intimidation", "visage": "코어 크샬다오라 + 강룡 2세트 + 파룡 4세트"}}, "대검": {"불": {"weapon": "융광종 레드윙Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 리오레우스암Ⅴ", "쟈나프코일Ⅴ", "융광종 리오레우스그리브Ⅴ"], "skills": "불속성 대미지 UP Lv7 · Wrecker", "visage": "코어 크샬다오라 + 강룡 2세트 + 작염 4세트"}, "물": {"weapon": "융광종 워터골렘Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 쥬라암Ⅴ", "치치코일Ⅴ", "융광종 치치그리브Ⅴ"], "skills": "물속성 대미지 UP Lv7 · Wrecker", "visage": "코어 크샬다오라 + 강룡 2세트 + 수어 4세트"}, "번개": {"weapon": "융광종 라이트닝퍼니시Ⅵ", "armor": ["쟈나프헬름Ⅴ", "융광종 기르오스메일Ⅴ", "융광종 쟈나프암Ⅴ", "융광종 기르오스코일Ⅴ", "주철그리브Ⅴ"], "skills": "번개속성 대미지 UP Lv7 · Wrecker", "visage": "코어 크샬다오라 + 강룡 2세트 + 용뢰 4세트"}, "얼음": {"weapon": "융광종 프로스트블레이즈Ⅵ", "armor": ["쟈나프헬름Ⅴ", "하이메탈메일Ⅴ", "레이기에나암Ⅴ", "리오레우스코일Ⅴ", "하이메탈그리브Ⅴ"], "skills": "얼음속성 대미지 UP Lv7 · Wrecker", "visage": "코어 크샬다오라 + 강룡 2세트 + 빙상 4세트"}, "용": {"weapon": "융광종 괴검라도바르크Ⅵ", "armor": ["쟈나프헬름Ⅴ", "디아블로스메일Ⅴ", "호넷타우르암Ⅴ", "리오레우스코일Ⅴ", "본그리브Ⅴ"], "skills": "용속성 대미지 UP Lv7 · Wrecker", "visage": "코어 크샬다오라 + 강룡 2세트 + 파룡 4세트"}}, "태도": {"불": {"weapon": "융광종 비룡도【주】Ⅵ", "armor": ["리오하트헬름Ⅴ", "리오레우스메일Ⅴ", "쟈그라스암Ⅴ", "쟈나프코일Ⅴ", "리오하트그리브Ⅴ"], "skills": "불속성 대미지 UP Lv7 · Spirit Bind Blade", "visage": "코어 크샬다오라 + 강룡 2세트 + 작염 4세트"}, "물": {"weapon": "융광종 디프테루스Ⅵ", "armor": ["리오레이아헬름Ⅴ", "치치메일Ⅴ", "융광종 쥬라암Ⅴ", "치치코일Ⅴ", "리오하트그리브Ⅴ"], "skills": "물속성 대미지 UP Lv7 · Spirit Bind Blade", "visage": "코어 크샬다오라 + 강룡 2세트 + 수어 4세트"}, "번개": {"weapon": "융광종 현혹도【섬】Ⅵ", "armor": ["리오레이아헬름Ⅴ", "융광종 기르오스메일Ⅴ", "쟈그라스암Ⅴ", "융광종 기르오스코일Ⅴ", "주철그리브Ⅴ"], "skills": "번개속성 대미지 UP Lv7 · Spirit Bind Blade", "visage": "코어 크샬다오라 + 강룡 2세트 + 용뢰 4세트"}, "얼음": {"weapon": "융광종 스틸러Ⅵ", "armor": ["리오레이아헬름Ⅴ", "하이메탈메일Ⅴ", "레이기에나암Ⅴ", "리오레이아코일Ⅴ", "하이메탈그리브Ⅴ"], "skills": "얼음속성 대미지 UP Lv7 · Spirit Bind Blade", "visage": "코어 크샬다오라 + 강룡 2세트 + 빙상 4세트"}, "용": {"weapon": "흑강의태도Ⅵ", "armor": ["리오레이아헬름", "디아블로스메일", "호넷타우르암", "리오레이아코일", "본그리브"], "skills": "용속성 대미지 UP Lv7 · Spirit Bind Blade", "visage": "코어 크샬다오라 + 강룡 2세트 + 파룡 4세트"}}, "랜스": {"불": {"weapon": "융광종 레드테일Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 리오레우스암Ⅴ", "쟈나프코일Ⅴ", "융광종 리오레우스그리브Ⅴ"], "skills": "불속성 대미지 UP Lv7 · Pierce", "visage": "코어 크샬다오라 + 강룡 2세트 + 작염 4세트"}, "물": {"weapon": "융광종 워터스파이크Ⅵ", "armor": ["융광종 리오하트헬름Ⅴ", "융광종 리오하트메일Ⅴ", "융광종 쥬라암Ⅴ", "치치코일Ⅴ", "융광종 치치그리브Ⅴ"], "skills": "물속성 대미지 UP Lv7 · Pierce", "visage": "코어 크샬다오라 + 강룡 2세트 + 수어 4세트"}, "번개": {"weapon": "융광종 라이트닝파일Ⅵ", "armor": ["카가치헬름Ⅴ", "볼보로스메일Ⅴ", "기르오스암Ⅴ", "디아블로스코일Ⅴ", "주철그리브Ⅴ"], "skills": "번개속성 대미지 UP Lv7 · Pierce", "visage": "코어 크샬다오라 + 강룡 2세트 + 용뢰 4세트"}, "얼음": {"weapon": "융광종 기에나할버드Ⅵ", "armor": ["융광종 디아블로스헬름Ⅴ", "하이메탈메일Ⅴ", "융광종 디아블로스암Ⅴ", "체인메일벨트Ⅴ", "하이메탈그리브Ⅴ"], "skills": "얼음속성 대미지 UP Lv7 · Pierce", "visage": "코어 크샬다오라 + 강룡 2세트 + 빙상 4세트"}, "용": {"weapon": "흑강의랜스Ⅵ", "armor": ["융광종 디아블로스헬름Ⅴ", "디아블로스메일Ⅴ", "호넷타우르암Ⅴ", "디아블로스코일Ⅴ", "본그리브Ⅴ"], "skills": "용속성 대미지 UP Lv7 · Pierce", "visage": "코어 크샬다오라 + 강룡 2세트 + 파룡 4세트"}}};
