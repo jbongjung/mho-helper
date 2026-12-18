@@ -59,6 +59,7 @@ const EVENTS=[
 {kind:"이벤트",title:"스티리아 체험 ‘눈 녹는 마음’",ends:"2026-12-25T04:59:00+09:00",detail:"체험 스티리아로 스테이지 클리어.",reward:"루타코인 · 육성 재료",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/"},
 {kind:"이벤트",title:"활활 화로: 이스타브",ends:"2026-12-25T04:59:00+09:00",detail:"퀘스트로 화로 레벨을 올려 보상 수령.",reward:"지원형 SSR 동반자 이스타브 · 육성 보상",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
 {kind:"이벤트",title:"캠프 보급 계획",ends:"2026-12-25T04:59:00+09:00",detail:"로그인 체크인 보상이 날짜별로 개방.",reward:"상시 모집권 총 10장",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/"},
+{kind:"이벤트",title:"소재 2배 드롭 이벤트",ends:"2026-12-25T04:59:00+09:00",detail:"사냥 의뢰·자유 사냥 소재 드롭 2배, 각각 하루 3회까지. 매일 05:00 KST 횟수 리셋, 남은 횟수는 이벤트 센터에서 확인. 모험 EXP·첫 클리어 보상은 2배 아님.",reward:"몬스터 소재 2배",src:"https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list"},
 {kind:"공지",title:"시즌 0 종료 임박",ends:"2026-12-25T04:59:00+09:00",detail:"스티리아 모집·체험, 캠프 보급 계획 등이 시즌 0과 함께 종료. 남은 보상은 종료 전에 수령.",reward:"-",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/"},
 {kind:"모집",title:"프레야 페스티벌 모집 ‘Crimson Authority’",ends:"2027-01-22T11:59:00+09:00",detail:"불 대검 교란형 SSR. 페스티벌 천장은 특별 모집과 이월 안 됨.",reward:"프레야",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
 {kind:"이벤트",title:"프레야 체험 ‘Crimson Authority’",ends:"2027-01-22T11:59:00+09:00",detail:"체험 프레야로 스테이지 클리어.",reward:"루타코인 · 육성 재료",src:"https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list"},

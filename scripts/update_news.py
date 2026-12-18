@@ -26,7 +26,7 @@ SOURCES = {
     "gamewith_visage": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/visage-guide",
     "mho_planner": "https://grasscat1204.github.io/MHO-calculator/",
 }
-DC_EXCLUDE = {28151, 37502, 37500}  # 37502·37500은 중복 질문성 유출 글이라 제외  # 정보 말머리지만 갤러리 운영 드라마 글이라 제외
+DC_EXCLUDE = {28151, 37502, 37500, 37775, 37747}  # 37502·37500·37775는 질문성, 37747은 디자인 감상이라 제외  # 정보 말머리지만 갤러리 운영 드라마 글이라 제외
 DC_KEYWORDS = ["공략", "정리", "가이드", "정보", "티어", "세팅", "빌드", "알아보자",
                "팁", "과금", "삽화", "장비", "무기", "시즌", "이벤트", "쿠폰",
                "숙제", "돌파", "깨달음", "교복", "모험가", "주인공", "풀돌", "업적", "후딜", "쓰는 법"]
@@ -137,7 +137,7 @@ def is_leak_title(title):
 def collect_dc_leaks(existing):
     by_no = {}
     for x in existing or []:
-        if x.get("no"):
+        if x.get("no") and int(x["no"]) not in DC_EXCLUDE:
             by_no[int(x["no"])] = dict(x)
     new_count, errors = 0, []
     for page_no in (1, 2, 3, 4, 5):
