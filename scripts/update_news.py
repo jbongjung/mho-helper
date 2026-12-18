@@ -26,10 +26,10 @@ SOURCES = {
     "gamewith_visage": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/visage-guide",
     "mho_planner": "https://grasscat1204.github.io/MHO-calculator/",
 }
-DC_EXCLUDE = {28151}  # 정보 말머리지만 갤러리 운영 드라마 글이라 제외
+DC_EXCLUDE = {28151, 37502, 37500}  # 37502·37500은 중복 질문성 유출 글이라 제외  # 정보 말머리지만 갤러리 운영 드라마 글이라 제외
 DC_KEYWORDS = ["공략", "정리", "가이드", "정보", "티어", "세팅", "빌드", "알아보자",
                "팁", "과금", "삽화", "장비", "무기", "시즌", "이벤트", "쿠폰",
-               "숙제", "돌파", "깨달음", "교복", "모험가", "주인공"]
+               "숙제", "돌파", "깨달음", "교복", "모험가", "주인공", "풀돌", "업적", "후딜", "쓰는 법"]
 
 
 def fetch(url, ua="mho-helper-freshness-check"):
@@ -120,7 +120,7 @@ def is_leak_title(title):
     if "마이닝" in title or "미래시" in title:
         return True
     if any(k in title for k in ("유출", "스포")) and any(
-            k in title for k in ("신캐", "시즌", "S1", "S2", "신몹", "레딧", "신규")):
+            k in title for k in ("신캐", "시즌", "S1", "S2", "신몹", "레딧", "신규", "캐릭", "몹")):
         return True
     if "신캐" in title and any(k in title for k in (
             "스킨", "모습", "속성", "장비", "정보", "공개", "출시", "모티브")):
