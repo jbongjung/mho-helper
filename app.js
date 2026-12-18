@@ -506,13 +506,23 @@ function renderEndemic(q){
   +'<div class="endemic-main"><b>'+esc(x.name)+'</b> <span class="chip">'+esc(x.kind)+'</span>'+(endemicWeatherLimited(x)?'<span class="chip hot">날씨 한정</span>':"")
   +'<div class="parts">서식지: '+esc(x.habitat)+'</div><div class="parts">출현: '+esc(x.time)+'</div>'
   +(x.effect?'<div class="parts">효과: '+esc(x.effect)+'</div>':"")+(x.bait?'<div class="parts">미끼: '+esc(x.bait)+' · 연금 조사 포인트 '+x.points+'</div>':"")+'</div>'
-  +'<div class="endemic-actions"><a class="map-btn" href="'+(ENDEMIC_MAP8[x.name]?"https://game8.co/games/Monster-Hunter-Outlanders/archives/"+ENDEMIC_MAP8[x.name]:ENDEMIC_MAP_ALL)+'" target="_blank" rel="noopener">'+(ENDEMIC_MAP8[x.name]?"위치 지도 보기":"전체 지도에서 찾기")+'</a>'
+  +'<div class="endemic-actions"><button class="map-btn" data-map="'+esc(x.name)+'">'+(ENDEMIC_MAP8[x.name]?"위치 지도 보기":"전체 지도에서 찾기")+'</button>'
   +'<button class="got-btn'+(got?" on":"")+'" data-got="'+esc(x.name)+'">'+(got?"수집 완료":"수집 체크")+'</button></div></div>'}).join("")
   :'<p class="small">조건에 맞는 환경생물이 없어요.</p>';
+ document.querySelectorAll("[data-map]").forEach(b=>b.onclick=()=>openEndemicMap(b.dataset.map));
  document.querySelectorAll("[data-got]").forEach(b=>b.onclick=()=>{
   const n=b.dataset.got;
   state.endemicGot=state.endemicGot.includes(n)?state.endemicGot.filter(x=>x!==n):[...state.endemicGot,n];
   save();renderMonsters()});
+}
+function openEndemicMap(name){
+ const url=ENDEMIC_MAP8[name]?"https://game8.co/games/Monster-Hunter-Outlanders/archives/"+ENDEMIC_MAP8[name]:ENDEMIC_MAP_ALL;
+ const x=ENDEMIC.find(e=>e.name===name)||{};
+ $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' 위치 지도</p>'
+ +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+' · 출현: '+esc(x.time||"")+(ENDEMIC_MAP8[name]?"":" · 종별 핀 지도가 없어 전체 지도를 열어요")+'</p></div>'
+ +'<div class="dc-body"><iframe class="dc-frame" src="'+esc(url)+'" title="'+esc(name)+' 위치 지도" loading="lazy" referrerpolicy="no-referrer"></iframe></div>'
+ +'<p class="small dc-foot" style="margin:0">지도가 안 보이면 <a href="'+esc(url)+'" target="_blank" rel="noopener">여기서 열어주세요 ›</a></p>';
+ $("dcSheet").classList.add("on");document.body.style.overflow="hidden";
 }
 $("monSearch").addEventListener("input",renderMonsters);
 renderMonsters();
