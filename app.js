@@ -538,7 +538,7 @@ function openEndemicMap(name){
   $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' 낚시터 지도</p>'
   +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+(x.bait?' · 미끼: '+esc(x.bait):"")+'</p></div>'
   +'<div class="dc-body"><div class="dc-summary">'
-  +'<p class="sec-note">아래 실제 지도에서 지역(거목의 벌판·열사 평원·부패의 심연)을 고르고, 앱 1.17에서는 낚시터 핀만 자동으로 켜져요. 핀을 누르면 장소 사진이 나와요. 낚시터는 모두 19곳(거목 9·열사 6·부패 4)이에요.</p>'
+  +'<p class="sec-note">아래 실제 지도에서 지역(거목의 벌판·열사 평원·부패의 심연)을 고르고, 앱 1.17에서는 낚시터 핀만 자동으로 켜져요. 핀을 누르면 장소 사진이 나와요. 낚시터는 모두 19곳(거목 9·열사 6·부패 4)이에요. 이 지도는 낚시터별이 아니라, 그 물고기가 나오는 지역 기준이에요.</p>'
   +'<iframe class="fish-map-frame" src="'+FISH_INTERACTIVE_MAP_URL+'" title="낚시터 인터랙티브 지도" loading="eager"></iframe><p class="sec-note">지도가 안 보이면 <button type="button" class="map-btn" onclick="var f=this.closest(\'.dc-summary\').querySelector(\'.fish-map-frame\');f.src=f.src">지도 다시 불러오기</button></p>'
   +((x.habitat||"").includes("찬란한 군도")?'<p class="sec-note">찬란한 군도 낚시터는 이 지도에 아직 없어요. 위 지역 낚시터에서 먼저 시도해 보세요.</p>':"")
   +'<details class="fish-photos"><summary>낚시터 위치 사진으로 보기</summary>'
