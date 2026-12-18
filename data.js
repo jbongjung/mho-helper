@@ -229,7 +229,7 @@ const SOURCES=[
 ["디시 개념글 융광+속성7 세팅","https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=21494"],
 ["GameWith 환경생물 목록 79건","https://gamewith.ai/monster-hunter-outlanders/ko/endemic-life"],
 ["Game8 인터랙티브 지도","https://game8.co/games/monster-hunter-outlanders/archives/599531"],
-["GameWith 낚시터 지도·물고기","https://gamewith.ai/monster-hunter-outlanders/ko/articles/fishing-guide"]];
+["GameWith 낚시 가이드·물고기","https://gamewith.ai/monster-hunter-outlanders/ko/articles/fishing-guide"]];
 
 // 몬스터 도감 (2026-12-17 확인: GameWith 몬스터 목록, 카제나 약점표 2026-11-20 갱신)
 // name, kind(일반/아종/융광종/고룡종), shape(아이콘 형태), weak(약점 속성), status(잘 듣는 상태이상), parts(파괴 부위), mats(부위 파괴 소재), note

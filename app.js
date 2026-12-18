@@ -477,11 +477,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMonster()});
 const ENDEMIC_MAP8={"별이슬 꿀벌레": 636261, "권갑게": 636271, "작은진주휘파람새": 636276, "햇살머금새": 636277, "잿빛나루새": 636278, "철갑 투구게": 636281, "모래갑옷 뿔도마뱀": 636282, "푸른잎 도마뱀붙이": 636283, "폭신폭신 뜸부기": 636284, "뻣뻣 뜸부기": 636285, "도스헤라클레스": 636286, "황제 메뚜기": 636287, "장사개미": 636288, "오렌지모그이": 636289, "형광 호박 나비": 636292, "구리 비늘 나비": 636293, "수면가스 두꺼비": 636294, "마비가스 두꺼비": 636295, "니트로가스 두꺼비": 636296, "섬광 날개벌레": 636297, "대회복 꿀벌레": 636298, "회복 꿀벌레": 636299, "큰귀 도깨비 박쥐": 636300, "네잎클로버모그이": 636301, "환영거미": 636275, "붉은 수염 청룡새우": 636270, "예언자 왕잠자리": 636291, "고요한 산호새": 636290, "질주 토끼": 636280, "숲 시조새": 636279, "떠돌이구피": 636274, "질긴쇠줄거미": 636273};
 let endemicRegion="전체",endemicCond="전체";
 const FISH_MAP_URL="https://gamewith.ai/monster-hunter-outlanders/ko/articles/fishing-guide";
-const FISH_INTERACTIVE_MAP_URL="https://gamewith.ai/monster-hunter-outlanders/ko/interactive/map";
-const FISH_SPOTS=[
-["거목의 벌판",["eb8f3b4d08f5062e0f49d7fa27ade7db.png","868404ba9afa2864a8c4ca0e053e4717.png","7a7aef0ca1866538a582482168f3c368.png","d0e0be0adbb6a12dfabd04a441a40d78.png","ae4aee63387db6030b9df7b6d7503865.jpg","eb6a08854ad8525a0644ea68855f9b6a.png","d041799ac1f8bfa2b9998d66a000e692.png","1be023599f7cc33387bf3ab875648fa8.png","1ea08952bd796c002783f65b4e6affd7.png"]],
-["열사 평원",["e43a6ab3d54a2d392923870fb188c2ba.png","a7a346f0364bd4b9e27495c1145a17bb.png","fd44058c07736d3211dc38d5c0f29445.png","d04b13c41a424b46c2424febc1158969.png","6d5a00727fa397d878e079c2c9171407.png","fca30d11392713abc8f03c2e85dec521.png"]],
-["부패의 심연",["697e0bea3a122c073dbabbedc95aeb6f.png","c2824e8d1551fc37deb49847e243bd46.png","e121f528e90dcdc2f03ad5b3cabc532c.png","9bfdfa1c0444818530d9c2cfcfb2e5d9.png"]]];
 function endemicWeatherLimited(x){return /뇌우|먼지바람|모래 폭풍|광무|자광무|강풍|악천후|맑지 않은|맑은 날 외|비 오는/.test(x.time)}
 function renderEndemic(q,kind){
  const isFish=kind==="물고기";
@@ -513,7 +508,7 @@ function renderEndemic(q,kind){
   +'<div class="endemic-main"><b>'+esc(x.name)+'</b> <span class="chip">'+esc(x.kind)+'</span>'+(endemicWeatherLimited(x)?'<span class="chip hot">날씨 한정</span>':"")
   +'<div class="parts">서식지: '+esc(x.habitat)+'</div><div class="parts">출현 시간·날씨: '+esc(x.time)+(x.kind==="수중 생물"?" (시간·날씨 조건 출처에 없음)":"")+'</div>'
   +(x.effect?'<div class="parts">효과: '+esc(x.effect)+'</div>':"")+(x.bait?'<div class="parts">미끼: '+esc(x.bait)+' · 연금 조사 포인트 '+x.points+'</div>':"")+'</div>'
-  +'<div class="endemic-actions">'+(ENDEMIC_MAP8[x.name]?'<button class="map-btn" data-map="'+esc(x.name)+'">종별 핀 지도 보기</button>':(x.kind==="수중 생물"?'<button class="map-btn" data-map="'+esc(x.name)+'">낚시터 지도 보기</button>':""))
+  +'<div class="endemic-actions">'+(ENDEMIC_MAP8[x.name]?'<button class="map-btn" data-map="'+esc(x.name)+'">종별 핀 지도 보기</button>':(x.kind==="수중 생물"?'<button class="map-btn" data-map="'+esc(x.name)+'">출현 위치·정보</button>':""))
   +'<button class="got-btn'+(got?" on":"")+'" data-got="'+esc(x.name)+'">'+(got?"수집 완료":"수집 체크")+'</button></div></div>'}).join("")
   :'<p class="small">조건에 맞는 '+(isFish?"물고기":"환경생물")+'가 없어요.</p>';
  document.querySelectorAll("[data-map]").forEach(b=>b.onclick=()=>openEndemicMap(b.dataset.map));
@@ -527,27 +522,20 @@ function openEndemicMap(name){
  const isFish=x.kind==="수중 생물";
  const pinUrl=isFish?FISH_MAP_URL:(ENDEMIC_MAP8[name]?"https://game8.co/games/Monster-Hunter-Outlanders/archives/"+ENDEMIC_MAP8[name]:null);
  if(!pinUrl)return;
- const mapLabel=isFish?"낚시터 지도":"종별 핀 지도";
+ const mapLabel="종별 핀 지도";
  if(isFish){
-  // 실제 인터랙티브 지도(낚시터 레이어 포함)를 앱 안 시트에 바로 띄운다.
-  // 앱 1.15+는 지도 화면만 전체로 열고, 그 외에는 시트 안에 지도를 끼워 넣는다.
-  let vc=0;try{if(window.MhoNative&&typeof MhoNative.getVersionCode==="function")vc=MhoNative.getVersionCode()|0}catch(e){}
-  if(vc>=17&&typeof MhoNative.openMapOnlyRegions==="function"){MhoNative.openMapOnlyRegions(FISH_INTERACTIVE_MAP_URL,name+" 낚시터",x.habitat||"");return}
-  const regs=FISH_SPOTS.filter(r=>(x.habitat||"").includes(r[0]));
-  const show=regs.length?regs:FISH_SPOTS;
-  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' 낚시터 지도</p>'
-  +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+(x.bait?' · 미끼: '+esc(x.bait):"")+'</p></div>'
+  const regs=ENDEMIC_REGIONS.filter(r=>(x.habitat||"").includes(r.name));
+  const spotCount={"거목의 벌판":9,"열사 평원":6,"부패의 심연":4};
+  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' 출현 위치·정보</p>'
+  +'<p class="small" style="margin:6px 0 0">낚시로 포획'+(x.bait?' · 미끼: '+esc(x.bait):"")+(x.points?' · 연금 조사 포인트 '+x.points:"")+'</p></div>'
   +'<div class="dc-body"><div class="dc-summary">'
-  +'<p class="sec-note">아래 실제 지도에서 지역(거목의 벌판·열사 평원·부패의 심연)을 고르고, 앱 1.17에서는 낚시터 핀만 자동으로 켜져요. 핀을 누르면 장소 사진이 나와요. 낚시터는 모두 19곳(거목 9·열사 6·부패 4)이에요. 이 지도는 낚시터별이 아니라, 그 물고기가 나오는 지역 기준이에요.</p>'
-  +'<iframe class="fish-map-frame" src="'+FISH_INTERACTIVE_MAP_URL+'" title="낚시터 인터랙티브 지도" loading="eager"></iframe><p class="sec-note">지도가 안 보이면 <button type="button" class="map-btn" onclick="var f=this.closest(\'.dc-summary\').querySelector(\'.fish-map-frame\');f.src=f.src">지도 다시 불러오기</button></p>'
-  +((x.habitat||"").includes("찬란한 군도")?'<p class="sec-note">찬란한 군도 낚시터는 이 지도에 아직 없어요. 위 지역 낚시터에서 먼저 시도해 보세요.</p>':"")
-  +'<details class="fish-photos"><summary>낚시터 위치 사진으로 보기</summary>'
-  +show.map(r=>'<h3 class="fish-region">'+esc(r[0])+' ('+r[1].length+'곳)</h3><div class="fish-spots">'
-    +r[1].map((f,i)=>{const u="https://img.gamewith.jp/img/"+f;return '<a class="fish-spot" href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="'+esc(r[0])+' 낚시터 '+(i+1)+'번" loading="lazy"><span>'+(i+1)+'번</span></a>'}).join("")
-    +'</div>').join("")
-  +'</details>'
+  +'<p class="sec-note" style="font-size:15px;color:var(--text)">출현 지역은 아래와 같아요. 낚시터마다 잡히는 물고기가 다르지만, 출처에는 낚시터별 종 구분표가 없어 지역 기준으로 적었어요.</p>'
+  +regs.map(r=>'<div class="row-item" style="display:block"><b>'+esc(r.name)+'</b> <span class="chip">'+esc(r.chapter)+'</span>'
+    +'<div class="d">세부 지역: '+esc(r.areas)+'</div>'
+    +'<div class="d">'+(spotCount[r.name]?'낚시터 '+spotCount[r.name]+'곳 (지역 전체 기준)':'낚시터 수 출처에 없음')+' · 악천후: '+esc(r.weather)+'</div></div>').join("")
+  +'<p class="sec-note">출현 시간·날씨 조건은 출처에 없어요. 미끼를 맞춰 낚시터에서 낚으면 돼요.</p>'
   +'</div></div>'
-  +'<p class="small dc-foot" style="margin:0">출처: GameWith 인터랙티브 지도·낚시 가이드 · <a href="'+FISH_MAP_URL+'" target="_blank" rel="noopener">낚시 가이드 원문 열기 ›</a></p>';
+  +'<p class="small dc-foot" style="margin:0">출처: GameWith 낚시 가이드 · <a href="'+FISH_MAP_URL+'" target="_blank" rel="noopener">낚시 가이드 원문 열기 ›</a></p>';
   $("dcSheet").classList.add("on");document.body.style.overflow="hidden";return;
  }
  // 안드로이드 앱 1.16+: 지도 전용 화면으로 열어 닫으면 보던 목록으로 돌아간다.
@@ -558,7 +546,7 @@ function openEndemicMap(name){
   $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' '+mapLabel+'</p>'
   +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+' · 출현 시간·날씨: '+esc(x.time||"")+'</p></div>'
   +'<div class="dc-body"><div class="dc-summary"><p class="sec-note" style="font-size:15px;color:var(--text)">앱을 1.17로 업데이트하면 지도가 지도 화면만 앱 안에서 바로 열리고, 닫으면 보던 목록으로 돌아와요. 여러 지역에 나오는 종은 지도 위 지역 버튼으로 바꿔 볼 수 있어요. 지금은 아래 링크로 열어 주세요.</p></div></div>'
-  +'<p class="small dc-foot" style="margin:0"><a href="'+esc(pinUrl)+'" target="_blank" rel="noopener"">'+(isFish?"GameWith 낚시터 지도 열기":"Game8 종별 핀 지도 열기")+' ›</a></p>';
+  +'<p class="small dc-foot" style="margin:0"><a href="'+esc(pinUrl)+'" target="_blank" rel="noopener"">'+"Game8 종별 핀 지도 열기"+' ›</a></p>';
   $("dcSheet").classList.add("on");document.body.style.overflow="hidden";return;
  }
  // 웹·아이폰: 끼워넣기가 막혀 있어 새 창으로 연다
