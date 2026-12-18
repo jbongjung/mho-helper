@@ -269,7 +269,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.18.21</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.18.22</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-18 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
@@ -459,18 +459,18 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <section class="tab" id="tab-monsters">
 <p class="sec-title">몬스터 도감</p>
 <p class="sec-note">별점(★)은 인게임 약점 표시, 칼·둔기·탄은 부위별 육질이라 서로 다를 수 있어요. 실전에서는 육질 부위를 우선하세요. 부위 파괴를 하면 해당 부위 소재가 나올 확률이 높아지고, 몬스터가 휘청이며 공격이 끊기기도 해요. 융광종은 약점 부위를 파괴하면 융광 폭주가 풀려요. 포획은 융광종·고룡종은 안 돼요.</p>
-<div class="seg" id="monSizeSeg" role="tablist" aria-label="도감 종류"><button data-monsize="대형" class="on">대형</button><button data-monsize="소형">소형</button><button data-monsize="환경생물">환경생물</button><button data-monsize="전체">전체</button></div>
+<div class="seg" id="monSizeSeg" role="tablist" aria-label="도감 종류"><button data-monsize="대형" class="on">대형</button><button data-monsize="소형">소형</button><button data-monsize="환경생물">환경생물</button><button data-monsize="물고기">물고기</button><button data-monsize="전체">전체</button></div>
 <input type="text" id="monSearch" placeholder="몬스터 이름 검색">
 <p class="small" id="monCount" style="margin:8px 2px 0"></p>
 <div class="filters" id="monFilters"></div>
 <div class="grid" id="monGrid"></div>
 <div id="endemicBox" style="display:none">
-<div class="guide-box"><b>환경생물 수집 공략</b><ul>
-<li>포획 그물로 잡아요. 수중 생물은 낚시로 잡고, 종마다 미끼가 정해져 있어요(아래 각 종에 표시).</li>
+<div class="guide-box"><b>환경생물·물고기 수집 공략</b><ul>
+<li>환경생물은 포획 그물로 잡아요. 물고기(수중 생물)는 위 “물고기” 탭에 따로 모아 뒀고, 낚시로 잡으며 종마다 미끼가 정해져 있어요(아래 각 종에 표시).</li>
 <li>날씨·시간 한정 종은 필드 지도에서 시간 아이콘을 눌러 날씨와 시간대를 바꿀 수 있어요(조사 포인트 200). 바꾸기 전에 아래 조건부터 맞추세요.</li>
 <li>예: 네잎클로버모그이=거목 뇌우 낮·저녁, 황금갑옷모그이=열사 먼지바람 낮·저녁, 마녀모자모그이=부패 광무 낮·저녁, 거품모그이=군도 강풍 낮·저녁.</li>
 <li>밤 종은 형광 호박 나비·우울 왕잠자리·골든 헤라클레스·월광 투구게·장군 해마처럼 밤 조건을 먼저 맞추면 빨라요.</li>
-</ul><p class="small">지역 카드를 누르면 그 지역 종만 보여요. 종별 핀 지도가 있는 32종만 “종별 핀 지도 보기” 버튼이 있고, 안드로이드 앱 1.12 이상에서는 사이트 전체가 아니라 지도 화면만 앱 안에서 바로 열려요(닫기·뒤로가기로 돌아와요). 나머지 47종은 종별 핀 출처가 없어 서식지·출현 시간·날씨만 표시해요. 웹·아이폰에서는 Game8 종별 페이지가 새 창으로 열려요. 낚시터는 <a href="https://gamewith.ai/monster-hunter-outlanders/ko/articles/fishing-guide" target="_blank" rel="noopener">GameWith 낚시터 지도</a>도 참고하세요. 출처: GameWith 환경생물 목록·Game8 종별 위치(2026-12-18 확인).</p></div>
+</ul><p class="small">지역 카드를 누르면 그 지역 종만 보여요. 환경생물 중 종별 핀 지도가 있는 32종은 “종별 핀 지도 보기” 버튼이 있고, 나머지 24종은 종별 핀 출처가 없어 서식지·출현 시간·날씨만 표시해요. 물고기 23종은 종별 핀 대신 낚시터 19곳(거목 9·열사 6·부패 4) 번호 지도를 “낚시터 지도 보기”로 열어요. 안드로이드 앱 1.13 이상에서는 사이트 전체가 아니라 지도 화면만 앱 안에서 바로 열려요(닫기·뒤로가기로 돌아와요). 웹·아이폰에서는 지도 페이지가 새 창으로 열려요. 출처: GameWith 환경생물 목록·Game8 종별 위치(2026-12-18 확인).</p></div>
 <p class="sec-title" style="font-size:17px">지역 지도</p>
 <div class="endemic-map" id="endemicMap"></div>
 <div class="filters" id="endemicFilters"></div>
@@ -557,8 +557,8 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.18.21"></script>
-<script src="app.js?v=2026.12.18.21"></script>
+<script src="data.js?v=2026.12.18.22"></script>
+<script src="app.js?v=2026.12.18.22"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -658,7 +658,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.18.21", dismissed=null, appUpdateShown=false;
+ var SITE_VERSION="2026.12.18.22", dismissed=null, appUpdateShown=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;

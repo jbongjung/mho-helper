@@ -388,17 +388,17 @@ const MON_FILTERS=["전체","즐겨찾기","일반","융광종","고룡종","불
 function renderMonsters(){
  document.querySelectorAll("#monSizeSeg button").forEach(b=>{
   b.classList.toggle("on",b.dataset.monsize===monSize);
-  b.onclick=()=>{monSize=b.dataset.monsize;renderMonsters()}});
+  b.onclick=()=>{if(monSize!==b.dataset.monsize){endemicCond="전체";endemicRegion="전체"}monSize=b.dataset.monsize;renderMonsters()}});
  $("monFilters").innerHTML=MON_FILTERS.map(f=>'<button data-mf="'+f+'" class="'+(f===monFilter?"on":"")+'">'+f+"</button>").join("");
  document.querySelectorAll("#monFilters button").forEach(b=>b.onclick=()=>{monFilter=b.dataset.mf;renderMonsters()});
  const q=$("monSearch").value.trim();
- const isEndemic=monSize==="환경생물";
+ const isEndemic=monSize==="환경생물"||monSize==="물고기";
  $("endemicBox").style.display=isEndemic?"":"none";
  $("monFilters").style.display=isEndemic?"none":"";
  $("monGrid").style.display=isEndemic?"none":"";
  $("monCount").style.display=isEndemic?"none":"";
- $("monSearch").placeholder=isEndemic?"환경생물 이름 검색":"몬스터 이름 검색";
- if(isEndemic){renderEndemic(q);return}
+ $("monSearch").placeholder=isEndemic?(monSize==="물고기"?"물고기 이름 검색":"환경생물 이름 검색"):"몬스터 이름 검색";
+ if(isEndemic){renderEndemic(q,monSize);return}
  const list=MONSTERS.filter(m=>{
   if(monSize==="대형"&&m.kind==="소형")return false;
   if(monSize==="소형"&&m.kind!=="소형")return false;
@@ -476,38 +476,41 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMonster()});
 
 const ENDEMIC_MAP8={"별이슬 꿀벌레": 636261, "권갑게": 636271, "작은진주휘파람새": 636276, "햇살머금새": 636277, "잿빛나루새": 636278, "철갑 투구게": 636281, "모래갑옷 뿔도마뱀": 636282, "푸른잎 도마뱀붙이": 636283, "폭신폭신 뜸부기": 636284, "뻣뻣 뜸부기": 636285, "도스헤라클레스": 636286, "황제 메뚜기": 636287, "장사개미": 636288, "오렌지모그이": 636289, "형광 호박 나비": 636292, "구리 비늘 나비": 636293, "수면가스 두꺼비": 636294, "마비가스 두꺼비": 636295, "니트로가스 두꺼비": 636296, "섬광 날개벌레": 636297, "대회복 꿀벌레": 636298, "회복 꿀벌레": 636299, "큰귀 도깨비 박쥐": 636300, "네잎클로버모그이": 636301, "환영거미": 636275, "붉은 수염 청룡새우": 636270, "예언자 왕잠자리": 636291, "고요한 산호새": 636290, "질주 토끼": 636280, "숲 시조새": 636279, "떠돌이구피": 636274, "질긴쇠줄거미": 636273};
 let endemicRegion="전체",endemicCond="전체";
+const FISH_MAP_URL="https://gamewith.ai/monster-hunter-outlanders/ko/articles/fishing-guide";
 function endemicWeatherLimited(x){return /뇌우|먼지바람|모래 폭풍|광무|자광무|강풍|악천후|맑지 않은|맑은 날 외|비 오는/.test(x.time)}
-function renderEndemic(q){
+function renderEndemic(q,kind){
+ const isFish=kind==="물고기";
+ const base=ENDEMIC.filter(x=>isFish?x.kind==="수중 생물":x.kind!=="수중 생물");
  const regions=["전체",...ENDEMIC_REGIONS.map(r=>r.name)];
  $("endemicMap").innerHTML=ENDEMIC_REGIONS.map(r=>{
-  const cnt=ENDEMIC.filter(x=>x.habitat.includes(r.name)).length;
-  const got=ENDEMIC.filter(x=>x.habitat.includes(r.name)&&state.endemicGot.includes(x.name)).length;
+  const cnt=base.filter(x=>x.habitat.includes(r.name)).length;
+  const got=base.filter(x=>x.habitat.includes(r.name)&&state.endemicGot.includes(x.name)).length;
   return '<button class="region-card'+(endemicRegion===r.name?" on":"")+'" data-region="'+esc(r.name)+'"><b>'+esc(r.name)+'</b><span class="chip">'+esc(r.chapter)+'</span><span class="chip hot">'+esc(r.weather)+'</span><span class="small">'+esc(r.areas)+'</span><span class="small">'+esc(r.note)+'</span><span class="small"><b>'+got+' / '+cnt+'종 수집</b></span></button>'}).join("");
  document.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{endemicRegion=endemicRegion===b.dataset.region?"전체":b.dataset.region;renderMonsters()});
- const conds=["전체","날씨 한정","밤","낮·저녁","효과 있음","수중 생물","미수집"];
+ const conds=isFish?["전체","인조 미끼","금붕어 경단","황금 경단","아로와나 경단","넣자마자풍뎅이","미수집"]:["전체","날씨 한정","밤","낮·저녁","효과 있음","미수집"];
  $("endemicFilters").innerHTML=regions.map(r=>'<button data-er="'+r+'" class="'+(r===endemicRegion?"on":"")+'">'+r+'</button>').join("")+conds.map(c=>'<button data-ec="'+c+'" class="'+(c===endemicCond?"on":"")+'">'+c+'</button>').join("");
  document.querySelectorAll("[data-er]").forEach(b=>b.onclick=()=>{endemicRegion=b.dataset.er;renderMonsters()});
  document.querySelectorAll("[data-ec]").forEach(b=>b.onclick=()=>{endemicCond=b.dataset.ec;renderMonsters()});
- const list=ENDEMIC.filter(x=>{
+ const list=base.filter(x=>{
   if(endemicRegion!=="전체"&&!x.habitat.includes(endemicRegion))return false;
   if(endemicCond==="날씨 한정"&&!endemicWeatherLimited(x))return false;
   if(endemicCond==="밤"&&!x.time.includes("밤"))return false;
   if(endemicCond==="낮·저녁"&&!(x.time.includes("낮")||x.time.includes("저녁")))return false;
   if(endemicCond==="효과 있음"&&!x.effect)return false;
-  if(endemicCond==="수중 생물"&&x.kind!=="수중 생물")return false;
+  if(isFish&&endemicCond!=="전체"&&endemicCond!=="미수집"&&x.bait!==endemicCond)return false;
   if(endemicCond==="미수집"&&state.endemicGot.includes(x.name))return false;
   if(q&&!x.name.includes(q))return false;
   return true});
- $("endemicCount").textContent="환경생물 "+list.length+"종 · 수집 "+state.endemicGot.filter(n=>ENDEMIC.some(x=>x.name===n)).length+" / "+ENDEMIC.length+"종"+(endemicRegion!=="전체"?" · "+endemicRegion:"")+(endemicCond!=="전체"?" · "+endemicCond:"");
+ $("endemicCount").textContent=(isFish?"물고기":"환경생물")+" "+list.length+"종 · 수집 "+state.endemicGot.filter(n=>base.some(x=>x.name===n)).length+" / "+base.length+"종"+(endemicRegion!=="전체"?" · "+endemicRegion:"")+(endemicCond!=="전체"?" · "+endemicCond:"");
  $("endemicList").innerHTML=list.length?list.map(x=>{
   const got=state.endemicGot.includes(x.name);
   return '<div class="endemic-row'+(got?" got":"")+'">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'<div class="noimg" aria-hidden="true">🐟</div>')
   +'<div class="endemic-main"><b>'+esc(x.name)+'</b> <span class="chip">'+esc(x.kind)+'</span>'+(endemicWeatherLimited(x)?'<span class="chip hot">날씨 한정</span>':"")
   +'<div class="parts">서식지: '+esc(x.habitat)+'</div><div class="parts">출현 시간·날씨: '+esc(x.time)+(x.kind==="수중 생물"?" (시간·날씨 조건 출처에 없음)":"")+'</div>'
   +(x.effect?'<div class="parts">효과: '+esc(x.effect)+'</div>':"")+(x.bait?'<div class="parts">미끼: '+esc(x.bait)+' · 연금 조사 포인트 '+x.points+'</div>':"")+'</div>'
-  +'<div class="endemic-actions">'+(ENDEMIC_MAP8[x.name]?'<button class="map-btn" data-map="'+esc(x.name)+'">종별 핀 지도 보기</button>':"")
+  +'<div class="endemic-actions">'+(ENDEMIC_MAP8[x.name]?'<button class="map-btn" data-map="'+esc(x.name)+'">종별 핀 지도 보기</button>':(x.kind==="수중 생물"?'<button class="map-btn" data-map="'+esc(x.name)+'">낚시터 지도 보기</button>':""))
   +'<button class="got-btn'+(got?" on":"")+'" data-got="'+esc(x.name)+'">'+(got?"수집 완료":"수집 체크")+'</button></div></div>'}).join("")
-  :'<p class="small">조건에 맞는 환경생물이 없어요.</p>';
+  :'<p class="small">조건에 맞는 '+(isFish?"물고기":"환경생물")+'가 없어요.</p>';
  document.querySelectorAll("[data-map]").forEach(b=>b.onclick=()=>openEndemicMap(b.dataset.map));
  document.querySelectorAll("[data-got]").forEach(b=>b.onclick=()=>{
   const n=b.dataset.got;
@@ -515,17 +518,19 @@ function renderEndemic(q){
   save();renderMonsters()});
 }
 function openEndemicMap(name){
- const pinUrl=ENDEMIC_MAP8[name]?"https://game8.co/games/Monster-Hunter-Outlanders/archives/"+ENDEMIC_MAP8[name]:null;
- if(!pinUrl)return;
  const x=ENDEMIC.find(e=>e.name===name)||{};
+ const isFish=x.kind==="수중 생물";
+ const pinUrl=isFish?FISH_MAP_URL:(ENDEMIC_MAP8[name]?"https://game8.co/games/Monster-Hunter-Outlanders/archives/"+ENDEMIC_MAP8[name]:null);
+ if(!pinUrl)return;
+ const mapLabel=isFish?"낚시터 지도":"종별 핀 지도";
  // 안드로이드 앱 1.12+: Game8 사이트 전체가 아니라 지도 화면만 앱 안에서 띄운다.
  if(window.MhoNative&&typeof MhoNative.openMapOnly==="function"){MhoNative.openMapOnly(pinUrl,name);return}
  if(window.MhoNative){
   // 구버전 앱: 업데이트 안내 + 외부 링크 폴백
-  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' 종별 핀 지도</p>'
+  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' '+mapLabel+'</p>'
   +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+' · 출현 시간·날씨: '+esc(x.time||"")+'</p></div>'
-  +'<div class="dc-body"><div class="dc-summary"><p class="sec-note" style="font-size:15px;color:var(--text)">앱을 1.12로 업데이트하면 종별 핀 지도가 지도 화면만 앱 안에서 바로 열려요. 지금은 아래 링크로 열어 주세요.</p></div></div>'
-  +'<p class="small dc-foot" style="margin:0"><a href="'+esc(pinUrl)+'" target="_blank" rel="noopener">Game8 종별 핀 지도 열기 ›</a></p>';
+  +'<div class="dc-body"><div class="dc-summary"><p class="sec-note" style="font-size:15px;color:var(--text)">앱을 1.13으로 업데이트하면 지도가 지도 화면만 앱 안에서 바로 열려요. 지금은 아래 링크로 열어 주세요.</p></div></div>'
+  +'<p class="small dc-foot" style="margin:0"><a href="'+esc(pinUrl)+'" target="_blank" rel="noopener"">'+(isFish?"GameWith 낚시터 지도 열기":"Game8 종별 핀 지도 열기")+' ›</a></p>';
   $("dcSheet").classList.add("on");document.body.style.overflow="hidden";return;
  }
  // 웹·아이폰: 끼워넣기가 막혀 있어 새 창으로 연다
