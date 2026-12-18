@@ -2,7 +2,7 @@
 const KEY="mho-helper-v1";
 let state=JSON.parse(localStorage.getItem(KEY)||"{}");
 state.checks=state.checks||{};state.custom=state.custom||[];state.spend=state.spend||[];
-state.chars=state.chars||{};state.hero=state.hero||{};state.favMons=state.favMons||[];state.usedCoupons=state.usedCoupons||[];state.calc=state.calc||{};state.budget=state.budget||"monthly";
+state.chars=state.chars||{};state.hero=state.hero||{};state.favMons=state.favMons||[];state.endemicGot=state.endemicGot||[];state.usedCoupons=state.usedCoupons||[];state.calc=state.calc||{};state.budget=state.budget||"monthly";
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -392,6 +392,13 @@ function renderMonsters(){
  $("monFilters").innerHTML=MON_FILTERS.map(f=>'<button data-mf="'+f+'" class="'+(f===monFilter?"on":"")+'">'+f+"</button>").join("");
  document.querySelectorAll("#monFilters button").forEach(b=>b.onclick=()=>{monFilter=b.dataset.mf;renderMonsters()});
  const q=$("monSearch").value.trim();
+ const isEndemic=monSize==="환경생물";
+ $("endemicBox").style.display=isEndemic?"":"none";
+ $("monFilters").style.display=isEndemic?"none":"";
+ $("monGrid").style.display=isEndemic?"none":"";
+ $("monCount").style.display=isEndemic?"none":"";
+ $("monSearch").placeholder=isEndemic?"환경생물 이름 검색":"몬스터 이름 검색";
+ if(isEndemic){renderEndemic(q);return}
  const list=MONSTERS.filter(m=>{
   if(monSize==="대형"&&m.kind==="소형")return false;
   if(monSize==="소형"&&m.kind!=="소형")return false;
@@ -466,6 +473,44 @@ function closeMonster(){$("monSheet").classList.remove("on");document.body.style
 $("monClose").onclick=closeMonster;
 $("monDim").onclick=closeMonster;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMonster()});
+
+let endemicRegion="전체",endemicCond="전체";
+function endemicWeatherLimited(x){return /뇌우|먼지바람|모래 폭풍|광무|자광무|강풍|악천후|맑지 않은|맑은 날 외|비 오는/.test(x.time)}
+function renderEndemic(q){
+ const regions=["전체",...ENDEMIC_REGIONS.map(r=>r.name)];
+ $("endemicMap").innerHTML=ENDEMIC_REGIONS.map(r=>{
+  const cnt=ENDEMIC.filter(x=>x.habitat.includes(r.name)).length;
+  const got=ENDEMIC.filter(x=>x.habitat.includes(r.name)&&state.endemicGot.includes(x.name)).length;
+  return '<button class="region-card'+(endemicRegion===r.name?" on":"")+'" data-region="'+esc(r.name)+'"><b>'+esc(r.name)+'</b><span class="chip">'+esc(r.chapter)+'</span><span class="chip hot">'+esc(r.weather)+'</span><span class="small">'+esc(r.areas)+'</span><span class="small">'+esc(r.note)+'</span><span class="small"><b>'+got+' / '+cnt+'종 수집</b></span></button>'}).join("");
+ document.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{endemicRegion=endemicRegion===b.dataset.region?"전체":b.dataset.region;renderMonsters()});
+ const conds=["전체","날씨 한정","밤","낮·저녁","효과 있음","수중 생물","미수집"];
+ $("endemicFilters").innerHTML=regions.map(r=>'<button data-er="'+r+'" class="'+(r===endemicRegion?"on":"")+'">'+r+'</button>').join("")+conds.map(c=>'<button data-ec="'+c+'" class="'+(c===endemicCond?"on":"")+'">'+c+'</button>').join("");
+ document.querySelectorAll("[data-er]").forEach(b=>b.onclick=()=>{endemicRegion=b.dataset.er;renderMonsters()});
+ document.querySelectorAll("[data-ec]").forEach(b=>b.onclick=()=>{endemicCond=b.dataset.ec;renderMonsters()});
+ const list=ENDEMIC.filter(x=>{
+  if(endemicRegion!=="전체"&&!x.habitat.includes(endemicRegion))return false;
+  if(endemicCond==="날씨 한정"&&!endemicWeatherLimited(x))return false;
+  if(endemicCond==="밤"&&!x.time.includes("밤"))return false;
+  if(endemicCond==="낮·저녁"&&!(x.time.includes("낮")||x.time.includes("저녁")))return false;
+  if(endemicCond==="효과 있음"&&!x.effect)return false;
+  if(endemicCond==="수중 생물"&&x.kind!=="수중 생물")return false;
+  if(endemicCond==="미수집"&&state.endemicGot.includes(x.name))return false;
+  if(q&&!x.name.includes(q))return false;
+  return true});
+ $("endemicCount").textContent="환경생물 "+list.length+"종 · 수집 "+state.endemicGot.filter(n=>ENDEMIC.some(x=>x.name===n)).length+" / "+ENDEMIC.length+"종"+(endemicRegion!=="전체"?" · "+endemicRegion:"")+(endemicCond!=="전체"?" · "+endemicCond:"");
+ $("endemicList").innerHTML=list.length?list.map(x=>{
+  const got=state.endemicGot.includes(x.name);
+  return '<div class="endemic-row'+(got?" got":"")+'">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'<div class="noimg" aria-hidden="true">🐟</div>')
+  +'<div class="endemic-main"><b>'+esc(x.name)+'</b> <span class="chip">'+esc(x.kind)+'</span>'+(endemicWeatherLimited(x)?'<span class="chip hot">날씨 한정</span>':"")
+  +'<div class="parts">서식지: '+esc(x.habitat)+'</div><div class="parts">출현: '+esc(x.time)+'</div>'
+  +(x.effect?'<div class="parts">효과: '+esc(x.effect)+'</div>':"")+'</div>'
+  +'<button class="got-btn'+(got?" on":"")+'" data-got="'+esc(x.name)+'">'+(got?"수집 완료":"수집 체크")+'</button></div>'}).join("")
+  :'<p class="small">조건에 맞는 환경생물이 없어요.</p>';
+ document.querySelectorAll("[data-got]").forEach(b=>b.onclick=()=>{
+  const n=b.dataset.got;
+  state.endemicGot=state.endemicGot.includes(n)?state.endemicGot.filter(x=>x!==n):[...state.endemicGot,n];
+  save();renderMonsters()});
+}
 $("monSearch").addEventListener("input",renderMonsters);
 renderMonsters();
 
