@@ -257,7 +257,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 .endemic-actions{display:flex;flex-direction:column;gap:8px;flex:none;align-items:stretch}.map-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--sep);border-radius:99px;padding:9px 12px;background:var(--card2);color:var(--text);font-weight:700;font-size:13px;text-decoration:none;min-height:40px;white-space:nowrap}.got-btn{flex:none;border:none;border-radius:99px;padding:9px 12px;background:var(--card2);color:var(--muted);font-weight:700;cursor:pointer;min-height:40px}
 .got-btn.on{background:var(--green-soft);color:var(--green)}
 .endemic-row.got{opacity:.62}
-.fish-region{margin:18px 0 8px;font-size:16px}.fish-spots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fish-spot{display:block;text-decoration:none;color:var(--text);background:var(--card2);border:1px solid var(--sep);border-radius:14px;overflow:hidden}.fish-spot img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.fish-spot span{display:block;padding:8px 10px;font-weight:700;font-size:14px}
+.fish-map-frame{width:100%;height:62vh;min-height:420px;border:1px solid var(--sep);border-radius:14px;background:#fff}.fish-photos{margin-top:14px}.fish-photos summary{font-weight:700;cursor:pointer;padding:8px 0}.fish-region{margin:18px 0 8px;font-size:16px}.fish-spots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fish-spot{display:block;text-decoration:none;color:var(--text);background:var(--card2);border:1px solid var(--sep);border-radius:14px;overflow:hidden}.fish-spot img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.fish-spot span{display:block;padding:8px 10px;font-weight:700;font-size:14px}
 .guide-box{background:var(--card);border:1px solid var(--sep);border-radius:16px;padding:14px;margin:12px 0;line-height:1.6;font-size:14px}
 .guide-box li{margin:4px 0 4px 18px}
 </style>
@@ -270,7 +270,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.18.24</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.18.25</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-18 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
@@ -471,7 +471,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <li>날씨·시간 한정 종은 필드 지도에서 시간 아이콘을 눌러 날씨와 시간대를 바꿀 수 있어요(조사 포인트 200). 바꾸기 전에 아래 조건부터 맞추세요.</li>
 <li>예: 네잎클로버모그이=거목 뇌우 낮·저녁, 황금갑옷모그이=열사 먼지바람 낮·저녁, 마녀모자모그이=부패 광무 낮·저녁, 거품모그이=군도 강풍 낮·저녁.</li>
 <li>밤 종은 형광 호박 나비·우울 왕잠자리·골든 헤라클레스·월광 투구게·장군 해마처럼 밤 조건을 먼저 맞추면 빨라요.</li>
-</ul><p class="small">지역 카드를 누르면 그 지역 종만 보여요. 환경생물 중 종별 핀 지도가 있는 32종은 “종별 핀 지도 보기” 버튼이 있고, 나머지 24종은 종별 핀 출처가 없어 서식지·출현 시간·날씨만 표시해요. 물고기 23종은 종별 핀 대신 “낚시터 지도 보기”를 누르면 낚시터 19곳(거목 9·열사 6·부패 4) 위치 사진이 앱 안에서 바로 열려요. 환경생물 종별 핀 지도는 안드로이드 앱 1.13 이상에서 지도 화면만 앱 안에서 열리고, 웹·아이폰에서는 새 창으로 열려요. 출처: GameWith 환경생물 목록·Game8 종별 위치(2026-12-18 확인).</p></div>
+</ul><p class="small">지역 카드를 누르면 그 지역 종만 보여요. 환경생물 중 종별 핀 지도가 있는 32종은 “종별 핀 지도 보기” 버튼이 있고, 나머지 24종은 종별 핀 출처가 없어 서식지·출현 시간·날씨만 표시해요. 물고기 23종은 “낚시터 지도 보기”를 누르면 실제 인터랙티브 지도가 앱 안에서 바로 열려요. 지도 아래 아이콘에서 낚시터만 켜면 낚시터 19곳(거목 9·열사 6·부패 4) 핀만 보여요. 환경생물 종별 핀 지도는 안드로이드 앱 1.13 이상에서 지도 화면만 앱 안에서 열리고, 웹·아이폰에서는 새 창으로 열려요. 출처: GameWith 환경생물 목록·Game8 종별 위치(2026-12-18 확인).</p></div>
 <p class="sec-title" style="font-size:17px">지역 지도</p>
 <div class="endemic-map" id="endemicMap"></div>
 <div class="filters" id="endemicFilters"></div>
@@ -659,7 +659,7 @@ nav{transition:transform .28s ease,opacity .28s ease}nav.nav-hidden{transform:tr
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.18.24", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.18.25", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
