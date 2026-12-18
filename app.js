@@ -538,7 +538,7 @@ function openEndemicMap(name){
   $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' 낚시터 지도</p>'
   +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+(x.bait?' · 미끼: '+esc(x.bait):"")+'</p></div>'
   +'<div class="dc-body"><div class="dc-summary">'
-  +'<p class="sec-note">아래 실제 지도에서 지역(거목의 벌판·열사 평원·부패의 심연)을 고르고, 지도 아래 아이콘에서 <b>낚시터</b>만 켜면 낚시터 핀만 보여요. 핀을 누르면 장소 사진이 나와요. 낚시터는 모두 19곳(거목 9·열사 6·부패 4)이에요.</p>'
+  +'<p class="sec-note">아래 실제 지도에서 지역(거목의 벌판·열사 평원·부패의 심연)을 고르고, 앱 1.17에서는 낚시터 핀만 자동으로 켜져요. 핀을 누르면 장소 사진이 나와요. 낚시터는 모두 19곳(거목 9·열사 6·부패 4)이에요.</p>'
   +'<iframe class="fish-map-frame" src="'+FISH_INTERACTIVE_MAP_URL+'" title="낚시터 인터랙티브 지도" loading="eager"></iframe><p class="sec-note">지도가 안 보이면 <button type="button" class="map-btn" onclick="var f=this.closest(\'.dc-summary\').querySelector(\'.fish-map-frame\');f.src=f.src">지도 다시 불러오기</button></p>'
   +((x.habitat||"").includes("찬란한 군도")?'<p class="sec-note">찬란한 군도 낚시터는 이 지도에 아직 없어요. 위 지역 낚시터에서 먼저 시도해 보세요.</p>':"")
   +'<details class="fish-photos"><summary>낚시터 위치 사진으로 보기</summary>'
@@ -557,7 +557,7 @@ function openEndemicMap(name){
   // 구버전 앱: 업데이트 안내 + 외부 링크 폴백
   $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' '+mapLabel+'</p>'
   +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+' · 출현 시간·날씨: '+esc(x.time||"")+'</p></div>'
-  +'<div class="dc-body"><div class="dc-summary"><p class="sec-note" style="font-size:15px;color:var(--text)">앱을 1.16으로 업데이트하면 지도가 지도 화면만 앱 안에서 바로 열리고, 닫으면 보던 목록으로 돌아와요. 여러 지역에 나오는 종은 지도 위 지역 버튼으로 바꿔 볼 수 있어요. 지금은 아래 링크로 열어 주세요.</p></div></div>'
+  +'<div class="dc-body"><div class="dc-summary"><p class="sec-note" style="font-size:15px;color:var(--text)">앱을 1.17로 업데이트하면 지도가 지도 화면만 앱 안에서 바로 열리고, 닫으면 보던 목록으로 돌아와요. 여러 지역에 나오는 종은 지도 위 지역 버튼으로 바꿔 볼 수 있어요. 지금은 아래 링크로 열어 주세요.</p></div></div>'
   +'<p class="small dc-foot" style="margin:0"><a href="'+esc(pinUrl)+'" target="_blank" rel="noopener"">'+(isFish?"GameWith 낚시터 지도 열기":"Game8 종별 핀 지도 열기")+' ›</a></p>';
   $("dcSheet").classList.add("on");document.body.style.overflow="hidden";return;
  }
