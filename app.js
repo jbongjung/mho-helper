@@ -518,13 +518,13 @@ function openEndemicMap(name){
  const pinUrl=ENDEMIC_MAP8[name]?"https://game8.co/games/Monster-Hunter-Outlanders/archives/"+ENDEMIC_MAP8[name]:null;
  if(!pinUrl)return;
  const x=ENDEMIC.find(e=>e.name===name)||{};
- // 안드로이드 앱 1.10+: iframe 끼워넣기는 Game8이 막지만, 앱 화면 자체를 그 페이지로 바꾸는 건 막지 않아 앱 안에서 열린다. 뒤로가기로 돌아온다.
- if(window.MhoNative&&typeof MhoNative.openInAppUrl==="function"){MhoNative.openInAppUrl(pinUrl);return}
+ // 안드로이드 앱 1.12+: Game8 사이트 전체가 아니라 지도 화면만 앱 안에서 띄운다.
+ if(window.MhoNative&&typeof MhoNative.openMapOnly==="function"){MhoNative.openMapOnly(pinUrl,name);return}
  if(window.MhoNative){
   // 구버전 앱: 업데이트 안내 + 외부 링크 폴백
   $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(name)+' 종별 핀 지도</p>'
   +'<p class="small" style="margin:6px 0 0">서식지: '+esc(x.habitat||"")+' · 출현 시간·날씨: '+esc(x.time||"")+'</p></div>'
-  +'<div class="dc-body"><div class="dc-summary"><p class="sec-note" style="font-size:15px;color:var(--text)">앱을 1.10으로 업데이트하면 종별 핀 지도가 앱 안에서 바로 열려요. 지금은 아래 링크로 열어 주세요.</p></div></div>'
+  +'<div class="dc-body"><div class="dc-summary"><p class="sec-note" style="font-size:15px;color:var(--text)">앱을 1.12로 업데이트하면 종별 핀 지도가 지도 화면만 앱 안에서 바로 열려요. 지금은 아래 링크로 열어 주세요.</p></div></div>'
   +'<p class="small dc-foot" style="margin:0"><a href="'+esc(pinUrl)+'" target="_blank" rel="noopener">Game8 종별 핀 지도 열기 ›</a></p>';
   $("dcSheet").classList.add("on");document.body.style.overflow="hidden";return;
  }
