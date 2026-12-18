@@ -52,7 +52,10 @@ def check_sources(prev_status):
             if prev.get("hash") and prev["hash"] != digest:
                 changed.append(key)
         except Exception as e:
-            status[key] = {"status": "error", "error": str(e)[:200]}
+            # 실패해도 이전 해시를 남겨 다음 성공 때 변경 감지가 끊기지 않게 한다
+            prev = (prev_status or {}).get(key) or {}
+            status[key] = {"status": "error", "error": str(e)[:200],
+                           "hash": prev.get("hash"), "bytes": prev.get("bytes")}
     return status, changed
 
 
@@ -189,18 +192,27 @@ def main():
     prev_status = news.get("source_status") or {}
     status, changed = check_sources(prev_status)
     posts, new_count, dc_errors = collect_dc(news.get("dc_posts"))
-    if posts:
+    # 폴백: 수집이 비거나 기존보다 크게 줄면 기존 정상 데이터를 덮지 않는다
+    if posts and len(posts) >= min(len(news.get("dc_posts") or []), 5):
         news["dc_posts"] = posts
+    elif news.get("dc_posts"):
+        posts = news["dc_posts"]
     leaks, leak_new, leak_errors = collect_dc_leaks(news.get("dc_leaks"))
-    if leaks:
+    if leaks and len(leaks) >= min(len(news.get("dc_leaks") or []), 3):
         news["dc_leaks"] = leaks
+    elif news.get("dc_leaks"):
+        leaks = news["dc_leaks"]
     status["dc_recommend"] = ({"status": "error", "error": dc_errors[0]}
                               if dc_errors and not posts
                               else {"status": 200, "new_candidates": new_count,
                                     "pages": 3, "total": len(posts),
                                     "leak_new": leak_new, "leak_total": len(leaks),
                                     "leak_errors": leak_errors[:1]})
-    news["checked_at"] = now.isoformat(timespec="seconds")
+    any_ok = any(v.get("status") == 200 for v in status.values())
+    news["last_attempt_at"] = now.isoformat(timespec="seconds")
+    if any_ok:
+        news["checked_at"] = now.isoformat(timespec="seconds")
+    # 전부 실패하면 checked_at을 올리지 않아 오래됨 경고가 그대로 뜬다
     news["source_status"] = status
     news["changed_sources"] = changed
     for e in news.get("events", []):
@@ -208,8 +220,11 @@ def main():
         e["ended"] = bool(ends and datetime.datetime.fromisoformat(ends) < now)
     news["dc_note"] = ("개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 "
                        "개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.")
-    (ROOT / "news.json").write_text(
-        json.dumps(news, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not isinstance(news.get("events"), list) or not news["events"]:
+        raise SystemExit("events 비어 있음 — 기존 news.json 보존하고 중단")
+    tmp = ROOT / "news.json.tmp"
+    tmp.write_text(json.dumps(news, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(ROOT / "news.json")
     print("checked_at", news["checked_at"], "changed", changed,
           "dc_new", new_count, "dc_total", len(posts),
           "leak_new", leak_new, "leak_total", len(leaks))

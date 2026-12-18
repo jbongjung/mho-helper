@@ -2,7 +2,7 @@
 const KEY="mho-helper-v1";
 let state=JSON.parse(localStorage.getItem(KEY)||"{}");
 state.checks=state.checks||{};state.custom=state.custom||[];state.spend=state.spend||[];
-state.chars=state.chars||{};state.hero=state.hero||{};state.favMons=state.favMons||[];state.calc=state.calc||{};state.budget=state.budget||"monthly";
+state.chars=state.chars||{};state.hero=state.hero||{};state.favMons=state.favMons||[];state.usedCoupons=state.usedCoupons||[];state.calc=state.calc||{};state.budget=state.budget||"monthly";
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -58,6 +58,9 @@ function taskHTML(t,period){
  +(t.custom?'<button class="del" data-delcustom="'+t.id+'" title="삭제">×</button>':"")+'</div>'}
 function renderTasks(){
  const dk=dailyKey(),wk=weeklyKey();
+ // 05:00(KST) 주기가 바뀌면 지난 체크를 바로 정리 (앱을 켜둔 채 날짜가 넘어가도 초기화)
+ let pruned=false;Object.keys(state.checks).forEach(k=>{const pp=k.split(":")[0];if(pp!==dk&&pp!==wk){delete state.checks[k];pruned=true}});
+ if(pruned)save();
  const daily=[...DAILY_TASKS,...state.custom.filter(c=>c.period==="daily")];
  const weekly=[...WEEKLY_TASKS,...state.custom.filter(c=>c.period==="weekly")];
  $("dailyList").innerHTML=daily.filter(t=>t.p<3).map(t=>taskHTML(t,dk)).join("");
@@ -119,10 +122,34 @@ function renderEvents(){
   }else pin.innerHTML="";
  }
  $("roadmap").innerHTML=ROADMAP.map(r=>'<div class="row-item"><div><span class="t">'+esc(r[0])+'</span> <span class="chip">'+esc(r[1])+'</span><div class="d">'+esc(r[2])+'</div></div></div>').join("");
- $("coupons").innerHTML=COUPONS.map(c=>'<div class="coupon"><div><code>'+esc(c[0])+'</code><div class="small">'+esc(c[1])+'</div></div>'
-  +'<button class="btn ghost small-btn" data-copy="'+esc(c[0])+'">복사</button></div>').join("");
- document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{
-   navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);b.textContent="복사됨";setTimeout(()=>b.textContent="복사",1200)});
+ const couponState=c=>{
+  if(c[2]==="invalid")return "invalid";
+  if(c[2]&&new Date(c[2])<new Date())return "expired";
+  return state.usedCoupons.includes(c[0])?"used":"live"};
+ const rank={live:0,used:1,expired:2,invalid:2};
+ const sortedCoupons=[...COUPONS].sort((a,b)=>rank[couponState(a)]-rank[couponState(b)]);
+ const couponHTML=c=>{const st=couponState(c);
+  return '<div class="coupon"'+(st==="used"?' style="opacity:.55"':"")+'><div style="flex:1;min-width:0"><code>'+esc(c[0])+'</code>'
+  +(st==="used"?' <span class="chip good">사용함</span>':st==="expired"?' <span class="chip warn">만료</span>':st==="invalid"?' <span class="chip warn">한국 서버 불가</span>':"")
+  +'<div class="small">'+esc(c[1])+(c[2]&&c[2]!=="invalid"?" · "+esc(c[2])+"까지":"")+'</div>'
+  +'<label class="small" style="display:flex;gap:6px;align-items:center;margin:6px 0 0"><input type="checkbox" data-usedcoupon="'+esc(c[0])+'" '+(st==="used"?"checked":"")+' style="width:20px;height:20px;accent-color:var(--accent)"> 사용했어요</label></div>'
+  +'<button class="btn ghost small-btn" data-copy="'+esc(c[0])+'">복사</button></div>'};
+ const liveCoupons=sortedCoupons.filter(c=>["live","used"].includes(couponState(c)));
+ const deadCoupons=sortedCoupons.filter(c=>!["live","used"].includes(couponState(c)));
+ $("coupons").innerHTML=liveCoupons.map(couponHTML).join("")
+  +(deadCoupons.length?'<details><summary><span class="small">만료·사용 불가 쿠폰 '+deadCoupons.length+'개 보기</span><span class="chev">›</span></summary><div class="detail">'+deadCoupons.map(couponHTML).join("")+'</div></details>':"");
+ document.querySelectorAll("[data-usedcoupon]").forEach(el=>el.onchange=()=>{
+   const code=el.dataset.usedcoupon;
+   state.usedCoupons=el.checked?[...new Set([...state.usedCoupons,code])]:state.usedCoupons.filter(x=>x!==code);
+   save();renderEvents()});
+ document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{
+   const code=b.dataset.copy;let ok=false;
+   try{await navigator.clipboard.writeText(code);ok=true}catch(e){
+    const ta=document.createElement("textarea");ta.value=code;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{ok=document.execCommand("copy")}catch(e2){}
+    ta.remove();}
+   b.textContent=ok?"복사됨":"복사 실패";setTimeout(()=>b.textContent="복사",1200)});
 }
 
 // 과금
@@ -352,24 +379,36 @@ function monIcon(m,size){
   +'<svg width="'+Math.round(size*.72)+'" height="'+Math.round(size*.72)+'" viewBox="0 0 24 24" fill="currentColor">'+(MON_SVG[m.shape]||MON_SVG.flying)+'</svg></div>';
 }
 let monFilter="전체";
+let monSize="대형";
 function toggleFavMon(name){
  state.favMons=state.favMons.includes(name)?state.favMons.filter(x=>x!==name):[...state.favMons,name];
  save();renderMonsters();
 }
 const MON_FILTERS=["전체","즐겨찾기","일반","융광종","고룡종","불 약점","물 약점","번개 약점","얼음 약점","용 약점"];
 function renderMonsters(){
+ document.querySelectorAll("#monSizeSeg button").forEach(b=>{
+  b.classList.toggle("on",b.dataset.monsize===monSize);
+  b.onclick=()=>{monSize=b.dataset.monsize;renderMonsters()}});
  $("monFilters").innerHTML=MON_FILTERS.map(f=>'<button data-mf="'+f+'" class="'+(f===monFilter?"on":"")+'">'+f+"</button>").join("");
  document.querySelectorAll("#monFilters button").forEach(b=>b.onclick=()=>{monFilter=b.dataset.mf;renderMonsters()});
  const q=$("monSearch").value.trim();
  const list=MONSTERS.filter(m=>{
+  if(monSize==="대형"&&m.kind==="소형")return false;
+  if(monSize==="소형"&&m.kind!=="소형")return false;
   if(monFilter==="즐겨찾기"&&!state.favMons.includes(m.name))return false;
   if(monFilter==="일반"&&!["일반","아종"].includes(m.kind))return false;
   if(monFilter==="융광종"&&m.kind!=="융광종"&&!m.name.startsWith("융광종"))return false;
   if(monFilter==="소형"&&m.kind!=="소형")return false;
   if(monFilter==="고룡종"&&m.kind!=="고룡종")return false;
-  if(monFilter.endsWith("약점")&&!m.weak.includes(monFilter[0]==="번"?"번개":monFilter[0]))return false;
+  if(monFilter.endsWith("약점")){
+   const el=monFilter.replace(" 약점","");
+   const raw=(typeof MON_WEAK!=="undefined")?MON_WEAK[m.name]:null;
+   const hit=raw?raw.split("|")[0].split(" ").some(t=>t===el+"3")
+                :(m.weak===el||m.weak.startsWith(el+"·")||m.weak.startsWith(el+" (")||m.weak.includes("·"+el));
+   if(!hit)return false;}
   if(q&&!m.name.includes(q))return false;
   return true});
+ const mc=$("monCount");if(mc)mc.textContent=monSize+" 몬스터 "+list.length+"종"+(monFilter!=="전체"?" · "+monFilter+" 필터":"")+(q?" · “"+q+"” 검색":"");
  const sortedList=[...list].sort((a,b)=>(state.favMons.includes(b.name)?1:0)-(state.favMons.includes(a.name)?1:0));
  $("monGrid").innerHTML=sortedList.length?sortedList.map(m=>{
   const i=MONSTERS.indexOf(m);
@@ -481,4 +520,5 @@ fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).
  $("newsFresh").textContent="데이터 확인: "+String(n.checked_at||"").replace("T"," ").slice(0,16)+" KST · 공개 소스 "+ok+"/"+total+" 접근 가능 · 종료 이벤트는 자동으로 접혀요"+stale+changed;
  renderEvents()}).catch(()=>{});renderBudget();renderPacks();renderSpend();renderChars();renderVisage();renderHero();
 setInterval(()=>{renderTasks();renderEvents()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderTasks();renderEvents()}});
 
