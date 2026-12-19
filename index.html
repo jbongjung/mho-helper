@@ -377,7 +377,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.19.18</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.19.19</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-18 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
@@ -665,8 +665,8 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.19.18"></script>
-<script src="app.js?v=2026.12.19.18"></script>
+<script src="data.js?v=2026.12.19.19"></script>
+<script src="app.js?v=2026.12.19.19"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -766,7 +766,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.19.18", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.19.19", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -857,11 +857,17 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
   var PAL_MON={"nergi":"네르기간테","kushala":"크샬다오라","teo":"테오-테스카토르","rathalos":"리오레우스","village":"푸케푸케","light":"안쟈나프","deviljho":"이블조","zinogre":"진오우거","ruga":"루가 에알다","volganos":"볼가노스","azure":"리오레우스 아종","goss":"도도가마루","uragaan":"우라간킨"};
   var TEO_IMG="https://lh3.googleusercontent.com/TTX2GHKWdFVTlt6VraFLpuXcVl0d1bqhylFaapsRKOH7KfNOdApQrXorCsgOdDZkzdpv3qUfs0I1IAdOIVtIQDyfRAL6Mv6PiJM=s0-e365";
   // 시즌1 공식 발표 사진 (© CAPCOM / Proxima Beta) — 신규 몹 히어로 배경
-  var PAL_IMG={"zinogre":"https://www.4gamer.net/games/667/G066758/20261218058/SS/008.png","ruga":"https://www.4gamer.net/games/667/G066758/20261218058/SS/003.png","teo":"https://www.4gamer.net/games/667/G066758/20261218058/SS/009.png","volganos":"https://www.4gamer.net/games/667/G066758/20261218058/SS/006.jpg","azure":"https://www.4gamer.net/games/667/G066758/20261218058/SS/001.jpg","goss":"https://www.4gamer.net/games/667/G066758/20261218058/SS/001.jpg","uragaan":"https://www.4gamer.net/games/667/G066758/20261218058/SS/007.jpg"};
+  var PAL_IMG={"zinogre":"https://www.4gamer.net/games/667/G066758/20261218058/SS/008.png","ruga":"https://www.4gamer.net/games/667/G066758/20261218058/SS/003.png","teo":"https://www.4gamer.net/games/667/G066758/20261218058/SS/009.png","volganos":"https://www.4gamer.net/games/667/G066758/20261218058/SS/006.jpg","uragaan":"https://www.4gamer.net/games/667/G066758/20261218058/SS/007.jpg","deviljho":"https://pub-01b01edbea164ba6a4151fab7b1b0edc.r2.dev/monsters-detail/Deviljho.png"};
+  // 리오레우스 아종·도도가마루는 티저 영상 장면(season1-frames.js)을 배경으로 써요
+  var PAL_FRAME={"azure":14,"goss":13};
   function monImg(name){return name==="테오-테스카토르"?TEO_IMG:(typeof MON_IMG!=="undefined"?MON_IMG[name]:null)}
+  function setHeroImg(img){var hb=document.getElementById("heroBg");if(hb)hb.style.backgroundImage="url("+img+")";var ri2=document.getElementById("navRunnerImg");if(ri2)ri2.src=img;}
   function applyPal(id){curPal=id;document.body.setAttribute("data-palette",id);document.body.style.removeProperty("--accent");
    var mon=PAL_MON[id],img=PAL_IMG[id]||monImg(mon);
-   if(img){var hb=document.getElementById("heroBg");if(hb)hb.style.backgroundImage="url("+img+")";var ri2=document.getElementById("navRunnerImg");if(ri2)ri2.src=img;}
+   if(img)setHeroImg(img);
+   else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
+    if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi]);
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.19";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi])};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
