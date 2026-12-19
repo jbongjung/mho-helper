@@ -1,6 +1,6 @@
 // 몬헌 아웃랜더스 도우미 데이터 (2026-12-19 확인 기준)
 // 시즌 분기: 시즌 전환 때 이 메타와 EVENTS의 season 값만 먼저 바꾸면 종료 고정·배지가 따라감
-const APP_META={season:0,seasonName:"시즌 0",seasonEnds:"2026-12-25T04:59:00+09:00",nextSeason:"S1 ‘Molten Sun & Spark of Blue’",nextSeasonStarts:"2026-12-25",curatedAt:"2026-12-19",autoCollectHours:4};
+const APP_META={season:0,seasonName:"시즌 0",seasonEnds:"2026-12-25T04:59:00+09:00",nextSeason:"S1 ‘작일의 하늘, 창광의 밤’",nextSeasonStarts:"2026-12-25",curatedAt:"2026-12-19",autoCollectHours:4};
 const DAILY_TASKS=[
 {id:"d1",p:1,t:"모험 제안 활약도 120",d:"일일 미션으로 활약도 120 달성",r:"루타코인 50 · 모험 경험치 3,600 · 범용 깨달음 티켓"},
 {id:"d2",p:1,t:"의뢰 사냥에 에너지 소모",d:"에너지 1회 20, 상한 120, 12분당 1 회복. 상한에 닿기 전에 소모",r:"육성 재료 · 경험치 · 제니"},
@@ -54,6 +54,7 @@ w6:"https://monsterhunter.fr/wp-content/uploads/2026/02/main-scaled.jpg",
 w7:"https://media.pocketgamer.com/artwork/na-36903-1787698988/monster-hunter-outlanders-ios-android-ruger-cover.jpg"};
 const TASK_BG_POOL=[TASK_BG.d2,TASK_BG.d11,TASK_BG.d8,TASK_BG.d4,TASK_BG.d1];
 const EVENTS=[
+{"kind": "시즌 소개", "title": "시즌1 소개 ‘작일의 하늘, 창광의 밤’", "starts": "2026-12-25T05:00:00+09:00", "ends": null, "pin": true, "detail": "한국 티저 영상으로 보는 시즌1 하이라이트예요. 12월 25일 05:00 KST, 용암호수를 무대로 새 시즌이 열려요.", "reward": "업데이트 보상 루타코인 300", "src": "https://youtu.be/Efw2aVrovEg", "srcLang": "한국어", "video": "Efw2aVrovEg", "videoTitle": "시즌1 한국 티저 영상", "intro": ["새 무대 용암호수(Magma Lake): 메인 스토리 7·8장이 시즌 진행에 맞춰 순차로 열리고, 탐험 몬스터와 지역 과제가 추가돼요.", "변모한 루가 에알다: 빛을 숨긴 모습으로 돌아온 지배자 챌린지 대상이에요. 토벌은 2027년 1월 1일부터 열려요.", "새 얼굴: 유미아(용속성 차지액스·12/25~1/22 모집)와 아르카야 로테이션이 먼저 오고, 후반에는 비틀라나(빙속성 랜스·1/22~)가 합류해요.", "새 몬스터: 진오우가 특별 사냥(12/25 12:00 시작), 볼가노스·도도가마루·우라간킨·리오레우스 아종과 융광종, 후반 테오 테스카토르(1/29~)까지 이어져요.", "시즌 기믹 ‘결정화’와 긴급 의뢰 개편, 시즌 수련·시즌 상점·창광 코인이 새로 들어가요.", "준비할 것: 점검 12/23 04:00~11:00 KST, 클라이언트 약 28GB. 시즌0 보상과 교환은 종료 전에 받아두세요."]},
 {kind:"이벤트",title:"네르기간테 습격 (Nergigante Approaches)",ends:"2026-12-17T23:59:00+09:00",detail:"난이도를 설정해 네르기간테 토벌. 기간 한정 챌린지는 모험 랭크 40 해금.",reward:"루타코인 · 휘광 코인 · 네르기간테 인형",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/",srcLang:"일본어",koSummary:["일본어 이벤트 정리 번역: 난이도를 골라 네르기간테에 도전하는 기간 한정 챌린지예요. 모험 랭크 40 해금, 보상은 루타코인·휘광 코인·네르기간테 인형이에요."]},
 {kind:"모집",title:"스티리아 특별 모집 ‘눈 녹는 마음’",ends:"2026-12-25T04:59:00+09:00",detail:"얼음 활 지원형 SSR. 시즌 0 종료와 함께 마감, 종료 후 상시 편입 예정 없음.",reward:"스티리아",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
 {kind:"이벤트",title:"스티리아 체험 ‘눈 녹는 마음’",ends:"2026-12-25T04:59:00+09:00",detail:"체험 스티리아로 스테이지 클리어.",reward:"루타코인 · 육성 재료",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/",srcLang:"일본어",koSummary:["일본어 이벤트 정리 번역: 체험 스티리아로 스테이지를 깨는 체험 이벤트예요. 보상은 루타코인·육성 재료예요."]},
@@ -82,6 +83,7 @@ const EVENT_BG=[
 ["프레야 체험","https://www.ateliergaming.fr/wp-content/uploads/2026/11/ag-1795514515-mho-freya-crimson-authority.jpg","72% center"],
 ["검을 든 자의 시련","https://www.4gamer.net/games/667/G066758/20261022012/SS/027.jpg","center"],
 ["잔불을 다스리는 기교","https://www.pockettactics.com/wp-content/sites/pockettactics/2026/09/monster-hunter-outlanders-preview-1.jpg","center 30%"],
+["시즌1 소개","https://www.4gamer.net/games/667/G066758/20261218058/SS/001.jpg","center"],
 ["Molten Sun","https://monsterhunter.fr/wp-content/uploads/2026/02/main-scaled.jpg","center"],
 ["Azure Thunder","https://monsterhunter.fr/wp-content/uploads/2026/02/main-scaled.jpg","right 35%","170% auto"],
 ["네르기간테","https://pixeltwelve.com/media/sanity/2559645aa17ad8240ed069f010ed746612ea5aa4-1920x1080.jpg?fm=webp&fit=max&w=3840&q=75","left 55%","150% auto"],
@@ -94,7 +96,7 @@ const EVENT_BG=[
 const EVENT_BG_DEFAULT=["https://media.techz.vn/media2019/source/0-GiaKhang/thang9/tuan4/mon-5.jpg","center"];
 const ROADMAP=[
 ["S0 후반","~2026-12-25 04:59 KST","스티리아 모집·캠프 보급 계획 등 마감"],
-["S1 Molten Sun & Spark of Blue","2026-12-25 05:00 KST","유미아 모집 · Magma Lake · 제니 환급·긴급 의뢰 개편"],
+["S1 작일의 하늘, 창광의 밤","2026-12-25 05:00 KST","유미아 모집 · 용암호수 · 제니 환급·긴급 의뢰 개편"],
 ["S2 Azure Thunder Dance","2027년 2월 하순","새 무기 건랜스 · 신규 모험가·몬스터"],
 ["S3 (이름 미발표)","2027년 4월 중순","하프 애니버서리 · 새 게임 시스템"],
 ["S4 이후","2027년 6월 중순 이후","새 무기 종류(미발표) · 신규 모험가·몬스터"]];

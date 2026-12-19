@@ -109,9 +109,16 @@ function koFullHTML(e){if(!e.koFull||!e.koFull.length)return "";
   +e.koFull.map((sec,i)=>'<p class="ko-full-h">'+esc(sec[0])+'</p>'+imgHTML(i)+'<ul class="ko-list">'+sec[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>').join("")
   +(imgs.length?'<p class="ko-cap">사진: 공식 발표 이미지 (4Gamer 경유 연결) · © CAPCOM / Proxima Beta</p>':"")
   +'</div></details>'}
+
+function introHTML(e){if(!e.intro||!e.intro.length)return "";
+ return '<ul class="ko-list intro-list">'+e.intro.map(x=>'<li>'+esc(x)+'</li>').join("")+"</ul>"}
+function videoHTML(e){if(!e.video)return "";
+ const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
+ return '<div class="video-box"><button type="button" class="video-play" onclick="loadEventVideo(this,\''+id+'\')" aria-label="'+esc(e.videoTitle||"영상 보기")+'"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'"><span class="video-play-btn">▶</span><span class="video-play-label">'+esc(e.videoTitle||"영상 보기")+'</span></button></div>'}
+function loadEventVideo(el,id){const box=el.parentElement;box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="시즌1 한국 티저 영상" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'}
 function eventBg(e){const hit=(typeof EVENT_BG!=="undefined"?EVENT_BG:[]).find(x=>e.title.includes(x[0]));return hit?[hit[1],hit[2],hit[3]]:(typeof EVENT_BG_DEFAULT!=="undefined"?EVENT_BG_DEFAULT:null)}
 function renderEvents(){
- const sorted=[...(NEWS_EVENTS||EVENTS)].sort((a,b)=>(a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity));
+ const sorted=[...(NEWS_EVENTS||EVENTS)].sort((a,b)=>((b.pin?1:0)-(a.pin?1:0))||((a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity)));
  const live=sorted.filter(e=>!e.ends||new Date(e.ends)>Date.now());
  const ended=sorted.filter(e=>e.ends&&new Date(e.ends)<=Date.now());
  $("eventEnded").innerHTML=ended.length?ended.map(e=>'<div class="row-item"><div style="flex:1"><span class="chip">종료</span><span class="t">'+esc(e.title)+'</span><div class="d">'+fmtDate(e.ends)+'</div></div></div>').join(""):'<p class="small">종료된 이벤트가 없어요.</p>';
@@ -120,9 +127,9 @@ function renderEvents(){
   +'<span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
   +'<span class="t">'+esc(e.title)+'</span><div class="d">'+esc(e.detail)+'</div>'
   +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")
-  +koSummaryHTML(e)+koFullHTML(e)
-  +'<div class="d">'+fmtDate(e.ends)+' · <a href="'+e.src+'" target="_blank" rel="noopener">'+(srcLangOf(e)==="한국어"?"출처":srcLangOf(e)+" 원문 출처")+' ›</a></div></div></div>'}).join("");
- const urgentIdx=live.findIndex(e=>e.ends&&new Date(e.ends)>Date.now());
+  +introHTML(e)+videoHTML(e)+koSummaryHTML(e)+koFullHTML(e)
+  +'<div class="d">'+(e.ends?fmtDate(e.ends):(e.starts?fmtDate(e.starts).replace(" 종료"," 개막"):""))+' · <a href="'+e.src+'" target="_blank" rel="noopener">'+(srcLangOf(e)==="한국어"?"출처":srcLangOf(e)+" 원문 출처")+' ›</a></div></div></div>'}).join("");
+ const urgentIdx=live.findIndex(e=>!e.pin&&e.ends&&new Date(e.ends)>Date.now());
  const urgent=urgentIdx>=0?live[urgentIdx]:null;
  if(urgent){const bg=eventBg(urgent);
   $("urgent").innerHTML='<div class="banner event-hero" role="button" tabindex="0" onclick="goEvent('+urgentIdx+')" onkeydown="if(event.key===\'Enter\')goEvent('+urgentIdx+')"'+(bg?' style="background-image:linear-gradient(90deg,rgba(12,6,4,.88) 30%,rgba(12,6,4,.35) 65%,rgba(12,6,4,.05)),url('+bg[0]+');background-position:0 0,'+bg[1]+';background-size:100% 100%,'+(bg[2]||'cover')+'"':"")+'><div><b>'+esc(urgent.title)+'</b><div class="banner-sub">'+esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기</div></div></div>';}
