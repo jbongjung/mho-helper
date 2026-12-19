@@ -90,7 +90,7 @@ $("customAdd").onclick=()=>{const name=$("customName").value.trim();if(!name)ret
 function ddayText(ends){if(!ends)return "예정";const ms=new Date(ends)-Date.now();
  if(ms<0)return "종료";const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000);
  return d>0?"D-"+d:(h>0?h+"시간 남음":"곧 종료")}
-function fmtDate(iso){if(!iso)return "";const d=new Date(iso);return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" 종료"}
+function fmtDate(iso){if(!iso)return "";const d=new Date(new Date(iso).getTime()+9*3600000);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()+" "+String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")+" 종료"}
 let NEWS_EVENTS=null;
 // 출처 언어 판정: 한국어가 아닌 출처는 카드 안에 한국어 번역 정리를 먼저 보여준다
 function srcLangOf(e){if(e.srcLang)return e.srcLang;const u=e.src||"";
@@ -123,7 +123,7 @@ function videoHTML(e){if(!e.video)return "";
  const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
  return '<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(e.videoTitle||"시즌1 한국 티저 영상")+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="ko-cap">'+esc(e.videoTitle||"영상")+' · 앱 안에서 바로 재생돼요</p>'}
 function applyS1Frames(){if(!window.S1_FRAMES)return;document.querySelectorAll("img[data-s1frame]").forEach(img=>{const src=window.S1_FRAMES[+img.dataset.s1frame];if(src)img.src=src})}
-function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.12";sc.onload=applyS1Frames;document.head.appendChild(sc)}
+function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.13";sc.onload=applyS1Frames;document.head.appendChild(sc)}
 function galleryHTML(e){if(!e.gallery||!e.gallery.length)return "";
  const frameCount=e.gallery.filter(x=>String(x[0]).startsWith("frame:")).length;
  return '<details class="ko-summary season-gallery" ontoggle="if(this.open)loadS1Frames()"><summary><span class="chip good">시즌1 사진 '+e.gallery.length+'장</span><span class="small"> 티저 영상 추출 장면 '+frameCount+'장과 공식 발표 사진</span><span class="chev">›</span></summary><div class="detail gallery-grid">'
