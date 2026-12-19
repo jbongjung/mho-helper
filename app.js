@@ -113,17 +113,50 @@ function koFullHTML(e){if(!e.koFull||!e.koFull.length)return "";
 function introHTML(e){if(!e.intro||!e.intro.length)return "";
  return '<details class="ko-summary"><summary><span class="chip good">시즌1 핵심 '+e.intro.length+'줄</span><span class="small"> 눌러서 펼치기</span><span class="chev">›</span></summary><div class="detail"><ul class="ko-list intro-list">'+e.intro.map(x=>'<li>'+esc(x)+'</li>').join("")+"</ul></div></details>"}
 function timelineHTML(e){if(!e.timeline||!e.timeline.length)return "";
- const nodes=e.timeline.map((sec,i)=>'<button type="button" class="tl-node" onclick="tlGo(this,'+i+')"><b>'+esc(sec[0])+'</b><span>'+sec[1].length+'개 일정 · 눌러서 이동</span></button>').join("");
- return '<details class="ko-summary season-timeline" open><summary><span class="chip good">S1 전반 이벤트 캘린더</span><span class="small"> 티저 영상 끝 타임라인 기준 · '+e.timeline.length+'개 구간</span><span class="chev">›</span></summary><div class="detail">'
-  +'<div class="tl-map" aria-label="시즌1 이벤트 타임라인 지도">'+nodes+'</div>'
-  +e.timeline.map((sec,i)=>'<section class="tl-sec" data-tl-sec="'+i+'"><p class="ko-full-h timeline-h">'+esc(sec[0])+'</p><ul class="ko-list">'+sec[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></section>').join("")
-  +'<p class="ko-cap">한국 티저 영상 끝 ‘S1 전반 | 이벤트 캘린더’(12/25~01/22) 기준으로 맞췄어요. 일정과 내용은 변동될 수 있고, 날짜만 발표된 항목은 종료 시각을 게임 내에서 확인하세요.</p></div></details>'}
-function tlGo(btn,i){const card=btn.closest(".row-item")||document;const sec=card.querySelector('[data-tl-sec="'+i+'"]');if(!sec)return;sec.scrollIntoView({behavior:"smooth",block:"start"});sec.classList.remove("flash");void sec.offsetWidth;sec.classList.add("flash")}
+ const D0=Date.UTC(2026,10,27),D1=Date.UTC(2027,1,19),SPAN=D1-D0;
+ const pct=t=>Math.max(0,Math.min(100,(t-D0)/SPAN*100));
+ const dayOf=(m,d)=>Date.UTC(m>=11?2026:2027,m-1,d);
+ const nowK=new Date(Date.now()+9*3600000),today=Date.UTC(nowK.getUTCFullYear(),nowK.getUTCMonth(),nowK.getUTCDate());
+ const gal=e.gallery||[];
+ const photoFor=s=>{const map=[["용암 호수",21],["메인 스토리",19],["유미아",23],["루가 에알다",20],["진오우거",24],["베로다",25],["비틀라나",26],["테오",27]];
+  for(const [k,i] of map){if(s.includes(k)&&gal[i]&&String(gal[i][0]).startsWith("http"))return gal[i][0]}return ""};
+ const colors=["#e8b93e","#e4572e","#d7263d","#2fa8a0","#7c6bd9","#4a90d9"];
+ let rowIdx=0;
+ const rowHTML=(sec,item,ci)=>{
+  const ranges=[...item.matchAll(/(\d{2})\/(\d{2})(?:~(\d{2})\/(\d{2}))?/g)].map(m=>{
+   const s=dayOf(+m[1],+m[2]);const en=m[3]?dayOf(+m[3],+m[4]):(item.includes("순차")||item.includes("추가")?D1:s+6*86400000);return[s,en]});
+  const rr=ranges.length?ranges:[[D0,D1]];
+  const quoted=item.match(/‘([^’]+)’/);
+  const pre=item.split("‘")[0].replace(/^\d{2}\/\d{2}(~\d{2}\/\d{2})?\s*/,"").trim();
+  let name=quoted?(pre?pre+" ‘"+quoted[1]+"’":quoted[1]):item.split(" — ")[0].replace(/^\d{2}\/\d{2}(~\d{2}\/\d{2})?\s*/,"").trim();
+  if(item.includes("신규 지역"))name="신규 지역 ‘용암 호수’";
+  if(item.includes("메인 스토리"))name="메인 스토리 7·8장";
+  const desc=item.includes(" — ")?item.split(" — ").slice(1).join(" — "):"";
+  const s0=rr[0][0],e0=rr[rr.length-1][1];
+  const dateTxt=ranges.length?rr.map(r=>{const f=t=>{const d=new Date(t);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()};return f(r[0])+"~"+f(r[1])}).join(" · "):"상시 · 매주 월요일 갱신";
+  const status=today<s0?"D-"+Math.round((s0-today)/86400000)+" 시작":(today>e0?"종료":"진행 중");
+  const stCls=status==="진행 중"?"live":(status==="종료"?"done":"soon");
+  const photo=photoFor(item);
+  const thumb=photo?'<img class="g-thumb" src="'+photo+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=g-tile style=background:'+colors[ci]+'>'+esc(name.slice(0,1))+'</span>\'">'
+   :'<span class="g-tile" style="background:'+colors[ci]+'">'+esc(name.slice(0,1))+'</span>';
+  const bars=rr.map(r=>'<span class="g-bar" style="left:'+pct(r[0]).toFixed(1)+'%;width:'+Math.max(1.2,pct(r[1]+86400000)-pct(r[0])).toFixed(1)+'%;background:'+colors[ci]+';animation-delay:'+(rowIdx*45)+'ms"></span>').join("");
+  rowIdx++;
+  return '<div class="g-row"><div class="g-head">'+thumb+'<div class="g-meta"><b>'+esc(name)+'</b><span>'+esc(dateTxt)+(desc?' · '+esc(desc):"")+'</span></div><span class="g-status '+stCls+'">'+status+'</span></div>'
+   +'<div class="g-track">'+bars+'</div></div>'};
+ const axis=[["11/27",dayOf(11,27)],["12/25 개막",dayOf(12,25)],["1/22",dayOf(1,22)],["2/19",dayOf(2,19)]]
+  .map(a=>'<span style="left:'+pct(a[1]).toFixed(1)+'%">'+a[0]+'</span>').join("");
+ return '<details class="ko-summary season-timeline" open><summary><span class="chip good">S1 이벤트 간트차트</span><span class="small"> 사진·기간·상태를 한눈에 · 티저 타임라인 기준</span><span class="chev">›</span></summary><div class="detail">'
+  +'<div class="gantt" style="--today:'+pct(today).toFixed(1)+'%;--open:'+pct(dayOf(12,25)).toFixed(1)+'%">'
+  +'<div class="g-axis">'+axis+'</div>'
+  +e.timeline.map((sec,ci)=>'<p class="g-cat"><span class="g-dot" style="background:'+colors[ci%colors.length]+'"></span>'+esc(sec[0])+'</p>'
+    +sec[1].map(item=>rowHTML(sec,item,ci%colors.length)).join("")).join("")
+  +'</div>'
+  +'<p class="ko-cap">세로선은 오늘, 굵은 선은 12/25 시즌1 개막이에요. 한국 티저 영상 끝 ‘S1 전반 | 이벤트 캘린더’(12/25~01/22) 기준이고, 일정은 변동될 수 있어요. 날짜만 발표된 항목은 종료 시각을 게임 내에서 확인하세요.</p></div></details>'}
 function videoHTML(e){if(!e.video)return "";
  const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
  return '<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(e.videoTitle||"시즌1 한국 티저 영상")+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="ko-cap">'+esc(e.videoTitle||"영상")+' · 앱 안에서 바로 재생돼요</p>'}
 function applyS1Frames(){if(!window.S1_FRAMES)return;document.querySelectorAll("img[data-s1frame]").forEach(img=>{const src=window.S1_FRAMES[+img.dataset.s1frame];if(src)img.src=src})}
-function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.13";sc.onload=applyS1Frames;document.head.appendChild(sc)}
+function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.14";sc.onload=applyS1Frames;document.head.appendChild(sc)}
 function galleryHTML(e){if(!e.gallery||!e.gallery.length)return "";
  const frameCount=e.gallery.filter(x=>String(x[0]).startsWith("frame:")).length;
  return '<details class="ko-summary season-gallery" ontoggle="if(this.open)loadS1Frames()"><summary><span class="chip good">시즌1 사진 '+e.gallery.length+'장</span><span class="small"> 티저 영상 추출 장면 '+frameCount+'장과 공식 발표 사진</span><span class="chev">›</span></summary><div class="detail gallery-grid">'
