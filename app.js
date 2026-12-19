@@ -112,6 +112,10 @@ function koFullHTML(e){if(!e.koFull||!e.koFull.length)return "";
 
 function introHTML(e){if(!e.intro||!e.intro.length)return "";
  return '<ul class="ko-list intro-list">'+e.intro.map(x=>'<li>'+esc(x)+'</li>').join("")+"</ul>"}
+function timelineHTML(e){if(!e.timeline||!e.timeline.length)return "";
+ return '<details class="ko-summary season-timeline" open><summary><span class="chip good">기간별 이벤트 전부</span><span class="small"> 시즌1 일정 '+e.timeline.length+'개 구간</span><span class="chev">›</span></summary><div class="detail">'
+  +e.timeline.map(sec=>'<p class="ko-full-h timeline-h">'+esc(sec[0])+'</p><ul class="ko-list">'+sec[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>').join("")
+  +'<p class="ko-cap">일정과 내용은 변동될 수 있어요. 날짜만 발표된 항목은 종료 시각을 게임 내에서 확인하세요.</p></div></details>'}
 function videoHTML(e){if(!e.video)return "";
  const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
  return '<div class="video-box"><button type="button" class="video-play" onclick="loadEventVideo(this,\''+id+'\')" aria-label="'+esc(e.videoTitle||"영상 보기")+'"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'"><span class="video-play-btn">▶</span><span class="video-play-label">'+esc(e.videoTitle||"영상 보기")+'</span></button></div>'}
@@ -127,7 +131,7 @@ function renderEvents(){
   +'<span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
   +'<span class="t">'+esc(e.title)+'</span><div class="d">'+esc(e.detail)+'</div>'
   +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")
-  +introHTML(e)+videoHTML(e)+koSummaryHTML(e)+koFullHTML(e)
+  +introHTML(e)+videoHTML(e)+timelineHTML(e)+koSummaryHTML(e)+koFullHTML(e)
   +'<div class="d">'+(e.ends?fmtDate(e.ends):(e.starts?fmtDate(e.starts).replace(" 종료"," 개막"):""))+' · <a href="'+e.src+'" target="_blank" rel="noopener">'+(srcLangOf(e)==="한국어"?"출처":srcLangOf(e)+" 원문 출처")+' ›</a></div></div></div>'}).join("");
  const urgentIdx=live.findIndex(e=>!e.pin&&e.ends&&new Date(e.ends)>Date.now());
  const urgent=urgentIdx>=0?live[urgentIdx]:null;
