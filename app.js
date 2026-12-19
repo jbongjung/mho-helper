@@ -102,6 +102,10 @@ function koSummaryHTML(e){const lang=srcLangOf(e);if(lang==="한국어"&&!e.koSu
  const lines=(e.koSummary&&e.koSummary.length)?e.koSummary:[e.detail];
  return '<details class="ko-summary"><summary><span class="chip good">한국어 번역 정리</span><span class="small"> '+lang+' 원문 핵심만 옮겼어요</span><span class="chev">›</span></summary><div class="detail"><ul class="ko-list">'
   +lines.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div></details>'}
+function koFullHTML(e){if(!e.koFull||!e.koFull.length)return "";
+ return '<details class="ko-summary ko-full"><summary><span class="chip good">시즌공지 전문 번역</span><span class="small"> 공식 공지 전체를 한국어로 옮겼어요</span><span class="chev">›</span></summary><div class="detail">'
+  +e.koFull.map(sec=>'<p class="ko-full-h">'+esc(sec[0])+'</p><ul class="ko-list">'+sec[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>').join("")
+  +'</div></details>'}
 function eventBg(e){const hit=(typeof EVENT_BG!=="undefined"?EVENT_BG:[]).find(x=>e.title.includes(x[0]));return hit?[hit[1],hit[2],hit[3]]:(typeof EVENT_BG_DEFAULT!=="undefined"?EVENT_BG_DEFAULT:null)}
 function renderEvents(){
  const sorted=[...(NEWS_EVENTS||EVENTS)].sort((a,b)=>(a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity));
@@ -113,7 +117,7 @@ function renderEvents(){
   +'<span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
   +'<span class="t">'+esc(e.title)+'</span><div class="d">'+esc(e.detail)+'</div>'
   +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")
-  +koSummaryHTML(e)
+  +koSummaryHTML(e)+koFullHTML(e)
   +'<div class="d">'+fmtDate(e.ends)+' · <a href="'+e.src+'" target="_blank" rel="noopener">'+(srcLangOf(e)==="한국어"?"출처":srcLangOf(e)+" 원문 출처")+' ›</a></div></div></div>'}).join("");
  const urgentIdx=live.findIndex(e=>e.ends&&new Date(e.ends)>Date.now());
  const urgent=urgentIdx>=0?live[urgentIdx]:null;
