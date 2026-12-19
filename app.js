@@ -156,7 +156,7 @@ function videoHTML(e){if(!e.video)return "";
  const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
  return '<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(e.videoTitle||"시즌1 한국 티저 영상")+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="ko-cap">'+esc(e.videoTitle||"영상")+' · 앱 안에서 바로 재생돼요</p>'}
 function applyS1Frames(){if(!window.S1_FRAMES)return;document.querySelectorAll("img[data-s1frame]").forEach(img=>{const src=window.S1_FRAMES[+img.dataset.s1frame];if(src)img.src=src})}
-function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.14";sc.onload=applyS1Frames;document.head.appendChild(sc)}
+function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.15";sc.onload=applyS1Frames;document.head.appendChild(sc)}
 function galleryHTML(e){if(!e.gallery||!e.gallery.length)return "";
  const frameCount=e.gallery.filter(x=>String(x[0]).startsWith("frame:")).length;
  return '<details class="ko-summary season-gallery" ontoggle="if(this.open)loadS1Frames()"><summary><span class="chip good">시즌1 사진 '+e.gallery.length+'장</span><span class="small"> 티저 영상 추출 장면 '+frameCount+'장과 공식 발표 사진</span><span class="chev">›</span></summary><div class="detail gallery-grid">'
@@ -164,21 +164,113 @@ function galleryHTML(e){if(!e.gallery||!e.gallery.length)return "";
    return '<figure class="ko-fig"><img class="ko-img" src="'+src+'"'+attr+' alt="'+esc(x[1])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"><figcaption class="ko-cap">'+esc(x[1])+'</figcaption></figure>'}).join("")
   +'<p class="ko-cap gallery-note">사진: 한국 티저 영상에서 추출한 장면과 공식 발표 이미지 · © CAPCOM / Proxima Beta</p></div></details>'}
 function eventBg(e){const hit=(typeof EVENT_BG!=="undefined"?EVENT_BG:[]).find(x=>e.title.includes(x[0]));return hit?[hit[1],hit[2],hit[3]]:(typeof EVENT_BG_DEFAULT!=="undefined"?EVENT_BG_DEFAULT:null)}
+
+// 전체 이벤트 간트 + 팝업 상세 (중복 카드 제거)
+let EVENT_ROWS=[];
+const START_HINTS=[["프레야","2026-11-27T05:00:00+09:00"],["검을 든 자","2026-11-27T05:00:00+09:00"],["잔불","2026-11-27T05:00:00+09:00"],["유미아","2026-12-25T05:00:00+09:00"],["진오우거","2026-12-25T12:00:00+09:00"],["족쇄","2026-12-25T05:00:00+09:00"],["베로다","2026-12-25T05:00:00+09:00"],["사냥으로의 초대","2026-12-25T05:00:00+09:00"],["아케니아","2026-12-25T05:00:00+09:00"],["연말연시","2026-12-25T05:00:00+09:00"],["루가 에알다","2027-01-01T05:00:00+09:00"],["비틀라나","2027-01-22T12:00:00+09:00"],["테오","2027-01-29T05:00:00+09:00"],["푸른 번개","2027-02-19T05:00:00+09:00"]];
+function eventStart(e){if(e.starts)return e.starts;const h=START_HINTS.find(x=>e.title.includes(x[0]));return h?h[1]:null}
+function dedupeEvents(live){
+ const rows=[];
+ for(const e of live){
+  if(e.pin)continue;
+  if(e.title.includes("시즌 0 종료"))continue; // 다른 카드들을 요약한 중복 공지
+  const q=(e.title.match(/‘([^’]+)’/)||[])[1];
+  const isTrial=e.title.includes("체험");
+  const base=q?rows.find(r=>r.title.includes("‘"+q+"’")&&!r.title.includes("체험")):null;
+  if(isTrial&&base){base.merged=base.merged||[];base.merged.push(e);continue}
+  const row={...e,merged:[]};
+  if(!isTrial&&q){const t=rows.findIndex(r=>r.title.includes("‘"+q+"’")&&r.title.includes("체험"));
+   if(t>=0){row.merged.push(rows[t]);rows.splice(t,1)}}
+  rows.push(row);
+ }
+ return rows;
+}
+function openEventSheet(i){
+ const e=EVENT_ROWS[i];if(!e)return;
+ closeEventSheet();
+ const bg=eventBg(e);
+ const start=eventStart(e);
+ const dates=(start?fmtDate(start).replace(" 종료"," 시작")+" · ":"")+(e.ends?fmtDate(e.ends):"종료일 미정");
+ const ko=(e.koSummary&&e.koSummary.length)?'<p class="sheet-h">한국어 번역 정리</p><ul class="ko-list">'+e.koSummary.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':"";
+ const merged=(e.merged||[]).map(m=>'<p class="sheet-h">'+esc(m.title)+'</p><div class="d">'+esc(m.detail)+'</div>'+(m.reward&&m.reward!=="-"?'<div class="d">보상: '+esc(m.reward)+'</div>':"")).join("");
+ const wrap=document.createElement("div");wrap.id="eventSheetWrap";
+ wrap.innerHTML='<div class="sheet-backdrop" onclick="closeEventSheet()"></div>'
+  +'<div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(e.title)+'">'
+  +(bg?'<div class="sheet-img" style="background-image:url('+bg[0]+');background-position:'+bg[1]+';background-size:'+(bg[2]||'cover')+'"></div>':"")
+  +'<button class="sheet-close" onclick="closeEventSheet()" aria-label="닫기">×</button>'
+  +'<div class="sheet-body"><span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
+  +'<h3>'+esc(e.title)+'</h3><div class="d">'+esc(dates)+'</div>'
+  +'<div class="d" style="margin-top:8px">'+esc(e.detail)+'</div>'
+  +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")
+  +merged+ko
+  +'<div class="d" style="margin-top:12px"><a href="'+e.src+'" target="_blank" rel="noopener">'+(srcLangOf(e)==="한국어"?"출처 보기":srcLangOf(e)+" 원문 출처 보기")+' ›</a></div>'
+  +'</div></div>';
+ document.body.appendChild(wrap);
+ document.body.style.overflow="hidden";
+}
+function closeEventSheet(){const w=document.getElementById("eventSheetWrap");if(w)w.remove();document.body.style.overflow=""}
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeEventSheet()});
+function allEventsGanttHTML(live,intro){
+ const rows=dedupeEvents(live);
+ const D0=Date.UTC(2026,10,27),D1=Date.UTC(2027,1,26),SPAN=D1-D0;
+ const pct=t=>Math.max(0,Math.min(100,(t-D0)/SPAN*100));
+ const nowK=new Date(Date.now()+9*3600000),today=Date.UTC(nowK.getUTCFullYear(),nowK.getUTCMonth(),nowK.getUTCDate());
+ const open=Date.UTC(2026,11,25);
+ const gal=(intro&&intro.gallery)||[];
+ const photoFor=e=>{const map=[["용암 호수",21],["유미아",23],["루가 에알다",20],["진오우거",24],["베로다",25],["비틀라나",26],["테오",27],["프레야",22]];
+  for(const [k,i] of map){if(e.title.includes(k)&&gal[i]&&String(gal[i][0]).startsWith("http"))return gal[i][0]}
+  const bg=eventBg(e);return bg?bg[0]:""};
+ const kindColor={"모집":"#e4572e","이벤트":"#d7263d","공지":"#e8b93e","업데이트":"#7c6bd9"};
+ const phaseOf=e=>{const st=eventStart(e);const en=e.ends?new Date(e.ends).getTime():Infinity;
+  if(en<=new Date("2026-12-25T05:00:00+09:00").getTime())return 0;
+  if(st&&new Date(st).getTime()>=new Date("2027-01-22T00:00:00+09:00").getTime())return 2;
+  return 1};
+ const phases=["진행 중 · 시즌0 마감 전","시즌1 전반","시즌1 후반 · 예정"];
+ rows.sort((a,b)=>phaseOf(a)-phaseOf(b)||((a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity)));
+ EVENT_ROWS=rows;
+ let idx=0,html="";
+ phases.forEach((ph,pi)=>{
+  const list=rows.filter(e=>phaseOf(e)===pi);if(!list.length)return;
+  html+='<p class="g-cat"><span class="g-dot" style="background:'+["#d7263d","#e8b93e","#7c6bd9"][pi]+'"></span>'+ph+'</p>';
+  for(const e of list){
+   const i=idx++;const st=eventStart(e);
+   const sT=st?new Date(st).getTime():D0;
+   const eT=e.ends?new Date(e.ends).getTime():D1;
+   const f=iso=>fmtDate(iso).replace(" 종료","");
+   const dateTxt=(st?f(st)+" ~ ":"~ ")+(e.ends?f(e.ends):"미정");
+   const status=st&&new Date(st)>Date.now()?ddayText(st).replace("D-","D-")+" 시작":"진행 중 · "+ddayText(e.ends);
+   const stCls=status.startsWith("진행")?"live":"soon";
+   const photo=photoFor(e);const col=kindColor[e.kind]||"#2fa8a0";
+   const thumb=photo?'<img class="g-thumb" src="'+photo+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=g-tile style=background:'+col+'>'+esc(e.title.slice(0,1))+'</span>\'">'
+    :'<span class="g-tile" style="background:'+col+'">'+esc(e.title.slice(0,1))+'</span>';
+   html+='<button type="button" class="g-row g-btn" onclick="openEventSheet('+i+')" aria-label="'+esc(e.title)+' 상세 보기">'
+    +'<span class="g-head">'+thumb+'<span class="g-meta"><b>'+esc(e.title)+((e.merged&&e.merged.length)?' <span class="g-plus">+체험</span>':"")+'</b><span>'+esc(e.kind)+' · '+esc(dateTxt)+'</span></span><span class="g-status '+stCls+'">'+esc(status)+'</span></span>'
+    +'<span class="g-track"><span class="g-bar" style="left:'+pct(sT).toFixed(1)+'%;width:'+Math.max(1.5,pct(eT)-pct(sT)).toFixed(1)+'%;background:'+col+';animation-delay:'+(i*40)+'ms"></span></span></button>';
+  }
+ });
+ const axis=[["11/27",D0],["12/25 개막",open],["1/22",Date.UTC(2027,0,22)],["2/19",Date.UTC(2027,1,19)]]
+  .map(a=>'<span style="left:'+pct(a[1]).toFixed(1)+'%">'+a[0]+'</span>').join("");
+ return '<div class="gantt-wrap"><p class="gantt-title">전체 이벤트 간트차트</p><p class="small">중복 없이 한 줄씩 · 줄을 누르면 사진과 상세가 팝업으로 떠요</p>'
+  +'<div class="gantt" style="--today:'+pct(today).toFixed(1)+'%;--open:'+pct(open).toFixed(1)+'%">'
+  +'<div class="g-axis">'+axis+'</div>'+html+'</div>'
+  +'<p class="ko-cap">세로선은 오늘, 굵은 금색 선은 12/25 시즌1 개막이에요. 시작일이 발표 안 된 진행 중 이벤트는 막대를 왼쪽 끝부터 그렸어요.</p></div>';
+}
 function renderEvents(){
  const sorted=[...(NEWS_EVENTS||EVENTS)].sort((a,b)=>((b.pin?1:0)-(a.pin?1:0))||((a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity)));
  const live=sorted.filter(e=>!e.ends||new Date(e.ends)>Date.now());
  const ended=sorted.filter(e=>e.ends&&new Date(e.ends)<=Date.now());
  $("eventEnded").innerHTML=ended.length?ended.map(e=>'<div class="row-item"><div style="flex:1"><span class="chip">종료</span><span class="t">'+esc(e.title)+'</span><div class="d">'+fmtDate(e.ends)+'</div></div></div>').join(""):'<p class="small">종료된 이벤트가 없어요.</p>';
- $("eventList").innerHTML=live.map((e,i)=>{const bg=eventBg(e);return '<div class="row-item" id="event-'+i+'"><div style="flex:1;min-width:0">'
+ const intro=live.find(e=>e.pin);
+ const introCard=intro?(()=>{const bg=eventBg(intro);return '<div class="row-item" id="event-0"><div style="flex:1;min-width:0">'
   +(bg?'<div class="event-card-bg" style="background-image:url('+bg[0]+');background-position:'+bg[1]+';background-size:'+(bg[2]||'cover')+'" aria-hidden="true"></div>':"")
-  +'<span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
-  +'<span class="t">'+esc(e.title)+'</span><div class="d">'+esc(e.detail)+'</div>'
-  +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")
-  +introHTML(e)+videoHTML(e)+galleryHTML(e)+timelineHTML(e)+koSummaryHTML(e)+koFullHTML(e)
-  +'<div class="d">'+(e.ends?fmtDate(e.ends):(e.starts?fmtDate(e.starts).replace(" 종료"," 개막"):""))+' · <a href="'+e.src+'" target="_blank" rel="noopener">'+(srcLangOf(e)==="한국어"?"출처":srcLangOf(e)+" 원문 출처")+' ›</a></div></div></div>'}).join("");
- let urgentIdx=live.findIndex(e=>e.pin&&e.kind==="시즌 소개");
+  +'<span class="chip hot">'+esc(ddayText(intro.starts))+'</span><span class="chip">'+esc(intro.kind)+'</span>'
+  +'<span class="t">'+esc(intro.title)+'</span><div class="d">'+esc(intro.detail)+'</div>'
+  +introHTML(intro)+videoHTML(intro)+galleryHTML(intro)+koFullHTML(intro)
+  +'<div class="d">'+fmtDate(intro.starts).replace(" 종료"," 개막")+' · <a href="'+intro.src+'" target="_blank" rel="noopener">출처 ›</a></div></div></div>'})():"";
+ $("eventList").innerHTML=introCard+allEventsGanttHTML(live,intro);
+ let urgentIdx=live.some(e=>e.pin&&e.kind==="시즌 소개")?0:-1;
  if(urgentIdx<0)urgentIdx=live.findIndex(e=>!e.pin&&e.ends&&new Date(e.ends)>Date.now());
- const urgent=urgentIdx>=0?live[urgentIdx]:null;
+ const urgent=urgentIdx>=0?live.find(e=>e.pin):null;
  if(urgent){const bg=eventBg(urgent);const mainSeason=urgent.pin&&urgent.kind==="시즌 소개";
   const sub=mainSeason&&urgent.starts?esc(ddayText(urgent.starts))+' ('+fmtDate(urgent.starts).replace(" 종료"," 개막")+') — 눌러서 시즌1 소개 보기':esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기';
   $("urgent").innerHTML='<div class="banner event-hero" role="button" tabindex="0" onclick="goEvent('+urgentIdx+')" onkeydown="if(event.key===\'Enter\')goEvent('+urgentIdx+')"'+(bg?' style="background-image:linear-gradient(90deg,rgba(12,6,4,.88) 30%,rgba(12,6,4,.35) 65%,rgba(12,6,4,.05)),url('+bg[0]+');background-position:0 0,'+bg[1]+';background-size:100% 100%,'+(bg[2]||'cover')+'"':"")+'><div><b>'+esc(urgent.title)+'</b><div class="banner-sub">'+sub+'</div></div></div>';}
