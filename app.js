@@ -120,7 +120,7 @@ function videoHTML(e){if(!e.video)return "";
  const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
  return '<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(e.videoTitle||"시즌1 한국 티저 영상")+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="ko-cap">'+esc(e.videoTitle||"영상")+' · 앱 안에서 바로 재생돼요</p>'}
 function applyS1Frames(){if(!window.S1_FRAMES)return;document.querySelectorAll("img[data-s1frame]").forEach(img=>{const src=window.S1_FRAMES[+img.dataset.s1frame];if(src)img.src=src})}
-function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.9";sc.onload=applyS1Frames;document.head.appendChild(sc)}
+function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.10";sc.onload=applyS1Frames;document.head.appendChild(sc)}
 function galleryHTML(e){if(!e.gallery||!e.gallery.length)return "";
  const frameCount=e.gallery.filter(x=>String(x[0]).startsWith("frame:")).length;
  if(frameCount)loadS1Frames();
@@ -141,10 +141,12 @@ function renderEvents(){
   +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")
   +introHTML(e)+videoHTML(e)+galleryHTML(e)+timelineHTML(e)+koSummaryHTML(e)+koFullHTML(e)
   +'<div class="d">'+(e.ends?fmtDate(e.ends):(e.starts?fmtDate(e.starts).replace(" 종료"," 개막"):""))+' · <a href="'+e.src+'" target="_blank" rel="noopener">'+(srcLangOf(e)==="한국어"?"출처":srcLangOf(e)+" 원문 출처")+' ›</a></div></div></div>'}).join("");
- const urgentIdx=live.findIndex(e=>!e.pin&&e.ends&&new Date(e.ends)>Date.now());
+ let urgentIdx=live.findIndex(e=>e.pin&&e.kind==="시즌 소개");
+ if(urgentIdx<0)urgentIdx=live.findIndex(e=>!e.pin&&e.ends&&new Date(e.ends)>Date.now());
  const urgent=urgentIdx>=0?live[urgentIdx]:null;
- if(urgent){const bg=eventBg(urgent);
-  $("urgent").innerHTML='<div class="banner event-hero" role="button" tabindex="0" onclick="goEvent('+urgentIdx+')" onkeydown="if(event.key===\'Enter\')goEvent('+urgentIdx+')"'+(bg?' style="background-image:linear-gradient(90deg,rgba(12,6,4,.88) 30%,rgba(12,6,4,.35) 65%,rgba(12,6,4,.05)),url('+bg[0]+');background-position:0 0,'+bg[1]+';background-size:100% 100%,'+(bg[2]||'cover')+'"':"")+'><div><b>'+esc(urgent.title)+'</b><div class="banner-sub">'+esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기</div></div></div>';}
+ if(urgent){const bg=eventBg(urgent);const mainSeason=urgent.pin&&urgent.kind==="시즌 소개";
+  const sub=mainSeason&&urgent.starts?esc(ddayText(urgent.starts))+' ('+fmtDate(urgent.starts).replace(" 종료"," 개막")+') — 눌러서 시즌1 소개 보기':esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기';
+  $("urgent").innerHTML='<div class="banner event-hero" role="button" tabindex="0" onclick="goEvent('+urgentIdx+')" onkeydown="if(event.key===\'Enter\')goEvent('+urgentIdx+')"'+(bg?' style="background-image:linear-gradient(90deg,rgba(12,6,4,.88) 30%,rgba(12,6,4,.35) 65%,rgba(12,6,4,.05)),url('+bg[0]+');background-position:0 0,'+bg[1]+';background-size:100% 100%,'+(bg[2]||'cover')+'"':"")+'><div><b>'+esc(urgent.title)+'</b><div class="banner-sub">'+sub+'</div></div></div>';}
  const pin=$("seasonPin");
  if(pin){
   const meta=(typeof APP_META!=="undefined")?APP_META:{seasonEnds:"2026-12-25T04:59:00+09:00",seasonName:"시즌 0"};
