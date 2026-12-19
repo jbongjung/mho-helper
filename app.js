@@ -119,10 +119,15 @@ function timelineHTML(e){if(!e.timeline||!e.timeline.length)return "";
 function videoHTML(e){if(!e.video)return "";
  const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
  return '<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(e.videoTitle||"시즌1 한국 티저 영상")+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="ko-cap">'+esc(e.videoTitle||"영상")+' · 앱 안에서 바로 재생돼요</p>'}
+function applyS1Frames(){if(!window.S1_FRAMES)return;document.querySelectorAll("img[data-s1frame]").forEach(img=>{const src=window.S1_FRAMES[+img.dataset.s1frame];if(src)img.src=src})}
+function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.8";sc.onload=applyS1Frames;document.head.appendChild(sc)}
 function galleryHTML(e){if(!e.gallery||!e.gallery.length)return "";
- return '<details class="ko-summary season-gallery" open><summary><span class="chip good">시즌1 사진 '+e.gallery.length+'장</span><span class="small"> 티저 영상 장면과 공식 발표 사진</span><span class="chev">›</span></summary><div class="detail gallery-grid">'
-  +e.gallery.map(x=>'<figure class="ko-fig"><img class="ko-img" src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"><figcaption class="ko-cap">'+esc(x[1])+'</figcaption></figure>').join("")
-  +'<p class="ko-cap gallery-note">사진: 한국 티저 영상 장면·공식 발표 이미지 연결 · © CAPCOM / Proxima Beta</p></div></details>'}
+ const frameCount=e.gallery.filter(x=>String(x[0]).startsWith("frame:")).length;
+ if(frameCount)loadS1Frames();
+ return '<details class="ko-summary season-gallery" open><summary><span class="chip good">시즌1 사진 '+e.gallery.length+'장</span><span class="small"> 티저 영상 추출 장면 '+frameCount+'장과 공식 발표 사진</span><span class="chev">›</span></summary><div class="detail gallery-grid">'
+  +e.gallery.map(x=>{const isFrame=String(x[0]).startsWith("frame:");const src=isFrame?"data:image/gif;base64,R0lGODlhAQABAAAAACw=":x[0];const attr=isFrame?' data-s1frame="'+x[0].slice(6)+'"':"";
+   return '<figure class="ko-fig"><img class="ko-img" src="'+src+'"'+attr+' alt="'+esc(x[1])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"><figcaption class="ko-cap">'+esc(x[1])+'</figcaption></figure>'}).join("")
+  +'<p class="ko-cap gallery-note">사진: 한국 티저 영상에서 추출한 장면과 공식 발표 이미지 · © CAPCOM / Proxima Beta</p></div></details>'}
 function eventBg(e){const hit=(typeof EVENT_BG!=="undefined"?EVENT_BG:[]).find(x=>e.title.includes(x[0]));return hit?[hit[1],hit[2],hit[3]]:(typeof EVENT_BG_DEFAULT!=="undefined"?EVENT_BG_DEFAULT:null)}
 function renderEvents(){
  const sorted=[...(NEWS_EVENTS||EVENTS)].sort((a,b)=>((b.pin?1:0)-(a.pin?1:0))||((a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity)));
