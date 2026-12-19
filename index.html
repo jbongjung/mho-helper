@@ -377,7 +377,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.19.21</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.1</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-18 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
@@ -665,8 +665,8 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.19.21"></script>
-<script src="app.js?v=2026.12.19.21"></script>
+<script src="data.js?v=2026.12.20.1"></script>
+<script src="app.js?v=2026.12.20.1"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -766,7 +766,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.19.21", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.1", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -868,7 +868,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null)||img);
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null)||window.S1_FRAMES[fi]);
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.21";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null)||window.S1_FRAMES[fi])};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.1";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null)||window.S1_FRAMES[fi])};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -891,7 +891,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
   "이블조 (공폭룡)":{desc:"건탐의 악마 — 몬스터헌터 트라이 공식 전투 테마예요."},
   "진오우거 (뇌랑룡)":{desc:"섬렬한 창광 — 공식 OST 음원이에요."},
   "변모한 루가 에알다 (결정화)":{desc:"전용 OST가 아직 공개되지 않아 공식 시즌1 티저 음원으로 재생해요."},
-  "볼가노스 (용암룡)":{desc:"마그마를 두른 염마 — 화산 전투 BGM 공식 음원이에요."},
+  "볼가노스 (용암룡)":{desc:"대지와 생명의 힘찬 약동 — 용결정의 땅 대형 몬스터 전투 BGM 공식 음원이에요."},
   "리오레우스 아종 (창화룡)":{desc:"아종 전용곡이 없어 화룡 테마 공식 음원으로 재생해요."},
   "도도가마루 (설귀수)":{desc:"용결정의 땅 중형 몬스터 전투 BGM — 몬스터헌터 월드 공식 OST 음원이에요."},
   "우라간킨 (폭추룡)":{desc:"대지와 생명의 힘찬 약동 — 용결정의 땅 대형 몬스터 전투 BGM 공식 음원이에요."},
@@ -908,7 +908,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
   "이블조 (공폭룡)":"Esfys5VcBwU",
   "진오우거 (뇌랑룡)":"DtPN7_6q2vA",
   "변모한 루가 에알다 (결정화)":"Efw2aVrovEg",
-  "볼가노스 (용암룡)":"vogFGTJJJxI",
+  "볼가노스 (용암룡)":"TJ5RWyqPs8c",
   "리오레우스 아종 (창화룡)":"AlX4NADcGfk",
   "도도가마루 (설귀수)":"j8STTx7mnEg",
   "우라간킨 (폭추룡)":"TJ5RWyqPs8c",
