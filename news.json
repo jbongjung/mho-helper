@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-19T09:52:47+09:00",
+ "checked_at": "2026-12-19T09:17:17+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -58,7 +58,7 @@
   },
   "dc_recommend": {
    "status": 200,
-   "new_candidates": 1,
+   "new_candidates": 0,
    "pages": 3,
    "total": 30,
    "leak_new": 0,
@@ -178,10 +178,10 @@
   {
    "kind": "모집",
    "title": "유미아 기간 한정 모집 (시즌1)",
-   "ends": "2027-01-22T23:59:00+09:00",
-   "detail": "공식 발표: 2026-12-25~2027-01-22 모집(종료 시각 미발표). 용속성 특화 극격 타입 차지액스, 네르기간테 모티브 장비. 주인공 외 첫 차지액스 모험가.",
+   "ends": "2027-01-22T11:59:00+09:00",
+   "detail": "공식 패치노트: 2026-12-25 05:00 KST~2027-01-22 11:59 KST ‘Blight of Thorns’ 특선 모집. 용속성 특화 극격 타입 차지액스, 네르기간테 모티브 장비. 종료 후 상시 모집 편입 없음.",
    "reward": "유미아",
-   "src": "https://prtimes.com/main/html/rd/p/000000163.000120153.html",
+   "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
    "ended": false
   },
   {
@@ -197,7 +197,7 @@
    "kind": "이벤트",
    "title": "진오우가 특별 사냥 ‘뇌랑이 나타날 때’",
    "ends": "2027-01-07T23:59:00+09:00",
-   "detail": "공식 발표: 2026-12-25~2027-01-07 연말연시 특별 사냥(종료 시각 미발표).",
+   "detail": "공식 패치노트: 2026-12-25 12:00 KST~2027-01-07 연말연시 특별 사냥 ‘When Lightning Trembles’. 시작 시 모험 랭크 30 이상 필요, 8일차 추가 개방.",
    "reward": "진오우가 인형 · 루타코인 · 육성 소재",
    "src": "https://prtimes.com/main/html/rd/p/000000163.000120153.html",
    "ended": false
@@ -246,19 +246,64 @@
    "reward": "-",
    "src": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update",
    "ended": false
+  },
+  {
+   "kind": "공지",
+   "title": "시즌1 점검·업데이트 (12/23)",
+   "ends": "2026-12-23T11:00:00+09:00",
+   "detail": "공식 영어 패치노트 기준 2026-12-23 04:00~11:00 KST 점검(변동 가능), 점검 중 로그인 불가. 클라이언트 약 28GB, 업데이트 보상 루타코인 300. 체험 개선 항목은 업데이트와 함께 적용.",
+   "reward": "루타코인 300",
+   "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
+   "ended": false
+  },
+  {
+   "kind": "업데이트",
+   "title": "S1 패치노트 핵심: 환급·긴급 의뢰·밸런스",
+   "ends": null,
+   "detail": "시즌0 지배자 무기 강화·각성·담금질 제니 전액 순차 환급. 레어도 12~14 무기 강화 시 휘광 결정 미소모로 바뀌고, 보유 무기 수 기준 제니 환급(12:12만/13:27만/14:47만, 총 상한 100만). 시즌 장비 레어도 15~17은 시즌 한정, 종료 후 14로 복귀. 익명 의뢰는 긴급 의뢰로 개편(의뢰서 구매 삭제, 포획 퀘스트 삭제, 에픽 보상 휘광 결정→Wild Edge). 주인공 태도·대검·랜스·차지액스 상향, 스티리아는 확산 범위 확대와 버그 수정, 페퍼는 궁극기 몬스터 피해 삭제·스킬3 상향.",
+   "reward": "제니 환급 · 루타코인 300",
+   "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
+   "ended": false
+  },
+  {
+   "kind": "모집",
+   "title": "아르카야 로테이션 모집 ‘Pillar of the Desert’",
+   "ends": "2027-01-22T11:59:00+09:00",
+   "detail": "공식 패치노트: 2026-12-25 05:00 KST~2027-01-22 11:59 KST 지원형 SSR 아르카야 확률업. 상시 모집에서도 일반 확률로 획득 가능, 천장 카운터는 독립.",
+   "reward": "아르카야",
+   "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
+   "ended": false
+  },
+  {
+   "kind": "이벤트",
+   "title": "유미아 체험 ‘Blight of Thorns’",
+   "ends": "2027-01-22T11:59:00+09:00",
+   "detail": "공식 패치노트: 체험 유미아로 지정 스테이지 도전.",
+   "reward": "루타코인 · 육성 재료",
+   "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
+   "ended": false
+  },
+  {
+   "kind": "이벤트",
+   "title": "Shackled Bloom",
+   "ends": "2027-01-07T23:59:00+09:00",
+   "detail": "공식 패치노트: 2026-12-25 05:00 KST~2027-01-07 23:59 KST, 도전 스테이지와 랭킹 이벤트.",
+   "reward": "이벤트 보상",
+   "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
+   "ended": false
+  },
+  {
+   "kind": "이벤트",
+   "title": "Hunting Invitation 로그인",
+   "ends": "2027-01-22T11:59:00+09:00",
+   "detail": "공식 패치노트: 시즌1 일일 로그인 출석 보상.",
+   "reward": "로그인 보상",
+   "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
+   "ended": false
   }
  ],
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
-  {
-   "no": 38183,
-   "title": "시즌 1 패치노트 요약 번역본",
-   "date": "2026-12-19",
-   "recommend": "13",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38183",
-   "category": "정보",
-   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 4시간 점검에서 추가됩니다."
-  },
   {
    "no": 37623,
    "title": "둥지사냥 대풍작 꿀팁",
@@ -519,11 +564,50 @@
    "summary": "시즌0 후반 이벤트 일정 캘린더 정리글.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=23263",
    "category": "정보"
+  },
+  {
+   "no": 22405,
+   "title": "아웃랜더스로 몬헌 입문한 사람들을 위한 초간단 태도 가이드",
+   "date": "2026-11-25",
+   "recommend": 24,
+   "summary": "태도 입문: 연기 게이지 관리, 빨강 코팅 유지, 카운터 노리기 3줄 요약과 운용 해설.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=22405",
+   "category": "공략"
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
  "changed_sources": [],
  "dc_leaks": [
+  {
+   "no": 38183,
+   "title": "시즌 1 패치노트 요약 번역본",
+   "date": "2026-12-19",
+   "recommend": "1",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38183",
+   "category": "일반",
+   "unofficial": false,
+   "spoiler": false,
+   "summary": "공식 영어 패치노트 요약 번역. 시즌0 지배자 무기 제니 전액 환급, 레어도 12~14 무기 환급(총 상한 100만 제니), 익명 의뢰→긴급 의뢰 개편, 주인공 무기·스티리아·페퍼 조정 등 시즌1 변경 핵심을 정리한 글.",
+   "points": [
+    "시즌0 지배자 무기 강화·각성·담금질 제니 전액 순차 환급",
+    "레어도 12/13/14 무기 보유 수 기준 12만/27만/47만 제니 환급, 총 상한 100만",
+    "익명 의뢰가 긴급 의뢰로 개편, 의뢰서 구매·포획 퀘스트 삭제",
+    "스티리아는 너프가 아니라 확산 범위 확대와 버그 수정 중심"
+   ],
+   "source": "공식 영어 패치노트 번역 요약"
+  },
+  {
+   "no": 38179,
+   "title": "시즌1 방어구 관련",
+   "date": "2026-12-19",
+   "recommend": "2",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38179",
+   "category": "소식",
+   "unofficial": false,
+   "spoiler": false,
+   "summary": "시즌 장비 레어도 15~17은 시즌 한정이고 종료 후 14로 복귀하며, 희귀도와 수량에 따라 무기·방어구·지배자 무기 제니가 환급된다는 공식 패치노트 발췌 글.",
+   "source": "공식 영어 패치노트 발췌"
+  },
   {
    "no": 37940,
    "title": "시즌1 작일의 하늘,창광의 밤 pv",
@@ -656,5 +740,5 @@
    "spoiler": true
   }
  ],
- "last_attempt_at": "2026-12-19T09:52:47+09:00"
+ "last_attempt_at": "2026-12-19T09:17:17+09:00"
 }

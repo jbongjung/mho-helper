@@ -1,6 +1,6 @@
-// 몬헌 아웃랜더스 도우미 데이터 (2026-12-18 확인 기준)
+// 몬헌 아웃랜더스 도우미 데이터 (2026-12-19 확인 기준)
 // 시즌 분기: 시즌 전환 때 이 메타와 EVENTS의 season 값만 먼저 바꾸면 종료 고정·배지가 따라감
-const APP_META={season:0,seasonName:"시즌 0",seasonEnds:"2026-12-25T04:59:00+09:00",nextSeason:"S1 ‘Molten Sun & Spark of Blue’",nextSeasonStarts:"2026-12-25",curatedAt:"2026-12-18",autoCollectHours:4};
+const APP_META={season:0,seasonName:"시즌 0",seasonEnds:"2026-12-25T04:59:00+09:00",nextSeason:"S1 ‘Molten Sun & Spark of Blue’",nextSeasonStarts:"2026-12-25",curatedAt:"2026-12-19",autoCollectHours:4};
 const DAILY_TASKS=[
 {id:"d1",p:1,t:"모험 제안 활약도 120",d:"일일 미션으로 활약도 120 달성",r:"루타코인 50 · 모험 경험치 3,600 · 범용 깨달음 티켓"},
 {id:"d2",p:1,t:"의뢰 사냥에 에너지 소모",d:"에너지 1회 20, 상한 120, 12분당 1 회복. 상한에 닿기 전에 소모",r:"육성 재료 · 경험치 · 제니"},
@@ -8,7 +8,7 @@ const DAILY_TASKS=[
 {id:"d4",p:1,t:"활활 화로 일일 퀘스트",d:"시즌 패스 일일 퀘스트 완료",r:"패스 보상 · 육성 재료 · 모집권"},
 {id:"d5",p:1,t:"우편함·이벤트 센터 보상 수령",d:"만료 임박 보상과 로그인 보상 확인",r:"이벤트별 상이"},
 {id:"d6",p:2,t:"연속 조사 사냥(마라톤 헌트)",d:"7분 협동, 일일 보물상자 최대 3개",r:"제니 · 공명 조각"},
-{id:"d7",p:2,t:"익명 의뢰",d:"모험 랭크 40·메인 퀘스트(지배자 챌린지 해금) 필요, 의뢰서 30,000제니",r:"휘광의 결정(전설 하루 2회·영웅 4회 상한) · 시즌 코스메틱"},
+{id:"d7",p:2,t:"익명 의뢰",d:"모험 랭크 40·메인 퀘스트(지배자 챌린지 해금) 필요, 의뢰서 30,000제니",r:"휘광의 결정(전설 하루 2회·영웅 4회 상한) · 시즌 코스메틱 (시즌1부터 긴급 의뢰로 개편)"},
 {id:"d8",p:2,t:"모험단 일일 지급품·기여",d:"모험단 지급품 수령과 기여",r:"모험단 휘장 · 원초 각인 보석 · 제니"},
 {id:"d9",p:2,t:"인연 선물 5개",d:"모험가에게 선물 하루 5회",r:"인연 10레벨 시 공명 결정"},
 {id:"d10",p:3,t:"무료 SSR 진행 확인",d:"전광석화(루카)·용자 모험 기담(엔쇼우) 진행도",r:"SSR 모험가 · 상시 모집권"},
@@ -66,7 +66,7 @@ const EVENTS=[
 {kind:"이벤트",title:"검을 든 자의 시련 (Trial of the Blade)",ends:"2027-01-22T11:59:00+09:00",detail:"시련 퀘스트로 용염 코인을 모아 이벤트 상점에서 교환.",reward:"특별 모집권 10장 · 제스처 2종 · 육성 재료",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
 {kind:"이벤트",title:"잔불을 다스리는 기교",ends:"2027-01-22T11:59:00+09:00",detail:"활활 화로 Lv.60, 펑펑 화로·쾅쾅 화로 보유 조건마다 보상.",reward:"교란형 SSR 동반자 제르타 최대 3개",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
 {kind:"기원",title:"Phantom Shattercryst (프레야 외형)",ends:"2027-01-22T11:59:00+09:00",detail:"프레야 Rosen Queen 외형과 레이어드 대검 기원.",reward:"프레야 외형 · 레이어드 대검",src:"https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update"},
-{kind:"업데이트",title:"S1 ‘Molten Sun & Spark of Blue’",ends:null,detail:"2026-12-25 시작 예정(정확한 시각 미발표). 신규 모험가 2명, 새 지역 Magma Lake, 융광종 포함 몬스터 10종+.",reward:"-",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
+{kind:"업데이트",title:"S1 ‘Molten Sun & Spark of Blue’",ends:null,detail:"2026-12-25 05:00 KST 시작(점검 12/23 04:00~11:00 KST). 유미아·아르카야 모집, 새 지역 Magma Lake, 시즌0 제니 환급과 긴급 의뢰 개편.",reward:"-",src:"https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html"},
 {kind:"업데이트",title:"S2 ‘Azure Thunder Dance’",ends:null,detail:"2027년 2월 하순 예정. 새 무기 건랜스, 신규 모험가·몬스터·융광종.",reward:"-",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"}];
 // 이벤트 배너 배경: 이벤트마다 미리 골라 둔 아트워크 URL 연결 (2026-12-17 핫링크 200 확인, © CAPCOM / Proxima Beta)
 // 2026-12-18 고화질 교체: 캠프/시련 SS(1200), 프레야 원본(1280), 잔불 원본(1920), 기본 배경 resize_x700 제거해 원본(1920). Azure는 같은 그림 고화질 핫링크가 막혀(640만 가능) 앱에서 쓰는 main 아트워크의 파란 용 오른쪽을 170%·right 35%로 표시
@@ -94,7 +94,7 @@ const EVENT_BG=[
 const EVENT_BG_DEFAULT=["https://media.techz.vn/media2019/source/0-GiaKhang/thang9/tuan4/mon-5.jpg","center"];
 const ROADMAP=[
 ["S0 후반","~2026-12-25 04:59 KST","스티리아 모집·캠프 보급 계획 등 마감"],
-["S1 Molten Sun & Spark of Blue","2026-12-25 예정","신규 모험가 2명 · Magma Lake · 몬스터 10종+"],
+["S1 Molten Sun & Spark of Blue","2026-12-25 05:00 KST","유미아 모집 · Magma Lake · 제니 환급·긴급 의뢰 개편"],
 ["S2 Azure Thunder Dance","2027년 2월 하순","새 무기 건랜스 · 신규 모험가·몬스터"],
 ["S3 (이름 미발표)","2027년 4월 중순","하프 애니버서리 · 새 게임 시스템"],
 ["S4 이후","2027년 6월 중순 이후","새 무기 종류(미발표) · 신규 모험가·몬스터"]];
