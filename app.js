@@ -103,8 +103,11 @@ function koSummaryHTML(e){const lang=srcLangOf(e);if(lang==="한국어"&&!e.koSu
  return '<details class="ko-summary"><summary><span class="chip good">한국어 번역 정리</span><span class="small"> '+lang+' 원문 핵심만 옮겼어요</span><span class="chev">›</span></summary><div class="detail"><ul class="ko-list">'
   +lines.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div></details>'}
 function koFullHTML(e){if(!e.koFull||!e.koFull.length)return "";
- return '<details class="ko-summary ko-full"><summary><span class="chip good">시즌공지 전문 번역</span><span class="small"> 공식 공지 전체를 한국어로 옮겼어요</span><span class="chev">›</span></summary><div class="detail">'
-  +e.koFull.map(sec=>'<p class="ko-full-h">'+esc(sec[0])+'</p><ul class="ko-list">'+sec[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>').join("")
+ const imgs=e.koImages||[];
+ const imgHTML=i=>imgs.filter(x=>x[0]===i).map(x=>'<figure class="ko-fig"><img class="ko-img" src="'+x[1]+'" alt="'+esc(x[2])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"><figcaption class="ko-cap">'+esc(x[2])+'</figcaption></figure>').join("");
+ return '<details class="ko-summary ko-full"><summary><span class="chip good">시즌공지 전문 번역</span><span class="small"> 공식 공지 전체를 한국어로 옮겼어요'+(imgs.length?' · 사진 '+imgs.length+'장':'')+'</span><span class="chev">›</span></summary><div class="detail">'
+  +e.koFull.map((sec,i)=>'<p class="ko-full-h">'+esc(sec[0])+'</p>'+imgHTML(i)+'<ul class="ko-list">'+sec[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>').join("")
+  +(imgs.length?'<p class="ko-cap">사진: 공식 발표 이미지 (4Gamer 경유 연결) · © CAPCOM / Proxima Beta</p>':"")
   +'</div></details>'}
 function eventBg(e){const hit=(typeof EVENT_BG!=="undefined"?EVENT_BG:[]).find(x=>e.title.includes(x[0]));return hit?[hit[1],hit[2],hit[3]]:(typeof EVENT_BG_DEFAULT!=="undefined"?EVENT_BG_DEFAULT:null)}
 function renderEvents(){
