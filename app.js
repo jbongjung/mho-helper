@@ -111,20 +111,22 @@ function koFullHTML(e){if(!e.koFull||!e.koFull.length)return "";
   +'</div></details>'}
 
 function introHTML(e){if(!e.intro||!e.intro.length)return "";
- return '<ul class="ko-list intro-list">'+e.intro.map(x=>'<li>'+esc(x)+'</li>').join("")+"</ul>"}
+ return '<details class="ko-summary"><summary><span class="chip good">시즌1 핵심 '+e.intro.length+'줄</span><span class="small"> 눌러서 펼치기</span><span class="chev">›</span></summary><div class="detail"><ul class="ko-list intro-list">'+e.intro.map(x=>'<li>'+esc(x)+'</li>').join("")+"</ul></div></details>"}
 function timelineHTML(e){if(!e.timeline||!e.timeline.length)return "";
+ const nodes=e.timeline.map((sec,i)=>'<button type="button" class="tl-node" onclick="tlGo(this,'+i+')"><b>'+esc(sec[0])+'</b><span>'+sec[1].length+'개 일정 · 눌러서 이동</span></button>').join("");
  return '<details class="ko-summary season-timeline" open><summary><span class="chip good">S1 전반 이벤트 캘린더</span><span class="small"> 티저 영상 끝 타임라인 기준 · '+e.timeline.length+'개 구간</span><span class="chev">›</span></summary><div class="detail">'
-  +e.timeline.map(sec=>'<p class="ko-full-h timeline-h">'+esc(sec[0])+'</p><ul class="ko-list">'+sec[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>').join("")
+  +'<div class="tl-map" aria-label="시즌1 이벤트 타임라인 지도">'+nodes+'</div>'
+  +e.timeline.map((sec,i)=>'<section class="tl-sec" data-tl-sec="'+i+'"><p class="ko-full-h timeline-h">'+esc(sec[0])+'</p><ul class="ko-list">'+sec[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></section>').join("")
   +'<p class="ko-cap">한국 티저 영상 끝 ‘S1 전반 | 이벤트 캘린더’(12/25~01/22) 기준으로 맞췄어요. 일정과 내용은 변동될 수 있고, 날짜만 발표된 항목은 종료 시각을 게임 내에서 확인하세요.</p></div></details>'}
+function tlGo(btn,i){const card=btn.closest(".row-item")||document;const sec=card.querySelector('[data-tl-sec="'+i+'"]');if(!sec)return;sec.scrollIntoView({behavior:"smooth",block:"start"});sec.classList.remove("flash");void sec.offsetWidth;sec.classList.add("flash")}
 function videoHTML(e){if(!e.video)return "";
  const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
  return '<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(e.videoTitle||"시즌1 한국 티저 영상")+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="ko-cap">'+esc(e.videoTitle||"영상")+' · 앱 안에서 바로 재생돼요</p>'}
 function applyS1Frames(){if(!window.S1_FRAMES)return;document.querySelectorAll("img[data-s1frame]").forEach(img=>{const src=window.S1_FRAMES[+img.dataset.s1frame];if(src)img.src=src})}
-function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.11";sc.onload=applyS1Frames;document.head.appendChild(sc)}
+function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.12";sc.onload=applyS1Frames;document.head.appendChild(sc)}
 function galleryHTML(e){if(!e.gallery||!e.gallery.length)return "";
  const frameCount=e.gallery.filter(x=>String(x[0]).startsWith("frame:")).length;
- if(frameCount)loadS1Frames();
- return '<details class="ko-summary season-gallery" open><summary><span class="chip good">시즌1 사진 '+e.gallery.length+'장</span><span class="small"> 티저 영상 추출 장면 '+frameCount+'장과 공식 발표 사진</span><span class="chev">›</span></summary><div class="detail gallery-grid">'
+ return '<details class="ko-summary season-gallery" ontoggle="if(this.open)loadS1Frames()"><summary><span class="chip good">시즌1 사진 '+e.gallery.length+'장</span><span class="small"> 티저 영상 추출 장면 '+frameCount+'장과 공식 발표 사진</span><span class="chev">›</span></summary><div class="detail gallery-grid">'
   +e.gallery.map(x=>{const isFrame=String(x[0]).startsWith("frame:");const src=isFrame?"data:image/gif;base64,R0lGODlhAQABAAAAACw=":x[0];const attr=isFrame?' data-s1frame="'+x[0].slice(6)+'"':"";
    return '<figure class="ko-fig"><img class="ko-img" src="'+src+'"'+attr+' alt="'+esc(x[1])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"><figcaption class="ko-cap">'+esc(x[1])+'</figcaption></figure>'}).join("")
   +'<p class="ko-cap gallery-note">사진: 한국 티저 영상에서 추출한 장면과 공식 발표 이미지 · © CAPCOM / Proxima Beta</p></div></details>'}
