@@ -113,14 +113,14 @@ function koFullHTML(e){if(!e.koFull||!e.koFull.length)return "";
 function introHTML(e){if(!e.intro||!e.intro.length)return "";
  return '<ul class="ko-list intro-list">'+e.intro.map(x=>'<li>'+esc(x)+'</li>').join("")+"</ul>"}
 function timelineHTML(e){if(!e.timeline||!e.timeline.length)return "";
- return '<details class="ko-summary season-timeline" open><summary><span class="chip good">기간별 이벤트 전부</span><span class="small"> 시즌1 일정 '+e.timeline.length+'개 구간</span><span class="chev">›</span></summary><div class="detail">'
+ return '<details class="ko-summary season-timeline" open><summary><span class="chip good">S1 전반 이벤트 캘린더</span><span class="small"> 티저 영상 끝 타임라인 기준 · '+e.timeline.length+'개 구간</span><span class="chev">›</span></summary><div class="detail">'
   +e.timeline.map(sec=>'<p class="ko-full-h timeline-h">'+esc(sec[0])+'</p><ul class="ko-list">'+sec[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>').join("")
-  +'<p class="ko-cap">일정과 내용은 변동될 수 있어요. 날짜만 발표된 항목은 종료 시각을 게임 내에서 확인하세요.</p></div></details>'}
+  +'<p class="ko-cap">한국 티저 영상 끝 ‘S1 전반 | 이벤트 캘린더’(12/25~01/22) 기준으로 맞췄어요. 일정과 내용은 변동될 수 있고, 날짜만 발표된 항목은 종료 시각을 게임 내에서 확인하세요.</p></div></details>'}
 function videoHTML(e){if(!e.video)return "";
  const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
  return '<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(e.videoTitle||"시즌1 한국 티저 영상")+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="ko-cap">'+esc(e.videoTitle||"영상")+' · 앱 안에서 바로 재생돼요</p>'}
 function applyS1Frames(){if(!window.S1_FRAMES)return;document.querySelectorAll("img[data-s1frame]").forEach(img=>{const src=window.S1_FRAMES[+img.dataset.s1frame];if(src)img.src=src})}
-function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.10";sc.onload=applyS1Frames;document.head.appendChild(sc)}
+function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.11";sc.onload=applyS1Frames;document.head.appendChild(sc)}
 function galleryHTML(e){if(!e.gallery||!e.gallery.length)return "";
  const frameCount=e.gallery.filter(x=>String(x[0]).startsWith("frame:")).length;
  if(frameCount)loadS1Frames();
