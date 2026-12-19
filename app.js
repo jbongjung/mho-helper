@@ -118,8 +118,11 @@ function timelineHTML(e){if(!e.timeline||!e.timeline.length)return "";
   +'<p class="ko-cap">일정과 내용은 변동될 수 있어요. 날짜만 발표된 항목은 종료 시각을 게임 내에서 확인하세요.</p></div></details>'}
 function videoHTML(e){if(!e.video)return "";
  const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
- return '<div class="video-box"><button type="button" class="video-play" onclick="loadEventVideo(this,\''+id+'\')" aria-label="'+esc(e.videoTitle||"영상 보기")+'"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'"><span class="video-play-btn">▶</span><span class="video-play-label">'+esc(e.videoTitle||"영상 보기")+'</span></button></div>'}
-function loadEventVideo(el,id){const box=el.parentElement;box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="시즌1 한국 티저 영상" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'}
+ return '<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(e.videoTitle||"시즌1 한국 티저 영상")+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="ko-cap">'+esc(e.videoTitle||"영상")+' · 앱 안에서 바로 재생돼요</p>'}
+function galleryHTML(e){if(!e.gallery||!e.gallery.length)return "";
+ return '<details class="ko-summary season-gallery" open><summary><span class="chip good">시즌1 사진 '+e.gallery.length+'장</span><span class="small"> 티저 영상 장면과 공식 발표 사진</span><span class="chev">›</span></summary><div class="detail gallery-grid">'
+  +e.gallery.map(x=>'<figure class="ko-fig"><img class="ko-img" src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"><figcaption class="ko-cap">'+esc(x[1])+'</figcaption></figure>').join("")
+  +'<p class="ko-cap gallery-note">사진: 한국 티저 영상 장면·공식 발표 이미지 연결 · © CAPCOM / Proxima Beta</p></div></details>'}
 function eventBg(e){const hit=(typeof EVENT_BG!=="undefined"?EVENT_BG:[]).find(x=>e.title.includes(x[0]));return hit?[hit[1],hit[2],hit[3]]:(typeof EVENT_BG_DEFAULT!=="undefined"?EVENT_BG_DEFAULT:null)}
 function renderEvents(){
  const sorted=[...(NEWS_EVENTS||EVENTS)].sort((a,b)=>((b.pin?1:0)-(a.pin?1:0))||((a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity)));
@@ -131,7 +134,7 @@ function renderEvents(){
   +'<span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
   +'<span class="t">'+esc(e.title)+'</span><div class="d">'+esc(e.detail)+'</div>'
   +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")
-  +introHTML(e)+videoHTML(e)+timelineHTML(e)+koSummaryHTML(e)+koFullHTML(e)
+  +introHTML(e)+videoHTML(e)+galleryHTML(e)+timelineHTML(e)+koSummaryHTML(e)+koFullHTML(e)
   +'<div class="d">'+(e.ends?fmtDate(e.ends):(e.starts?fmtDate(e.starts).replace(" 종료"," 개막"):""))+' · <a href="'+e.src+'" target="_blank" rel="noopener">'+(srcLangOf(e)==="한국어"?"출처":srcLangOf(e)+" 원문 출처")+' ›</a></div></div></div>'}).join("");
  const urgentIdx=live.findIndex(e=>!e.pin&&e.ends&&new Date(e.ends)>Date.now());
  const urgent=urgentIdx>=0?live[urgentIdx]:null;
