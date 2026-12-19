@@ -377,13 +377,13 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.19.20</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.19.21</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-18 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
 <details class="bgm-details"><summary>배경 BGM <span class="small">공식 음원 · 눌러서 열기</span><span class="chev">›</span></summary><div class="detail">
-<b>배경 BGM</b> <span class="small">공식 오케스트라 음원을 유튜브로 재생해요. 재생을 눌렀을 때만 불러와서 첫 화면이 느려지지 않아요. 시즌1 신규 몹(진오우거·변모한 루가 에알다·볼가노스·리오레우스 아종·도도가마루·우라간킨)과 테오 테스카토르·이블조는 공식 음원이 없어 오리지널 생성 루프예요. 색상 테마를 고르면 BGM도 그 몹으로 바뀌어요.</span>
+<b>배경 BGM</b> <span class="small">전부 공식 게임 음원이에요. 유튜브로 재생하고, 재생을 눌렀을 때만 불러와서 첫 화면이 느려지지 않아요. 루가 에알다·변모한 루가 에알다는 전용 OST가 아직 공개되지 않아 공식 트레일러·시즌1 티저 음원으로 재생해요. 색상 테마를 고르면 BGM도 그 몹으로 바뀌어요.</span>
 <div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
 <div id="bgmEmbed" style="display:none"></div>
 <p class="small" id="bgmDesc" style="margin:8px 2px 0"></p>
@@ -665,8 +665,8 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.19.20"></script>
-<script src="app.js?v=2026.12.19.20"></script>
+<script src="data.js?v=2026.12.19.21"></script>
+<script src="app.js?v=2026.12.19.21"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -766,7 +766,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.19.20", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.19.21", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -868,7 +868,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null)||img);
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null)||window.S1_FRAMES[fi]);
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.20";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null)||window.S1_FRAMES[fi])};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.21";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null)||window.S1_FRAMES[fi])};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -879,30 +879,39 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
   document.getElementById("palDim").addEventListener("click",function(){palSheet.classList.remove("on")});
   document.getElementById("palClose").addEventListener("click",function(){palSheet.classList.remove("on")});
  }catch(e){}
- // BGM: 오리지널 WebAudio 생성 루프 (테마마다 악기·리듬·멜로디가 다름. 실제 게임 음원 아님)
+ // BGM: 전부 공식 게임 음원(공식 OST·오케스트라) 또는 공식 트레일러 음원을 유튜브로 재생해요. 오리지널 생성 루프 없음.
  var THEMES={
-  "오프닝 (영웅의 서막)":{desc:"금관 팡파레와 행진 북 — 영웅적으로 출발해요.",bpm:112,root:196,pad:"strings",lead:"brass",bassType:"soft",chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],drums:{kick:"x...x...x...x...",snare:"....x.......x...",hat:"x.x.x.x.x.x.x.x.",tom:"..............xx"},bassPat:"x...x...x...x...",bassLine:[0,7,0,7],mel:[[0,12,4],[4,16,4],[8,19,4],[12,16,4],[16,17,4],[20,21,4],[24,19,8],[32,14,4],[36,19,4],[40,23,4],[44,19,4],[48,24,12],[60,19,4]]},
-  "엔딩 (귀환의 노을)":{desc:"피아노처럼 잔잔한 선율 — 사냥을 마치고 돌아오는 길이에요.",bpm:72,root:174.61,pad:"soft",lead:"piano",bassType:"soft",chords:[[0,4,7],[9,12,16],[5,9,12],[7,11,14]],drums:{kick:"x...............",snare:"................",hat:"..x...x...x...x.",tom:"................"},bassPat:"x.......x.......",bassLine:[0,7],mel:[[0,19,8],[8,16,8],[16,21,8],[24,19,8],[32,17,8],[40,21,8],[48,19,8],[56,12,8]]},
-  "네르기간테 (멸진룡)":{desc:"거친 북과 찢어지는 저음 리프 — 가시가 돋는 압박감이에요.",bpm:142,root:146.83,pad:"drone",lead:"stab",bassType:"dist",chords:[[0,3,7],[1,5,8],[0,3,7],[6,10,13]],drums:{kick:"x..x..x.x..x..x.",snare:"....x..x....x..x",hat:"xxxxxxxxxxxxxxxx",tom:"..x...x...x..x.x"},bassPat:"x.x.x.xxx.x.x.xx",bassLine:[0,0,1,0,0,6,5,1,0,0,1,3],mel:[[0,12,2],[3,13,2],[6,12,2],[10,18,2],[16,13,4],[22,12,2],[32,12,2],[35,13,2],[38,19,2],[42,18,2],[48,25,4],[56,13,8]]},
-  "크샬다오라 (강룡)":{desc:"바람 소리와 흐르는 아르페지오 — 폭풍 속을 맴돌아요.",bpm:96,root:220,pad:"soft",lead:"reed",bassType:"soft",wind:true,arp:true,chords:[[0,3,7],[8,12,15],[5,8,12],[7,10,14]],drums:{kick:"x.....x...x.....",snare:"....x.......x...",hat:"..x...x...x...x.",tom:"............x..."},bassPat:"x..x..x...x..x..",bassLine:[0,7,10,7],mel:[[0,19,4],[4,22,4],[8,24,8],[16,20,8],[24,19,8],[32,17,4],[36,20,4],[40,22,8],[48,24,8],[56,19,8]]},
-  "테오-테스카토르 (염왕룡)":{desc:"웅장한 금관과 합창 패드 — 염왕의 위엄이에요.",bpm:104,root:164.81,pad:"choir",lead:"brass",bassType:"saw",chords:[[0,4,7],[1,5,8],[8,12,16],[7,11,14]],drums:{kick:"x...x...x...x..x",snare:"....x.......x..x",hat:"x.x.x.x.x.x.x.xx",tom:"x..............x"},bassPat:"x...x..xx...x...",bassLine:[0,0,7,0,4],mel:[[0,12,4],[4,16,4],[8,19,8],[16,17,8],[24,20,8],[32,24,8],[40,20,8],[48,23,4],[52,19,4],[56,12,8]]},
-  "리오레우스 (화룡)":{desc:"몰아치는 현악 오스티나토 — 하늘의 왕이 날아올라요.",bpm:126,root:196,pad:"strings",lead:"brass",bassType:"saw",chords:[[0,4,7],[7,11,14],[9,12,16],[5,9,12]],drums:{kick:"x..x....x..x....",snare:"....x.......x...",hat:"x.xxx.x.x.xxx.x.",tom:"..............xx"},bassPat:"x.x.x.x.x.x.x.x.",bassLine:[0,0,7,0],mel:[[0,19,2],[2,19,2],[4,23,4],[8,19,4],[12,16,4],[16,14,4],[20,19,4],[24,23,8],[32,24,4],[36,19,4],[40,16,8],[48,17,4],[52,21,4],[56,19,8]]},
-  "루가 에알다 (광릉룡)":{desc:"신비로운 종소리와 빈 공간 — 정체를 알 수 없는 기척이에요.",bpm:84,root:261.63,pad:"soft",lead:"bell",bassType:"soft",arp:true,chords:[[0,4,8],[2,6,10],[4,8,12],[6,10,14]],drums:{kick:"x...............",snare:"................",hat:"....x.......x...",tom:"......x........."},bassPat:"x.......x.......",bassLine:[0,6],mel:[[0,24,8],[12,28,8],[24,26,8],[36,30,8],[48,28,8],[56,24,8]]},
-  "이블조 (공폭룡)":{desc:"낮게 깔리는 불협화음과 쿵쿵 울리는 발소리 — 먹이를 쫓는 공폭룡의 압박감이에요.",bpm:138,root:130.81,pad:"drone",lead:"stab",bassType:"dist",chords:[[0,3,6],[0,3,7],[1,4,7],[6,9,12]],drums:{kick:"x..x..x.x..x..x.",snare:"....x.......x..x",hat:"x.x.x.xxx.x.x.xx",tom:"x..x....x..x..x."},bassPat:"x.xxx.x.xxx.x.xx",bassLine:[0,0,6,0,1,0,6,3],mel:[[0,12,2],[3,15,2],[6,12,2],[10,18,4],[16,13,2],[19,12,2],[24,19,4],[32,12,2],[35,18,2],[38,15,2],[42,12,4],[48,24,4],[54,18,2],[56,13,8]]},
-  "진오우거 (뇌랑룡)":{desc:"북을 찢는 듯한 질주 리듬과 번개 같은 금관 — 뇌광이 솟구쳐요.",bpm:150,root:164.81,pad:"strings",lead:"stab",bassType:"dist",chords:[[0,3,7],[0,3,7],[5,8,12],[7,10,14]],drums:{kick:"x..x..x.x..x..x.",snare:"....x..x....x..x",hat:"xxxxxxxxxxxxxxxx",tom:"x.....x...x....x"},bassPat:"x.xxx.x.x.xxx.x.",bassLine:[0,0,7,0,5,0,7,10],mel:[[0,12,2],[3,15,2],[6,19,2],[10,15,2],[16,22,4],[22,19,2],[24,15,2],[32,12,2],[35,19,2],[38,24,4],[44,22,2],[48,27,4],[56,19,8]]},
-  "변모한 루가 에알다 (결정화)":{desc:"결정이 굳는 종소리와 뒤틀린 화음 — 지배자 챌린지의 기척이에요.",bpm:92,root:246.94,pad:"choir",lead:"bell",bassType:"saw",arp:true,chords:[[0,4,8],[1,5,9],[6,10,14],[4,8,12]],drums:{kick:"x......x..x.....",snare:"....x.......x...",hat:"..x...x...x...x.",tom:"............x..x"},bassPat:"x.....x.x...x...",bassLine:[0,6,1,4],mel:[[0,24,4],[6,25,4],[12,28,8],[24,26,4],[30,30,8],[40,28,4],[46,25,4],[52,24,8]]},
-  "볼가노스 (용암룡)":{desc:"끓어오르는 저음과 무거운 북 — 용암 호수가 뒤집혀요.",bpm:118,root:138.59,pad:"drone",lead:"brass",bassType:"dist",chords:[[0,3,7],[1,5,8],[0,3,7],[8,12,15]],drums:{kick:"x...x..xx...x...",snare:"....x.......x..x",hat:"x.x.x.x.x.x.x.x.",tom:"x..x........x..x"},bassPat:"x..xx..x.x..xx..",bassLine:[0,0,1,0,8,0],mel:[[0,12,4],[4,15,4],[8,19,8],[16,18,4],[20,15,4],[24,13,8],[32,20,8],[40,19,4],[44,15,4],[48,24,8],[56,12,8]]},
-  "리오레우스 아종 (창화룡)":{desc:"푸른 하늘을 가르는 현악과 금관 — 화룡보다 날카로운 선회예요.",bpm:132,root:220,pad:"strings",lead:"brass",bassType:"saw",chords:[[0,4,7],[9,12,16],[5,9,12],[7,11,14]],drums:{kick:"x..x....x..x....",snare:"....x.......x...",hat:"x.xxx.x.x.xxx.x.",tom:"..............xx"},bassPat:"x.x.x.x.x.x.x.x.",bassLine:[0,7,0,9],mel:[[0,24,2],[2,24,2],[4,28,4],[8,24,4],[12,21,4],[16,19,4],[20,24,4],[24,28,8],[32,29,4],[36,24,4],[40,21,8],[48,22,4],[52,26,4],[56,24,8]]},
-  "도도가마루 (설귀수)":{desc:"눈보라 속 낮은 북과 얼음 같은 종 — 설원의 거구가 일어서요.",bpm:100,root:174.61,pad:"soft",lead:"bell",bassType:"soft",wind:true,chords:[[0,3,7],[8,12,15],[5,8,12],[3,7,10]],drums:{kick:"x.....x...x.....",snare:"....x.......x...",hat:"..x...x...x...x.",tom:"x...........x..."},bassPat:"x.......x...x...",bassLine:[0,8,5],mel:[[0,19,8],[8,22,8],[16,24,8],[24,20,8],[32,19,4],[36,15,4],[40,19,8],[48,22,8],[56,12,8]]},
-  "우라간킨 (폭추룡)":{desc:"강철 턱이 부딪히는 금속 타격과 둔중한 행진 — 땅이 울려요.",bpm:108,root:146.83,pad:"drone",lead:"stab",bassType:"saw",chords:[[0,4,7],[0,4,7],[6,10,13],[7,11,14]],drums:{kick:"x...x...x...x..x",snare:"....x..x....x...",hat:"x.x.x.x.x.x.x.xx",tom:"x..x....x..x...."},bassPat:"x...x..xx...x...",bassLine:[0,0,6,7],mel:[[0,12,2],[2,12,2],[4,16,4],[8,19,4],[12,16,4],[16,18,4],[20,16,4],[24,12,8],[32,14,4],[36,19,4],[40,23,8],[48,19,4],[52,16,4],[56,12,8]]},
-  "마을 (캠프의 아침)":{desc:"통통 튀는 현과 가벼운 리듬 — 캠프의 아침이에요.",bpm:94,root:261.63,pad:"none",lead:"pluck",bassType:"pluck",arp:true,chords:[[0,4,7],[5,9,12],[9,12,16],[7,11,14]],drums:{kick:"x...x...x...x...",snare:"....x.......x...",hat:"..x...x...x...x.",tom:"................"},bassPat:"x...x...x...x...",bassLine:[0,7,4,7],mel:[[0,12,2],[4,16,2],[8,19,2],[12,16,2],[16,17,2],[20,21,2],[24,19,4],[32,16,2],[36,19,2],[40,24,4],[48,19,2],[52,16,2],[56,12,4]]}
+  "오프닝 (영웅의 서막)":{desc:"영웅의 증표 — 공식 오케스트라 음원이에요."},
+  "엔딩 (귀환의 노을)":{desc:"공식 오케스트라 음원이에요."},
+  "네르기간테 (멸진룡)":{desc:"네르기간테 테마 — 공식 오케스트라 음원이에요."},
+  "크샬다오라 (강룡)":{desc:"크샬다오라 테마 — 공식 오케스트라 음원이에요."},
+  "테오-테스카토르 (염왕룡)":{desc:"염국의 왕비 — 몬스터헌터 월드 공식 OST 음원이에요."},
+  "리오레우스 (화룡)":{desc:"리오레우스 테마 — 공식 오케스트라 음원이에요."},
+  "루가 에알다 (광릉룡)":{desc:"전용 OST가 아직 공개되지 않아 공식 루가 에알다 트레일러 음원으로 재생해요."},
+  "이블조 (공폭룡)":{desc:"건탐의 악마 — 몬스터헌터 트라이 공식 전투 테마예요."},
+  "진오우거 (뇌랑룡)":{desc:"섬렬한 창광 — 공식 OST 음원이에요."},
+  "변모한 루가 에알다 (결정화)":{desc:"전용 OST가 아직 공개되지 않아 공식 시즌1 티저 음원으로 재생해요."},
+  "볼가노스 (용암룡)":{desc:"마그마를 두른 염마 — 화산 전투 BGM 공식 음원이에요."},
+  "리오레우스 아종 (창화룡)":{desc:"아종 전용곡이 없어 화룡 테마 공식 음원으로 재생해요."},
+  "도도가마루 (설귀수)":{desc:"용결정의 땅 중형 몬스터 전투 BGM — 몬스터헌터 월드 공식 OST 음원이에요."},
+  "우라간킨 (폭추룡)":{desc:"대지와 생명의 힘찬 약동 — 용결정의 땅 대형 몬스터 전투 BGM 공식 음원이에요."},
+  "마을 (캠프의 아침)":{desc:"마을 테마 — 공식 오케스트라 음원이에요."}
  };
  var OFFICIAL={
   "오프닝 (영웅의 서막)":"D9Y-o_mcEDQ",
   "엔딩 (귀환의 노을)":"xi6Iq0dlNVA",
   "네르기간테 (멸진룡)":"sQCdkkFSjPk",
   "크샬다오라 (강룡)":"aVWQdt_1kGk",
+  "테오-테스카토르 (염왕룡)":"kI1lxMd90cA",
   "리오레우스 (화룡)":"AlX4NADcGfk",
+  "루가 에알다 (광릉룡)":"m-xewsBdarU",
+  "이블조 (공폭룡)":"Esfys5VcBwU",
+  "진오우거 (뇌랑룡)":"DtPN7_6q2vA",
+  "변모한 루가 에알다 (결정화)":"Efw2aVrovEg",
+  "볼가노스 (용암룡)":"vogFGTJJJxI",
+  "리오레우스 아종 (창화룡)":"AlX4NADcGfk",
+  "도도가마루 (설귀수)":"j8STTx7mnEg",
+  "우라간킨 (폭추룡)":"TJ5RWyqPs8c",
   "마을 (캠프의 아침)":"DQvWk1ILa4E"
  };
  var sel=document.getElementById("bgmSel"),btn=document.getElementById("bgmBtn"),desc=document.getElementById("bgmDesc"),embed=document.getElementById("bgmEmbed");
@@ -911,7 +920,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
  try{var saved=localStorage.getItem("mho-bgm-theme");if(saved&&THEMES[saved])sel.value=saved}catch(e){}
  function showDesc(){
   if(!desc)return;
-  desc.textContent=THEMES[sel.value].desc+(OFFICIAL[sel.value]?" 공식 오케스트라 음원(Hirofumi Kurita - Topic, © CAPCOM)이에요. 재생 버튼을 눌러주세요.":" 공식 음원이 없어 오리지널 생성 루프로 재생해요.");
+  desc.textContent=THEMES[sel.value].desc+" 재생 버튼을 눌러주세요.";
  }
  var embedOn=false,ytPlayer=null,ytTimer=null,ytPending=null;
  function refreshEmbed(){
@@ -962,140 +971,11 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
   }
  }
  showDesc();refreshEmbed();
- var ctx=null,master=null,noiseBuf=null,timer=null,step=0,nextT=0,playing=false,windNodes=null,bassIdx=0;
- function f(root,semi){return root*Math.pow(2,semi/12)}
- function env(g,t,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dec)}
- function osc(type,freq,t,dur,peak,dest,slideTo){
-  var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);
-  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
-  env(g,t,peak,dur);o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+dur+0.05);return o;
- }
- function noise(t,dur,peak,filterType,freq,q){
-  var s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=true;
-  var fl=ctx.createBiquadFilter();fl.type=filterType;fl.frequency.value=freq;fl.Q.value=q||0.8;
-  var g=ctx.createGain();env(g,t,peak,dur);
-  s.connect(fl);fl.connect(g);g.connect(master);s.start(t,Math.random()*1.5);s.stop(t+dur+0.05);
- }
- function kick(t,acc){osc("sine",acc?150:120,t,0.22,acc?0.5:0.38,master,42);noise(t,0.03,0.08,"lowpass",900)}
- function tom(t,hi){osc("sine",hi?210:140,t,0.28,0.32,master,hi?110:72)}
- function snare(t){noise(t,0.16,0.20,"bandpass",1900,0.7);osc("triangle",190,t,0.09,0.10,master,120)}
- function hat(t,open){noise(t,open?0.18:0.05,open?0.07:0.05,"highpass",7500)}
- function padChord(th,chord,t,barDur){
-  if(th.pad==="none")return;
-  chord.forEach(function(s){
-   var freq=f(th.root,s),type=th.pad==="soft"?"sine":(th.pad==="drone"?"sawtooth":"sawtooth");
-   [-6,6].forEach(function(det){
-    var o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();
-    o.type=type;o.frequency.value=freq;o.detune.value=det;
-    fl.type="lowpass";fl.frequency.value=th.pad==="choir"?900:(th.pad==="drone"?320:1400);
-    var peak=th.pad==="soft"?0.028:(th.pad==="drone"?0.045:0.022);
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+barDur*0.3);
-    g.gain.setValueAtTime(peak,t+barDur*0.75);g.gain.exponentialRampToValueAtTime(0.0001,t+barDur*1.05);
-    o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+barDur*1.1);
-   });
-  });
- }
- function bassNote(th,freq,t,dur){
-  if(th.bassType==="dist"){
-   var o=ctx.createOscillator(),g=ctx.createGain(),ws=ctx.createWaveShaper(),fl=ctx.createBiquadFilter();
-   var curve=new Float32Array(64);for(var i=0;i<64;i++){var x=i/32-1;curve[i]=Math.tanh(3.2*x)}ws.curve=curve;
-   o.type="sawtooth";o.frequency.value=freq;fl.type="lowpass";fl.frequency.value=650;
-   env(g,t,0.20,dur);o.connect(ws);ws.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
-  }else if(th.bassType==="saw"){
-   var o2=ctx.createOscillator(),g2=ctx.createGain(),fl2=ctx.createBiquadFilter();
-   o2.type="sawtooth";o2.frequency.value=freq;fl2.type="lowpass";fl2.frequency.value=520;
-   env(g2,t,0.13,dur);o2.connect(fl2);fl2.connect(g2);g2.connect(master);o2.start(t);o2.stop(t+dur+0.05);
-  }else if(th.bassType==="pluck"){
-   osc("triangle",freq,t,dur,0.16);osc("sine",freq*2,t,dur*0.5,0.04);
-  }else{
-   osc("sine",freq,t,dur,0.20);osc("triangle",freq,t,dur*0.8,0.05);
-  }
- }
- function leadNote(th,freq,t,dur){
-  if(th.lead==="brass"){
-   [-5,5].forEach(function(det){
-    var o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();
-    o.type="sawtooth";o.frequency.value=freq;o.detune.value=det;fl.type="lowpass";
-    fl.frequency.setValueAtTime(700,t);fl.frequency.exponentialRampToValueAtTime(2600,t+Math.min(0.18,dur*0.5));
-    fl.frequency.exponentialRampToValueAtTime(900,t+dur);
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.055,t+0.05);
-    g.gain.setValueAtTime(0.055,t+Math.max(0.06,dur-0.08));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
-   });
-  }else if(th.lead==="stab"){
-   [0,1].forEach(function(off){
-    var o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();
-    o.type="sawtooth";o.frequency.value=freq*Math.pow(2,off/12);fl.type="bandpass";fl.frequency.value=1400;fl.Q.value=1.1;
-    env(g,t,0.075,dur);o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
-   });
-   noise(t,0.08,0.06,"bandpass",2600,1);
-  }else if(th.lead==="bell"){
-   osc("sine",freq,t,dur,0.11);osc("sine",freq*2.76,t,dur*0.6,0.035);osc("sine",freq*5.4,t,dur*0.25,0.012);
-  }else if(th.lead==="piano"){
-   osc("triangle",freq,t,dur,0.13);osc("sine",freq*2,t,dur*0.55,0.045);osc("sine",freq*3,t,dur*0.25,0.015);
-  }else if(th.lead==="reed"){
-   var o=ctx.createOscillator(),g=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();
-   o.type="triangle";o.frequency.value=freq;lfo.frequency.value=5.2;lg.gain.value=freq*0.006;
-   lfo.connect(lg);lg.connect(o.frequency);
-   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.10,t+0.09);
-   g.gain.setValueAtTime(0.10,t+Math.max(0.1,dur-0.1));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-   o.connect(g);g.connect(master);o.start(t);lfo.start(t);o.stop(t+dur+0.05);lfo.stop(t+dur+0.05);
-  }else{ // pluck
-   osc("triangle",freq,t,dur,0.13);osc("square",freq,t,dur*0.35,0.018);
-  }
- }
- function startWind(){
-  stopWind();
-  var s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=true;
-  var fl=ctx.createBiquadFilter();fl.type="bandpass";fl.frequency.value=520;fl.Q.value=0.6;
-  var g=ctx.createGain();g.gain.value=0.055;
-  var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=0.11;lg.gain.value=340;
-  lfo.connect(lg);lg.connect(fl.frequency);
-  var lfo2=ctx.createOscillator(),lg2=ctx.createGain();lfo2.frequency.value=0.07;lg2.gain.value=0.028;
-  lfo2.connect(lg2);lg2.connect(g.gain);
-  s.connect(fl);fl.connect(g);g.connect(master);s.start();lfo.start();lfo2.start();
-  windNodes=[s,lfo,lfo2];
- }
- function stopWind(){if(windNodes){windNodes.forEach(function(n){try{n.stop()}catch(e){}});windNodes=null}}
- function scheduleStep(s,t){
-  var th=THEMES[sel.value],stepDur=60/th.bpm/4,bar=Math.floor(s/16)%4,bs=s%16,chord=th.chords[bar];
-  if(bs===0)padChord(th,chord,t,stepDur*16);
-  var d=th.drums;
-  if(d.kick[bs]==="x")kick(t,bs%8===0);
-  if(d.tom[bs]==="x")tom(t,bs>11);
-  if(d.snare[bs]==="x")snare(t);
-  if(d.hat[bs]==="x")hat(t,bs%8===6);
-  if(th.bassPat[bs]==="x"){
-   bassNote(th,f(th.root,chord[0]+th.bassLine[bassIdx%th.bassLine.length])/2,t,stepDur*1.9);bassIdx++;
-  }
-  if(th.arp&&bs%2===0){
-   var arpSemi=chord[(s/2)%chord.length]+12;
-   osc("sine",f(th.root,arpSemi),t,stepDur*2.2,0.035);
-  }
-  th.mel.forEach(function(m){if(m[0]===s)leadNote(th,f(th.root,m[1]),t,stepDur*m[2]*0.98)});
- }
- function scheduler(){
-  var th=THEMES[sel.value],stepDur=60/th.bpm/4;
-  while(nextT<ctx.currentTime+0.14){scheduleStep(step,nextT);nextT+=stepDur;step=(step+1)%64}
- }
- function start(){
-  if(!ctx){
-   ctx=new (window.AudioContext||window.webkitAudioContext)();
-   master=ctx.createGain();master.gain.value=0.55;
-   var comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);
-   noiseBuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
-   var data=noiseBuf.getChannelData(0);for(var i=0;i<data.length;i++)data[i]=Math.random()*2-1;
-  }
-  ctx.resume();step=0;bassIdx=0;nextT=ctx.currentTime+0.06;
-  if(THEMES[sel.value].wind)startWind();
-  scheduler();timer=setInterval(scheduler,27);playing=true;btn.textContent="정지";
- }
- function stop(){if(timer)clearInterval(timer);timer=null;stopWind();playing=false;btn.textContent="재생"}
- btn.onclick=function(){var id=OFFICIAL[sel.value];if(id){toggleEmbed(id)}else{playing?stop():start()}};
- sel.onchange=function(){try{localStorage.setItem("mho-bgm-theme",sel.value)}catch(e){}showDesc();if(playing)stop();refreshEmbed();};
+ btn.onclick=function(){toggleEmbed(OFFICIAL[sel.value])};
+ sel.onchange=function(){try{localStorage.setItem("mho-bgm-theme",sel.value)}catch(e){}showDesc();refreshEmbed();};
  // 색상 테마를 고르면 BGM도 그 몹 테마로 따라감 (재생은 사용자가 눌러야 시작)
  var PAL_BGM={"zinogre":"진오우거 (뇌랑룡)","ruga":"변모한 루가 에알다 (결정화)","teo":"테오-테스카토르 (염왕룡)","volganos":"볼가노스 (용암룡)","azure":"리오레우스 아종 (창화룡)","goss":"도도가마루 (설귀수)","uragaan":"우라간킨 (폭추룡)","nergi":"네르기간테 (멸진룡)","kushala":"크샬다오라 (강룡)","rathalos":"리오레우스 (화룡)","village":"마을 (캠프의 아침)","deviljho":"이블조 (공폭룡)"};
- window.__setBgmForPalette=function(id){var k=PAL_BGM[id];if(!k||!THEMES[k]||sel.value===k)return;sel.value=k;try{localStorage.setItem("mho-bgm-theme",k)}catch(e){}showDesc();if(playing)stop();refreshEmbed();};
+ window.__setBgmForPalette=function(id){var k=PAL_BGM[id];if(!k||!THEMES[k]||sel.value===k)return;sel.value=k;try{localStorage.setItem("mho-bgm-theme",k)}catch(e){}showDesc();refreshEmbed();};
 })();
 </script>
 <script>
