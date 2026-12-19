@@ -111,7 +111,7 @@ function koFullHTML(e){if(!e.koFull||!e.koFull.length)return "";
   +'</div></details>'}
 
 function introHTML(e){if(!e.intro||!e.intro.length)return "";
- return '<details class="ko-summary"><summary><span class="chip good">시즌1 핵심 '+e.intro.length+'줄</span><span class="small"> 눌러서 펼치기</span><span class="chev">›</span></summary><div class="detail"><ul class="ko-list intro-list">'+e.intro.map(x=>'<li>'+esc(x)+'</li>').join("")+"</ul></div></details>"}
+ return '<details class="ko-summary"><summary><span class="chip good">시즌1 전반 콘텐츠 정리 '+e.intro.length+'줄</span><span class="small"> 눌러서 펼치기</span><span class="chev">›</span></summary><div class="detail"><ul class="ko-list intro-list">'+e.intro.map(x=>'<li>'+esc(x)+'</li>').join("")+"</ul></div></details>"}
 function timelineHTML(e){if(!e.timeline||!e.timeline.length)return "";
  const D0=Date.UTC(2026,10,27),D1=Date.UTC(2027,1,19),SPAN=D1-D0;
  const pct=t=>Math.max(0,Math.min(100,(t-D0)/SPAN*100));
