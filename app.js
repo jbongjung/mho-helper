@@ -156,7 +156,7 @@ function videoHTML(e){if(!e.video)return "";
  const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
  return '<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(e.videoTitle||"시즌1 한국 티저 영상")+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="ko-cap">'+esc(e.videoTitle||"영상")+' · 앱 안에서 바로 재생돼요</p>'}
 function applyS1Frames(){if(!window.S1_FRAMES)return;document.querySelectorAll("img[data-s1frame]").forEach(img=>{const src=window.S1_FRAMES[+img.dataset.s1frame];if(src)img.src=src})}
-function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.15";sc.onload=applyS1Frames;document.head.appendChild(sc)}
+function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.19.16";sc.onload=applyS1Frames;document.head.appendChild(sc)}
 function galleryHTML(e){if(!e.gallery||!e.gallery.length)return "";
  const frameCount=e.gallery.filter(x=>String(x[0]).startsWith("frame:")).length;
  return '<details class="ko-summary season-gallery" ontoggle="if(this.open)loadS1Frames()"><summary><span class="chip good">시즌1 사진 '+e.gallery.length+'장</span><span class="small"> 티저 영상 추출 장면 '+frameCount+'장과 공식 발표 사진</span><span class="chev">›</span></summary><div class="detail gallery-grid">'
@@ -191,14 +191,14 @@ function openEventSheet(i){
  const bg=eventBg(e);
  const start=eventStart(e);
  const dates=(start?fmtDate(start).replace(" 종료"," 시작")+" · ":"")+(e.ends?fmtDate(e.ends):"종료일 미정");
- const ko=(e.koSummary&&e.koSummary.length)?'<p class="sheet-h">한국어 번역 정리</p><ul class="ko-list">'+e.koSummary.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':"";
- const merged=(e.merged||[]).map(m=>'<p class="sheet-h">'+esc(m.title)+'</p><div class="d">'+esc(m.detail)+'</div>'+(m.reward&&m.reward!=="-"?'<div class="d">보상: '+esc(m.reward)+'</div>':"")).join("");
+ const ko=(e.koSummary&&e.koSummary.length)?'<p class="ev-sheet-h">한국어 번역 정리</p><ul class="ko-list">'+e.koSummary.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':"";
+ const merged=(e.merged||[]).map(m=>'<p class="ev-sheet-h">'+esc(m.title)+'</p><div class="d">'+esc(m.detail)+'</div>'+(m.reward&&m.reward!=="-"?'<div class="d">보상: '+esc(m.reward)+'</div>':"")).join("");
  const wrap=document.createElement("div");wrap.id="eventSheetWrap";
- wrap.innerHTML='<div class="sheet-backdrop" onclick="closeEventSheet()"></div>'
-  +'<div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(e.title)+'">'
-  +(bg?'<div class="sheet-img" style="background-image:url('+bg[0]+');background-position:'+bg[1]+';background-size:'+(bg[2]||'cover')+'"></div>':"")
-  +'<button class="sheet-close" onclick="closeEventSheet()" aria-label="닫기">×</button>'
-  +'<div class="sheet-body"><span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
+ wrap.innerHTML='<div class="ev-sheet-backdrop" onclick="closeEventSheet()"></div>'
+  +'<div class="ev-sheet" role="dialog" aria-modal="true" aria-label="'+esc(e.title)+'">'
+  +(bg?'<div class="ev-sheet-img" style="background-image:url('+bg[0]+');background-position:'+bg[1]+';background-size:'+(bg[2]||'cover')+'"></div>':"")
+  +'<button class="ev-sheet-close" onclick="closeEventSheet()" aria-label="닫기">×</button>'
+  +'<div class="ev-sheet-body"><span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
   +'<h3>'+esc(e.title)+'</h3><div class="d">'+esc(dates)+'</div>'
   +'<div class="d" style="margin-top:8px">'+esc(e.detail)+'</div>'
   +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")

@@ -348,16 +348,16 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 .g-btn .g-head{display:flex}.g-btn .g-track{display:block}
 .g-plus{color:var(--accent);font-size:12px}
 #eventSheetWrap{position:fixed;inset:0;z-index:200}
-.sheet-backdrop{position:absolute;inset:0;background:rgba(10,6,4,.55);backdrop-filter:blur(3px);animation:sheetFade .25s ease}
-.sheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(640px,100%);max-height:88dvh;overflow-y:auto;background:var(--card);color:var(--text);border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.35);animation:sheetUp .38s cubic-bezier(.2,.9,.3,1.12)}
+.ev-sheet-backdrop{position:absolute;inset:0;background:rgba(10,6,4,.55);backdrop-filter:blur(3px);animation:sheetFade .25s ease}
+.ev-sheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(640px,100%);max-height:88dvh;overflow-y:auto;background:var(--card);color:var(--text);border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.35);animation:sheetUp .38s cubic-bezier(.2,.9,.3,1.12)}
 @keyframes sheetUp{from{transform:translateX(-50%) translateY(60px);opacity:0}to{transform:translateX(-50%);opacity:1}}
 @keyframes sheetFade{from{opacity:0}to{opacity:1}}
-.sheet-img{height:210px;background-size:cover;background-position:center;border-radius:24px 24px 0 0}
-.sheet-close{position:absolute;top:10px;right:12px;width:42px;height:42px;border-radius:50%;border:none;background:rgba(20,14,10,.6);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
-.sheet-body{padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
-.sheet-body h3{margin:8px 0 4px;font-size:20px;line-height:1.3}
-.sheet-h{font-weight:800;color:var(--accent);margin:16px 0 6px}
-@media(prefers-reduced-motion:reduce){.sheet,.sheet-backdrop{animation:none}.g-btn{transition:none}}
+.ev-sheet-img{height:210px;background-size:cover;background-position:center;border-radius:24px 24px 0 0}
+.ev-sheet-close{position:absolute;top:10px;right:12px;width:42px;height:42px;border-radius:50%;border:none;background:rgba(20,14,10,.6);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.ev-sheet-body{padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
+.ev-sheet-body h3{margin:8px 0 4px;font-size:20px;line-height:1.3}
+.ev-sheet-h{font-weight:800;color:var(--accent);margin:16px 0 6px}
+@media(prefers-reduced-motion:reduce){.ev-sheet,.ev-sheet-backdrop{animation:none}.g-btn{transition:none}}
 
 </style>
 </head>
@@ -369,7 +369,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.19.15</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.19.16</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-18 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
@@ -657,8 +657,8 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.19.15"></script>
-<script src="app.js?v=2026.12.19.15"></script>
+<script src="data.js?v=2026.12.19.16"></script>
+<script src="app.js?v=2026.12.19.16"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -758,7 +758,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.19.15", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.19.16", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
