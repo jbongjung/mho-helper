@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-19T15:54:22+09:00",
+ "checked_at": "2026-12-20T00:09:27+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -13,8 +13,8 @@
   },
   "gamenavi_events": {
    "status": 200,
-   "bytes": 152935,
-   "hash": "7e63ec5cdee5cbb5"
+   "bytes": 153382,
+   "hash": "aa7cb55199b4e03e"
   },
   "game8_dailies": {
    "status": 202,
@@ -58,10 +58,10 @@
   },
   "dc_recommend": {
    "status": 200,
-   "new_candidates": 0,
+   "new_candidates": 1,
    "pages": 3,
    "total": 30,
-   "leak_new": 1,
+   "leak_new": 0,
    "leak_total": 12,
    "leak_errors": []
   }
@@ -433,7 +433,8 @@
      "https://www.4gamer.net/games/667/G066758/20261218058/SS/009.png",
      "테오 테스카토르 이벤트 (2027-01-29~02-14)"
     ]
-   ]
+   ],
+   "ended": false
   },
   {
    "kind": "이벤트",
@@ -732,7 +733,8 @@
    "detail": "한국 티저 캘린더 기준 12/30~01/15 보너스 이벤트. 모험가들의 선물 주머니 획득 가능. 종료 시각은 게임 내 확인.",
    "reward": "모험가들의 선물 주머니",
    "src": "https://youtu.be/Efw2aVrovEg",
-   "srcLang": "한국어"
+   "srcLang": "한국어",
+   "ended": false
   },
   {
    "kind": "이벤트",
@@ -742,7 +744,8 @@
    "detail": "한국 티저 캘린더 기준 01/08~01/21 시즌 이벤트. 정체는 아직 공개되지 않았어요. 종료 시각은 게임 내 확인.",
    "reward": "미공개",
    "src": "https://youtu.be/Efw2aVrovEg",
-   "srcLang": "한국어"
+   "srcLang": "한국어",
+   "ended": false
   },
   {
    "kind": "이벤트",
@@ -752,7 +755,8 @@
    "detail": "한국 티저 캘린더 기준 01/15~01/22 보너스 이벤트. 의뢰 사냥·둥지 사냥 하루 최대 3회 보상 2배.",
    "reward": "의뢰 사냥·둥지 사냥 보상 2배 (하루 최대 3회)",
    "src": "https://youtu.be/Efw2aVrovEg",
-   "srcLang": "한국어"
+   "srcLang": "한국어",
+   "ended": false
   }
  ],
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
@@ -761,16 +765,25 @@
    "no": 38183,
    "title": "시즌 1 패치노트 요약 번역본",
    "date": "2026-12-19",
-   "recommend": "14",
+   "recommend": "15",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38183",
    "category": "정보",
    "summary": "공식 영어 패치노트 요약 번역. 시즌0 지배자 무기 제니 전액 환급, 레어도 12~14 무기 환급(총 상한 100만 제니), 익명 의뢰→긴급 의뢰 개편, 주인공 무기·스티리아·페퍼 조정 등 시즌1 변경 핵심을 정리한 글."
   },
   {
+   "no": 38613,
+   "title": "ssr 캐릭터 육성 소모 재화 2짤 정리",
+   "date": "2026-12-19",
+   "recommend": "12",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38613",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 4시간 점검에서 추가됩니다."
+  },
+  {
    "no": 37623,
-   "title": "둥지사냥 풍년 꿀팁",
+   "title": "둥지사냥 대풍작 꿀팁",
    "date": "2026-12-18",
-   "recommend": "10",
+   "recommend": "11",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37623",
    "category": "정보",
    "summary": "둥지사냥에서 잡은 다른 몬스터 소재도 2배로 뻥튀기된다는 팁. 소재 파밍할 때 둥지사냥을 같이 돌리면 이득."
@@ -788,7 +801,7 @@
    "no": 37444,
    "title": "내일 융광토벌 대비 랜스 가장 쉽게 쓰는 법...av",
    "date": "2026-12-17",
-   "recommend": "11",
+   "recommend": "12",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37444",
    "category": "공략",
    "summary": "주인공 랜스 실전 압축 공략. 깨달음은 위력축적+찌르기의 미학, 딜은 평타 위주, 가드는 2스킬 두 번 파워가드만 쓰고 성공하면 3스킬+평타로 돌진피니시."
@@ -815,7 +828,7 @@
    "no": 36825,
    "title": "[시련 원정 - 원정의 길] 124~150층 등장 몬스터 정리",
    "date": "2026-12-15",
-   "recommend": "12",
+   "recommend": "13",
    "summary": "124~150층 등장 몬스터와 약점 속성 목록. 무기 제작·분해 전 참고용.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36825",
    "category": "정보"
@@ -1017,28 +1030,12 @@
    "summary": "헤비보우건 속성별(물/불/얼음/번개) 무기·방어구 세팅 정리. 번개 헤보 평가가 특히 높음.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=22878",
    "category": "정보"
-  },
-  {
-   "no": 23263,
-   "title": "시즌0 후반 이벤트 캘린더",
-   "date": "2026-11-26",
-   "recommend": 13,
-   "summary": "시즌0 후반 이벤트 일정 캘린더 정리글.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=23263",
-   "category": "정보"
-  },
-  {
-   "no": 22405,
-   "title": "아웃랜더스로 몬헌 입문한 사람들을 위한 초간단 태도 가이드",
-   "date": "2026-11-25",
-   "recommend": 24,
-   "summary": "태도 입문: 연기 게이지 관리, 빨강 코팅 유지, 카운터 노리기 3줄 요약과 운용 해설.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=22405",
-   "category": "공략"
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [],
+ "changed_sources": [
+  "gamenavi_events"
+ ],
  "dc_leaks": [
   {
    "no": 38179,
@@ -1060,7 +1057,7 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38402",
    "category": "일반",
    "unofficial": true,
-   "spoiler": true,
+   "spoiler": false,
    "summary": "시즌2 불 속성 헤비보우건 캐릭터 이름이 '라이언'이라는 비공식 유출 주장 글. 공식 확인은 없으니 실제 이름·출시 여부는 공식 발표와 다를 수 있어요."
   },
   {
@@ -1195,5 +1192,5 @@
    "spoiler": true
   }
  ],
- "last_attempt_at": "2026-12-19T15:54:22+09:00"
+ "last_attempt_at": "2026-12-20T00:09:27+09:00"
 }
