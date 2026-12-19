@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-19T10:53:53+09:00",
+ "checked_at": "2026-12-19T15:54:22+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -61,8 +61,8 @@
    "new_candidates": 0,
    "pages": 3,
    "total": 30,
-   "leak_new": 0,
-   "leak_total": 10,
+   "leak_new": 1,
+   "leak_total": 12,
    "leak_errors": []
   }
  },
@@ -542,7 +542,7 @@
    "no": 38183,
    "title": "시즌 1 패치노트 요약 번역본",
    "date": "2026-12-19",
-   "recommend": "13",
+   "recommend": "14",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38183",
    "category": "정보",
    "summary": "공식 영어 패치노트 요약 번역. 시즌0 지배자 무기 제니 전액 환급, 레어도 12~14 무기 환급(총 상한 100만 제니), 익명 의뢰→긴급 의뢰 개편, 주인공 무기·스티리아·페퍼 조정 등 시즌1 변경 핵심을 정리한 글."
@@ -551,7 +551,7 @@
    "no": 37623,
    "title": "둥지사냥 대풍작 꿀팁",
    "date": "2026-12-18",
-   "recommend": "9",
+   "recommend": "10",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37623",
    "category": "정보",
    "summary": "둥지사냥에서 잡은 다른 몬스터 소재도 2배로 뻥튀기된다는 팁. 소재 파밍할 때 둥지사냥을 같이 돌리면 이득."
@@ -807,15 +807,6 @@
    "summary": "시즌0 후반 이벤트 일정 캘린더 정리글.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=23263",
    "category": "정보"
-  },
-  {
-   "no": 22405,
-   "title": "아웃랜더스로 몬헌 입문한 사람들을 위한 초간단 태도 가이드",
-   "date": "2026-11-25",
-   "recommend": 24,
-   "summary": "태도 입문: 연기 게이지 관리, 빨강 코팅 유지, 카운터 노리기 3줄 요약과 운용 해설.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=22405",
-   "category": "공략"
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
@@ -832,6 +823,17 @@
    "spoiler": false,
    "summary": "시즌 장비 레어도 15~17은 시즌 한정이고 종료 후 14로 복귀하며, 희귀도와 수량에 따라 무기·방어구·지배자 무기 제니가 환급된다는 공식 패치노트 발췌 글.",
    "source": "공식 영어 패치노트 발췌"
+  },
+  {
+   "no": 38402,
+   "title": "유출에 시즌2 불헤보 캐릭 이름이'라이언'이던데",
+   "date": "2026-12-19",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38402",
+   "category": "일반",
+   "unofficial": true,
+   "spoiler": false,
+   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다."
   },
   {
    "no": 37940,
@@ -965,5 +967,5 @@
    "spoiler": true
   }
  ],
- "last_attempt_at": "2026-12-19T10:53:53+09:00"
+ "last_attempt_at": "2026-12-19T15:54:22+09:00"
 }
