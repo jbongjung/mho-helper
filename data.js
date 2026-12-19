@@ -54,19 +54,19 @@ w6:"https://monsterhunter.fr/wp-content/uploads/2026/02/main-scaled.jpg",
 w7:"https://media.pocketgamer.com/artwork/na-36903-1787698988/monster-hunter-outlanders-ios-android-ruger-cover.jpg"};
 const TASK_BG_POOL=[TASK_BG.d2,TASK_BG.d11,TASK_BG.d8,TASK_BG.d4,TASK_BG.d1];
 const EVENTS=[
-{kind:"이벤트",title:"네르기간테 습격 (Nergigante Approaches)",ends:"2026-12-17T23:59:00+09:00",detail:"난이도를 설정해 네르기간테 토벌. 기간 한정 챌린지는 모험 랭크 40 해금.",reward:"루타코인 · 휘광 코인 · 네르기간테 인형",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/"},
+{kind:"이벤트",title:"네르기간테 습격 (Nergigante Approaches)",ends:"2026-12-17T23:59:00+09:00",detail:"난이도를 설정해 네르기간테 토벌. 기간 한정 챌린지는 모험 랭크 40 해금.",reward:"루타코인 · 휘광 코인 · 네르기간테 인형",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/",srcLang:"일본어",koSummary:["일본어 이벤트 정리 번역: 난이도를 골라 네르기간테에 도전하는 기간 한정 챌린지예요. 모험 랭크 40 해금, 보상은 루타코인·휘광 코인·네르기간테 인형이에요."]},
 {kind:"모집",title:"스티리아 특별 모집 ‘눈 녹는 마음’",ends:"2026-12-25T04:59:00+09:00",detail:"얼음 활 지원형 SSR. 시즌 0 종료와 함께 마감, 종료 후 상시 편입 예정 없음.",reward:"스티리아",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
-{kind:"이벤트",title:"스티리아 체험 ‘눈 녹는 마음’",ends:"2026-12-25T04:59:00+09:00",detail:"체험 스티리아로 스테이지 클리어.",reward:"루타코인 · 육성 재료",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/"},
+{kind:"이벤트",title:"스티리아 체험 ‘눈 녹는 마음’",ends:"2026-12-25T04:59:00+09:00",detail:"체험 스티리아로 스테이지 클리어.",reward:"루타코인 · 육성 재료",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/",srcLang:"일본어",koSummary:["일본어 이벤트 정리 번역: 체험 스티리아로 스테이지를 깨는 체험 이벤트예요. 보상은 루타코인·육성 재료예요."]},
 {kind:"이벤트",title:"활활 화로: 이스타브",ends:"2026-12-25T04:59:00+09:00",detail:"퀘스트로 화로 레벨을 올려 보상 수령.",reward:"지원형 SSR 동반자 이스타브 · 육성 보상",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
-{kind:"이벤트",title:"캠프 보급 계획",ends:"2026-12-25T04:59:00+09:00",detail:"로그인 체크인 보상이 날짜별로 개방.",reward:"상시 모집권 총 10장",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/"},
-{kind:"이벤트",title:"소재 2배 드롭 이벤트",ends:"2026-12-25T04:59:00+09:00",detail:"사냥 의뢰·자유 사냥 소재 드롭 2배, 각각 하루 3회까지. 매일 05:00 KST 횟수 리셋, 남은 횟수는 이벤트 센터에서 확인. 모험 EXP·첫 클리어 보상은 2배 아님.",reward:"몬스터 소재 2배",src:"https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list"},
-{kind:"공지",title:"시즌 0 종료 임박",ends:"2026-12-25T04:59:00+09:00",detail:"스티리아 모집·체험, 캠프 보급 계획 등이 시즌 0과 함께 종료. 남은 보상은 종료 전에 수령.",reward:"-",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/"},
+{kind:"이벤트",title:"캠프 보급 계획",ends:"2026-12-25T04:59:00+09:00",detail:"로그인 체크인 보상이 날짜별로 개방.",reward:"상시 모집권 총 10장",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/",srcLang:"일본어",koSummary:["일본어 이벤트 정리 번역: 로그인 체크인 보상이 날짜별로 열리는 보급 이벤트예요. 상시 모집권 총 10장을 받아요."]},
+{kind:"이벤트",title:"소재 2배 드롭 이벤트",ends:"2026-12-25T04:59:00+09:00",detail:"사냥 의뢰·자유 사냥 소재 드롭 2배, 각각 하루 3회까지. 매일 05:00 KST 횟수 리셋, 남은 횟수는 이벤트 센터에서 확인. 모험 EXP·첫 클리어 보상은 2배 아님.",reward:"몬스터 소재 2배",src:"https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list",srcLang:"영어",koSummary:["영어 이벤트 목록 번역: 사냥 의뢰·자유 사냥 소재 드롭 2배, 각각 하루 3회까지예요. 매일 05:00 KST 리셋, 모험 EXP·첫 클리어 보상은 2배가 아니에요."]},
+{kind:"공지",title:"시즌 0 종료 임박",ends:"2026-12-25T04:59:00+09:00",detail:"스티리아 모집·체험, 캠프 보급 계획 등이 시즌 0과 함께 종료. 남은 보상은 종료 전에 수령.",reward:"-",src:"https://gamenavi.net/monster-hunter-outlanders/guides/events/",srcLang:"일본어",koSummary:["일본어 이벤트 정리 번역: 스티리아 모집·체험, 캠프 보급 계획 등이 시즌 0과 함께 종료돼요. 남은 보상은 종료 전에 받아두세요."]},
 {kind:"모집",title:"프레야 페스티벌 모집 ‘Crimson Authority’",ends:"2027-01-22T11:59:00+09:00",detail:"불 대검 교란형 SSR. 페스티벌 천장은 특별 모집과 이월 안 됨.",reward:"프레야",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
-{kind:"이벤트",title:"프레야 체험 ‘Crimson Authority’",ends:"2027-01-22T11:59:00+09:00",detail:"체험 프레야로 스테이지 클리어.",reward:"루타코인 · 육성 재료",src:"https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list"},
+{kind:"이벤트",title:"프레야 체험 ‘Crimson Authority’",ends:"2027-01-22T11:59:00+09:00",detail:"체험 프레야로 스테이지 클리어.",reward:"루타코인 · 육성 재료",src:"https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list",srcLang:"영어",koSummary:["영어 이벤트 목록 번역: 체험 프레야로 스테이지를 깨는 체험 이벤트예요. 보상은 루타코인·육성 재료예요."]},
 {kind:"이벤트",title:"검을 든 자의 시련 (Trial of the Blade)",ends:"2027-01-22T11:59:00+09:00",detail:"시련 퀘스트로 용염 코인을 모아 이벤트 상점에서 교환.",reward:"특별 모집권 10장 · 제스처 2종 · 육성 재료",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
 {kind:"이벤트",title:"잔불을 다스리는 기교",ends:"2027-01-22T11:59:00+09:00",detail:"활활 화로 Lv.60, 펑펑 화로·쾅쾅 화로 보유 조건마다 보상.",reward:"교란형 SSR 동반자 제르타 최대 3개",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"},
-{kind:"기원",title:"Phantom Shattercryst (프레야 외형)",ends:"2027-01-22T11:59:00+09:00",detail:"프레야 Rosen Queen 외형과 레이어드 대검 기원.",reward:"프레야 외형 · 레이어드 대검",src:"https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update"},
-{kind:"업데이트",title:"S1 ‘Molten Sun & Spark of Blue’",ends:null,detail:"2026-12-25 05:00 KST 시작(점검 12/23 04:00~11:00 KST). 유미아·아르카야 모집, 새 지역 Magma Lake, 시즌0 제니 환급과 긴급 의뢰 개편.",reward:"-",src:"https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html"},
+{kind:"기원",title:"Phantom Shattercryst (프레야 외형)",ends:"2027-01-22T11:59:00+09:00",detail:"프레야 Rosen Queen 외형과 레이어드 대검 기원.",reward:"프레야 외형 · 레이어드 대검",src:"https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update",srcLang:"영어",koSummary:["영어 최신 업데이트 번역: 프레야 Rosen Queen 외형과 레이어드 대검 기원이에요."]},
+{kind:"업데이트",title:"S1 ‘Molten Sun & Spark of Blue’",ends:null,detail:"2026-12-25 05:00 KST 시작(점검 12/23 04:00~11:00 KST). 유미아·아르카야 모집, 새 지역 Magma Lake, 시즌0 제니 환급과 긴급 의뢰 개편.",reward:"-",src:"https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",srcLang:"영어",koSummary:["영어 공식 공지 번역: 시즌1 ‘Molten Sun & Spark of Blue(용암 태양과 푸른 불꽃)’는 2026-12-24 20:00 UTC, 한국 시간 2026-12-25 05:00 KST에 열려요.","점검은 한국 시간 2026-12-23 04:00~11:00 KST(변동 가능), 전 서버 대상, 클라이언트 약 28GB, 업데이트 보상 루타코인 300개예요. 점검 중에는 로그인할 수 없어요.","유미아·아르카야 모집, 새 지역 Magma Lake, 시즌0 제니 환급과 긴급 의뢰 개편이 들어가요."]},
 {kind:"업데이트",title:"S2 ‘Azure Thunder Dance’",ends:null,detail:"2027년 2월 하순 예정. 새 무기 건랜스, 신규 모험가·몬스터·융광종.",reward:"-",src:"https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"}];
 // 이벤트 배너 배경: 이벤트마다 미리 골라 둔 아트워크 URL 연결 (2026-12-17 핫링크 200 확인, © CAPCOM / Proxima Beta)
 // 2026-12-18 고화질 교체: 캠프/시련 SS(1200), 프레야 원본(1280), 잔불 원본(1920), 기본 배경 resize_x700 제거해 원본(1920). Azure는 같은 그림 고화질 핫링크가 막혀(640만 가능) 앱에서 쓰는 main 아트워크의 파란 용 오른쪽을 170%·right 35%로 표시
@@ -222,13 +222,13 @@ const SOURCES=[
 ["GameWith 최신 업데이트·로드맵","https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update"],
 ["GameWith 뽑기 확률·천장","https://gamewith.ai/monster-hunter-outlanders/ko/articles/gacha-rates-and-pity"],
 ["GameWith 삽화 가이드","https://gamewith.ai/monster-hunter-outlanders/ko/articles/visage-guide"],
-["Game8 일일·주간 가이드","https://game8.co/games/Monster-Hunter-Outlanders/archives/618329"],
-["GameNavi 이벤트 정리","https://gamenavi.net/monster-hunter-outlanders/guides/events/"],
+["Game8 일일·주간 가이드","https://game8.co/games/Monster-Hunter-Outlanders/archives/618329","영어","매일·매주 숙제와 보상 정리예요. 앱 숙제 탭에 한국어로 옮겨뒀어요."],
+["GameNavi 이벤트 정리","https://gamenavi.net/monster-hunter-outlanders/guides/events/","일본어","진행 중 이벤트·모집 일정 정리예요. 앱 이벤트 카드에 한국어로 옮겨뒀어요."],
 ["디시인사이드 몬헌 아웃랜더스 갤러리","https://gall.dcinside.com/mgallery/board/lists/?id=mhmobile"],
 ["디시 개념글 헤보 세팅 정리","https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=22878"],
 ["디시 개념글 융광+속성7 세팅","https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=21494"],
 ["GameWith 환경생물 목록 79건","https://gamewith.ai/monster-hunter-outlanders/ko/endemic-life"],
-["Game8 인터랙티브 지도","https://game8.co/games/monster-hunter-outlanders/archives/599531"],
+["Game8 인터랙티브 지도","https://game8.co/games/monster-hunter-outlanders/archives/599531","영어","환경생물 종별 핀 지도예요. 도감에서 종을 고르면 지도만 앱 안에서 열려요."],
 ["GameWith 낚시 가이드·물고기","https://gamewith.ai/monster-hunter-outlanders/ko/articles/fishing-guide"]];
 
 // 몬스터 도감 (2026-12-17 확인: GameWith 몬스터 목록, 카제나 약점표 2026-11-20 갱신)

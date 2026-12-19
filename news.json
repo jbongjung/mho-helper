@@ -74,7 +74,12 @@
    "detail": "난이도를 설정해 네르기간테 토벌. 기간 한정 챌린지는 모험 랭크 40 해금.",
    "reward": "루타코인 · 휘광 코인 · 네르기간테 인형",
    "src": "https://gamenavi.net/monster-hunter-outlanders/guides/events/",
-   "ended": true
+   "ended": true,
+   "srcLang": "일본어",
+   "koSummary": [
+    "일본어 이벤트 정리 번역: 난이도를 골라 네르기간테에 도전하는 기간 한정 챌린지예요.",
+    "모험 랭크 40에서 해금되고, 보상은 루타코인·휘광 코인·네르기간테 인형이에요."
+   ]
   },
   {
    "kind": "모집",
@@ -92,7 +97,12 @@
    "detail": "체험 스티리아로 스테이지 클리어.",
    "reward": "루타코인 · 육성 재료",
    "src": "https://gamenavi.net/monster-hunter-outlanders/guides/events/",
-   "ended": false
+   "ended": false,
+   "srcLang": "일본어",
+   "koSummary": [
+    "일본어 이벤트 정리 번역: 체험 스티리아를 써서 스테이지를 깨는 체험 이벤트예요.",
+    "보상은 루타코인·육성 재료예요."
+   ]
   },
   {
    "kind": "이벤트",
@@ -110,7 +120,12 @@
    "detail": "로그인 체크인 보상이 날짜별로 개방.",
    "reward": "상시 모집권 총 10장",
    "src": "https://gamenavi.net/monster-hunter-outlanders/guides/events/",
-   "ended": false
+   "ended": false,
+   "srcLang": "일본어",
+   "koSummary": [
+    "일본어 이벤트 정리 번역: 로그인 체크인 보상이 날짜별로 열리는 보급 이벤트예요.",
+    "상시 모집권 총 10장을 받아요."
+   ]
   },
   {
    "kind": "이벤트",
@@ -119,7 +134,12 @@
    "detail": "사냥 의뢰·자유 사냥 소재 드롭 2배, 각각 하루 3회까지. 매일 05:00 KST(20:00 UTC) 횟수 리셋, 남은 횟수는 이벤트 센터에서 확인. 모험 EXP·첫 클리어 보상은 2배 아님.",
    "reward": "몬스터 소재 2배",
    "src": "https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list",
-   "ended": false
+   "ended": false,
+   "srcLang": "영어",
+   "koSummary": [
+    "영어 이벤트 목록 번역: 사냥 의뢰와 자유 사냥에서 몬스터 소재가 2배로 떨어져요.",
+    "각각 하루 3회까지고, 매일 05:00 KST에 횟수가 리셋돼요. 모험 EXP와 첫 클리어 보상은 2배가 아니에요."
+   ]
   },
   {
    "kind": "공지",
@@ -128,7 +148,12 @@
    "detail": "스티리아 모집·체험, 캠프 보급 계획 등이 시즌 0과 함께 종료. 남은 보상은 종료 전에 수령.",
    "reward": "-",
    "src": "https://gamenavi.net/monster-hunter-outlanders/guides/events/",
-   "ended": false
+   "ended": false,
+   "srcLang": "일본어",
+   "koSummary": [
+    "일본어 이벤트 정리 번역: 스티리아 모집·체험과 캠프 보급 계획 등이 시즌 0 종료와 함께 끝나요.",
+    "남은 보상은 종료 전에 받아두세요."
+   ]
   },
   {
    "kind": "모집",
@@ -146,7 +171,12 @@
    "detail": "체험 프레야로 스테이지 클리어.",
    "reward": "루타코인 · 육성 재료",
    "src": "https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list",
-   "ended": false
+   "ended": false,
+   "srcLang": "영어",
+   "koSummary": [
+    "영어 이벤트 목록 번역: 체험 프레야를 써서 스테이지를 깨는 체험 이벤트예요. ‘Crimson Authority’는 ‘진홍의 권위’쯤 되는 이름이에요.",
+    "보상은 루타코인·육성 재료예요."
+   ]
   },
   {
    "kind": "이벤트",
@@ -182,7 +212,13 @@
    "detail": "공식 패치노트: 2026-12-25 05:00 KST~2027-01-22 11:59 KST ‘Blight of Thorns’ 특선 모집. 용속성 특화 극격 타입 차지액스, 네르기간테 모티브 장비. 종료 후 상시 모집 편입 없음.",
    "reward": "유미아",
    "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "영어",
+   "koSummary": [
+    "영어 공식 패치노트 번역: ‘Blight of Thorns(가시의 재앙)’ 특선 모집으로 유미아가 나와요.",
+    "2026-12-25 05:00 KST부터 2027-01-22 11:59 KST까지예요. 용속성 특화 극격 타입 차지액스, 네르기간테 모티브 장비예요.",
+    "종료 후 상시 모집에는 들어가지 않아요."
+   ]
   },
   {
    "kind": "모집",
@@ -191,7 +227,12 @@
    "detail": "공식 발표: 2027-01-22~02-18 모집(종료 시각 미발표). 빙속성 특화 극격 타입 랜스, 크샬다오라 모티브 장비.",
    "reward": "비틀라나",
    "src": "https://prtimes.com/main/html/rd/p/000000163.000120153.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "일본어",
+   "koSummary": [
+    "일본어 공식 발표 번역: 2027-01-22부터 02-18까지 비틀라나 모집이 열려요(종료 시각 미발표).",
+    "빙속성 특화 극격 타입 랜스, 크샬다오라 모티브 장비예요."
+   ]
   },
   {
    "kind": "이벤트",
@@ -200,7 +241,13 @@
    "detail": "공식 패치노트: 2026-12-25 12:00 KST~2027-01-07 연말연시 특별 사냥 ‘When Lightning Trembles’. 시작 시 모험 랭크 30 이상 필요, 8일차 추가 개방.",
    "reward": "진오우가 인형 · 루타코인 · 육성 소재",
    "src": "https://prtimes.com/main/html/rd/p/000000163.000120153.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "일본어",
+   "koSummary": [
+    "일본어 공식 발표 번역: 연말연시 특별 사냥 ‘When Lightning Trembles(번개가 떨릴 때)’예요.",
+    "2026-12-25 12:00 KST부터 2027-01-07까지, 시작하려면 모험 랭크 30 이상이 필요하고 8일차에 추가 개방돼요.",
+    "보상은 진오우가 인형·루타코인·육성 소재예요."
+   ]
   },
   {
    "kind": "이벤트",
@@ -209,7 +256,11 @@
    "detail": "공식 발표: 2027-01-01~02-18, 모습이 바뀐 오리지널 고룡 루가 에알다에 도전(종료 시각 미발표).",
    "reward": "-",
    "src": "https://prtimes.com/main/html/rd/p/000000163.000120153.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "일본어",
+   "koSummary": [
+    "일본어 공식 발표 번역: 2027-01-01부터 02-18까지 모습이 바뀐 오리지널 고룡 루가 에알다에 도전해요(종료 시각 미발표)."
+   ]
   },
   {
    "kind": "이벤트",
@@ -218,7 +269,12 @@
    "detail": "공식 발표: 2027-01-29~02-14, 2단계 사냥 챌린지(종료 시각 미발표).",
    "reward": "전용 참 · 모집권 · 육성 소재",
    "src": "https://prtimes.com/main/html/rd/p/000000163.000120153.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "일본어",
+   "koSummary": [
+    "일본어 공식 발표 번역: 2027-01-29부터 02-14까지 테오 테스카토르 2단계 사냥 챌린지예요(종료 시각 미발표).",
+    "보상은 전용 참·모집권·육성 소재예요."
+   ]
   },
   {
    "kind": "이벤트",
@@ -227,7 +283,12 @@
    "detail": "공식 발표: 2026-12-25~2027-01-22, 동반자 베로다 무료 합류. 화로 랭크업으로 루타코인·특별 모집권(종료 시각 미발표).",
    "reward": "동반자 베로다 · 루타코인 · 특별 모집권",
    "src": "https://prtimes.com/main/html/rd/p/000000163.000120153.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "일본어",
+   "koSummary": [
+    "일본어 공식 발표 번역: 2026-12-25부터 2027-01-22까지 동반자 베로다가 무료로 합류해요(종료 시각 미발표).",
+    "화로 랭크업으로 루타코인·특별 모집권을 받아요."
+   ]
   },
   {
    "kind": "공지",
@@ -236,7 +297,12 @@
    "detail": "공식 발표: 2026-12-27~2027-02-18 판매. 모집권·제니를 평소보다 많이 주는 한정 컬렉션(종료 시각 미발표).",
    "reward": "모집권 · 제니",
    "src": "https://prtimes.com/main/html/rd/p/000000163.000120153.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "일본어",
+   "koSummary": [
+    "일본어 공식 발표 번역: 2026-12-27부터 2027-02-18까지 한정 컬렉션을 팔아요(종료 시각 미발표).",
+    "모집권·제니를 평소보다 많이 주는 구성이라고 해요."
+   ]
   },
   {
    "kind": "업데이트",
@@ -254,7 +320,14 @@
    "detail": "공식 영어 패치노트 기준 2026-12-23 04:00~11:00 KST 점검(변동 가능), 점검 중 로그인 불가. 클라이언트 약 28GB, 업데이트 보상 루타코인 300. 체험 개선 항목은 업데이트와 함께 적용.",
    "reward": "루타코인 300",
    "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "영어",
+   "koSummary": [
+    "영어 공식 공지 번역: 시즌1 ‘Molten Sun & Spark of Blue(용암 태양과 푸른 불꽃)’는 2026-12-24 20:00 UTC, 한국 시간 2026-12-25 05:00 KST에 열려요.",
+    "점검은 2026-12-22 19:00 UTC부터 12-23 02:00 UTC까지, 한국 시간 12-23 04:00~11:00 KST예요. 출시 상황에 따라 앞뒤로 바뀔 수 있어요.",
+    "전 서버 대상이고, 클라이언트 크기는 안드로이드·iOS 모두 약 28GB예요.",
+    "업데이트 보상은 루타코인 300개예요. 점검 중에는 로그인해서 플레이할 수 없으니 사냥 시간을 미리 조정하세요."
+   ]
   },
   {
    "kind": "업데이트",
@@ -263,7 +336,15 @@
    "detail": "시즌0 지배자 무기 강화·각성·담금질 제니 전액 순차 환급. 레어도 12~14 무기 강화 시 휘광 결정 미소모로 바뀌고, 보유 무기 수 기준 제니 환급(12:12만/13:27만/14:47만, 총 상한 100만). 시즌 장비 레어도 15~17은 시즌 한정, 종료 후 14로 복귀. 익명 의뢰는 긴급 의뢰로 개편(의뢰서 구매 삭제, 포획 퀘스트 삭제, 에픽 보상 휘광 결정→Wild Edge). 주인공 태도·대검·랜스·차지액스 상향, 스티리아는 확산 범위 확대와 버그 수정, 페퍼는 궁극기 몬스터 피해 삭제·스킬3 상향.",
    "reward": "제니 환급 · 루타코인 300",
    "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "영어",
+   "koSummary": [
+    "영어 공식 패치노트 번역 정리: 시즌0 지배자 무기 강화·각성·담금질에 쓴 제니를 전액 순차 환급해요.",
+    "레어도 12~14 무기는 강화 때 휘광 결정을 안 쓰게 바뀌고, 보유 무기 수 기준 제니 환급(12:12만/13:27만/14:47만, 총 상한 100만)이 있어요.",
+    "시즌 장비 레어도 15~17은 시즌 한정이고 종료 후 14로 돌아가요.",
+    "익명 의뢰는 긴급 의뢰로 개편돼요. 의뢰서 구매와 포획 퀘스트가 사라지고, 에픽 보상은 휘광 결정에서 Wild Edge로 바뀌어요.",
+    "주인공 태도·대검·랜스·차지액스 상향, 스티리아 확산 범위 확대·버그 수정, 페퍼 궁극기 몬스터 피해 삭제·스킬3 상향이 들어가요."
+   ]
   },
   {
    "kind": "모집",
@@ -272,7 +353,12 @@
    "detail": "공식 패치노트: 2026-12-25 05:00 KST~2027-01-22 11:59 KST 지원형 SSR 아르카야 확률업. 상시 모집에서도 일반 확률로 획득 가능, 천장 카운터는 독립.",
    "reward": "아르카야",
    "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "영어",
+   "koSummary": [
+    "영어 공식 패치노트 번역: ‘Pillar of the Desert(사막의 기둥)’ 로테이션 모집으로 지원형 SSR 아르카야 확률이 올라가요.",
+    "2026-12-25 05:00 KST부터 2027-01-22 11:59 KST까지예요. 상시 모집에서도 일반 확률로 나오고, 천장 카운터는 따로예요."
+   ]
   },
   {
    "kind": "이벤트",
@@ -281,25 +367,39 @@
    "detail": "공식 패치노트: 체험 유미아로 지정 스테이지 도전.",
    "reward": "루타코인 · 육성 재료",
    "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "영어",
+   "koSummary": [
+    "영어 공식 패치노트 번역: ‘Blight of Thorns(가시의 재앙)’ 체험으로, 체험 유미아를 써서 지정 스테이지에 도전해요.",
+    "보상은 루타코인·육성 재료예요."
+   ]
   },
   {
    "kind": "이벤트",
-   "title": "Shackled Bloom",
+   "title": "Shackled Bloom (속박된 개화)",
    "ends": "2027-01-07T23:59:00+09:00",
    "detail": "공식 패치노트: 2026-12-25 05:00 KST~2027-01-07 23:59 KST, 도전 스테이지와 랭킹 이벤트.",
    "reward": "이벤트 보상",
    "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "영어",
+   "koSummary": [
+    "영어 공식 패치노트 번역: ‘Shackled Bloom(속박된 개화)’ 도전 스테이지와 랭킹 이벤트예요.",
+    "2026-12-25 05:00 KST부터 2027-01-07 23:59 KST까지예요."
+   ]
   },
   {
    "kind": "이벤트",
-   "title": "Hunting Invitation 로그인",
+   "title": "Hunting Invitation (사냥 초대) 로그인",
    "ends": "2027-01-22T11:59:00+09:00",
    "detail": "공식 패치노트: 시즌1 일일 로그인 출석 보상.",
    "reward": "로그인 보상",
    "src": "https://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html",
-   "ended": false
+   "ended": false,
+   "srcLang": "영어",
+   "koSummary": [
+    "영어 공식 패치노트 번역: ‘Hunting Invitation(사냥 초대)’ 시즌1 일일 로그인 출석 보상이에요."
+   ]
   }
  ],
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",

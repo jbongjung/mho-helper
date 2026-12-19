@@ -92,6 +92,16 @@ function ddayText(ends){if(!ends)return "예정";const ms=new Date(ends)-Date.no
  return d>0?"D-"+d:(h>0?h+"시간 남음":"곧 종료")}
 function fmtDate(iso){if(!iso)return "";const d=new Date(iso);return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" 종료"}
 let NEWS_EVENTS=null;
+// 출처 언어 판정: 한국어가 아닌 출처는 카드 안에 한국어 번역 정리를 먼저 보여준다
+function srcLangOf(e){if(e.srcLang)return e.srcLang;const u=e.src||"";
+ if(u.includes("/ko/")||u.includes("dcinside")||u.includes("grasscat"))return "한국어";
+ if(u.includes("prtimes")||u.includes("gamenavi")||u.includes("game8.jp"))return "일본어";
+ if(u.includes("/en/")||u.includes("game8.co")||u.includes("monsterhunteroutlanders.com"))return "영어";
+ return "한국어"}
+function koSummaryHTML(e){const lang=srcLangOf(e);if(lang==="한국어"&&!e.koSummary)return "";
+ const lines=(e.koSummary&&e.koSummary.length)?e.koSummary:[e.detail];
+ return '<details class="ko-summary"><summary><span class="chip good">한국어 번역 정리</span><span class="small"> '+lang+' 원문 핵심만 옮겼어요</span><span class="chev">›</span></summary><div class="detail"><ul class="ko-list">'
+  +lines.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div></details>'}
 function eventBg(e){const hit=(typeof EVENT_BG!=="undefined"?EVENT_BG:[]).find(x=>e.title.includes(x[0]));return hit?[hit[1],hit[2],hit[3]]:(typeof EVENT_BG_DEFAULT!=="undefined"?EVENT_BG_DEFAULT:null)}
 function renderEvents(){
  const sorted=[...(NEWS_EVENTS||EVENTS)].sort((a,b)=>(a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity));
@@ -103,7 +113,8 @@ function renderEvents(){
   +'<span class="chip hot">'+esc(ddayText(e.ends))+'</span><span class="chip">'+esc(e.kind)+'</span>'
   +'<span class="t">'+esc(e.title)+'</span><div class="d">'+esc(e.detail)+'</div>'
   +(e.reward&&e.reward!=="-"?'<div class="d">보상: '+esc(e.reward)+'</div>':"")
-  +'<div class="d">'+fmtDate(e.ends)+' · <a href="'+e.src+'" target="_blank" rel="noopener">출처</a></div></div></div>'}).join("");
+  +koSummaryHTML(e)
+  +'<div class="d">'+fmtDate(e.ends)+' · <a href="'+e.src+'" target="_blank" rel="noopener">'+(srcLangOf(e)==="한국어"?"출처":srcLangOf(e)+" 원문 출처")+' ›</a></div></div></div>'}).join("");
  const urgentIdx=live.findIndex(e=>e.ends&&new Date(e.ends)>Date.now());
  const urgent=urgentIdx>=0?live[urgentIdx]:null;
  if(urgent){const bg=eventBg(urgent);
@@ -337,7 +348,7 @@ function renderVisage(){
   "<tr><td>"+esc(s[0])+"</td><td>"+esc(s[1])+"</td><td>"+esc(s[2])+"</td></tr>").join("");
 }
 $("sources").innerHTML="<p>세팅·티어는 2026-12-17 확인 기준(GameWith 무기별 최강 장비 12/12 업데이트), 과금표는 MHO 과금 플래너 11/30 업데이트 기준이에요. 평가는 갈릴 수 있고 일부 가격은 추정이라 실제와 다를 수 있어요. 체크와 기록은 이 브라우저에만 저장되고 서버로 안 보내요. 모험가·몬스터 그림은 오리지널 아이콘이에요.</p><ul>"
- +SOURCES.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+"</a></li>").join("")+"</ul>";
+ +SOURCES.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+"</a>"+(s[2]?' <span class="chip">'+esc(s[2])+' 원문</span>':"")+(s[3]?'<div class="small">'+esc(s[3])+"</div>":"")+"</li>").join("")+"</ul><p>영어·일본어 출처는 이벤트 카드 안 ‘한국어 번역 정리’에 핵심을 한국어로 옮겨뒀어요. 원문 링크는 확인용이에요.</p>";
 
 // 모험가 아바타 (오리지널 아이콘: 속성 색 + 무기 그림 + 이름 첫 글자)
 const EL_COLOR={"불":"#e2483d","물":"#2f7fd0","번개":"#c9930a","얼음":"#3aa6b9","용":"#7a4fd0"};
