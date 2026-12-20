@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-20T16:02:53+09:00",
+ "checked_at": "2026-12-21T00:25:48+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -61,8 +61,8 @@
    "new_candidates": 0,
    "pages": 3,
    "total": 30,
-   "leak_new": 3,
-   "leak_total": 14,
+   "leak_new": 1,
+   "leak_total": 15,
    "leak_errors": []
   }
  },
@@ -780,7 +780,7 @@
    "no": 38857,
    "title": "익스 버스 잘 타는법",
    "date": "2026-12-20",
-   "recommend": "10",
+   "recommend": "11",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38857",
    "category": "정보",
    "summary": "익스트림 융광종 버스 탑승 공략. 속성 맞는 SSR이 없으면 주인공 교란 헤보로 수면·철갑탄 기절·섬광 격추를 맡아 버스기사의 딜 타임을 벌어주는 게 핵심이고, 융광치치·레이기에나·리오레우스·흑디아·융광흑디아·리오레이아 아종별로 동반자와 섬광 타이밍을 정리했어요."
@@ -933,7 +933,7 @@
    "no": 35476,
    "title": "[초보공략] 헤보의 부무장 범용 해머 세팅에 대해 알아보자",
    "date": "2026-12-11",
-   "recommend": "7",
+   "recommend": "8",
    "summary": "범용 해머 세팅(모으기7·속회심3)과 번개 해머 운용. 깨달음 노도의 내려치기+끊임없는 연격, 어퍼컷 반복 후 기절 시 내려치기.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35476",
    "category": "정보"
@@ -1077,6 +1077,17 @@
    "unofficial": true,
    "spoiler": false,
    "summary": "신캐 모션 정보를 보고 쓴 커뮤니티 평가 글(비공식 정보 기반). 유미아는 3스 중 스텝에 회피 판정이 있는지가 성능을 가르고, 없으면 말뚝딜이라 쓰기 어렵다는 의견이에요. 비틀라나는 공중 회피 1회 제한과 체공 중 슈퍼아머 부재로 리스크가 크다는 평가라, 실제 출시 사양과 다를 수 있어요."
+  },
+  {
+   "no": 38850,
+   "title": "차액신캐 속성 아직 모르나",
+   "date": "2026-12-20",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38850",
+   "category": "일반",
+   "unofficial": true,
+   "spoiler": false,
+   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다."
   },
   {
    "no": 38179,
@@ -1233,5 +1244,5 @@
    "spoiler": true
   }
  ],
- "last_attempt_at": "2026-12-20T16:02:53+09:00"
+ "last_attempt_at": "2026-12-21T00:25:48+09:00"
 }
