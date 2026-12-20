@@ -1282,11 +1282,55 @@ body.motion-off #fieldLayer{animation:none}
 body.motion-off .fc,body.motion-off .fc .wing,body.motion-off .fc .tail,body.motion-off .fc svg{animation:none!important}
 @media(prefers-reduced-motion:reduce){.fc,.fc .wing,.fc .tail,.fc svg{animation:none!important}}
 @media(min-width:768px){.fc{width:34px;height:29px}}
+
+/* ===== v.39 길드 공지 + 전 탭 무대 높이 일관화 =====
+   홈 366px / 다른 탭 238px로 갈리던 규칙을 덮어 6개 탭 전부 같은 무대 높이·제목 위치.
+   길드원/최신화 줄·환경생물·해달도 전 탭 동일 표시. 공지 띠는 하늘 자리 고정. */
+header{min-height:428px}
+body:not([data-active-tab="today"]) header{min-height:428px;padding-bottom:84px}
+body:not([data-active-tab="today"]) header>p{display:block}
+body:not([data-active-tab="today"]) #fieldCreatures{display:block}
+body:not([data-active-tab="today"]) .stage-moon{opacity:1}
+@media(max-width:430px){
+ header{min-height:422px;padding:16px 18px 80px}
+ body:not([data-active-tab="today"]) header{min-height:422px;padding:16px 18px 80px}
+}
+#guildNotice{position:relative;z-index:4;display:flex;align-items:center;gap:9px;
+ margin-top:84px;min-height:54px;padding:9px 12px;border-radius:16px;cursor:pointer;
+ background:color-mix(in srgb,#14100c 62%,transparent);
+ border:1px solid color-mix(in srgb,var(--accent) 55%,rgba(255,255,255,.25));
+ box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14);
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:left;width:100%}
+#guildNotice:active{transform:scale(.99)}
+#guildNotice .gn-pin{flex:0 0 auto;font-size:17px;line-height:1}
+#guildNotice .gn-main{flex:1 1 auto;min-width:0}
+#gnText{font-size:14.5px;font-weight:800;line-height:1.32;letter-spacing:-.01em;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+#gnMeta{font-size:11px;font-weight:600;opacity:.78;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#guildNotice .gn-write{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:7px 10px;border-radius:999px;
+ background:var(--accent);color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 45%,transparent)}
+body[data-theme="contrast"] #guildNotice{background:#000;border-color:#ff6a00}
+body[data-theme="notebook"] #guildNotice{background:color-mix(in srgb,#fff8ea 88%,transparent);color:#3a2c1c}
+body[data-theme="notebook"] #gnMeta{opacity:.65}
+@media(min-width:768px){#guildNotice{margin-top:92px;max-width:560px}}
+/* 공지 쓰기 시트 */
+#gnSheet .gn-field{margin-top:14px}
+#gnSheet label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
+#gnSheet input,#gnSheet textarea{width:100%;box-sizing:border-box;border:1px solid var(--sep);
+ border-radius:13px;background:var(--card2);color:var(--text);padding:12px 13px;font-size:15px;
+ font-family:inherit;resize:none}
+#gnSheet textarea{min-height:84px;line-height:1.45}
+#gnCount{font-size:12px;color:var(--muted);text-align:right;margin-top:5px}
+#gnSubmit{width:100%;min-height:52px;margin-top:14px;border-radius:15px;font-size:15.5px}
+#gnSubmit:disabled{opacity:.55}
+#gnStatus{font-size:13px;font-weight:700;margin-top:10px;min-height:18px}
+#gnSheet .gn-note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:8px}
 </style>
 </head>
 <body>
 <header>
 <div id="heroBg" aria-hidden="true"></div>
+<button id="guildNotice" type="button" aria-label="길드 공지, 눌러서 공지 쓰기"><span class="gn-pin" aria-hidden="true">📌</span><span class="gn-main"><span id="gnText">공지 불러오는 중…</span><span id="gnMeta" style="display:block"></span></span><span class="gn-write">공지 쓰기</span></button>
 <div class="title-row"><h1>몬헌 DR</h1>
 <details class="bgm-details"><summary>BGM <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <span class="small" id="bgmState">정지</span><span class="chev">›</span></summary><div class="detail">
 <div class="bgm-mini"><div class="bgm-disc" aria-hidden="true"></div><div class="bgm-mini-main"><b id="bgmTitle">배경 BGM</b><div class="bgm-mini-sub"><span class="bgm-src" id="bgmDesc">공식 음원</span><span class="bgm-state" id="bgmPlayState">정지</span></div></div><button class="btn" id="bgmBtn" type="button">재생</button></div>
@@ -1298,7 +1342,7 @@ body.motion-off .fc,body.motion-off .fc .wing,body.motion-off .fc .tail,body.mot
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 </div></div>
 <p style="font-weight:700">for 길드원 DR 동균 춘엽 영국 재봉 DRC 성이 우림 재홍 태준</p>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.38</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.39</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1537,6 +1581,21 @@ body.motion-off .fc,body.motion-off .fc .wing,body.motion-off .fc .tail,body.mot
 </div>
 </div>
 
+<div class="sheet" id="gnSheet" role="dialog" aria-modal="true" aria-label="길드 공지 쓰기">
+<div class="dim" id="gnDim"></div>
+<div class="panel"><button class="sheet-x" id="gnClose" aria-label="닫기">✕</button><div class="grab"></div>
+<b style="font-size:18px">📌 길드 공지 올리기</b>
+<div class="gn-field"><label for="gnName">이름 (선택)</label>
+<input id="gnName" type="text" maxlength="12" placeholder="예: 재봉" autocomplete="off"></div>
+<div class="gn-field"><label for="gnInput">공지 내용</label>
+<textarea id="gnInput" maxlength="120" placeholder="예: 오늘 꼭 시련 초기화 해야합니다. 일요일이에요!!!"></textarea>
+<div id="gnCount">0 / 120</div></div>
+<button class="btn" id="gnSubmit" type="button">공지 올리기</button>
+<p id="gnStatus" role="status"></p>
+<p class="gn-note">누구나 올릴 수 있고, 새 공지가 올라오면 기존 공지와 교체돼서 길드원 모두에게 같은 공지가 보여요.</p>
+</div>
+</div>
+
 <div class="sheet" id="palSheet" role="dialog" aria-modal="true">
 <div class="dim" id="palDim"></div>
 <div class="panel"><button class="sheet-x" id="palClose" aria-label="닫기">✕</button><div class="grab"></div>
@@ -1574,9 +1633,9 @@ body.motion-off .fc,body.motion-off .fc .wing,body.motion-off .fc .tail,body.mot
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.38"></script>
-<script src="app.js?v=2026.12.20.38"></script>
-<script src="runner.js?v=2026.12.20.38"></script>
+<script src="data.js?v=2026.12.20.39"></script>
+<script src="app.js?v=2026.12.20.39"></script>
+<script src="runner.js?v=2026.12.20.39"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1676,7 +1735,7 @@ body.motion-off .fc,body.motion-off .fc .wing,body.motion-off .fc .tail,body.mot
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.38", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.39", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1816,7 +1875,7 @@ body.motion-off .fc,body.motion-off .fc .wing,body.motion-off .fc .tail,body.mot
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.38";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.39";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2633,7 +2692,7 @@ lastY=y;tick=false})},{passive:true});})();
  var imgCache={};
  function loadFieldImg(pal){
   if(imgCache[pal]){layer.style.backgroundImage='url("'+imgCache[pal]+'")';return}
-  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.38').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.39').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[pal]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -2704,6 +2763,113 @@ lastY=y;tick=false})},{passive:true});})();
  build();
  new MutationObserver(build).observe(document.body,{attributes:true,attributeFilter:['data-palette','data-field']});
  setTimeout(build,400);
+})();
+</script>
+
+<script>
+/* ===== 길드 공지: 누구나 올리기, 새 공지가 기존 공지 교체 =====
+   공용 저장소는 공지 객체 2개(본+백업)뿐이라 노출돼도 피해는 공지 교체 수준.
+   표시는 textContent만 써서 HTML이 실행되지 않음. 실패하면 마지막 공지 캐시 표시. */
+(function(){
+ var IDS=["ff808181a2289a8e01a29136a9ac32bd","ff808181a2289a8e01a291370aca32be"];
+ var API="https://api.restful-api.dev/objects/";
+ var CACHE_KEY="mho-guild-notice-cache";
+ var DEFAULT_TEXT="아직 공지가 없어요. 눌러서 첫 공지를 올려보세요!";
+ var bar=document.getElementById("guildNotice"),gnText=document.getElementById("gnText"),gnMeta=document.getElementById("gnMeta");
+ var sheet=document.getElementById("gnSheet"),nameEl=document.getElementById("gnName"),inputEl=document.getElementById("gnInput");
+ var countEl=document.getElementById("gnCount"),submitEl=document.getElementById("gnSubmit"),statusEl=document.getElementById("gnStatus");
+ if(!bar||!sheet)return;
+ function clean(v,max){return String(v==null?"":v).replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim().slice(0,max)}
+ function valid(d){
+  if(!d||typeof d!=="object")return null;
+  var text=clean(d.text,120);if(!text)return null;
+  var ts=Number(d.ts);if(!isFinite(ts)||ts<=0)ts=0;
+  return {text:text,author:clean(d.author,12),ts:ts};
+ }
+ function fmtTime(ts){
+  if(!ts)return "";
+  try{
+   var now=new Date(),d=new Date(ts);
+   var sameDay=now.toLocaleDateString("ko-KR",{timeZone:"Asia/Seoul"})===d.toLocaleDateString("ko-KR",{timeZone:"Asia/Seoul"});
+   var hm=d.toLocaleTimeString("ko-KR",{timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit",hour12:false});
+   return sameDay?("오늘 "+hm):(d.toLocaleDateString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric"})+" "+hm);
+  }catch(e){return ""}
+ }
+ function render(n){
+  if(n&&n.text){gnText.textContent=n.text;
+   var meta=[];if(n.author)meta.push(n.author);var t=fmtTime(n.ts);if(t)meta.push(t);
+   gnMeta.textContent=meta.join(" · ");}
+  else{gnText.textContent=DEFAULT_TEXT;gnMeta.textContent="";}
+ }
+ function readCache(){try{var c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");return c&&c.notice?valid(c.notice):null}catch(e){return null}}
+ function writeCache(n,lastPost){
+  try{var prev={};try{prev=JSON.parse(localStorage.getItem(CACHE_KEY)||"{}")}catch(e){}
+   localStorage.setItem(CACHE_KEY,JSON.stringify({notice:n,lastPost:lastPost||prev.lastPost||0}));}catch(e){}
+ }
+ function lastPostAt(){try{return Number((JSON.parse(localStorage.getItem(CACHE_KEY)||"{}")).lastPost)||0}catch(e){return 0}}
+ function fetchOne(id){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},7000):null;
+  return fetch(API+id,{cache:"no-store",signal:ctrl?ctrl.signal:undefined})
+   .then(function(r){if(timer)clearTimeout(timer);return r.ok?r.json():null})
+   .then(function(j){return j?valid(j.data):null})
+   .catch(function(){if(timer)clearTimeout(timer);return null});
+ }
+ var refreshing=false;
+ function refresh(){
+  if(refreshing)return;refreshing=true;
+  Promise.all(IDS.map(fetchOne)).then(function(list){
+   refreshing=false;
+   var best=null;
+   list.forEach(function(n){if(n&&(!best||n.ts>best.ts))best=n});
+   if(best){render(best);writeCache(best);}
+   else if(!readCache())render(null);
+  });
+ }
+ function putOne(id,payload){
+  return fetch(API+id,{method:"PUT",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({name:"mho-dr-guild-notice",data:payload})})
+   .then(function(r){return r.ok}).catch(function(){return false});
+ }
+ function openSheet(){
+  statusEl.textContent="";
+  try{nameEl.value=localStorage.getItem("mho-guild-notice-name")||""}catch(e){}
+  countEl.textContent=inputEl.value.length+" / 120";
+  sheet.classList.add("on");
+  setTimeout(function(){inputEl.focus()},80);
+ }
+ function closeSheet(){sheet.classList.remove("on")}
+ bar.addEventListener("click",openSheet);
+ document.getElementById("gnDim").addEventListener("click",closeSheet);
+ document.getElementById("gnClose").addEventListener("click",closeSheet);
+ inputEl.addEventListener("input",function(){countEl.textContent=inputEl.value.length+" / 120"});
+ submitEl.addEventListener("click",function(){
+  var text=clean(inputEl.value,120),author=clean(nameEl.value,12);
+  if(!text){statusEl.textContent="공지 내용을 입력해줘.";inputEl.focus();return}
+  var wait=60000-(Date.now()-lastPostAt());
+  if(wait>0){statusEl.textContent="연속 등록은 잠시 쉬었다가 해줘. "+Math.ceil(wait/1000)+"초 뒤 가능해.";return}
+  submitEl.disabled=true;statusEl.textContent="올리는 중…";
+  var payload={text:text,author:author,ts:Date.now()};
+  putOne(IDS[0],payload).then(function(ok){
+   if(!ok)return putOne(IDS[1],payload).then(function(ok2){return ok2});
+   putOne(IDS[1],payload);return true;
+  }).then(function(ok){
+   submitEl.disabled=false;
+   if(ok){
+    try{localStorage.setItem("mho-guild-notice-name",author)}catch(e){}
+    writeCache(payload,Date.now());render(payload);
+    inputEl.value="";countEl.textContent="0 / 120";
+    statusEl.textContent="공지 올라갔어!";
+    setTimeout(closeSheet,650);
+   }else{
+    statusEl.textContent="올리기에 실패했어. 연결 확인하고 다시 눌러줘.";
+   }
+  });
+ });
+ render(readCache());
+ refresh();
+ setInterval(refresh,5*60*1000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});
 })();
 </script>
 </body>
