@@ -460,6 +460,23 @@ body.hero-roar header{animation:stageShake .45s ease}
 @keyframes fxSay{0%{opacity:0;transform:translate(-50%,-70%) scale(.8)}16%{opacity:1;transform:translate(-50%,-118%) scale(1.05)}28%{transform:translate(-50%,-108%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-138%)}}
 body.motion-off #stageFx{display:none}
 @media(prefers-reduced-motion:reduce){#stageFx{display:none}.fx-ring,.fx-say{display:none}}
+
+/* ===== v.14 마지막 시안 마감: 십자 요약·아코디언·체크 드로잉 (additive) ===== */
+.cross-summary{display:grid;grid-template-columns:1fr 1fr;border-top:var(--hair);border-bottom:var(--hair);margin:0 0 16px}
+.cross-summary>div{padding:12px 6px;text-align:center;color:var(--muted);font-size:12.5px;min-width:0}
+.cross-summary>div+div{border-left:var(--hair)}
+.cross-summary b{display:block;font-size:20px;color:var(--text);letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cross-summary .cs-bar{height:3px;background:var(--sep);margin:8px 10px 2px;border-radius:2px;overflow:hidden}
+.cross-summary .cs-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .5s cubic-bezier(.2,1.2,.3,1)}
+details>.detail{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s ease}
+details[open]>.detail{animation:accOpen .38s cubic-bezier(.2,.9,.3,1)}
+details>.detail>*{min-height:0}
+@keyframes accOpen{from{grid-template-rows:0fr;opacity:0;transform:translateY(-4px)}to{grid-template-rows:1fr;opacity:1;transform:none}}
+.check-draw{position:fixed;width:34px;height:34px;margin:-17px;pointer-events:none;z-index:302}
+.check-draw path{fill:none;stroke:var(--accent);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;
+ stroke-dasharray:30;stroke-dashoffset:30;animation:checkDraw .42s ease-out forwards}
+@keyframes checkDraw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){details[open]>.detail{animation:none}.check-draw{display:none}.cross-summary .cs-bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -470,7 +487,7 @@ body.motion-off #stageFx{display:none}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.13</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.14</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-20 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
@@ -758,9 +775,9 @@ body.motion-off #stageFx{display:none}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.13"></script>
-<script src="app.js?v=2026.12.20.13"></script>
-<script src="runner.js?v=2026.12.20.13"></script>
+<script src="data.js?v=2026.12.20.14"></script>
+<script src="app.js?v=2026.12.20.14"></script>
+<script src="runner.js?v=2026.12.20.14"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -860,7 +877,7 @@ body.motion-off #stageFx{display:none}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.13", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.14", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -986,7 +1003,7 @@ body.motion-off #stageFx{display:none}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.13";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.14";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -1340,6 +1357,39 @@ lastY=y;tick=false})},{passive:true});})();
   if(cur===lastPal)return;lastPal=cur;readAccent();runnerJump();
   if(runner){var r=runner.getBoundingClientRect();burst(r.left+r.width/2,r.top+18,14,false)}})
   .observe(document.body,{attributes:true,attributeFilter:['data-palette']});
+})();
+</script>
+<script>
+/* v.14 십자 핵심 요약(시즌1 D-day + 숙제 진행률) + 체크 SVG 드로잉. 기존 ID·저장 무변경, 표시만 미러링 */
+(function(){
+ var main=document.querySelector('main'),nav=document.querySelector('nav');
+ if(main&&nav){
+  var cs=document.createElement('div');cs.className='cross-summary';cs.setAttribute('aria-label','핵심 요약');
+  cs.innerHTML='<div><b id="csDday">-</b><span id="csDdayLabel">시즌1 개막까지</span></div>'+
+   '<div><b id="csPct">0%</b>오늘 숙제 <span id="csCount"></span><div class="cs-bar"><i id="csBar"></i></div></div>';
+  nav.after(cs);
+  var start=new Date('2026-12-25T05:00:00+09:00').getTime();
+  function dday(){var ms=start-Date.now(),el=document.getElementById('csDday'),lb=document.getElementById('csDdayLabel');
+   if(ms<=0){el.textContent='시즌1 진행 중';lb.textContent='작일의 하늘, 창광의 밤';return}
+   var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);
+   el.textContent=d>0?'D-'+d:'D-DAY';lb.textContent='시즌1 개막까지 · 12/25 05:00'+(d===0?' · '+h+'시간 남음':'');}
+  dday();setInterval(dday,60000);
+  function mirror(){var p=document.getElementById('dailyPct'),c=document.getElementById('dailyCount');
+   if(p){document.getElementById('csPct').textContent=p.textContent;
+    document.getElementById('csBar').style.width=(parseFloat(p.textContent)||0)+'%';}
+   if(c)document.getElementById('csCount').textContent='· '+c.textContent;}
+  mirror();setTimeout(mirror,400);setTimeout(mirror,1500);
+  ['dailyPct','dailyCount'].forEach(function(id){var el=document.getElementById(id);
+   if(el)new MutationObserver(mirror).observe(el,{childList:true,characterData:true,subtree:true});});
+ }
+ document.addEventListener('change',function(e){
+  if(!e.target.matches('.row-item input[type=checkbox]')||!e.target.checked)return;
+  if(document.body.classList.contains('motion-off'))return;
+  var r=e.target.getBoundingClientRect(),s=document.createElement('span');s.className='check-draw';
+  s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';
+  s.innerHTML='<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 13l5 5L20 6"/></svg>';
+  document.body.appendChild(s);setTimeout(function(){s.remove()},520);
+ });
 })();
 </script>
 </body>
