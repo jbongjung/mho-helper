@@ -1627,6 +1627,23 @@ body.motion-off .life-prop,body.motion-off .life-print{display:none}
 @media(prefers-reduced-motion:reduce){.life-prop,.life-print{display:none}
  header #navRunner.life-shake img,header #navRunner.life-munch img,header #navRunner.life-doze img,
  header #navRunner.life-trip img,header #navRunner.life-hop img{animation:none}}
+
+/* ===== v.87 작은 캐릭터 따라다니기: 무대 스크롤 아웃 시 독 위 구석에 등장 ===== */
+#miniRunner{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));
+ width:52px;height:42px;z-index:64;pointer-events:none;opacity:0;
+ transform:translateY(14px) scale(.8);cursor:pointer;-webkit-tap-highlight-color:transparent;
+ transition:opacity .35s ease,transform .35s cubic-bezier(.2,1.6,.3,1),bottom .3s ease;
+ filter:drop-shadow(0 5px 7px rgba(0,0,0,.5))}
+#miniRunner.on{opacity:1;transform:none;pointer-events:auto}
+#miniRunner img{width:100%;height:100%;object-fit:contain;animation:runnerBob .42s ease-in-out infinite alternate}
+#miniRunner.react img{animation:runnerReact .65s cubic-bezier(.2,1.8,.3,1)}
+#miniRunner.stretch img{animation:stretchy 1.1s ease-in-out}
+#miniRunner.skill img{animation:skillCast .7s cubic-bezier(.2,1.6,.3,1)}
+#miniRunner.rage img{filter:drop-shadow(0 0 10px #ff2a1a) saturate(1.6);animation:rageShake .18s ease-in-out infinite alternate}
+body.nav-hidden #miniRunner{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+body.bgm-open #miniRunner,body.motion-off #miniRunner{opacity:0!important;pointer-events:none!important}
+@media(min-width:768px){#miniRunner{right:26px}}
+@media(prefers-reduced-motion:reduce){#miniRunner{display:none}}
 </style>
 </head>
 <body>
@@ -1648,7 +1665,7 @@ body.motion-off .life-prop,body.motion-off .life-print{display:none}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.86</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.87</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1957,9 +1974,9 @@ body.motion-off .life-prop,body.motion-off .life-print{display:none}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.86"></script>
-<script src="app.js?v=2026.12.20.86"></script>
-<script src="runner.js?v=2026.12.20.86"></script>
+<script src="data.js?v=2026.12.20.87"></script>
+<script src="app.js?v=2026.12.20.87"></script>
+<script src="runner.js?v=2026.12.20.87"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2067,7 +2084,7 @@ body.motion-off .life-prop,body.motion-off .life-print{display:none}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.86", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.87", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2211,7 +2228,7 @@ body.motion-off .life-prop,body.motion-off .life-print{display:none}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.86";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.87";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2548,6 +2565,29 @@ lastY=y;tick=false})},{passive:true});})();
  if(!header)return;
  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  function motionOff(){return reduced||document.body.classList.contains('motion-off')}
+ /* 작은 캐릭터: 무대가 화면 밖으로 스크롤되면 독 위 구석에 나타나 따라다님.
+    말풍선·탭 반응·혼잣말은 작은 캐릭터 기준, 영역다툼/잡담/생활 이벤트는 무대에서만. */
+ var mini=document.createElement('div');mini.id='miniRunner';mini.setAttribute('aria-hidden','true');
+ mini.title='눌러봐';
+ var miniImg=document.createElement('img');miniImg.alt='';mini.appendChild(miniImg);
+ document.body.appendChild(mini);
+ var miniOn=false;
+ function syncMiniImg(){var ri=document.getElementById('navRunnerImg');
+  if(ri&&ri.src&&miniImg.src!==ri.src)miniImg.src=ri.src;}
+ function stageGone(){return header.getBoundingClientRect().bottom<84}
+ function updateMini(){
+  var on=!!runner&&!motionOff()&&stageGone()&&!document.body.classList.contains('bgm-open');
+  if(on!==miniOn){miniOn=on;mini.classList.toggle('on',on);if(on)syncMiniImg();}}
+ function activeRunner(){return miniOn?mini:runner}
+ var miniTick=false;
+ function miniScroll(){if(miniTick)return;miniTick=true;
+  requestAnimationFrame(function(){miniTick=false;updateMini();});}
+ window.addEventListener('scroll',miniScroll,{passive:true});
+ window.addEventListener('resize',miniScroll);
+ (function(){var ri=document.getElementById('navRunnerImg');
+  if(ri)new MutationObserver(syncMiniImg).observe(ri,{attributes:true,attributeFilter:['src']});
+  new MutationObserver(updateMini).observe(document.body,{attributes:true,attributeFilter:['class']});
+  syncMiniImg();updateMini();})();
  var fx=document.createElement('div');fx.id='stageFx';fx.setAttribute('aria-hidden','true');
  fx.innerHTML='<div class="stage-glow"></div><div class="stage-mist m1"></div><div class="stage-mist m2"></div><canvas id="stageParticles"></canvas><div class="stage-sweep"></div>';
  header.insertBefore(fx,header.firstChild.nextSibling);
@@ -2623,6 +2663,9 @@ lastY=y;tick=false})},{passive:true});})();
    else{plain+=txt[i];i++}}
   flush();}
  function say(x,y,txt,dur,el){if(motionOff())return;
+  if(el&&el===runner&&miniOn){el=mini;
+   var mr=mini.getBoundingClientRect();x=mr.left+mr.width/2;y=mr.top-8;}
+  else if(!el&&stageGone())return; /* 무대 밖에서는 제목 말풍선만 떠다니지 않게 */
   dur=dur||2600;
   var b=document.createElement('div');b.className='fx-say';sayFill(b,txt);
   b.style.animationDuration=dur+'ms';
@@ -2638,8 +2681,9 @@ lastY=y;tick=false})},{passive:true});})();
     if(!alive)return;
     if(!el.isConnected){b.remove();alive=false;return}
     var r=el.getBoundingClientRect(),cx=r.left+r.width/2;
-    if(cx<-30||cx>window.innerWidth+30){b.remove();alive=false;return}
-    place(cx,Math.max(120,r.top-8));
+    if(cx<-30||cx>window.innerWidth+30||r.bottom<-10||r.top>window.innerHeight+10){
+     b.remove();alive=false;return}
+    place(cx,el===mini?r.top-8:Math.max(120,r.top-8));
     raf=requestAnimationFrame(follow);})();}
   setTimeout(function(){alive=false;cancelAnimationFrame(raf);b.remove()},dur);}
  function runnerJump(){if(!runner)return;runner.classList.remove('jump');void runner.offsetWidth;runner.classList.add('jump')}
@@ -2711,26 +2755,32 @@ lastY=y;tick=false})},{passive:true});})();
   runner.addEventListener('click',function(e){e.stopPropagation();if(turfActive)return;
    taps++;clearTimeout(tapTimer);tapTimer=setTimeout(function(){taps=0},2200);
    runner.classList.remove('react');void runner.offsetWidth;runner.classList.add('react');runnerJump();
-   var r=runner.getBoundingClientRect(),x=r.left+r.width/2,y=Math.max(120,r.top-8);
+   mini.classList.remove('react');void mini.offsetWidth;mini.classList.add('react');
+   var r=activeRunner().getBoundingClientRect(),x=r.left+r.width/2,y=r.top-8;
    var pal=document.body.getAttribute('data-palette')||'',m=MON[pal];
    if(taps>=12&&Date.now()-aoeAt>20000){aoeAt=Date.now();taps=0;
-    clearTimeout(rageTimer);runner.classList.remove('rage');
+    clearTimeout(rageTimer);runner.classList.remove('rage');mini.classList.remove('rage');
     runner.classList.remove('skill');void runner.offsetWidth;runner.classList.add('skill');
+    mini.classList.remove('skill');void mini.offsetWidth;mini.classList.add('skill');
     aoeFx(m);say(x,y,'광역기!! '+(m?m.skill:''),3400,runner);}
-   else if(taps>=8){runner.classList.add('rage');clearTimeout(rageTimer);
+   else if(taps>=8){runner.classList.add('rage');mini.classList.add('rage');clearTimeout(rageTimer);
     rageTimer=setTimeout(function(){runner.classList.remove('rage');taps=0;
-     var rr=runner.getBoundingClientRect();say(rr.left+rr.width/2,Math.max(120,rr.top-8),'후… 진정했다',2600,runner)},3200);
+     var rr=activeRunner().getBoundingClientRect();say(rr.left+rr.width/2,rr.top-8,'후… 진정했다',2600,runner)},3200);
     skillFx(x,y+20,m);sigFx(x,y+20,1,m,true);say(x,y,'분노 모드!! '+(m?m.skill:''),2600,runner);}
    else if(taps===5){runner.classList.remove('skill');void runner.offsetWidth;runner.classList.add('skill');
+    mini.classList.remove('skill');void mini.offsetWidth;mini.classList.add('skill');
     skillFx(x,y+20,m);sigFx(x,y+20,1,m,false);say(x,y,m?m.skill:'기술 시전!',2600,runner);}
    else if(taps===3){burst(x,y+24,16,true);say(x,y,'놀랐잖아! 3연타!',2600,runner);}
    else{burst(x,y+24,10+taps*2,false);say(x,y,nextLine(),2600,runner);}});}
+ if(mini)mini.addEventListener('click',function(e){e.stopPropagation();
+  if(runner)runner.click();});
  /* idle 행동: 10~15초마다 기지개·혼잣말(정보 대사 위주, 말풍선 5.2초) */
  (function idleLoop(){setTimeout(function(){
   if(!motionOff()&&!document.hidden&&runner&&!turfActive&&!document.body.classList.contains('bgm-open')){
    runner.classList.remove('stretch');void runner.offsetWidth;runner.classList.add('stretch');
-   var r=runner.getBoundingClientRect();
-   say(r.left+r.width/2,Math.max(120,r.top-8),
+   mini.classList.remove('stretch');void mini.offsetWidth;mini.classList.add('stretch');
+   var r=activeRunner().getBoundingClientRect();
+   say(r.left+r.width/2,r.top-8,
     Math.random()<0.22?IDLE[Math.floor(Math.random()*IDLE.length)]:nextLine(),5200,runner);}
   idleLoop();
  },10000+Math.random()*5000);})();
@@ -3048,7 +3098,7 @@ lastY=y;tick=false})},{passive:true});})();
   'village|zinogre':1};
  function isFriendly(a,b){return !!FRIENDLY[[a,b].sort().join('|')]}
  function turfWar(){
-  if(turfActive||motionOff()||document.hidden||!runner)return;
+  if(turfActive||motionOff()||document.hidden||!runner||miniOn||stageGone())return;
   if(document.body.classList.contains('bgm-open')||taps>0||runner.classList.contains('rage'))return;
   var pal=document.body.getAttribute('data-palette')||'light';
   var pool=Object.keys(MON_NAME).filter(function(k){return k!==pal&&window.PAL_RUNNER&&PAL_RUNNER[k]});
@@ -3142,10 +3192,10 @@ lastY=y;tick=false})},{passive:true});})();
  var lifeBusy=false,lastRunnerTap=Date.now();
  function myName(){try{return (localStorage.getItem('mho-my-name')||'').trim()}catch(e){return ''}}
  function namePre(){var n=myName();return n?n+'님, ':''}
- function canLife(){return !motionOff()&&!document.hidden&&runner&&!turfActive&&!lifeBusy&&
+ function canLife(){return !motionOff()&&!document.hidden&&runner&&!turfActive&&!lifeBusy&&!miniOn&&!stageGone()&&
   !document.body.classList.contains('bgm-open')&&taps===0&&!runner.classList.contains('rage')}
- function sayRunner(txt,dur){var r=runner.getBoundingClientRect();
-  say(r.left+r.width/2,Math.max(120,r.top-8),txt,dur||4200,runner)}
+ function sayRunner(txt,dur){var r=activeRunner().getBoundingClientRect();
+  say(r.left+r.width/2,r.top-8,txt,dur||4200,runner)}
  function lifeProp(emoji,ms,leftSide){
   var sp=document.createElement('span');sp.className='life-prop'+(leftSide?' left':'');
   sp.textContent=emoji;sp.setAttribute('aria-hidden','true');runner.appendChild(sp);
@@ -3783,7 +3833,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.86').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.87').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4023,6 +4073,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.20.87",d:"12월 20일",items:["스크롤을 내려도 작은 캐릭터가 따라다니며 말해요 — 무대로 돌아오면 사라져요","영역다툼·잡담·생활 이벤트는 무대가 보일 때만 나와요"]},
   {v:"2026.12.20.86",d:"12월 20일",items:["대표기술이 진짜로 나가요 — 번개 기둥·슈퍼노바·토네이도·브레스 빔 등 14종 임팩트","영역다툼 기술 교환 때도 서로 기술을 쏴요"]},
   {v:"2026.12.20.85",d:"12월 20일",items:["내 이름 버튼과 직접 입력 칸 크기를 균일하게 키웠어요"]},
   {v:"2026.12.20.84",d:"12월 20일",items:["캐릭터 생활 이벤트 — 날씨 반응, 고기 구워 먹기, 나비 쫓기, 졸기, 발자국","테마 패널에서 내 이름을 고르면 캐릭터가 이름으로 숙제·이벤트를 챙겨줘요","시즌1 카운트다운 혼잣말"]},
@@ -4041,7 +4092,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.20.86",KEY="mho-release-seen";
+ var CUR="2026.12.20.87",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
