@@ -822,6 +822,91 @@ body[data-theme="contrast"] .dc-tabs button{color:#e8e8e8}
 body[data-theme="contrast"] .btn{background:#fff;color:#000}
 body[data-theme="contrast"] .btn.ghost{background:#1c1c1c;color:#fff;border-color:rgba(255,255,255,.7)}
 body[data-theme="contrast"] .coupon code{color:#fff}
+
+/* ===== v.28 시안 스타일 살리기: 여유 있는 무대·달/능선·파티클·상단 캐릭터·BGM 알약 =====
+   화면 스타일 4종이 시안처럼 각자 색감을 갖고, 몹 팔레트 색은 섞여 남아요.
+   길드=앰버, 글래스=하늘빛 프로스트, 수첩=세이지+크림, 하이콘=검정+오렌지. */
+body[data-palette="zinogre"]{--pal-accent:#4db2ff}body[data-palette="ruga"]{--pal-accent:#d8a84e}
+body[data-palette="ruga2"]{--pal-accent:#d84ae0}body[data-palette="teo"]{--pal-accent:#e86a2c}
+body[data-palette="volganos"]{--pal-accent:#ff5a1f}body[data-palette="azure"]{--pal-accent:#38b6e8}
+body[data-palette="dodogama"]{--pal-accent:#5aa9e6}body[data-palette="uragaan"]{--pal-accent:#e8a13a}
+body[data-palette="nergi"]{--pal-accent:#e0322a}body[data-palette="kushala"]{--pal-accent:#2fa8a0}
+body[data-palette="rathalos"]{--pal-accent:#e2483d}body[data-palette="village"]{--pal-accent:#7fb069}
+body[data-palette="deviljho"]{--pal-accent:#a8d94e}body[data-palette="light"]{--pal-accent:#d92b2b}
+body.themed[data-palette][data-theme="guild"]{--accent:color-mix(in srgb,var(--pal-accent,#e0322a) 45%,#f59e0b)}
+body.themed[data-palette][data-theme="glass"]{--accent:color-mix(in srgb,var(--pal-accent,#e0322a) 30%,#38bdf8)}
+body.themed[data-palette][data-theme="notebook"]{--accent:color-mix(in srgb,var(--pal-accent,#e0322a) 28%,#c24b2e)}
+body.themed[data-palette][data-theme="contrast"]{--accent:#ff6a00}
+/* 무대 여유: 높이 확보 + 제목은 아래쪽, 위는 배경·달·파티클이 숨 쉬는 공간 */
+header{min-height:352px;padding:20px 20px 84px;display:flex;flex-direction:column}
+header .title-row{margin-top:auto}
+header h1{font-size:38px;letter-spacing:-.03em;line-height:1.05}
+body:not([data-active-tab="today"]) header{min-height:238px;padding-bottom:64px}
+#heroBg{background-size:cover;background-position:center 22%}
+#heroBg::after{background:linear-gradient(180deg,rgba(8,5,8,.18),rgba(8,5,8,.30) 46%,rgba(8,5,8,.82) 100%)}
+main{margin-top:-30px}
+/* 달 + 산 능선 실루엣 (스타일마다 색이 바뀜) */
+.stage-moon{position:absolute;top:64px;right:34px;width:74px;height:74px;border-radius:50%;z-index:1;pointer-events:none;
+ background:radial-gradient(circle at 42% 40%,#fff6d8,#f6d47c 58%,#e0a83e);
+ box-shadow:0 0 0 22px rgba(246,212,124,.16),0 0 54px rgba(246,212,124,.5);
+ animation:moonBreathe 6.5s ease-in-out infinite}
+@keyframes moonBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.035)}}
+.stage-ridge{position:absolute;left:0;right:0;bottom:0;height:118px;z-index:1;pointer-events:none;opacity:.9}
+.stage-ridge svg{display:block;width:100%;height:100%}
+.stage-ridge .ridge-back{fill:rgba(16,12,20,.42)}
+.stage-ridge .ridge-front{fill:rgba(10,7,12,.66)}
+body[data-theme="glass"] .stage-moon{background:radial-gradient(circle at 42% 40%,#f2fdff,#aee9ff 58%,#4db8e8);
+ box-shadow:0 0 0 22px rgba(125,211,252,.16),0 0 54px rgba(125,211,252,.55)}
+body[data-theme="glass"] .stage-ridge .ridge-back{fill:rgba(10,42,66,.40)}
+body[data-theme="glass"] .stage-ridge .ridge-front{fill:rgba(6,26,44,.62)}
+body[data-theme="notebook"] .stage-moon{background:radial-gradient(circle at 42% 40%,#fffdf2,#f3ead0 58%,#d9c69a);
+ box-shadow:0 0 0 22px rgba(243,234,208,.20),0 0 46px rgba(243,234,208,.45)}
+body[data-theme="notebook"] .stage-ridge .ridge-back{fill:rgba(74,102,78,.46)}
+body[data-theme="notebook"] .stage-ridge .ridge-front{fill:rgba(52,78,56,.68)}
+body[data-theme="contrast"] .stage-moon{background:radial-gradient(circle at 42% 40%,#ffb37a,#ff6a00 62%,#8a3200);
+ box-shadow:0 0 0 22px rgba(255,106,0,.14),0 0 50px rgba(255,106,0,.5)}
+body[data-theme="contrast"] .stage-ridge .ridge-back{fill:rgba(0,0,0,.55)}
+body[data-theme="contrast"] .stage-ridge .ridge-front{fill:rgba(0,0,0,.82)}
+/* 파티클 더 또렷하게 + 스타일 색감 */
+#stageParticles{opacity:.95}
+body[data-theme="glass"] #stageParticles{filter:hue-rotate(150deg) saturate(1.2)}
+body[data-theme="notebook"] #stageParticles{filter:sepia(.5) saturate(.75) brightness(1.25)}
+body[data-theme="contrast"] #stageParticles{filter:saturate(1.5) brightness(1.1)}
+.stage-glow{opacity:.72}
+/* 캐릭터: 하단 독이 아니라 상단 무대 지붕(시트 경계) 위 오른쪽에서 돌아다님 */
+header #navRunner{position:absolute;top:auto;bottom:16px;left:auto;right:18px;z-index:4;
+ width:72px;height:54px;animation:stageRoam 9s ease-in-out infinite}
+@keyframes stageRoam{0%,100%{right:18px;transform:scaleX(-1)}46%{right:min(46%,330px);transform:scaleX(-1)}
+ 52%{right:min(48%,346px);transform:scaleX(1)}96%{right:22px;transform:scaleX(1)}}
+header #navRunner.jump{animation:stageRoam 9s ease-in-out infinite,runnerJump .55s cubic-bezier(.2,1.8,.3,1)}
+body.bgm-open header #navRunner{opacity:0!important;pointer-events:none!important}
+/* BGM 알약: 시안처럼 무대 우상단, 곡명 + 상태만 슬림하게 */
+.bgm-details:not([open]){position:absolute;top:14px;right:16px;z-index:6;max-width:min(72vw,330px);
+ padding:0 13px;border-radius:99px;background:rgba(10,7,12,.58);color:#fff;
+ border:1px solid color-mix(in srgb,var(--accent) 55%,rgba(255,255,255,.35));
+ backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 22px rgba(0,0,0,.35)}
+.bgm-details:not([open]) summary{min-height:40px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.bgm-details:not([open]) .bgm-pill-name{font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.bgm-details:not([open]) #bgmState{color:color-mix(in srgb,var(--accent) 72%,#fff);font-weight:800}
+body.bgm-playing .bgm-details:not([open]){border-color:var(--accent);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 20px color-mix(in srgb,var(--accent) 55%,transparent)}
+.head-actions{position:absolute;top:62px;right:16px;z-index:5;margin:0}
+.title-row{padding-right:6px}
+@media(max-width:430px){
+ header{min-height:338px;padding:18px 18px 82px}
+ header h1{font-size:34px}
+ .stage-moon{width:60px;height:60px;top:72px;right:24px}
+ .bgm-details:not([open]){max-width:76vw}
+}
+@media(min-width:768px){
+ header{min-height:100dvh;padding:34px 30px 110px}
+ .stage-moon{top:96px;right:52px;width:92px;height:92px}
+ .bgm-details:not([open]){top:22px;right:24px}
+ .head-actions{top:74px;right:24px}
+}
+@media(prefers-reduced-motion:reduce){.stage-moon,header #navRunner{animation:none}}
+body.motion-off .stage-moon,body.motion-off header #navRunner{animation:none}
 </style>
 </head>
 <body>
@@ -838,7 +923,7 @@ body[data-theme="contrast"] .coupon code{color:#fff}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 </div></div>
 <p style="font-weight:700">for 길드원 DR 동균 춘엽 영국 재봉 DRC 성이 우림 재홍 태준</p>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.27</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.28</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1114,9 +1199,9 @@ body[data-theme="contrast"] .coupon code{color:#fff}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.27"></script>
-<script src="app.js?v=2026.12.20.27"></script>
-<script src="runner.js?v=2026.12.20.27"></script>
+<script src="data.js?v=2026.12.20.28"></script>
+<script src="app.js?v=2026.12.20.28"></script>
+<script src="runner.js?v=2026.12.20.28"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1216,7 +1301,7 @@ body[data-theme="contrast"] .coupon code{color:#fff}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.27", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.28", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1342,7 +1427,7 @@ body[data-theme="contrast"] .coupon code{color:#fff}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.27";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.28";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -1961,6 +2046,38 @@ lastY=y;tick=false})},{passive:true});})();
   if(pending)return;pending=true;
   requestAnimationFrame(function(){pending=false;enhance()});
  }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* v.28 시안 무대: 달·능선 주입, 캐릭터 상단 무대로, BGM 알약에 곡명 표시. 로직·저장 무변경 */
+(function(){
+ var header=document.querySelector('header');if(!header)return;
+ var fx=document.getElementById('stageFx');
+ if(fx&&!fx.querySelector('.stage-moon')){
+  var moon=document.createElement('div');moon.className='stage-moon';moon.setAttribute('aria-hidden','true');
+  var ridge=document.createElement('div');ridge.className='stage-ridge';ridge.setAttribute('aria-hidden','true');
+  ridge.innerHTML='<svg viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true">'
+   +'<path class="ridge-back" d="M0 120 L0 78 L110 30 L205 72 L320 18 L430 70 L545 26 L660 74 L800 38 L800 120 Z"/>'
+   +'<path class="ridge-front" d="M0 120 L0 96 L140 52 L265 92 L395 44 L520 90 L650 50 L800 88 L800 120 Z"/></svg>';
+  fx.appendChild(moon);fx.appendChild(ridge);
+ }
+ var runner=document.getElementById('navRunner');
+ if(runner&&runner.parentNode!==header)header.appendChild(runner);
+ var d=document.querySelector('.bgm-details'),sum=d?d.querySelector('summary'):null;
+ if(sum&&!sum.querySelector('.bgm-pill-name')){
+  if(sum.firstChild&&sum.firstChild.nodeType===3)sum.firstChild.remove();
+  var name=document.createElement('span');name.className='bgm-pill-name';name.id='bgmPillName';
+  var eq=sum.querySelector('.bgm-eq');
+  if(eq)sum.insertBefore(name,eq);else sum.appendChild(name);
+  var sync=function(){
+   var t=document.getElementById('bgmTitle');
+   var v=t?t.textContent.replace(/\s*\([^)]*\)\s*$/,'').trim():'';
+   name.textContent=v&&v!=='배경 BGM'?v:'BGM';
+  };
+  sync();setTimeout(sync,300);
+  var title=document.getElementById('bgmTitle');
+  if(title)new MutationObserver(sync).observe(title,{childList:true,characterData:true,subtree:true});
+ }
 })();
 </script>
 
