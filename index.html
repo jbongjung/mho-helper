@@ -1194,8 +1194,14 @@ body[data-palette="village"] #fieldLayer::before,body[data-palette="light"] #fie
 .bgm-details:not([open]) .chev{font-size:14px;line-height:1}
 /* 버튼 3개: BGM 아래 우측에 작게 한 줄 */
 .head-actions{top:calc(52px + env(safe-area-inset-top,0px));right:14px;gap:6px}
-.head-actions .pal-btn,.head-actions .bell-btn{width:36px;height:36px}
-.head-actions .pal-btn svg,.head-actions .bell-btn svg{width:18px;height:18px}
+.head-actions .pal-btn,.head-actions .bell-btn,.head-actions .notes-btn{width:36px;height:36px}
+.notes-btn{border-radius:50%;border:.5px solid rgba(255,255,255,.5);background:rgba(20,14,10,.45);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.notes-btn:active{opacity:.75}
+.rn-item{padding:12px 0;border-bottom:.5px solid var(--sep)}
+.rn-item:last-child{border-bottom:none}
+.rn-item b{font-size:15px}
+.rn-item ul{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:14px}
+.head-actions .pal-btn svg,.head-actions .bell-btn svg,.head-actions .notes-btn svg{width:18px;height:18px}
 .head-actions .src-btn{height:36px;padding:0 11px;font-size:12px;border-radius:999px}
 /* 무대 여유 확보: 하늘 공간을 넓혀 제목과 분리 */
 header{min-height:372px}
@@ -1596,14 +1602,15 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <div id="bgmEmbed" style="display:none"></div>
 </div></details>
 <div class="head-actions"><button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
-<button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+<button class="notes-btn" id="notesBtn" aria-label="릴리즈노트 열기" title="릴리즈노트"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6Z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></button>
+<button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
 </div></div>
 <div class="guild-teams" aria-label="길드원 DR 팀 동균 춘엽 영국 재봉 현진, DRC 팀 성이 우림 재홍 태준">
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.72</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.73</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1871,6 +1878,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <div class="panel"><button class="sheet-x" id="palClose" aria-label="닫기">✕</button><div class="grab"></div>
 <b>색상 테마</b>
 <div class="pal-grid" id="palGrid"></div>
+<button class="btn ghost" id="notesAgainBtn" style="width:100%;margin-top:14px">릴리즈노트 다시 보기</button>
 </div>
 </div>
 
@@ -1879,6 +1887,15 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <div class="panel"><button class="sheet-x" id="srcClose" aria-label="닫기">✕</button><div class="grab"></div>
 <b>출처·안내</b>
 <div class="sources-box" id="sources" style="margin-top:8px;padding-top:0;border-top:none"></div>
+</div>
+</div>
+
+<div class="sheet" id="notesSheet" role="dialog" aria-modal="true" aria-label="릴리즈노트">
+<div class="dim" id="notesDim"></div>
+<div class="panel"><button class="sheet-x" id="notesClose" aria-label="닫기">✕</button><div class="grab"></div>
+<b>릴리즈노트</b>
+<div id="notesBox" style="margin-top:8px"></div>
+<button class="btn" id="notesDone" style="width:100%;margin-top:14px">확인</button>
 </div>
 </div>
 
@@ -1903,9 +1920,9 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.72"></script>
-<script src="app.js?v=2026.12.20.72"></script>
-<script src="runner.js?v=2026.12.20.72"></script>
+<script src="data.js?v=2026.12.20.73"></script>
+<script src="app.js?v=2026.12.20.73"></script>
+<script src="runner.js?v=2026.12.20.73"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2005,7 +2022,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.72", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.73", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2149,7 +2166,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.72";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.73";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -3216,7 +3233,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.72').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.73').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -3482,6 +3499,35 @@ lastY=y;tick=false})},{passive:true});})();
  window.addEventListener("focus",refresh);
  window.addEventListener("pageshow",refresh);
  window.addEventListener("online",refresh);
+})();
+</script>
+<script>
+/* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘·테마 패널에서 다시 보기 ===== */
+(function(){
+ var NOTES=[
+  {v:"2026.12.20.73",d:"12월 20일",items:["릴리즈노트 추가 — 뭐가 바뀌었는지 여기서 확인","상단 버튼 순서: 팔레트 · 알람 · 릴리즈노트 · 출처"]},
+  {v:"2026.12.20.72",d:"12월 20일",items:["영역다툼 이벤트 — 가끔 다른 몬스터가 난입해 사투","캐릭터 12연타하면 화면 전체 광역기"]},
+  {v:"2026.12.20.65~71",d:"12월 20일",items:["무대 배경 그림판·실제 사진·유화풍 3종, 계속 바뀌기 순환","처음 여는 사람 기본값: 안쟈나프 + 글래스 + 실제 사진","날씨 기준 기흥·화성, 환경생물 공지에 안 가리게 이동"]},
+  {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
+  {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
+ ];
+ var CUR="2026.12.20.73",KEY="mho-release-seen";
+ var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
+ if(!sheet||!box)return;
+ box.innerHTML=NOTES.map(function(n){
+   return '<div class="rn-item"><b>v'+n.v+'</b> <span class="small">'+n.d+'</span><ul>'+
+     n.items.map(function(i){return "<li>"+i+"</li>"}).join("")+"</ul></div>";
+ }).join("");
+ function open(){sheet.classList.add("on");}
+ function close(){sheet.classList.remove("on");try{localStorage.setItem(KEY,CUR);}catch(e){}}
+ document.getElementById("notesBtn").addEventListener("click",open);
+ var again=document.getElementById("notesAgainBtn");
+ if(again)again.addEventListener("click",function(){document.getElementById("palSheet").classList.remove("on");open();});
+ document.getElementById("notesDim").addEventListener("click",close);
+ document.getElementById("notesClose").addEventListener("click",close);
+ document.getElementById("notesDone").addEventListener("click",close);
+ var seen=null;try{seen=localStorage.getItem(KEY);}catch(e){}
+ if(seen!==CUR)setTimeout(open,900);
 })();
 </script>
 </body>
