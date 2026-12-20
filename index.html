@@ -541,6 +541,23 @@ body.bgm-playing .bgm-disc{animation:bgmSpin 5s linear infinite}
 @media(prefers-reduced-motion:reduce){.bgm-backdrop,.bgm-details[open]{animation:none}
  body.bgm-playing .bgm-disc,body.bgm-playing .bgm-eq i{animation:none}}
 body.motion-off .bgm-backdrop,body.motion-off .bgm-details[open]{animation:none}
+
+/* ===== v.17 BGM 미니 플레이어: 긴 설명 없이 곡명·음원 종류·재생 상태만 ===== */
+.bgm-details[open]{width:min(380px,calc(100vw - 20px));padding:6px 16px calc(14px + env(safe-area-inset-bottom,0px));border-radius:24px}
+.bgm-details[open] summary{min-height:38px;font-size:13px}
+.bgm-mini{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.bgm-mini .bgm-disc{flex:0 0 46px;width:46px;height:46px}
+.bgm-mini-main{flex:1;min-width:0}
+.bgm-mini-main b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgm-mini-sub{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:var(--muted)}
+.bgm-src{padding:2px 8px;border-radius:99px;font-weight:700;color:var(--accent);
+ background:color-mix(in srgb,var(--accent) 14%,transparent);border:.5px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.bgm-state{font-weight:700}
+body.bgm-playing .bgm-state{color:var(--accent)}
+.bgm-details[open] #bgmBtn{flex:0 0 72px;min-height:44px;border-radius:99px}
+.bgm-details[open] select{width:100%;min-height:44px;border-radius:12px}
+#bgmStatus{margin:8px 2px 0;font-size:12px}
+@media(min-width:768px){.bgm-details[open]{width:min(380px,calc(100vw - 40px))}}
 </style>
 </head>
 <body>
@@ -551,16 +568,15 @@ body.motion-off .bgm-backdrop,body.motion-off .bgm-details[open]{animation:none}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.16</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.17</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-20 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
-<details class="bgm-details"><summary>배경 BGM <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <span class="small">공식 음원 · 눌러서 열기</span><span class="chev">›</span></summary><div class="detail">
-<div class="bgm-hero"><div class="bgm-disc" aria-hidden="true"></div><div><b>배경 BGM</b><p class="small" id="bgmDesc"></p></div></div>
-<div class="row"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
+<details class="bgm-details"><summary>BGM <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <span class="small" id="bgmState">정지</span><span class="chev">›</span></summary><div class="detail">
+<div class="bgm-mini"><div class="bgm-disc" aria-hidden="true"></div><div class="bgm-mini-main"><b id="bgmTitle">배경 BGM</b><div class="bgm-mini-sub"><span class="bgm-src" id="bgmDesc">공식 음원</span><span class="bgm-state" id="bgmPlayState">정지</span></div></div><button class="btn" id="bgmBtn" type="button">재생</button></div>
+<select id="bgmSel" aria-label="BGM 곡 선택"></select>
 <div id="bgmEmbed" style="display:none"></div>
-<p class="small bgm-note">전부 공식 게임 음원이에요. 유튜브로 재생하고, 재생을 눌렀을 때만 불러와서 첫 화면이 느려지지 않아요. 루가 에알다·변모한 루가 에알다는 전용 OST가 아직 공개되지 않아 공식 트레일러·시즌1 티저 음원으로 재생해요. 색상 테마를 고르면 BGM도 그 몹으로 바뀌어요.</p>
 </div></details>
 </header>
 <main>
@@ -839,9 +855,9 @@ body.motion-off .bgm-backdrop,body.motion-off .bgm-details[open]{animation:none}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.16"></script>
-<script src="app.js?v=2026.12.20.16"></script>
-<script src="runner.js?v=2026.12.20.16"></script>
+<script src="data.js?v=2026.12.20.17"></script>
+<script src="app.js?v=2026.12.20.17"></script>
+<script src="runner.js?v=2026.12.20.17"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -941,7 +957,7 @@ body.motion-off .bgm-backdrop,body.motion-off .bgm-details[open]{animation:none}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.16", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.17", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1067,7 +1083,7 @@ body.motion-off .bgm-backdrop,body.motion-off .bgm-details[open]{animation:none}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.16";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.17";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -1080,22 +1096,22 @@ body.motion-off .bgm-backdrop,body.motion-off .bgm-details[open]{animation:none}
  }catch(e){}
  // BGM: 전부 공식 게임 음원(공식 OST·오케스트라) 또는 공식 트레일러 음원을 유튜브로 재생해요. 오리지널 생성 루프 없음.
  var THEMES={
-  "오프닝 (영웅의 서막)":{desc:"영웅의 증표 — 공식 오케스트라 음원이에요."},
-  "엔딩 (귀환의 노을)":{desc:"공식 오케스트라 음원이에요."},
-  "네르기간테 (멸진룡)":{desc:"네르기간테 테마 — 공식 오케스트라 음원이에요."},
-  "크샬다오라 (강룡)":{desc:"크샬다오라 테마 — 공식 오케스트라 음원이에요."},
-  "테오-테스카토르 (염왕룡)":{desc:"염국의 왕비 — 몬스터헌터 월드 공식 OST 음원이에요."},
-  "리오레우스 (화룡)":{desc:"리오레우스 테마 — 공식 오케스트라 음원이에요."},
-  "루가 에알다 (광릉룡)":{desc:"전용 OST가 아직 공개되지 않아 공식 루가 에알다 트레일러 음원으로 재생해요."},
-  "이블조 (공폭룡)":{desc:"건탐의 악마 — 몬스터헌터 트라이 공식 전투 테마예요."},
-  "진오우거 (뇌랑룡)":{desc:"섬렬한 창광 — 공식 OST 음원이에요."},
-  "변모한 루가 에알다 (결정화)":{desc:"전용 OST가 아직 공개되지 않아 공식 시즌1 티저 음원으로 재생해요."},
-  "볼가노스 (용암룡)":{desc:"대지와 생명의 힘찬 약동 — 용결정의 땅 대형 몬스터 전투 BGM 공식 음원이에요."},
-  "리오레우스 아종 (창화룡)":{desc:"아종 전용곡이 없어 화룡 테마 공식 음원으로 재생해요."},
-  "도도가마루 (암적룡)":{desc:"용결정의 땅 전투 BGM — 몬스터헌터 월드 공식 OST 음원이에요."},
-  "우라간킨 (폭추룡)":{desc:"대지와 생명의 힘찬 약동 — 용결정의 땅 대형 몬스터 전투 BGM 공식 음원이에요."},
-  "마을 (캠프의 아침)":{desc:"마을 테마 — 공식 오케스트라 음원이에요."},
-  "안쟈나프 (만악룡)":{desc:"숲을 누비는 만악의 용 — 몬스터헌터 월드 공식 OST 음원이에요. 고대수의 숲 대형 몬스터 전투 BGM이에요."}
+  "오프닝 (영웅의 서막)":{desc:"공식 음원"},
+  "엔딩 (귀환의 노을)":{desc:"공식 음원"},
+  "네르기간테 (멸진룡)":{desc:"공식 음원"},
+  "크샬다오라 (강룡)":{desc:"공식 음원"},
+  "테오-테스카토르 (염왕룡)":{desc:"공식 음원"},
+  "리오레우스 (화룡)":{desc:"공식 음원"},
+  "루가 에알다 (광릉룡)":{desc:"공식 트레일러 음원"},
+  "이블조 (공폭룡)":{desc:"공식 음원"},
+  "진오우거 (뇌랑룡)":{desc:"공식 음원"},
+  "변모한 루가 에알다 (결정화)":{desc:"공식 티저 음원"},
+  "볼가노스 (용암룡)":{desc:"공식 음원"},
+  "리오레우스 아종 (창화룡)":{desc:"공식 음원"},
+  "도도가마루 (암적룡)":{desc:"공식 음원"},
+  "우라간킨 (폭추룡)":{desc:"공식 음원"},
+  "마을 (캠프의 아침)":{desc:"공식 음원"},
+  "안쟈나프 (만악룡)":{desc:"공식 음원"}
  };
  var OFFICIAL={
   "오프닝 (영웅의 서막)":"D9Y-o_mcEDQ",
@@ -1120,8 +1136,8 @@ body.motion-off .bgm-backdrop,body.motion-off .bgm-details[open]{animation:none}
  Object.keys(THEMES).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});
  try{var saved=localStorage.getItem("mho-bgm-theme");if(saved&&THEMES[saved])sel.value=saved}catch(e){}
  function showDesc(){
-  if(!desc)return;
-  desc.textContent=THEMES[sel.value].desc+" 재생 버튼을 눌러주세요.";
+  if(desc)desc.textContent=THEMES[sel.value].desc;
+  var t=document.getElementById("bgmTitle");if(t)t.textContent=sel.value;
  }
  var embedOn=false,ytPlayer=null,ytTimer=null,ytPending=null;
  function refreshEmbed(){
@@ -1139,7 +1155,7 @@ body.motion-off .bgm-backdrop,body.motion-off .bgm-details[open]{animation:none}
     onReady:function(e){try{e.target.unMute();e.target.setVolume(80);e.target.playVideo()}catch(err){}},
     onStateChange:function(e){
      var st=document.getElementById("bgmStatus");
-     if(e.data===1){if(ytTimer){clearTimeout(ytTimer);ytTimer=null}if(st)st.textContent="재생 중이에요. 정지를 누르면 멈춰요."}
+     if(e.data===1){if(ytTimer){clearTimeout(ytTimer);ytTimer=null}if(st)st.textContent="재생 중"}
     }
    }});
   ytTimer=setTimeout(function(){
@@ -1160,7 +1176,7 @@ body.motion-off .bgm-backdrop,body.motion-off .bgm-details[open]{animation:none}
   if(embedOn){refreshEmbed();return}
   embedOn=true;btn.textContent="정지";
   embed.style.display="block";
-  embed.innerHTML='<div id="bgmWrap" style="height:0;overflow:hidden;opacity:.01;pointer-events:none"><div id="bgmYt"></div></div><p class="small" id="bgmStatus" style="margin:6px 2px 0">재생을 시작하고 있어요…</p>';
+  embed.innerHTML='<div id="bgmWrap" style="height:0;overflow:hidden;opacity:.01;pointer-events:none"><div id="bgmYt"></div></div><p class="small" id="bgmStatus" style="margin:6px 2px 0">재생 중…</p>';
   if(window.YT&&YT.Player){createYt(id)}
   else{
    ytPending=id;
@@ -1462,7 +1478,9 @@ lastY=y;tick=false})},{passive:true});})();
  var d=document.querySelector('.bgm-details');if(!d)return;
  var home=document.createComment('bgm-home');d.parentNode.insertBefore(home,d);
  var back=null,btn=document.getElementById('bgmBtn');
- function syncPlaying(){document.body.classList.toggle('bgm-playing',!!btn&&btn.textContent.trim()==='정지')}
+ function syncPlaying(){var on=!!btn&&btn.textContent.trim()==='정지';document.body.classList.toggle('bgm-playing',on);
+  var a=document.getElementById('bgmState'),b=document.getElementById('bgmPlayState');
+  if(a)a.textContent=on?'재생 중':'정지';if(b)b.textContent=on?'재생 중':'정지'}
  if(btn)new MutationObserver(syncPlaying).observe(btn,{childList:true,characterData:true,subtree:true});
  syncPlaying();
  d.addEventListener('toggle',function(){
