@@ -558,6 +558,64 @@ body.bgm-playing .bgm-state{color:var(--accent)}
 .bgm-details[open] select{width:100%;min-height:44px;border-radius:12px}
 #bgmStatus{margin:8px 2px 0;font-size:12px}
 @media(min-width:768px){.bgm-details[open]{width:min(380px,calc(100vw - 40px))}}
+
+/* ===== v.18 전 탭 최종 폴리싱: 가시성·트렌디 디테일 (UI/CSS만, 로직·ID·저장 무변경) ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--edge:inset 0 1px 0 rgba(255,255,255,.12)}
+html{-webkit-text-size-adjust:100%}
+body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"ss01" 1;text-rendering:optimizeLegibility;overflow-x:clip}
+main{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));box-shadow:var(--edge),0 -18px 44px rgba(0,0,0,.18)}
+.tab{padding-bottom:24px}
+h1,h2,h3,.sec-title,.pack-name,.mon b{text-wrap:balance}
+p,.small,.sec-note,.sub{ text-wrap:pretty}
+.small,.sec-note,.sub,.pack-sub,.mon .parts,.sources-box,.g-axis span,.cross-summary>div{color:color-mix(in srgb,var(--text) 74%,var(--muted))}
+.kpi b,.cross-summary b,table,.chip,.coupon code,input,select{font-variant-numeric:tabular-nums}
+::selection{background:color-mix(in srgb,var(--accent) 38%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+/* BGM 팝업 ↔ 지붕 몬스터 겹침 제거 */
+#navRunner{transition:opacity .28s var(--ease),filter .28s var(--ease)}
+body.bgm-open #navRunner{opacity:0!important;pointer-events:none!important;filter:blur(3px)}
+.bgm-details[open]{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));box-shadow:0 24px 64px rgba(0,0,0,.55),var(--edge),0 0 34px color-mix(in srgb,var(--accent) 22%,transparent)}
+/* 배너 이중 텍스트: 하단 스크림으로 원본 포스터 글자 가리고 HTML 제목만 또렷하게 */
+.banner.event-hero{position:relative;isolation:isolate;overflow:hidden;align-items:flex-end;min-height:168px;box-shadow:0 14px 34px rgba(0,0,0,.34),var(--edge)}
+.banner.event-hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(0,0,0,.04) 18%,rgba(0,0,0,.42) 52%,rgba(0,0,0,.78) 100%)}
+.banner.event-hero>*{position:relative;z-index:1}
+.banner.event-hero b{letter-spacing:-.02em;line-height:1.22}
+.banner-sub{line-height:1.45}
+/* 스티키 탭 바: 본문 위 고정 + 공간감 있는 상단 하이라이트 */
+nav{z-index:60;top:calc(8px + env(safe-area-inset-top,0px));box-shadow:var(--edge),0 14px 36px rgba(0,0,0,.28),0 2px 10px rgba(0,0,0,.16)}
+nav button{transition:color .25s var(--ease),opacity .25s var(--ease),transform .18s var(--ease)}
+#tabInk{transition:left .5s cubic-bezier(.22,1.25,.36,1),width .5s cubic-bezier(.22,1.25,.36,1);box-shadow:var(--edge),0 6px 18px color-mix(in srgb,var(--accent) 42%,transparent)}
+/* 필터·세그먼트: 1줄 가로 스크롤 레일 */
+.filters,.seg{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:2px}
+.filters::-webkit-scrollbar,.seg::-webkit-scrollbar,#coupons::-webkit-scrollbar{display:none}
+.filters button,.seg button{flex:0 0 auto;scroll-snap-align:start}
+.filters{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+#coupons{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+/* 표: 가로 스크롤 래퍼(JS가 감쌈) + 글자 꺾임 방지 */
+.table-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;margin:2px -2px;padding:0 2px}
+.table-scroll table{width:max-content;min-width:100%}
+th,td{word-break:keep-all;line-height:1.45;padding-top:9px;padding-bottom:9px}
+td:first-child{font-weight:600}
+/* 탈카드 일관성: 이중 박스 제거, 헤어라인·행간 */
+.group .group,.group .ko-summary{border:none;box-shadow:none;background:transparent}
+.row,.row-item,.coupon,.endemic-row{padding-top:14px;padding-bottom:14px}
+.group{box-shadow:var(--edge)}
+.banner,.task-card,.pack-card{box-shadow:var(--edge)}
+details>summary{transition:opacity .2s var(--ease),transform .18s var(--ease)}
+/* 눌림 손맛 */
+button,.btn,.banner,summary,.mon,.g-row{transition:transform .18s var(--ease),opacity .2s var(--ease),background-color .25s var(--ease),color .25s var(--ease)}
+button:active,.btn:active,.banner:active,summary:active,.mon:active{transform:scale(.98)}
+input[type=checkbox]:active{transform:scale(.92)}
+img{user-select:none;-webkit-user-drag:none}
+@media(max-width:767px){
+ main{padding-left:16px;padding-right:16px}
+ .banner.event-hero{min-height:158px;padding:16px}
+ th,td{font-size:13px;padding-left:7px;padding-right:7px}
+}
+@media(min-width:768px){main{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){button,.btn,.banner,summary,.mon,#navRunner{transition:none}button:active,.btn:active,.banner:active{transform:none}}
+body.motion-off button:active,body.motion-off .banner:active{transform:none}
 </style>
 </head>
 <body>
@@ -568,7 +626,7 @@ body.bgm-playing .bgm-state{color:var(--accent)}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.17</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.18</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-20 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
@@ -855,9 +913,9 @@ body.bgm-playing .bgm-state{color:var(--accent)}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.17"></script>
-<script src="app.js?v=2026.12.20.17"></script>
-<script src="runner.js?v=2026.12.20.17"></script>
+<script src="data.js?v=2026.12.20.18"></script>
+<script src="app.js?v=2026.12.20.18"></script>
+<script src="runner.js?v=2026.12.20.18"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -957,7 +1015,7 @@ body.bgm-playing .bgm-state{color:var(--accent)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.17", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.18", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1083,7 +1141,7 @@ body.bgm-playing .bgm-state{color:var(--accent)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.17";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.18";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -1497,6 +1555,31 @@ lastY=y;tick=false})},{passive:true});})();
   }
  });
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open)d.open=false});
+})();
+</script>
+
+<script>
+/* v.18 폴리싱 인터랙션: 표 가로 스크롤 래퍼 + 가로 레일 스와이프 충돌 방지 (로직 무변경) */
+(function(){
+ function wrapTables(scope){
+  (scope||document).querySelectorAll('table').forEach(function(t){
+   if(t.parentNode&&t.parentNode.classList.contains('table-scroll'))return;
+   var w=document.createElement('div');w.className='table-scroll';
+   t.parentNode.insertBefore(w,t);w.appendChild(t);
+  });
+ }
+ wrapTables(document);
+ var pending=false;
+ new MutationObserver(function(){
+  if(pending)return;pending=true;
+  requestAnimationFrame(function(){pending=false;wrapTables(document)});
+ }).observe(document.body,{childList:true,subtree:true});
+ var main=document.querySelector('main');if(!main)return;
+ ['touchstart','mousedown'].forEach(function(type){
+  main.addEventListener(type,function(e){
+   if(e.target.closest&&e.target.closest('#coupons,.filters,.seg,.table-scroll,.gantt'))e.stopPropagation();
+  },{capture:true,passive:true});
+ });
 })();
 </script>
 </body>
