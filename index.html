@@ -468,6 +468,13 @@ body.motion-off #stageFx{display:none}
 @keyframes stretchy{0%,100%{transform:none}40%{transform:scale(1.12,.82) translateY(3px)}70%{transform:scale(.94,1.14) translateY(-4px)}}
 .fx-p{position:fixed;pointer-events:none;z-index:301;animation:burst .75s ease-out forwards}
 .fx-say{max-width:min(78vw,320px);white-space:normal;text-align:center;line-height:1.35}
+/* 말풍선 강조: 몬스터 이름은 분홍 굵게+밑줄, 속성은 속성별 밝은 색 (어두운 말풍선 배경 대비 확보) */
+.fx-say .mon-name{color:#ff9ecb;font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+.fx-say .el{font-weight:900}
+.fx-say .el-fire{color:#ff9a4d}.fx-say .el-water{color:#57c8ff}.fx-say .el-thunder{color:#ffd83d}
+.fx-say .el-ice{color:#a5ecff}.fx-say .el-dragon{color:#e08cff}.fx-say .el-poison{color:#b6e34d}
+.fx-say .el-sleep{color:#a8b8ff}.fx-say .el-para{color:#fff3a0}.fx-say .el-blast{color:#ff7a59}
+.fx-say .el-stun{color:#ffb3c8}
 body.stage-shake header{animation:stageShake .4s ease}
 @media(prefers-reduced-motion:reduce){#navRunner.rage img,#navRunner.skill img,#navRunner.stretch img{animation:none}.fx-p{display:none}}
 body.motion-off #navRunner.rage img,body.motion-off #navRunner.skill img{animation:none}
@@ -1603,7 +1610,7 @@ body.bgm-open #turfRival{opacity:0!important}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.80</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.81</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1913,9 +1920,9 @@ body.bgm-open #turfRival{opacity:0!important}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.80"></script>
-<script src="app.js?v=2026.12.20.80"></script>
-<script src="runner.js?v=2026.12.20.80"></script>
+<script src="data.js?v=2026.12.20.81"></script>
+<script src="app.js?v=2026.12.20.81"></script>
+<script src="runner.js?v=2026.12.20.81"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2015,7 +2022,7 @@ body.bgm-open #turfRival{opacity:0!important}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.80", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.81", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2159,7 +2166,7 @@ body.bgm-open #turfRival{opacity:0!important}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.80";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.81";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2538,9 +2545,41 @@ lastY=y;tick=false})},{passive:true});})();
   setTimeout(function(){ring.remove()},700);}
  /* 말풍선: el을 주면 캐릭터를 따라다님 (돌아다니는 몬스터가 말풍선 버리고 떠나지 않게).
     화면 밖으로 나가지 않게 말풍선 실제 너비/높이로 위치 보정. */
+ /* 말풍선 강조: 몬스터 이름·속성 단어만 색 span으로 감싸고 나머지는 textContent라 HTML 주입 불가.
+    한 글자 속성(불·물·용·독)은 조사/공백이 뒤따를 때만 매칭해 '물어뜯어·용결정' 같은 오탐 방지. */
+ var SAY_NAMES=null;
+ function sayNames(){
+  if(SAY_NAMES)return SAY_NAMES;
+  var extra=['진오우거','테오 테스카토르','볼가노스','리오레우스 아종','도도가마루','우라간킨','이블조','변모한 루가 에알다','설귀수'];
+  try{if(typeof MONSTERS!=='undefined')MONSTERS.forEach(function(mo){if(mo&&mo.name)extra.push(mo.name)})}catch(e){}
+  SAY_NAMES=extra.filter(function(n,i){return extra.indexOf(n)===i}).sort(function(a,b){return b.length-a.length});
+  return SAY_NAMES;}
+ var SAY_ELEM=[['화염','fire'],['불꽃','fire'],['뇌광충','thunder'],['뇌광','thunder'],['번개','thunder'],
+  ['얼음','ice'],['수면','sleep'],['마비','para'],['폭파','blast'],['기절','stun'],['용속성','dragon'],
+  ['불','fire'],['물','water'],['용','dragon'],['독','poison']];
+ function sayFill(b,txt){
+  txt=String(txt==null?'':txt);
+  var names=sayNames(),i=0,plain='';
+  function flush(){if(plain){b.appendChild(document.createTextNode(plain));plain=''}}
+  function span(cls,s){flush();var sp=document.createElement('span');sp.className=cls;sp.textContent=s;b.appendChild(sp)}
+  while(i<txt.length){
+   var hit=null,hitCls='';
+   for(var n=0;n<names.length;n++){if(txt.startsWith(names[n],i)){hit=names[n];hitCls='mon-name';break}}
+   if(!hit){
+    var prev=i>0?txt[i-1]:'';
+    if(!/[가-힣]/.test(prev)){
+     for(var k=0;k<SAY_ELEM.length;k++){
+      var w=SAY_ELEM[k][0];
+      if(!txt.startsWith(w,i))continue;
+      var next=txt[i+w.length]||'';
+      if(w.length===1&&next&&!/[은는이가을를의에로와과도만\s·!?,.…~:;()\/]/.test(next))continue;
+      hit=w;hitCls='el el-'+SAY_ELEM[k][1];break;}}}
+   if(hit){span(hitCls,hit);i+=hit.length}
+   else{plain+=txt[i];i++}}
+  flush();}
  function say(x,y,txt,dur,el){if(motionOff())return;
   dur=dur||2600;
-  var b=document.createElement('div');b.className='fx-say';b.textContent=txt;
+  var b=document.createElement('div');b.className='fx-say';sayFill(b,txt);
   b.style.animationDuration=dur+'ms';
   document.body.appendChild(b);
   var alive=true,raf=0;
@@ -3374,7 +3413,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.80').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.81').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -3646,6 +3685,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘·테마 패널에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.20.81",d:"12월 20일",items:["말풍선에서 몬스터 이름은 분홍으로, 불·물·번개 등 속성은 속성별 색으로 강조돼요"]},
   {v:"2026.12.20.80",d:"12월 20일",items:["말풍선이 몬스터를 따라다녀요 — 말하다 혼자 떠나지 않아요"]},
   {v:"2026.12.20.79",d:"12월 20일",items:["광역기가 훨씬 화려해지고 렉은 줄었어요 — 화면 전체 폭발!"]},
   {v:"2026.12.20.78",d:"12월 20일",items:["말풍선이 더 오래 떠서 대화를 천천히 읽을 수 있어요"]},
@@ -3658,7 +3698,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.20.80",KEY="mho-release-seen";
+ var CUR="2026.12.20.81",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
