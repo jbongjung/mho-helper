@@ -1141,6 +1141,25 @@ body[data-theme="contrast"] #fieldLayer{filter:saturate(1.18) contrast(1.06)}
 .stage-moon{filter:drop-shadow(0 0 26px rgba(255,214,140,.55))}
 header h1,header>p{text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6)}
 body[data-palette="light"] header h1,body[data-palette="light"] header>p{text-shadow:0 1px 10px rgba(255,250,240,.65)}
+
+/* ===== v.35 필드별 특색: 테마마다 환경생물 색감·빛 위치 구분 ===== */
+body[data-palette="zinogre"] .fc{filter:drop-shadow(0 4px 8px rgba(77,178,255,.55)) hue-rotate(8deg)}
+body[data-palette="ruga"] .fc{filter:drop-shadow(0 4px 8px rgba(232,200,90,.55)) sepia(.25)}
+body[data-palette="ruga2"] .fc{filter:drop-shadow(0 4px 9px rgba(216,74,224,.6)) hue-rotate(-18deg)}
+body[data-palette="teo"] .fc,body[data-palette="volganos"] .fc{filter:drop-shadow(0 4px 8px rgba(255,106,31,.6)) saturate(1.2)}
+body[data-palette="azure"] .fc{filter:drop-shadow(0 4px 8px rgba(127,212,242,.55)) brightness(1.08)}
+body[data-palette="dodogama"] .fc{filter:drop-shadow(0 4px 8px rgba(143,216,242,.5)) saturate(.92)}
+body[data-palette="uragaan"] .fc{filter:drop-shadow(0 4px 8px rgba(232,161,58,.5)) sepia(.3)}
+body[data-palette="nergi"] .fc{filter:drop-shadow(0 4px 8px rgba(224,50,42,.5)) saturate(1.05)}
+body[data-palette="kushala"] .fc{filter:drop-shadow(0 4px 8px rgba(47,168,160,.55)) hue-rotate(10deg)}
+body[data-palette="rathalos"] .fc{filter:drop-shadow(0 4px 8px rgba(232,106,44,.5))}
+body[data-palette="village"] .fc{filter:drop-shadow(0 4px 8px rgba(230,190,110,.55)) brightness(1.06)}
+body[data-palette="deviljho"] .fc{filter:drop-shadow(0 4px 8px rgba(168,217,78,.5)) hue-rotate(6deg)}
+body[data-palette="light"] .fc{filter:drop-shadow(0 4px 7px rgba(255,179,122,.6)) brightness(1.05)}
+body[data-palette="zinogre"] #fieldLayer::before,body[data-palette="kushala"] #fieldLayer::before{background:radial-gradient(420px 220px at 70% 22%,color-mix(in srgb,var(--field-glow) 26%,transparent),transparent 70%)}
+body[data-palette="volganos"] #fieldLayer::before,body[data-palette="teo"] #fieldLayer::before{background:radial-gradient(460px 240px at 50% 88%,color-mix(in srgb,var(--field-glow) 30%,transparent),transparent 72%)}
+body[data-palette="ruga2"] #fieldLayer::before{background:radial-gradient(420px 260px at 30% 18%,color-mix(in srgb,var(--field-glow) 28%,transparent),transparent 70%)}
+body[data-palette="village"] #fieldLayer::before,body[data-palette="light"] #fieldLayer::before{background:radial-gradient(480px 260px at 24% 26%,color-mix(in srgb,var(--field-glow) 30%,transparent),transparent 72%)}
 </style>
 </head>
 <body>
@@ -1157,7 +1176,7 @@ body[data-palette="light"] header h1,body[data-palette="light"] header>p{text-sh
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 </div></div>
 <p style="font-weight:700">for 길드원 DR 동균 춘엽 영국 재봉 DRC 성이 우림 재홍 태준</p>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.34</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.35</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1433,9 +1452,9 @@ body[data-palette="light"] header h1,body[data-palette="light"] header>p{text-sh
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.34"></script>
-<script src="app.js?v=2026.12.20.34"></script>
-<script src="runner.js?v=2026.12.20.34"></script>
+<script src="data.js?v=2026.12.20.35"></script>
+<script src="app.js?v=2026.12.20.35"></script>
+<script src="runner.js?v=2026.12.20.35"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1535,7 +1554,7 @@ body[data-palette="light"] header h1,body[data-palette="light"] header>p{text-sh
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.34", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.35", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1675,7 +1694,7 @@ body[data-palette="light"] header h1,body[data-palette="light"] header>p{text-sh
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.34";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.35";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2518,20 +2537,26 @@ lastY=y;tick=false})},{passive:true});})();
   goat:'<svg viewBox="0 0 48 40"><ellipse cx="22" cy="25" rx="14" ry="9.5" fill="#e8e2d4"/><circle cx="36" cy="17" r="8" fill="#f2ecdd"/><path d="M31 11 Q26 2 20 5 M39 10 Q39 1 33 2" stroke="#b8a888" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M36 24 l-2 7 l6-2Z" fill="#d8cdb4"/><circle cx="38" cy="15" r="2" fill="#221a12"/><ellipse cx="43" cy="20" rx="2.6" ry="2" fill="#c8b898"/><path d="M14 32 v7 M30 32 v7" stroke="#d8cdb4" stroke-width="4.4" stroke-linecap="round"/><path d="M8 21 Q3 16 7 12" stroke="#e8e2d4" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
  };
  var SETS={
-  forest:[['bird','fc-fly','left:4%;top:118px'],['butterfly','fc-flutter','left:38%;top:150px'],['firefly','fc-bob','left:10%;bottom:96px']],
-  meadow:[['butterfly','fc-flutter','left:6%;top:132px'],['bird','fc-fly','left:30%;top:104px'],['rabbit','fc-hop','left:8%;bottom:64px']],
-  swamp:[['frog','fc-hop','left:7%;bottom:66px'],['dragonfly','fc-flutter','left:36%;top:126px'],['firefly','fc-bob','left:16%;top:168px']],
-  volcano:[['lizard','fc-crawl','left:6%;bottom:62px'],['moth','fc-flutter','left:34%;top:124px'],['firefly','fc-bob','left:14%;top:164px']],
-  crystal:[['butterfly','fc-flutter','left:8%;top:126px'],['rabbit','fc-hop','left:10%;bottom:64px'],['firefly','fc-bob','left:42%;top:158px']],
-  thorn:[['crow','fc-fly','left:4%;top:110px'],['lizard','fc-crawl','left:8%;bottom:62px'],['moth','fc-flutter','left:40%;top:148px']],
-  storm:[['bird','fc-fly','left:4%;top:116px'],['dragonfly','fc-flutter','left:40%;top:150px'],['goat','fc-bob','left:7%;bottom:62px']],
-  highland:[['goat','fc-bob','left:7%;bottom:62px'],['bird','fc-fly','left:28%;top:106px'],['butterfly','fc-flutter','left:44%;top:150px']]
+  zinogre:[['bird','fc-fly','left:4%;top:112px'],['dragonfly','fc-flutter','left:40%;top:146px'],['firefly','fc-bob','left:14%;top:172px']],
+  ruga:[['butterfly','fc-flutter','left:8%;top:124px'],['rabbit','fc-hop','left:10%;bottom:64px'],['firefly','fc-bob','left:44%;top:156px']],
+  ruga2:[['moth','fc-flutter','left:10%;top:120px'],['butterfly','fc-flutter','left:42%;top:152px'],['firefly','fc-bob','left:18%;bottom:96px']],
+  teo:[['lizard','fc-crawl','left:6%;bottom:62px'],['moth','fc-flutter','left:36%;top:122px'],['bird','fc-fly','left:24%;top:100px']],
+  volganos:[['lizard','fc-crawl','left:8%;bottom:62px'],['firefly','fc-bob','left:38%;top:140px'],['moth','fc-flutter','left:16%;top:162px']],
+  azure:[['bird','fc-fly','left:6%;top:104px'],['butterfly','fc-flutter','left:44%;top:148px'],['dragonfly','fc-flutter','left:20%;top:166px']],
+  dodogama:[['rabbit','fc-hop','left:9%;bottom:64px'],['butterfly','fc-flutter','left:38%;top:130px'],['bird','fc-fly','left:22%;top:102px']],
+  uragaan:[['lizard','fc-crawl','left:6%;bottom:62px'],['goat','fc-bob','left:30%;bottom:66px'],['moth','fc-flutter','left:42%;top:132px']],
+  nergi:[['crow','fc-fly','left:4%;top:108px'],['moth','fc-flutter','left:40%;top:150px'],['lizard','fc-crawl','left:10%;bottom:62px']],
+  kushala:[['dragonfly','fc-flutter','left:10%;top:122px'],['bird','fc-fly','left:30%;top:100px'],['butterfly','fc-flutter','left:46%;top:156px']],
+  rathalos:[['bird','fc-fly','left:5%;top:110px'],['butterfly','fc-flutter','left:40%;top:150px'],['frog','fc-hop','left:9%;bottom:66px']],
+  village:[['butterfly','fc-flutter','left:7%;top:128px'],['rabbit','fc-hop','left:9%;bottom:64px'],['bird','fc-fly','left:34%;top:104px']],
+  deviljho:[['frog','fc-hop','left:7%;bottom:66px'],['crow','fc-fly','left:26%;top:106px'],['firefly','fc-bob','left:16%;top:168px']],
+  light:[['bird','fc-fly','left:6%;top:106px'],['butterfly','fc-flutter','left:42%;top:146px'],['rabbit','fc-hop','left:10%;bottom:64px']]
  };
  var cur='';
  function build(){
-  var f=document.body.getAttribute('data-field')||'forest';
+  var f=document.body.getAttribute('data-palette')||'nergi';
   if(f===cur)return;cur=f;box.innerHTML='';
-  (SETS[f]||SETS.forest).forEach(function(c,i){
+  (SETS[f]||SETS.nergi).forEach(function(c,i){
    var el=document.createElement('div');
    el.className='fc '+c[1];el.setAttribute('style',c[2]+';animation-delay:-'+(i*1.7)+'s');
    el.innerHTML=T[c[0]];
@@ -2543,7 +2568,7 @@ lastY=y;tick=false})},{passive:true});})();
   });
  }
  build();
- new MutationObserver(build).observe(document.body,{attributes:true,attributeFilter:['data-field']});
+ new MutationObserver(build).observe(document.body,{attributes:true,attributeFilter:['data-palette','data-field']});
  setTimeout(build,400);
 })();
 </script>
