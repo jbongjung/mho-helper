@@ -1613,7 +1613,7 @@ body.bgm-open #turfRival{opacity:0!important}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.82</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.83</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1881,7 +1881,6 @@ body.bgm-open #turfRival{opacity:0!important}
 <div class="panel"><button class="sheet-x" id="palClose" aria-label="닫기">✕</button><div class="grab"></div>
 <b>색상 테마</b>
 <div class="pal-grid" id="palGrid"></div>
-<button class="btn ghost" id="notesAgainBtn" style="width:100%;margin-top:14px">릴리즈노트 다시 보기</button>
 </div>
 </div>
 
@@ -1923,9 +1922,9 @@ body.bgm-open #turfRival{opacity:0!important}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.82"></script>
-<script src="app.js?v=2026.12.20.82"></script>
-<script src="runner.js?v=2026.12.20.82"></script>
+<script src="data.js?v=2026.12.20.83"></script>
+<script src="app.js?v=2026.12.20.83"></script>
+<script src="runner.js?v=2026.12.20.83"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2033,7 +2032,7 @@ body.bgm-open #turfRival{opacity:0!important}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.82", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.83", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2177,7 +2176,7 @@ body.bgm-open #turfRival{opacity:0!important}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.82";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.83";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -3426,7 +3425,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.82').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.83').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -3663,9 +3662,10 @@ lastY=y;tick=false})},{passive:true});})();
 })();
 </script>
 <script>
-/* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘·테마 패널에서 다시 보기 ===== */
+/* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.20.83",d:"12월 20일",items:["테마 패널의 릴리즈노트 다시 보기 버튼을 뺐어요 — 상단 아이콘으로 보세요"]},
   {v:"2026.12.20.82",d:"12월 20일",items:["도감에 대표 약점을 크게 표시해요 — 토비카가치는 물, 네르기간테는 번개로 정리","앱 1.26 보안 업데이트 — 외부 페이지가 앱 기능을 건드리지 못하게 막고, 앱 파일 서명을 확인한 뒤 설치해요","길드 공지 저장소를 정리했어요 — 기존 공지와 기록은 그대로예요"]},
   {v:"2026.12.20.81",d:"12월 20일",items:["말풍선에서 몬스터 이름은 분홍으로, 불·물·번개 등 속성은 속성별 색으로 강조돼요"]},
   {v:"2026.12.20.80",d:"12월 20일",items:["말풍선이 몬스터를 따라다녀요 — 말하다 혼자 떠나지 않아요"]},
@@ -3680,7 +3680,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.20.82",KEY="mho-release-seen";
+ var CUR="2026.12.20.83",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
@@ -3720,8 +3720,6 @@ lastY=y;tick=false})},{passive:true});})();
  function open(mode){if(mode!=="new")page=0;render(mode||"all");sheet.classList.add("on");}
  function close(){sheet.classList.remove("on");try{localStorage.setItem(KEY,CUR);}catch(e){}}
  document.getElementById("notesBtn").addEventListener("click",function(){open("all")});
- var again=document.getElementById("notesAgainBtn");
- if(again)again.addEventListener("click",function(){document.getElementById("palSheet").classList.remove("on");open("all");});
  document.getElementById("notesDim").addEventListener("click",close);
  document.getElementById("notesClose").addEventListener("click",close);
  document.getElementById("notesDone").addEventListener("click",close);
