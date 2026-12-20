@@ -1406,6 +1406,47 @@ body.themed[data-palette="light"][data-theme="glass"] main{
  background-color:color-mix(in srgb,var(--sheet,#f4efe6) 82%,transparent)}
 body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
  background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--text)}
+
+/* ===== v.55 스타일·팔레트 선택 버튼은 미리보기 고정 =====
+   원인: 버튼에 붙은 .btn.ghost를 현재 스타일 규칙(하이 콘트라스트 검정 등)이
+   같은 우선순위로 뒤에서 덮어, 미리보기가 전부 현재 스타일 색으로 보였음.
+   선택 표시는 테두리/✓만, 버튼 자체 색은 현재 스타일·팔레트와 무관하게 고정. */
+body[data-theme] .ui-ctl button.btn.ghost[data-uitheme="guild"],
+body[data-theme] .ui-ctl button.btn.ghost[data-uitheme="guild"].on{
+ background:linear-gradient(160deg,#33251a,#17110d);color:#f7efe2;
+ border:1px solid rgba(240,214,170,.45);box-shadow:inset 0 1px 0 rgba(255,214,160,.18)}
+body[data-theme] .ui-ctl button.btn.ghost[data-uitheme="glass"],
+body[data-theme] .ui-ctl button.btn.ghost[data-uitheme="glass"].on{
+ background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(186,230,253,.34));color:#16324a;
+ border:1px solid rgba(255,255,255,.75);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(160%);
+ -webkit-backdrop-filter:blur(14px) saturate(160%)}
+body[data-theme] .ui-ctl button.btn.ghost[data-uitheme="notebook"],
+body[data-theme] .ui-ctl button.btn.ghost[data-uitheme="notebook"].on{
+ background:linear-gradient(160deg,#fbf6ea,#f1e6cf);color:#241a10;
+ border:1px solid rgba(90,70,45,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+body[data-theme] .ui-ctl button.btn.ghost[data-uitheme="contrast"],
+body[data-theme] .ui-ctl button.btn.ghost[data-uitheme="contrast"].on{
+ background:#000;color:#fff;border:1px solid rgba(255,255,255,.65);box-shadow:none}
+body[data-theme] .ui-ctl button.btn.ghost[data-uitheme].on{
+ outline:2.5px solid var(--accent);outline-offset:2px}
+/* 팔레트 버튼도 각 팔레트 색으로 고정(색 점은 인라인 배경이라 그대로 유지) */
+body[data-theme] .pal-grid button.pal-opt{border:1px solid rgba(255,255,255,.22)}
+body[data-theme] .pal-grid button.pal-opt[data-pal="zinogre"]{background:linear-gradient(160deg,#1f2938,#141a26);color:#eef4ff}
+body[data-theme] .pal-grid button.pal-opt[data-pal="ruga"]{background:linear-gradient(160deg,#342818,#241c12);color:#fdf3df}
+body[data-theme] .pal-grid button.pal-opt[data-pal="ruga2"]{background:linear-gradient(160deg,#281c3e,#1a1228);color:#f4efff}
+body[data-theme] .pal-grid button.pal-opt[data-pal="teo"]{background:linear-gradient(160deg,#3a2517,#26170f);color:#fff3e2}
+body[data-theme] .pal-grid button.pal-opt[data-pal="volganos"]{background:linear-gradient(160deg,#361a0e,#241109);color:#fff0e0}
+body[data-theme] .pal-grid button.pal-opt[data-pal="azure"]{background:linear-gradient(160deg,#1b3042,#12202e);color:#eaf6ff}
+body[data-theme] .pal-grid button.pal-opt[data-pal="dodogama"]{background:linear-gradient(160deg,#27313d,#1a2129);color:#f0f7fc}
+body[data-theme] .pal-grid button.pal-opt[data-pal="uragaan"]{background:linear-gradient(160deg,#30271a,#201a12);color:#fdf3e0}
+body[data-theme] .pal-grid button.pal-opt[data-pal="nergi"]{background:linear-gradient(160deg,#31271e,#221a14);color:#f7efe2}
+body[data-theme] .pal-grid button.pal-opt[data-pal="kushala"]{background:linear-gradient(160deg,#22322f,#16211f);color:#eef7f2}
+body[data-theme] .pal-grid button.pal-opt[data-pal="rathalos"]{background:linear-gradient(160deg,#372622,#241a18);color:#fdf0e6}
+body[data-theme] .pal-grid button.pal-opt[data-pal="village"]{background:linear-gradient(160deg,#2b3622,#1d2417);color:#f4f7e8}
+body[data-theme] .pal-grid button.pal-opt[data-pal="deviljho"]{background:linear-gradient(160deg,#26301c,#171d12);color:#f2f7e4}
+body[data-theme] .pal-grid button.pal-opt[data-pal="light"]{background:linear-gradient(160deg,#fffaf0,#f4efe6);color:#2b2118;border-color:rgba(90,70,50,.35)}
+body[data-theme] .pal-grid button.pal-opt.on{outline:2.5px solid var(--accent);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -1426,7 +1467,7 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.54</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.55</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1717,9 +1758,9 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.54"></script>
-<script src="app.js?v=2026.12.20.54"></script>
-<script src="runner.js?v=2026.12.20.54"></script>
+<script src="data.js?v=2026.12.20.55"></script>
+<script src="app.js?v=2026.12.20.55"></script>
+<script src="runner.js?v=2026.12.20.55"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1819,7 +1860,7 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.54", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.55", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1959,7 +2000,7 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.54";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.55";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2834,7 +2875,7 @@ lastY=y;tick=false})},{passive:true});})();
  var imgCache={};
  function loadFieldImg(pal){
   if(imgCache[pal]){layer.style.backgroundImage='url("'+imgCache[pal]+'")';return}
-  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.54').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.55').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[pal]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
