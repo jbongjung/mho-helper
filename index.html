@@ -907,6 +907,46 @@ body.bgm-playing .bgm-details:not([open]){border-color:var(--accent);
 }
 @media(prefers-reduced-motion:reduce){.stage-moon,header #navRunner{animation:none}}
 body.motion-off .stage-moon,body.motion-off header #navRunner{animation:none}
+
+/* ===== v.29 날씨·시간대 무대: 새벽/아침/점심/저녁/밤 + 날씨 애니메이션 =====
+   시간대는 기기 시간, 날씨는 Open-Meteo(위치 권한이 이미 허용된 경우에만 현재 위치,
+   아니면 서울 기준). 밤·맑음이면 은하수+별똥별. 로직·저장·ID 무변경, 무대 레이어만. */
+#skyTint{position:absolute;inset:0;z-index:0;pointer-events:none;transition:background 2.5s ease}
+body[data-daypart="dawn"] #skyTint{background:linear-gradient(180deg,rgba(38,32,74,.42),rgba(214,120,90,.20) 58%,rgba(255,176,102,.10))}
+body[data-daypart="morning"] #skyTint{background:linear-gradient(180deg,rgba(84,150,205,.20),rgba(255,214,150,.10) 62%,rgba(255,240,200,.04))}
+body[data-daypart="noon"] #skyTint{background:linear-gradient(180deg,rgba(70,150,220,.16),rgba(190,225,255,.05) 60%,transparent)}
+body[data-daypart="evening"] #skyTint{background:linear-gradient(180deg,rgba(52,36,86,.38),rgba(226,110,60,.22) 58%,rgba(255,150,80,.12))}
+body[data-daypart="night"] #skyTint{background:linear-gradient(180deg,rgba(4,6,26,.55),rgba(10,14,44,.34) 58%,rgba(16,20,54,.16))}
+/* 해·달 위치/색: 시간대 따라 무대를 가로질러 이동 */
+.stage-moon{transition:top 2.5s ease,right 2.5s ease,background 2.5s ease,box-shadow 2.5s ease,opacity 1.5s ease}
+body[data-daypart="dawn"] .stage-moon{top:128px;right:auto;left:36px;background:radial-gradient(circle at 42% 40%,#fff3da,#ffb37a 58%,#e2703a);box-shadow:0 0 0 22px rgba(255,160,90,.16),0 0 54px rgba(255,140,70,.55)}
+body[data-daypart="morning"] .stage-moon{top:58px;right:auto;left:26%}
+body[data-daypart="noon"] .stage-moon{top:40px;right:44%;width:56px;height:56px;background:radial-gradient(circle at 42% 40%,#fffef4,#ffe98a 58%,#f5c93e);box-shadow:0 0 0 18px rgba(255,230,130,.18),0 0 64px rgba(255,220,110,.65)}
+body[data-daypart="evening"] .stage-moon{top:122px;right:40px;background:radial-gradient(circle at 42% 40%,#ffe9c9,#ff9a52 58%,#d9542a);box-shadow:0 0 0 24px rgba(255,130,70,.16),0 0 58px rgba(255,110,50,.55)}
+body[data-daypart="night"] .stage-moon{top:56px;right:40px}
+body[data-weather="rain"] .stage-moon,body[data-weather="thunder"] .stage-moon{opacity:.18}
+body[data-weather="cloud"] .stage-moon,body[data-weather="fog"] .stage-moon{opacity:.45}
+body[data-weather="snow"] .stage-moon{opacity:.6}
+/* 은하수 띠 (밤·맑음/구름 적을 때) */
+#milkyWay{position:absolute;inset:-22% -30%;z-index:0;pointer-events:none;opacity:0;transition:opacity 3s ease;transform:rotate(-24deg);
+ background:linear-gradient(90deg,transparent 38%,rgba(170,190,255,.05) 46%,rgba(210,220,255,.13) 50%,rgba(170,190,255,.05) 54%,transparent 62%)}
+body[data-daypart="night"][data-weather="clear"] #milkyWay{opacity:1}
+body[data-daypart="night"][data-weather="cloud"] #milkyWay{opacity:.35}
+#skyCanvas{position:absolute;inset:0;z-index:1;pointer-events:none}
+#skyFlash{position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(220,230,255,.85);opacity:0}
+body[data-weather="fog"] .stage-mist{opacity:.85!important;filter:blur(26px)}
+body[data-weather="cloud"] .stage-mist{opacity:.6!important}
+body[data-weather="rain"] .stage-glow,body[data-weather="thunder"] .stage-glow{opacity:.35}
+body[data-weather="rain"] #heroBg::after,body[data-weather="thunder"] #heroBg::after{background:linear-gradient(180deg,rgba(10,14,24,.42),rgba(10,14,24,.5) 46%,rgba(8,8,14,.86) 100%)}
+/* 날씨 칩: 무대 좌상단, 시간대·날씨·기온만 */
+#skyChip{position:absolute;top:14px;left:16px;z-index:6;padding:8px 12px;border-radius:99px;
+ background:rgba(10,7,12,.5);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+ border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2);pointer-events:none;white-space:nowrap}
+#skyChip b{color:color-mix(in srgb,var(--accent) 65%,#fff)}
+@media(min-width:768px){#skyChip{top:22px;left:24px}}
+body.motion-off #skyCanvas,body.motion-off #skyFlash{display:none}
+@media(prefers-reduced-motion:reduce){#skyCanvas,#skyFlash{display:none}.stage-moon{transition:none}}
 </style>
 </head>
 <body>
@@ -923,7 +963,7 @@ body.motion-off .stage-moon,body.motion-off header #navRunner{animation:none}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 </div></div>
 <p style="font-weight:700">for 길드원 DR 동균 춘엽 영국 재봉 DRC 성이 우림 재홍 태준</p>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.28</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.29</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1199,9 +1239,9 @@ body.motion-off .stage-moon,body.motion-off header #navRunner{animation:none}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.28"></script>
-<script src="app.js?v=2026.12.20.28"></script>
-<script src="runner.js?v=2026.12.20.28"></script>
+<script src="data.js?v=2026.12.20.29"></script>
+<script src="app.js?v=2026.12.20.29"></script>
+<script src="runner.js?v=2026.12.20.29"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1301,7 +1341,7 @@ body.motion-off .stage-moon,body.motion-off header #navRunner{animation:none}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.28", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.29", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1427,7 +1467,7 @@ body.motion-off .stage-moon,body.motion-off header #navRunner{animation:none}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.28";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.29";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2078,6 +2118,142 @@ lastY=y;tick=false})},{passive:true});})();
   var title=document.getElementById('bgmTitle');
   if(title)new MutationObserver(sync).observe(title,{childList:true,characterData:true,subtree:true});
  }
+})();
+</script>
+
+<script>
+/* v.29 날씨·시간대 무대 — 새벽/아침/점심/저녁/밤 + Open-Meteo 날씨 애니메이션.
+   밤·맑음: 은하수+별+별똥별 / 비: 빗줄기 / 눈: 눈송이 / 뇌우: 번쩍임 / 안개·구름: 미스트.
+   위치 권한은 새로 묻지 않음(이미 허용된 경우에만 현재 위치, 아니면 서울 기준).
+   기존 로직·저장 키(mho-helper-v1)·DOM ID 무변경, 무대 레이어만 추가. */
+(function(){
+ var header=document.querySelector('header');if(!header)return;
+ var fx=document.getElementById('stageFx');if(!fx)return;
+ var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function motionOff(){return reduced||document.body.classList.contains('motion-off')}
+ var tint=document.createElement('div');tint.id='skyTint';tint.setAttribute('aria-hidden','true');
+ var milky=document.createElement('div');milky.id='milkyWay';milky.setAttribute('aria-hidden','true');
+ var cv=document.createElement('canvas');cv.id='skyCanvas';cv.setAttribute('aria-hidden','true');
+ var flash=document.createElement('div');flash.id='skyFlash';flash.setAttribute('aria-hidden','true');
+ fx.insertBefore(tint,fx.firstChild);fx.appendChild(milky);fx.appendChild(cv);fx.appendChild(flash);
+ var chip=document.createElement('div');chip.id='skyChip';chip.setAttribute('aria-label','현재 시간대와 날씨');
+ header.appendChild(chip);
+
+ var DAYPARTS=[['dawn','새벽',4,7],['morning','아침',7,11],['noon','점심',11,16],['evening','저녁',16,20],['night','밤',20,28]];
+ function daypart(){var h=new Date().getHours();for(var i=0;i<DAYPARTS.length;i++){var d=DAYPARTS[i];
+   if(h>=d[2]&&h<d[3])return d}return DAYPARTS[4]}
+ var weather='clear',weatherLabel='',temp=null,placeLabel='서울';
+ function renderChip(){var d=daypart();
+   chip.innerHTML='<b>'+d[1]+'</b>'+(weatherLabel?' · '+placeLabel+' '+weatherLabel:'')+(temp!==null?' · '+Math.round(temp)+'°C':'')}
+ function applyDaypart(){document.body.setAttribute('data-daypart',daypart()[0]);renderChip()}
+ applyDaypart();setInterval(applyDaypart,60000);
+ document.body.setAttribute('data-weather','clear');
+
+ function codeToWeather(c){
+   if(c===0||c===1)return['clear','맑음'];
+   if(c===2)return['cloud','구름 조금'];
+   if(c===3)return['cloud','흐림'];
+   if(c===45||c===48)return['fog','안개'];
+   if(c>=51&&c<=57)return['rain','이슬비'];
+   if(c>=61&&c<=67)return['rain','비'];
+   if(c>=71&&c<=77)return['snow','눈'];
+   if(c>=80&&c<=82)return['rain','소나기'];
+   if(c===85||c===86)return['snow','눈'];
+   if(c>=95)return['thunder','뇌우'];
+   return['cloud','흐림']}
+ function fetchWeather(lat,lon,label){
+   var url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
+     '&current=temperature_2m,weather_code&timezone=auto';
+   fetch(url).then(function(r){return r.json()}).then(function(j){
+     if(!j||!j.current)return;
+     var w=codeToWeather(j.current.weather_code);
+     weather=w[0];weatherLabel=w[1];temp=j.current.temperature_2m;placeLabel=label;
+     document.body.setAttribute('data-weather',weather);renderChip();buildParticles();
+     try{localStorage.setItem('mho-weather-v1',JSON.stringify({t:Date.now(),lat:lat,lon:lon,label:label}))}catch(e){}
+   }).catch(function(){})}
+ function startWeather(){
+   var cached=null;try{cached=JSON.parse(localStorage.getItem('mho-weather-v1')||'null')}catch(e){}
+   var use=function(lat,lon,label){fetchWeather(lat,lon,label);
+     setInterval(function(){fetchWeather(lat,lon,label)},30*60*1000)};
+   if(navigator.permissions&&navigator.geolocation){
+     navigator.permissions.query({name:'geolocation'}).then(function(st){
+       if(st.state==='granted'){
+         navigator.geolocation.getCurrentPosition(function(pos){
+           use(pos.coords.latitude.toFixed(3),pos.coords.longitude.toFixed(3),'현재 위치')},
+           function(){use(37.5665,126.978,'서울')},{timeout:6000,maximumAge:1800000});
+       }else if(cached&&cached.lat){use(cached.lat,cached.lon,cached.label||'서울')}
+       else use(37.5665,126.978,'서울');
+     }).catch(function(){use(37.5665,126.978,'서울')});
+   }else use(37.5665,126.978,'서울');
+ }
+ startWeather();
+
+ /* --- 하늘 캔버스: 별·별똥별·비·눈 --- */
+ var ctx=cv.getContext('2d'),W=0,H=0,stars=[],drops=[],flakes=[],meteors=[],nextMeteor=0,visible=true;
+ function resize(){var r=header.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+   W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);buildParticles()}
+ function buildParticles(){
+   stars=[];drops=[];flakes=[];
+   var night=document.body.getAttribute('data-daypart')==='night';
+   if(night&&(weather==='clear'||weather==='cloud')){
+     var n=weather==='clear'?150:50;
+     for(var i=0;i<n;i++){var along=Math.random()<.55;
+       var x,y;
+       if(along){var t=Math.random();x=W*(.08+.84*t);y=H*(.62-.5*t)+(Math.random()-.5)*H*.22}
+       else{x=Math.random()*W;y=Math.random()*H*.72}
+       stars.push({x:x,y:y,r:.5+Math.random()*1.4,ph:Math.random()*6.28,tw:.6+Math.random()*1.6})}
+   }
+   if(weather==='rain'||weather==='thunder'){
+     var rn=weather==='thunder'?130:100;
+     for(var j=0;j<rn;j++)drops.push({x:Math.random()*(W+80),y:Math.random()*H,l:11+Math.random()*15,v:9+Math.random()*7});
+   }
+   if(weather==='snow'){
+     for(var k=0;k<110;k++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,
+       v:.5+Math.random()*1.1,ph:Math.random()*6.28,sw:.4+Math.random()*1.1});
+   }
+ }
+ function frame(t){requestAnimationFrame(frame);
+   if(motionOff()||!visible||document.hidden)return;
+   ctx.clearRect(0,0,W,H);
+   var i,p;
+   for(i=0;i<stars.length;i++){p=stars[i];
+     ctx.globalAlpha=.35+.65*Math.abs(Math.sin(t/900*p.tw+p.ph));
+     ctx.fillStyle='#eef2ff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill()}
+   ctx.globalAlpha=1;
+   /* 별똥별: 밤·맑을 때 가끔 */
+   if(stars.length>60&&t>nextMeteor){
+     meteors.push({x:W*(.25+Math.random()*.65),y:H*Math.random()*.3,vx:-(5+Math.random()*4),vy:3.4+Math.random()*2,life:1});
+     nextMeteor=t+2600+Math.random()*5200}
+   for(i=meteors.length-1;i>=0;i--){p=meteors[i];p.x+=p.vx;p.y+=p.vy;p.life-=.016;
+     if(p.life<=0||p.x<-90||p.y>H+40){meteors.splice(i,1);continue}
+     var grad=ctx.createLinearGradient(p.x,p.y,p.x-p.vx*11,p.y-p.vy*11);
+     grad.addColorStop(0,'rgba(255,255,255,'+(.95*p.life)+')');
+     grad.addColorStop(1,'rgba(170,200,255,0)');
+     ctx.strokeStyle=grad;ctx.lineWidth=2;ctx.lineCap='round';
+     ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*11,p.y-p.vy*11);ctx.stroke()}
+   if(drops.length){ctx.strokeStyle='rgba(180,210,255,.5)';ctx.lineWidth=1.1;ctx.lineCap='round';
+     ctx.beginPath();
+     for(i=0;i<drops.length;i++){p=drops[i];p.y+=p.v;p.x-=p.v*.22;
+       if(p.y>H+20){p.y=-20;p.x=Math.random()*(W+80)}
+       ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+p.l*.22,p.y+p.l)}
+     ctx.stroke()}
+   for(i=0;i<flakes.length;i++){p=flakes[i];p.y+=p.v;p.x+=Math.sin(t/1100+p.ph)*p.sw*.5;
+     if(p.y>H+8){p.y=-8;p.x=Math.random()*W}
+     ctx.globalAlpha=.55+.45*Math.sin(t/700+p.ph);ctx.fillStyle='#ffffff';
+     ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill()}
+   ctx.globalAlpha=1;
+   /* 뇌우 번쩍임 */
+   if(weather==='thunder'&&Math.random()<.006){
+     flash.style.transition='none';flash.style.opacity=.55;
+     requestAnimationFrame(function(){flash.style.transition='opacity .45s ease';flash.style.opacity=0})}
+ }
+ resize();requestAnimationFrame(frame);
+ var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(resize,180)});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(header);
+ /* 시간대 바뀌면 별 다시 구성 */
+ var lastPart=document.body.getAttribute('data-daypart');
+ setInterval(function(){var cur=document.body.getAttribute('data-daypart');
+   if(cur!==lastPart){lastPart=cur;buildParticles()}},60000);
 })();
 </script>
 
