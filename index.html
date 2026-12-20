@@ -1484,7 +1484,7 @@ body[data-theme] .pal-grid button.pal-opt.on{outline:2.5px solid var(--accent);o
 :root{--card-alpha:1;--dock-alpha:.82}
 body[data-theme="glass"]{--card-alpha:.55;--dock-alpha:.42}
 body[data-theme="guild"]{--dock-alpha:.94}
-#glassBackdrop{position:fixed;inset:0;z-index:0;pointer-events:none;display:none;
+#glassBackdrop{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:none;
  background-image:var(--field-img,none);background-size:cover;background-position:center 42%;
  filter:var(--theme-filter,saturate(1)) var(--day-filter,brightness(1)) brightness(.94);
  transition:filter 2.5s ease}
@@ -1651,6 +1651,32 @@ body.motion-off .life-prop,body.motion-off .life-print{display:none}
 body.nav-hidden #miniRunner{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 body.bgm-open #miniRunner,body.motion-off #miniRunner{opacity:0!important;pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){#miniRunner{display:none}}
+
+/* ===== v.89 공지 입력 자글거림·배경 올라옴·말풍선 가림 수정 =====
+   원인: 키보드 리사이즈로 고정 배경 cover 크롭이 재계산되고, 말풍선(z302)이
+   시트(z80) 위에 뜨며, 글래스 블러가 움직이는 배경 위에서 매 프레임 재계산됨.
+   시트 열림/입력 중에는 캐릭터·말풍선 숨김, 블러 끄고 패널 불투명도 상향,
+   배경 애니메이션 일시정지. */
+html.sheet-open{scroll-behavior:auto}
+body.sheet-open .fx-say,body.sheet-open .fx-ring,body.sheet-open .particle,
+body.sheet-open .life-prop,body.sheet-open .life-print{display:none!important}
+body.sheet-open #navRunner,body.sheet-open #miniRunner,body.sheet-open #turfRival{
+ visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+body.sheet-open header *,body.sheet-open #glassBackdrop{animation-play-state:paused!important}
+body.sheet-open main,body.sheet-open .sheet .panel,body.sheet-open nav,
+body.sheet-open .pack-card,body.sheet-open .mon,body.sheet-open .region-card,
+body.sheet-open .endemic-row,body.sheet-open .guide-box,body.sheet-open .tl-node,
+body.sheet-open .tl-sec,body.sheet-open .g-row{
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body[data-theme="glass"].sheet-open main,
+body.themed[data-palette="light"][data-theme="glass"].sheet-open main{
+ background-color:color-mix(in srgb,var(--sheet) 94%,transparent)}
+body[data-theme="glass"].sheet-open .sheet .panel,
+body.themed[data-palette="light"][data-theme="glass"].sheet-open .sheet .panel{
+ background:color-mix(in srgb,var(--card) 94%,transparent)}
+body[data-theme="glass"].sheet-open nav{
+ background-color:color-mix(in srgb,var(--card) 94%,transparent)}
+body.sheet-open .sheet .panel{max-height:min(86vh,calc(100dvh - 12px))}
 </style>
 </head>
 <body>
@@ -1672,7 +1698,7 @@ body.bgm-open #miniRunner,body.motion-off #miniRunner{opacity:0!important;pointe
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.88</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.89</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1981,9 +2007,9 @@ body.bgm-open #miniRunner,body.motion-off #miniRunner{opacity:0!important;pointe
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.88"></script>
-<script src="app.js?v=2026.12.20.88"></script>
-<script src="runner.js?v=2026.12.20.88"></script>
+<script src="data.js?v=2026.12.20.89"></script>
+<script src="app.js?v=2026.12.20.89"></script>
+<script src="runner.js?v=2026.12.20.89"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2091,7 +2117,7 @@ body.bgm-open #miniRunner,body.motion-off #miniRunner{opacity:0!important;pointe
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.88", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.89", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2235,7 +2261,7 @@ body.bgm-open #miniRunner,body.motion-off #miniRunner{opacity:0!important;pointe
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.88";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.89";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2583,7 +2609,7 @@ lastY=y;tick=false})},{passive:true});})();
   if(ri&&ri.src&&miniImg.src!==ri.src)miniImg.src=ri.src;}
  function stageGone(){return header.getBoundingClientRect().bottom<84}
  function updateMini(){
-  var on=!!runner&&!motionOff()&&stageGone()&&!document.body.classList.contains('bgm-open');
+  var on=!!runner&&!motionOff()&&stageGone()&&!(document.body.classList.contains('bgm-open')||document.body.classList.contains('sheet-open'));
   if(on!==miniOn){miniOn=on;mini.classList.toggle('on',on);if(on)syncMiniImg();}}
  function activeRunner(){return miniOn?mini:runner}
  var miniTick=false;
@@ -2608,7 +2634,7 @@ lastY=y;tick=false})},{passive:true});})();
  function spawn(any){return{x:Math.random()*W,y:any?Math.random()*H:H+6,r:.8+Math.random()*2.2,
   vy:-(.14+Math.random()*.42),ph:Math.random()*6.28,sw:.3+Math.random()*.9,a:.25+Math.random()*.6}}
  function frame(t){raf=requestAnimationFrame(frame);
-  if(motionOff()||!visible||document.hidden)return;
+  if(motionOff()||!visible||document.hidden||document.body.classList.contains('sheet-open'))return;
   ctx.clearRect(0,0,W,H);ctx.fillStyle=accent;
   for(var i=0;i<parts.length;i++){var p=parts[i];
    p.y+=p.vy;p.x+=Math.sin(t/1400+p.ph)*p.sw*.32;
@@ -2625,7 +2651,7 @@ lastY=y;tick=false})},{passive:true});})();
   fx.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));
   fx.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3));},{passive:true});
  /* --- 공용 버스트·링·말풍선 --- */
- function burst(x,y,n,big){if(motionOff())return;
+ function burst(x,y,n,big){if(motionOff()||document.body.classList.contains('sheet-open'))return;
   for(var i=0;i<(n||12);i++){var p=document.createElement('span');p.className='particle';
    var sz=big?5+Math.random()*6:4+Math.random()*5;p.style.width=sz+'px';p.style.height=sz+'px';
    p.style.left=x+'px';p.style.top=y+'px';
@@ -2669,7 +2695,7 @@ lastY=y;tick=false})},{passive:true});})();
    if(hit){span(hitCls,hit);i+=hit.length}
    else{plain+=txt[i];i++}}
   flush();}
- function say(x,y,txt,dur,el){if(motionOff())return;
+ function say(x,y,txt,dur,el){if(motionOff()||document.body.classList.contains('sheet-open'))return;
   if(el&&el===runner&&miniOn){el=mini;
    var mr=mini.getBoundingClientRect();x=mr.left+mr.width/2;y=mr.top-8;}
   else if(!el&&stageGone())return; /* 무대 밖에서는 제목 말풍선만 떠다니지 않게 */
@@ -2783,7 +2809,7 @@ lastY=y;tick=false})},{passive:true});})();
   if(runner)runner.click();});
  /* idle 행동: 10~15초마다 기지개·혼잣말(정보 대사 위주, 말풍선 5.2초) */
  (function idleLoop(){setTimeout(function(){
-  if(!motionOff()&&!document.hidden&&runner&&!turfActive&&!document.body.classList.contains('bgm-open')){
+  if(!motionOff()&&!document.hidden&&runner&&!turfActive&&!(document.body.classList.contains('bgm-open')||document.body.classList.contains('sheet-open'))){
    runner.classList.remove('stretch');void runner.offsetWidth;runner.classList.add('stretch');
    mini.classList.remove('stretch');void mini.offsetWidth;mini.classList.add('stretch');
    var r=activeRunner().getBoundingClientRect();
@@ -2795,7 +2821,7 @@ lastY=y;tick=false})},{passive:true});})();
 
  /* --- 대표기술 임팩트: 종별 시그니처를 캔버스 한 장으로 (기술명만 외치지 않게) --- */
  function sigFx(x,y,dir,m,big){
-  if(motionOff()||document.hidden||!m)return;
+  if(motionOff()||document.hidden||document.body.classList.contains('sheet-open')||!m)return;
   var W=window.innerWidth,H=window.innerHeight,c=m.c||'#ff7a2a',type=m.fx||'breath';
   var cv=document.createElement('canvas');cv.className='sigFx';cv.setAttribute('aria-hidden','true');
   var dpr=Math.min(window.devicePixelRatio||1,1.5);
@@ -2969,7 +2995,7 @@ lastY=y;tick=false})},{passive:true});})();
  }
  /* --- 분노 광역기: 캔버스 한 장으로 화면 전체 폭발 (DOM 파티클·body 흔들림 없음) --- */
  function aoeFx(m){
-  if(motionOff()||document.hidden)return;
+  if(motionOff()||document.hidden||document.body.classList.contains('sheet-open'))return;
   var c=(m&&m.c)||'#ff7a2a',shape=(m&&m.shape)||'flame';
   var r=runner?runner.getBoundingClientRect():null;
   var W=window.innerWidth,H=window.innerHeight;
@@ -3057,7 +3083,7 @@ lastY=y;tick=false})},{passive:true});})();
  var turfTimers=[];
  function turfLater(ms,fn){turfTimers.push(setTimeout(function(){
    if(!turfActive)return;
-   if(motionOff()||document.hidden||document.body.classList.contains('bgm-open')){turfEnd();return}
+   if(motionOff()||document.hidden||(document.body.classList.contains('bgm-open')||document.body.classList.contains('sheet-open'))){turfEnd();return}
    fn();},ms));}
  var rival=null;
  function turfEnd(){turfTimers.forEach(clearTimeout);turfTimers=[];turfActive=false;
@@ -3106,7 +3132,7 @@ lastY=y;tick=false})},{passive:true});})();
  function isFriendly(a,b){return !!FRIENDLY[[a,b].sort().join('|')]}
  function turfWar(){
   if(turfActive||motionOff()||document.hidden||!runner||miniOn||stageGone())return;
-  if(document.body.classList.contains('bgm-open')||taps>0||runner.classList.contains('rage'))return;
+  if((document.body.classList.contains('bgm-open')||document.body.classList.contains('sheet-open'))||taps>0||runner.classList.contains('rage'))return;
   var pal=document.body.getAttribute('data-palette')||'light';
   var pool=Object.keys(MON_NAME).filter(function(k){return k!==pal&&window.PAL_RUNNER&&PAL_RUNNER[k]});
   if(!pool.length||!PAL_RUNNER[pal])return;
@@ -3200,7 +3226,7 @@ lastY=y;tick=false})},{passive:true});})();
  function myName(){try{return (localStorage.getItem('mho-my-name')||'').trim()}catch(e){return ''}}
  function namePre(){var n=myName();return n?n+'님, ':''}
  function canLife(){return !motionOff()&&!document.hidden&&runner&&!turfActive&&!lifeBusy&&!miniOn&&!stageGone()&&
-  !document.body.classList.contains('bgm-open')&&taps===0&&!runner.classList.contains('rage')}
+  !(document.body.classList.contains('bgm-open')||document.body.classList.contains('sheet-open'))&&taps===0&&!runner.classList.contains('rage')}
  function sayRunner(txt,dur){var r=activeRunner().getBoundingClientRect();
   say(r.left+r.width/2,r.top-8,txt,dur||4200,runner)}
  function lifeProp(emoji,ms,leftSide){
@@ -3295,7 +3321,7 @@ lastY=y;tick=false})},{passive:true});})();
  var lastPrintX=null,printFlip=false;
  setInterval(function(){
   if(motionOff()||document.hidden||!runner||turfActive)return;
-  if(document.body.classList.contains('bgm-open'))return;
+  if((document.body.classList.contains('bgm-open')||document.body.classList.contains('sheet-open')))return;
   var hr=header.getBoundingClientRect(),rr=runner.getBoundingClientRect();
   if(hr.bottom<0||hr.top>window.innerHeight)return;
   var cx=rr.left-hr.left+rr.width/2;
@@ -3740,7 +3766,7 @@ lastY=y;tick=false})},{passive:true});})();
    }
  }
  function frame(t){requestAnimationFrame(frame);
-   if(motionOff()||!visible||document.hidden)return;
+   if(motionOff()||!visible||document.hidden||document.body.classList.contains('sheet-open'))return;
    ctx.clearRect(0,0,W,H);
    var i,p;
    for(i=0;i<stars.length;i++){p=stars[i];
@@ -3840,7 +3866,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.88').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.89').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4031,7 +4057,7 @@ lastY=y;tick=false})},{passive:true});})();
   try{nameEl.value=localStorage.getItem("mho-guild-notice-name")||""}catch(e){}
   countEl.textContent=inputEl.value.length+" / 120";
   sheet.classList.add("on");
-  setTimeout(function(){inputEl.focus()},80);
+  setTimeout(function(){inputEl.focus({preventScroll:true})},80);
  }
  function closeSheet(){sheet.classList.remove("on")}
  bar.addEventListener("click",function(){refresh();openSheet();});
@@ -4040,7 +4066,7 @@ lastY=y;tick=false})},{passive:true});})();
  inputEl.addEventListener("input",function(){countEl.textContent=inputEl.value.length+" / 120"});
  submitEl.addEventListener("click",function(){
   var text=clean(inputEl.value,120),author=clean(nameEl.value,12);
-  if(!text){statusEl.textContent="공지 내용을 입력해줘.";inputEl.focus();return}
+  if(!text){statusEl.textContent="공지 내용을 입력해줘.";inputEl.focus({preventScroll:true});return}
   var wait=60000-(Date.now()-lastPostAt());
   if(wait>0){statusEl.textContent="연속 등록은 잠시 쉬었다가 해줘. "+Math.ceil(wait/1000)+"초 뒤 가능해.";return}
   submitEl.disabled=true;statusEl.textContent="올리는 중…";
@@ -4080,6 +4106,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.20.89",d:"12월 20일",items:["공지 쓸 때 배경이 올라오고 자글거리던 것, 말풍선이 입력 칸을 가리던 것을 고쳤어요 — 시트 열리면 캐릭터와 말풍선은 쉬어요"]},
   {v:"2026.12.20.88",d:"12월 20일",items:["아래로 내려온 작은 캐릭터도 독 위를 좌우로 돌아다녀요 — 방향 바꾸면 몸도 뒤집혀요"]},
   {v:"2026.12.20.87",d:"12월 20일",items:["스크롤을 내려도 작은 캐릭터가 따라다니며 말해요 — 무대로 돌아오면 사라져요","영역다툼·잡담·생활 이벤트는 무대가 보일 때만 나와요"]},
   {v:"2026.12.20.86",d:"12월 20일",items:["대표기술이 진짜로 나가요 — 번개 기둥·슈퍼노바·토네이도·브레스 빔 등 14종 임팩트","영역다툼 기술 교환 때도 서로 기술을 쏴요"]},
@@ -4100,7 +4127,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.20.88",KEY="mho-release-seen";
+ var CUR="2026.12.20.89",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
@@ -4145,6 +4172,27 @@ lastY=y;tick=false})},{passive:true});})();
  document.getElementById("notesDone").addEventListener("click",close);
  var seen=null;try{seen=localStorage.getItem(KEY);}catch(e){}
  if(seen!==CUR)setTimeout(function(){open("new")},900);
+})();
+</script>
+<script>
+/* v.89 시트 열림/입력 포커스 감지 — body.sheet-open으로 말풍선·캐릭터·블러·배경 애니메이션 제어 */
+(function(){
+ var typing=false;
+ function sync(){
+  var on=typing||!!document.querySelector('.sheet.on');
+  document.documentElement.classList.toggle('sheet-open',on);
+  document.body.classList.toggle('sheet-open',on);
+  if(on)document.querySelectorAll('.fx-say,.fx-ring,.particle,.life-prop,.life-print')
+   .forEach(function(e){e.remove()});
+ }
+ document.querySelectorAll('.sheet').forEach(function(sh){
+  new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['class']});
+ });
+ function isField(el){return el&&el.matches&&el.matches('input,textarea,select,[contenteditable="true"]')}
+ document.addEventListener('focusin',function(e){if(isField(e.target)){typing=true;sync();}});
+ document.addEventListener('focusout',function(){
+  setTimeout(function(){typing=isField(document.activeElement);sync();},0);});
+ sync();
 })();
 </script>
 </body>
