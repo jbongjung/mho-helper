@@ -1426,7 +1426,7 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.53</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.54</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1717,9 +1717,9 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.53"></script>
-<script src="app.js?v=2026.12.20.53"></script>
-<script src="runner.js?v=2026.12.20.53"></script>
+<script src="data.js?v=2026.12.20.54"></script>
+<script src="app.js?v=2026.12.20.54"></script>
+<script src="runner.js?v=2026.12.20.54"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1819,7 +1819,7 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.53", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.54", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1959,7 +1959,7 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.53";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.54";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2834,7 +2834,7 @@ lastY=y;tick=false})},{passive:true});})();
  var imgCache={};
  function loadFieldImg(pal){
   if(imgCache[pal]){layer.style.backgroundImage='url("'+imgCache[pal]+'")';return}
-  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.53').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.54').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[pal]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -2910,11 +2910,16 @@ lastY=y;tick=false})},{passive:true});})();
 
 <script>
 /* ===== 길드 공지: 누구나 올리기, 새 공지가 기존 공지 교체 =====
-   공용 저장소는 공지 객체 2개(본+백업)뿐이라 노출돼도 피해는 공지 교체 수준.
-   표시는 textContent만 써서 HTML이 실행되지 않음. 실패하면 마지막 공지 캐시 표시. */
+   저장소는 텔레그래프(telegra.ph) 전용 계정 페이지 2개(본+백업)가 1순위,
+   옛 공용 저장소(restful-api.dev)는 폴백. 일부 기기에서 옛 저장소 읽기가
+   계속 실패해서 교체함. 토큰은 공지 전용 계정이라 노출돼도 피해는 공지
+   교체 수준. 표시는 textContent만 써서 HTML이 실행되지 않음. */
 (function(){
- var IDS=["ff808181a2289a8e01a29136a9ac32bd","ff808181a2289a8e01a291370aca32be"];
- var API="https://api.restful-api.dev/objects/";
+ var TG_TOKEN="8c980c86c1874d75aac811f075ab963210aad667e9142deaca07124b1cfc";
+ var TG_PAGES=["mho-dr-guild-notice-12-20-2","mho-dr-guild-notice-backup-12-20"];
+ var TG_API="https://api.telegra.ph/";
+ var OLD_IDS=["ff808181a2289a8e01a29136a9ac32bd","ff808181a2289a8e01a291370aca32be"];
+ var OLD_API="https://api.restful-api.dev/objects/";
  var CACHE_KEY="mho-guild-notice-cache";
  var DEFAULT_TEXT="아직 공지가 없어요. 눌러서 첫 공지를 올려보세요!";
  var bar=document.getElementById("guildNotice"),gnText=document.getElementById("gnText"),gnMeta=document.getElementById("gnMeta");
@@ -2949,78 +2954,88 @@ lastY=y;tick=false})},{passive:true});})();
    localStorage.setItem(CACHE_KEY,JSON.stringify({notice:n,lastPost:lastPost||prev.lastPost||0}));}catch(e){}
  }
  function lastPostAt(){try{return Number((JSON.parse(localStorage.getItem(CACHE_KEY)||"{}")).lastPost)||0}catch(e){return 0}}
- /* 저장소 API가 가끔 연결을 끊거나 느려서(폰 WebView에서 특히), 타임아웃을
-    넉넉히 주고 실패하면 백오프 재시도한다. 본·백업은 병렬 대신 순차로
-    불러 API에 부담을 줄인다. ?t= 파라미터는 유지(없으면 연결이 끊기는
-    경우가 실측됐음), cache no-store도 유지. */
- function fetchOnce(id){
+ function timedFetch(url,opts,ms){
   var ctrl=("AbortController" in window)?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort()},15000):null;
-  return fetch(API+id+"?t="+Date.now(),{cache:"no-store",signal:ctrl?ctrl.signal:undefined})
-   .then(function(r){if(timer)clearTimeout(timer);return r.ok?r.json():null})
-   .then(function(j){return j?valid(j.data):null})
-   .catch(function(){if(timer)clearTimeout(timer);return null});
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},ms||12000):null;
+  opts=opts||{};opts.cache="no-store";if(ctrl)opts.signal=ctrl.signal;
+  return fetch(url,opts).then(function(r){if(timer)clearTimeout(timer);return r;},
+   function(e){if(timer)clearTimeout(timer);throw e;});
  }
- function fetchOne(id,attempt){
-  attempt=attempt||0;
-  return fetchOnce(id).then(function(n){
-   if(n)return n;
-   if(attempt>=2)return null;
-   return new Promise(function(res){setTimeout(res,attempt===0?800:2000)})
-    .then(function(){return fetchOne(id,attempt+1)});
-  });
- }
- function fetchList(attempt){
-  attempt=attempt||0;
-  var ctrl=("AbortController" in window)?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort()},15000):null;
-  var url=API.slice(0,-1)+"?id="+IDS[0]+"&id="+IDS[1]+"&t="+Date.now();
-  return fetch(url,{cache:"no-store",signal:ctrl?ctrl.signal:undefined})
-   .then(function(r){if(timer)clearTimeout(timer);return r.ok?r.json():null})
+ function delay(ms){return new Promise(function(res){setTimeout(res,ms)})}
+ function bestOf(list){var best=null;(list||[]).forEach(function(n){if(n&&(!best||n.ts>best.ts))best=n});return best}
+ /* --- 새 저장소: 텔레그래프 페이지 --- */
+ function tgFetchOnce(path){
+  return timedFetch(TG_API+"getPage/"+path+"?return_content=true&t="+Date.now(),{},12000)
+   .then(function(r){return r.ok?r.json():null})
    .then(function(j){
-    var list=Array.isArray(j)?j.map(function(o){return o?valid(o.data):null}).filter(Boolean):[];
-    if(list.length)return list;
-    throw new Error("empty");
-   })
-   .catch(function(){
-    if(timer)clearTimeout(timer);
-    if(attempt>=2)return null;
-    return new Promise(function(res){setTimeout(res,attempt===0?800:2000)})
-     .then(function(){return fetchList(attempt+1)});
-   });
+    if(!j||!j.ok||!j.result||!Array.isArray(j.result.content))return null;
+    var txt="";
+    j.result.content.forEach(function(node){
+     if(node&&Array.isArray(node.children))node.children.forEach(function(c){if(typeof c==="string")txt+=c});
+    });
+    try{return valid(JSON.parse(txt))}catch(e){return null}
+   }).catch(function(){return null});
  }
- function fetchAll(){
-  /* 본+백업을 한 번의 목록 요청으로 먼저 받고, 실패하면 개별 순차 조회로 폴백 */
-  return fetchList().then(function(list){
-   if(list&&list.length)return list;
-   var out=[];
-   return IDS.reduce(function(chain,id){
-    return chain.then(function(){return fetchOne(id)}).then(function(n){out.push(n)});
-   },Promise.resolve()).then(function(){return out});
+ function tgFetch(path,attempt){
+  attempt=attempt||0;
+  return tgFetchOnce(path).then(function(n){
+   if(n||attempt>=2)return n;
+   return delay(attempt===0?800:2000).then(function(){return tgFetch(path,attempt+1)});
   });
+ }
+ function fetchTelegraph(){
+  return Promise.all(TG_PAGES.map(function(p){return tgFetch(p)}))
+   .then(function(list){return bestOf(list)});
+ }
+ function tgPut(path,payload){
+  var body=new URLSearchParams();
+  body.set("access_token",TG_TOKEN);
+  body.set("title",path.replace(/-12-20(-\d+)?$/,""));
+  body.set("content",JSON.stringify([{tag:"p",children:[JSON.stringify(payload)]}]));
+  return timedFetch(TG_API+"editPage/"+path,{method:"POST",body:body},15000)
+   .then(function(r){return r.ok?r.json():null})
+   .then(function(j){return !!(j&&j.ok)}).catch(function(){return false});
+ }
+ /* --- 옛 저장소: 폴백 --- */
+ function oldFetchOnce(id){
+  return timedFetch(OLD_API+id+"?t="+Date.now(),{},10000)
+   .then(function(r){return r.ok?r.json():null})
+   .then(function(j){return j?valid(j.data):null}).catch(function(){return null});
+ }
+ function fetchOld(){
+  return Promise.all(OLD_IDS.map(oldFetchOnce)).then(function(list){return bestOf(list)});
+ }
+ function oldPut(id,payload){
+  return timedFetch(OLD_API+id,{method:"PUT",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({name:"mho-dr-guild-notice",data:payload})},12000)
+   .then(function(r){return r.ok}).catch(function(){return false});
  }
  var refreshing=false,refreshStarted=0,failStreak=0;
  function refresh(){
   if(refreshing&&Date.now()-refreshStarted<45000)return;
   refreshing=true;refreshStarted=Date.now();
-  fetchAll().then(function(list){
-   refreshing=false;
-   var best=null;
-   list.forEach(function(n){if(n&&(!best||n.ts>best.ts))best=n});
-   if(best){failStreak=0;render(best);writeCache(best);}
-   else{
-    failStreak++;
-    var cached=readCache();
-    if(cached){render(cached);
-     if(failStreak>=2)gnMeta.textContent=(gnMeta.textContent?gnMeta.textContent+" · ":"")+"↻ 불러오기 실패, 눌러서 재시도";}
-    else render(null);
+  fetchTelegraph().then(function(best){
+   if(best){
+    failStreak=0;render(best);writeCache(best);refreshing=false;
+    /* 옛 버전 앱이 옛 저장소에만 올린 더 새 공지가 있으면 따라잡아 옮긴다 */
+    fetchOld().then(function(old){
+     if(old&&old.ts>best.ts){render(old);writeCache(old);
+      TG_PAGES.forEach(function(p){tgPut(p,old)});}
+    }).catch(function(){});
+    return;
    }
+   return fetchOld().then(function(old){
+    refreshing=false;
+    if(old){failStreak=0;render(old);writeCache(old);}
+    else{
+     failStreak++;
+     var cached=readCache();
+     if(cached){render(cached);
+      if(failStreak>=2)gnMeta.textContent=(gnMeta.textContent?gnMeta.textContent+" · ":"")+"↻ 불러오기 실패, 눌러서 재시도";}
+     else render(null);
+    }
+   });
   }).catch(function(){refreshing=false;failStreak++;});
- }
- function putOne(id,payload){
-  return fetch(API+id,{method:"PUT",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({name:"mho-dr-guild-notice",data:payload})})
-   .then(function(r){return r.ok}).catch(function(){return false});
  }
  function openSheet(){
   statusEl.textContent="";
@@ -3043,10 +3058,15 @@ lastY=y;tick=false})},{passive:true});})();
   var payload={text:text,author:author,ts:Date.now()};
   /* 올리는 폰 시계가 느리면 새 공지 ts가 옛 공지보다 작아져 최신 판정에서 밀림.
      올리기 전에 현재 공지를 읽어 ts를 그보다 크게 보장한다. */
-  fetchAll().then(function(list){
-   list.forEach(function(n){if(n&&n.ts>=payload.ts)payload.ts=n.ts+1});
-   return Promise.all(IDS.map(function(id){return putOne(id,payload)}));
-  }).then(function(oks){return oks.some(Boolean)}).then(function(ok){
+  Promise.all([fetchTelegraph(),fetchOld()]).then(function(bests){
+   bests.forEach(function(n){if(n&&n.ts>=payload.ts)payload.ts=n.ts+1});
+   var tgWrites=TG_PAGES.map(function(p){return tgPut(p,payload)});
+   var oldWrites=OLD_IDS.map(function(id){return oldPut(id,payload)});
+   return Promise.all(tgWrites).then(function(oks){
+    Promise.all(oldWrites).catch(function(){});
+    return oks.some(Boolean);
+   });
+  }).then(function(ok){
    submitEl.disabled=false;
    if(ok){
     try{localStorage.setItem("mho-guild-notice-name",author)}catch(e){}
@@ -3057,6 +3077,9 @@ lastY=y;tick=false})},{passive:true});})();
    }else{
     statusEl.textContent="올리기에 실패했어. 연결 확인하고 다시 눌러줘.";
    }
+  }).catch(function(){
+   submitEl.disabled=false;
+   statusEl.textContent="올리기에 실패했어. 연결 확인하고 다시 눌러줘.";
   });
  });
  render(readCache());
