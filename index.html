@@ -925,7 +925,7 @@ body.motion-off .stage-moon,body.motion-off header #navRunner{animation:none}
 
 /* ===== v.29 날씨·시간대 무대: 새벽/아침/점심/저녁/밤 + 날씨 애니메이션 =====
    시간대는 기기 시간, 날씨는 Open-Meteo(위치 권한이 이미 허용된 경우에만 현재 위치,
-   아니면 서울 기준). 밤·맑음이면 은하수+별똥별. 로직·저장·ID 무변경, 무대 레이어만. */
+   아니면 기흥·화성 기준). 밤·맑음이면 은하수+별똥별. 로직·저장·ID 무변경, 무대 레이어만. */
 #skyTint{position:absolute;inset:0;z-index:0;pointer-events:none;transition:background 2.5s ease}
 body[data-daypart="dawn"] #skyTint{background:linear-gradient(180deg,rgba(38,32,74,.42),rgba(214,120,90,.20) 58%,rgba(255,176,102,.10))}
 body[data-daypart="morning"] #skyTint{background:linear-gradient(180deg,rgba(84,150,205,.20),rgba(255,214,150,.10) 62%,rgba(255,240,200,.04))}
@@ -1535,6 +1535,21 @@ body[data-theme] .ui-ctl button.btn.ghost[data-bgstyle],body[data-theme] .ui-ctl
 body[data-theme] .ui-ctl button.btn.ghost[data-bgstyle].on,body[data-theme] .ui-ctl button.btn.ghost[data-bgmode].on{
  outline:2.5px solid var(--accent);outline-offset:2px;font-weight:900}
 @media(prefers-reduced-motion:reduce){#fieldLayer{transition:filter 2.5s ease}}
+
+/* ===== v.70 환경생물 공지 배지 가림 해소 =====
+   기존 위치(top 62~126px)가 공지 띠(top 약 100~171px)와 겹쳐 가려졌음.
+   공지 아래~제목 위 하늘 여유 띠(top 186~230px)에 3마리를 슬롯별로 나눠 배치하고,
+   움직임도 그 띠 안에서만. 날씨 칩·BGM·버튼(상단)·제목·팀 칩과 겹치지 않음. */
+.fc-slot0{left:5%;top:188px}
+.fc-slot1{left:37%;top:206px}
+.fc-slot2{left:66%;top:188px}
+@keyframes fcFly{0%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(30px,-6px) rotate(4deg)}100%{transform:translate(48px,-2px) rotate(-2deg)}}
+@keyframes fcFlutter{0%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(16px,-8px) rotate(7deg)}100%{transform:translate(30px,-2px) rotate(-4deg)}}
+@keyframes fcHop{0%,58%,100%{transform:translateY(0) scale(1,1)}66%{transform:translateY(-2px) scale(1.06,.9)}78%{transform:translateY(-8px) scale(.94,1.08)}88%{transform:translateY(0) scale(1.08,.9)}}
+@keyframes fcCrawl{0%{transform:translateX(0) scaleX(1)}46%{transform:translateX(30px) scaleX(1)}54%{transform:translateX(34px) scaleX(-1)}100%{transform:translateX(4px) scaleX(-1)}}
+@keyframes fcReact{0%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-12px) scale(.9,1.12) rotate(-5deg)}100%{transform:translateY(0) scale(1,1)}}
+@media(max-width:360px){.fc-slot0{left:3%}.fc-slot1{left:36%}.fc-slot2{left:64%}}
+@media(min-width:768px){.fc-slot0{left:6%;top:214px}.fc-slot1{left:38%;top:236px}.fc-slot2{left:68%;top:214px}}
 </style>
 </head>
 <body>
@@ -1555,7 +1570,7 @@ body[data-theme] .ui-ctl button.btn.ghost[data-bgstyle].on,body[data-theme] .ui-
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.69</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.70</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1855,9 +1870,9 @@ body[data-theme] .ui-ctl button.btn.ghost[data-bgstyle].on,body[data-theme] .ui-
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.69"></script>
-<script src="app.js?v=2026.12.20.69"></script>
-<script src="runner.js?v=2026.12.20.69"></script>
+<script src="data.js?v=2026.12.20.70"></script>
+<script src="app.js?v=2026.12.20.70"></script>
+<script src="runner.js?v=2026.12.20.70"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1957,7 +1972,7 @@ body[data-theme] .ui-ctl button.btn.ghost[data-bgstyle].on,body[data-theme] .ui-
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.69", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.70", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2101,7 +2116,7 @@ body[data-theme] .ui-ctl button.btn.ghost[data-bgstyle].on,body[data-theme] .ui-
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.69";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.70";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2861,7 +2876,7 @@ lastY=y;tick=false})},{passive:true});})();
 <script>
 /* v.29 날씨·시간대 무대 — 새벽/아침/점심/저녁/밤 + Open-Meteo 날씨 애니메이션.
    밤·맑음: 은하수+별+별똥별 / 비: 빗줄기 / 눈: 눈송이 / 뇌우: 번쩍임 / 안개·구름: 미스트.
-   위치 권한은 새로 묻지 않음(이미 허용된 경우에만 현재 위치, 아니면 서울 기준).
+   위치 권한은 새로 묻지 않음(이미 허용된 경우에만 현재 위치, 아니면 기흥·화성 기준).
    기존 로직·저장 키(mho-helper-v1)·DOM ID 무변경, 무대 레이어만 추가. */
 (function(){
  var header=document.querySelector('header');if(!header)return;
@@ -2879,7 +2894,7 @@ lastY=y;tick=false})},{passive:true});})();
  var DAYPARTS=[['dawn','새벽',4,7],['morning','아침',7,11],['noon','점심',11,16],['evening','저녁',16,20],['night','밤',20,28]];
  function daypart(){var h=new Date().getHours();for(var i=0;i<DAYPARTS.length;i++){var d=DAYPARTS[i];
    if(h>=d[2]&&h<d[3])return d}return DAYPARTS[4]}
- var weather='clear',weatherLabel='',temp=null,placeLabel='서울';
+ var weather='clear',weatherLabel='',temp=null,placeLabel='기흥·화성';
  function renderChip(){var d=daypart();
    chip.innerHTML='<b>'+d[1]+'</b>'+(weatherLabel?' · '+placeLabel+' '+weatherLabel:'')+(temp!==null?' · '+Math.round(temp)+'°C':'')}
  function applyDaypart(){document.body.setAttribute('data-daypart',daypart()[0]);renderChip()}
@@ -2917,11 +2932,11 @@ lastY=y;tick=false})},{passive:true});})();
        if(st.state==='granted'){
          navigator.geolocation.getCurrentPosition(function(pos){
            use(pos.coords.latitude.toFixed(3),pos.coords.longitude.toFixed(3),'현재 위치')},
-           function(){use(37.5665,126.978,'서울')},{timeout:6000,maximumAge:1800000});
-       }else if(cached&&cached.lat){use(cached.lat,cached.lon,cached.label||'서울')}
-       else use(37.5665,126.978,'서울');
-     }).catch(function(){use(37.5665,126.978,'서울')});
-   }else use(37.5665,126.978,'서울');
+           function(){use(37.26,127.08,'기흥·화성')},{timeout:6000,maximumAge:1800000});
+       }else if(cached&&cached.lat&&cached.label!=='서울'){use(cached.lat,cached.lon,cached.label||'기흥·화성')}
+       else use(37.26,127.08,'기흥·화성');
+     }).catch(function(){use(37.26,127.08,'기흥·화성')});
+   }else use(37.26,127.08,'기흥·화성');
  }
  startWeather();
 
@@ -3050,7 +3065,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.69').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.70').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -3120,7 +3135,7 @@ lastY=y;tick=false})},{passive:true});})();
   if(f===cur)return;cur=f;box.innerHTML='';
   (SETS[f]||SETS.nergi).forEach(function(c,i){
    var el=document.createElement('div');
-   el.className='fc fc-'+c[0]+' '+c[1];el.setAttribute('style',c[2]+';animation-delay:-'+(i*1.7)+'s');
+   el.className='fc fc-'+c[0]+' '+c[1]+' fc-slot'+i;el.setAttribute('style','animation-delay:-'+(i*1.7)+'s');
    el.innerHTML=T[c[0]];
    el.addEventListener('click',function(){
     el.classList.remove('react');void el.offsetWidth;el.classList.add('react');
