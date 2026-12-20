@@ -1426,7 +1426,7 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.51</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.52</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1717,9 +1717,9 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.51"></script>
-<script src="app.js?v=2026.12.20.51"></script>
-<script src="runner.js?v=2026.12.20.51"></script>
+<script src="data.js?v=2026.12.20.52"></script>
+<script src="app.js?v=2026.12.20.52"></script>
+<script src="runner.js?v=2026.12.20.52"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1819,7 +1819,7 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.51", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.52", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1959,7 +1959,7 @@ body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.51";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.52";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2834,7 +2834,7 @@ lastY=y;tick=false})},{passive:true});})();
  var imgCache={};
  function loadFieldImg(pal){
   if(imgCache[pal]){layer.style.backgroundImage='url("'+imgCache[pal]+'")';return}
-  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.51').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.52').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[pal]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -2952,7 +2952,7 @@ lastY=y;tick=false})},{passive:true});})();
  function fetchOne(id){
   var ctrl=("AbortController" in window)?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort()},7000):null;
-  return fetch(API+id,{cache:"no-store",signal:ctrl?ctrl.signal:undefined})
+  return fetch(API+id+"?t="+Date.now(),{cache:"no-store",signal:ctrl?ctrl.signal:undefined})
    .then(function(r){if(timer)clearTimeout(timer);return r.ok?r.json():null})
    .then(function(j){return j?valid(j.data):null})
    .catch(function(){if(timer)clearTimeout(timer);return null});
@@ -2981,7 +2981,7 @@ lastY=y;tick=false})},{passive:true});})();
   setTimeout(function(){inputEl.focus()},80);
  }
  function closeSheet(){sheet.classList.remove("on")}
- bar.addEventListener("click",openSheet);
+ bar.addEventListener("click",function(){refresh();openSheet();});
  document.getElementById("gnDim").addEventListener("click",closeSheet);
  document.getElementById("gnClose").addEventListener("click",closeSheet);
  inputEl.addEventListener("input",function(){countEl.textContent=inputEl.value.length+" / 120"});
@@ -2992,10 +2992,12 @@ lastY=y;tick=false})},{passive:true});})();
   if(wait>0){statusEl.textContent="연속 등록은 잠시 쉬었다가 해줘. "+Math.ceil(wait/1000)+"초 뒤 가능해.";return}
   submitEl.disabled=true;statusEl.textContent="올리는 중…";
   var payload={text:text,author:author,ts:Date.now()};
-  putOne(IDS[0],payload).then(function(ok){
-   if(!ok)return putOne(IDS[1],payload).then(function(ok2){return ok2});
-   putOne(IDS[1],payload);return true;
-  }).then(function(ok){
+  /* 올리는 폰 시계가 느리면 새 공지 ts가 옛 공지보다 작아져 최신 판정에서 밀림.
+     올리기 전에 현재 공지를 읽어 ts를 그보다 크게 보장한다. */
+  Promise.all(IDS.map(fetchOne)).then(function(list){
+   list.forEach(function(n){if(n&&n.ts>=payload.ts)payload.ts=n.ts+1});
+   return Promise.all(IDS.map(function(id){return putOne(id,payload)}));
+  }).then(function(oks){return oks.some(Boolean)}).then(function(ok){
    submitEl.disabled=false;
    if(ok){
     try{localStorage.setItem("mho-guild-notice-name",author)}catch(e){}
@@ -3010,8 +3012,11 @@ lastY=y;tick=false})},{passive:true});})();
  });
  render(readCache());
  refresh();
- setInterval(refresh,5*60*1000);
+ setInterval(refresh,60*1000);
  document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});
+ window.addEventListener("focus",refresh);
+ window.addEventListener("pageshow",refresh);
+ window.addEventListener("online",refresh);
 })();
 </script>
 </body>
