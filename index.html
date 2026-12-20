@@ -1447,6 +1447,50 @@ body[data-theme] .pal-grid button.pal-opt[data-pal="village"]{background:linear-
 body[data-theme] .pal-grid button.pal-opt[data-pal="deviljho"]{background:linear-gradient(160deg,#26301c,#171d12);color:#f2f7e4}
 body[data-theme] .pal-grid button.pal-opt[data-pal="light"]{background:linear-gradient(160deg,#fffaf0,#f4efe6);color:#2b2118;border-color:rgba(90,70,50,.35)}
 body[data-theme] .pal-grid button.pal-opt.on{outline:2.5px solid var(--accent);outline-offset:-2px}
+
+/* ===== v.56 글래스 투명 + 투명도 슬라이더 =====
+   원인: 글래스 시트는 반투명+블러였지만 뒤가 단색 그라데이션이라 안 비쳤음.
+   필드 그림을 고정 배경(#glassBackdrop)으로 시트 뒤까지 깔고, 카드·독도
+   반투명 프로스트로. 시트/카드/독 불투명도는 세팅 슬라이더로 조절. */
+:root{--card-alpha:1;--dock-alpha:.82}
+body[data-theme="glass"]{--card-alpha:.55;--dock-alpha:.42}
+body[data-theme="guild"]{--dock-alpha:.94}
+#glassBackdrop{position:fixed;inset:0;z-index:0;pointer-events:none;display:none;
+ background-image:var(--field-img,none);background-size:cover;background-position:center 42%;
+ filter:var(--theme-filter,saturate(1)) var(--day-filter,brightness(1)) brightness(.94);
+ transition:filter 2.5s ease}
+#glassBackdrop::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(6,4,8,.18),rgba(6,4,8,.34) 46%,rgba(6,4,8,.62) 100%)}
+body[data-theme="glass"] #glassBackdrop{display:block}
+body[data-theme="glass"] header{position:relative;z-index:1}
+body[data-palette="light"][data-theme="glass"] #glassBackdrop::after{
+ background:linear-gradient(180deg,rgba(255,250,240,.10),rgba(255,250,240,.30) 52%,rgba(244,239,230,.58) 100%)}
+/* 시트: 슬라이더 값 그대로(글래스 60% 캡·밝은 테마 강제값 제거) */
+body[data-theme="glass"] main,body.themed[data-palette="light"][data-theme="glass"] main{
+ background-color:color-mix(in srgb,var(--sheet) calc(var(--sheet-alpha)*100%),transparent)}
+body[data-theme="glass"] .sheet .panel,body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
+ background:color-mix(in srgb,var(--card) calc(var(--sheet-alpha)*100%),transparent)}
+/* 카드: 카드 불투명도 슬라이더 */
+.pack-card{background-color:color-mix(in srgb,var(--card2) calc(var(--card-alpha)*100%),transparent)}
+.mon,.region-card,.endemic-row,.guide-box,.tl-node,.tl-sec,.g-row{
+ background-color:color-mix(in srgb,var(--card) calc(var(--card-alpha)*100%),transparent)}
+body[data-theme="glass"] .pack-card,body[data-theme="glass"] .mon,body[data-theme="glass"] .region-card,
+body[data-theme="glass"] .endemic-row,body[data-theme="glass"] .guide-box,body[data-theme="glass"] .tl-node,
+body[data-theme="glass"] .tl-sec,body[data-theme="glass"] .g-row{
+ backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+ border:1px solid rgba(255,255,255,.32);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 24px rgba(0,0,0,.18)}
+/* 하단 플로팅 독: 독 불투명도 슬라이더 */
+nav{background-color:color-mix(in srgb,var(--card) calc(var(--dock-alpha)*100%),transparent)}
+body[data-theme="glass"] nav{background-color:color-mix(in srgb,var(--card) calc(var(--dock-alpha)*100%),transparent);
+ backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%)}
+body[data-theme="guild"] nav{background-color:color-mix(in srgb,color-mix(in srgb,var(--accent) 12%,#18110c) calc(var(--dock-alpha)*100%),transparent)}
+/* 투명도 슬라이더 행 */
+.ui-ctl .alpha-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.ui-ctl .alpha-row label{flex:0 0 86px;margin:0}
+.ui-ctl .alpha-row input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+.ui-ctl .alpha-row output{flex:0 0 42px;text-align:right;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){#glassBackdrop{transition:none}}
 </style>
 </head>
 <body>
@@ -1467,7 +1511,7 @@ body[data-theme] .pal-grid button.pal-opt.on{outline:2.5px solid var(--accent);o
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.55</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.56</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1758,9 +1802,9 @@ body[data-theme] .pal-grid button.pal-opt.on{outline:2.5px solid var(--accent);o
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.55"></script>
-<script src="app.js?v=2026.12.20.55"></script>
-<script src="runner.js?v=2026.12.20.55"></script>
+<script src="data.js?v=2026.12.20.56"></script>
+<script src="app.js?v=2026.12.20.56"></script>
+<script src="runner.js?v=2026.12.20.56"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1860,7 +1904,7 @@ body[data-theme] .pal-grid button.pal-opt.on{outline:2.5px solid var(--accent);o
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.55", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.56", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2000,7 +2044,7 @@ body[data-theme] .pal-grid button.pal-opt.on{outline:2.5px solid var(--accent);o
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.55";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.56";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2232,9 +2276,22 @@ lastY=y;tick=false})},{passive:true});})();
  if(main&&runner)main.insertBefore(runner,main.firstChild);
  // 4종 UI 테마 + 시트 불투명도 + 모션 토글 (기존 몹 팔레트와 별개로 저장)
  var themes=[['guild','다크 길드'],['glass','앰비언트 글래스'],['notebook','헌터 수첩'],['contrast','하이 콘트라스트']];
+ var ALPHAS=[['sheet','시트 불투명도','--sheet-alpha','mho-sheet-alpha',30],
+  ['card','카드 불투명도','--card-alpha','mho-card-alpha',20],
+  ['dock','플로팅 독 불투명도','--dock-alpha','mho-dock-alpha',20]];
+ var PRESETS={guild:{sheet:.96,card:1,dock:.94},glass:{sheet:.60,card:.55,dock:.42},
+  notebook:{sheet:.96,card:1,dock:.82},contrast:{sheet:1,card:1,dock:.82}};
+ function alphaVal(a){
+  var v=parseFloat(getComputedStyle(document.body).getPropertyValue(a[2]));
+  if(!isFinite(v))v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(a[2]));
+  return isFinite(v)?v:1;}
+ function setAlpha(a,v,save){
+  if(a[0]==='sheet')document.documentElement.style.setProperty(a[2],v);
+  else document.body.style.setProperty(a[2],v);
+  if(save)try{localStorage.setItem(a[3],v)}catch(err){}}
  try{
   var t=localStorage.getItem('mho-ui-theme');if(t)document.body.dataset.theme=t;
-  var o=localStorage.getItem('mho-sheet-alpha');if(o)document.documentElement.style.setProperty('--sheet-alpha',o);
+  ALPHAS.forEach(function(a){var o=localStorage.getItem(a[3]);if(o)setAlpha(a,parseFloat(o),false)});
   if(localStorage.getItem('mho-motion')==='off')document.body.classList.add('motion-off');
  }catch(e){}
  var panel=document.querySelector('#palSheet .panel');
@@ -2242,21 +2299,28 @@ lastY=y;tick=false})},{passive:true});})();
   var box=document.createElement('div');box.className='ui-ctl';
   box.innerHTML='<b>화면 스타일</b><div class="row" style="margin-top:10px">'+
    themes.map(function(x){return '<button class="btn ghost small-btn" data-uitheme="'+x[0]+'">'+x[1]+'</button>'}).join('')+
-   '</div><label>시트 불투명도</label><input type="range" id="sheetAlpha" min="55" max="100" value="'+Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sheet-alpha')||.96)*100)+'">'+
+   '</div>'+ALPHAS.map(function(a){
+     var v=Math.round(alphaVal(a)*100);
+     return '<div class="alpha-row"><label for="alpha-'+a[0]+'">'+a[1]+'</label>'+
+      '<input type="range" id="alpha-'+a[0]+'" min="'+a[4]+'" max="100" value="'+v+'">'+
+      '<output id="alpha-'+a[0]+'-out">'+v+'%</output></div>'}).join('')+
    '<label style="display:flex;justify-content:space-between;align-items:center">모션 <input type="checkbox" id="motionTgl" style="width:26px;height:26px;accent-color:var(--accent)"></label>';
   panel.appendChild(box);
   var markTheme=function(){box.querySelectorAll('[data-uitheme]').forEach(function(x){var on=x.dataset.uitheme===document.body.dataset.theme;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')})};
   markTheme();
   box.addEventListener('click',function(e){var b=e.target.closest('[data-uitheme]');if(!b)return;
    document.body.dataset.theme=b.dataset.uitheme;markTheme();
-   var preset=b.dataset.uitheme==='guild'?.96:(b.dataset.uitheme==='glass'?.60:null);
-   if(preset!==null){document.documentElement.style.setProperty('--sheet-alpha',preset);
-    var sl=box.querySelector('#sheetAlpha');if(sl)sl.value=Math.round(preset*100);
-    try{localStorage.setItem('mho-sheet-alpha',preset)}catch(err){}}
+   var preset=PRESETS[b.dataset.uitheme];
+   if(preset)ALPHAS.forEach(function(a){var v=preset[a[0]];if(v==null)return;
+    setAlpha(a,v,true);
+    var sl=box.querySelector('#alpha-'+a[0]);if(sl)sl.value=Math.round(v*100);
+    var out=box.querySelector('#alpha-'+a[0]+'-out');if(out)out.textContent=Math.round(v*100)+'%';});
    try{localStorage.setItem('mho-ui-theme',b.dataset.uitheme)}catch(err){}});
-  box.querySelector('#sheetAlpha').addEventListener('input',function(e){
-   var v=e.target.value/100;document.documentElement.style.setProperty('--sheet-alpha',v);
-   try{localStorage.setItem('mho-sheet-alpha',v)}catch(err){}});
+  ALPHAS.forEach(function(a){
+   var sl=box.querySelector('#alpha-'+a[0]);if(!sl)return;
+   sl.addEventListener('input',function(e){
+    var v=e.target.value/100;setAlpha(a,v,true);
+    var out=box.querySelector('#alpha-'+a[0]+'-out');if(out)out.textContent=e.target.value+'%';});});
   var mt=box.querySelector('#motionTgl');mt.checked=!document.body.classList.contains('motion-off');
   mt.addEventListener('change',function(){document.body.classList.toggle('motion-off',!mt.checked);
    try{localStorage.setItem('mho-motion',mt.checked?'on':'off')}catch(err){}});
@@ -2872,15 +2936,19 @@ lastY=y;tick=false})},{passive:true});})();
   +'<g class="f-group f-flowers"><circle cx="120" cy="338" r="4"/><circle cx="210" cy="346" r="4"/><circle cx="320" cy="336" r="4"/><circle cx="470" cy="344" r="4"/><circle cx="580" cy="336" r="4"/><circle cx="690" cy="346" r="4"/><circle cx="265" cy="352" r="3.4"/><circle cx="530" cy="352" r="3.4"/></g>'
   +'</svg>';
  fx.insertBefore(layer,fx.firstChild);
+ if(!document.getElementById('glassBackdrop')){
+  var bd=document.createElement('div');bd.id='glassBackdrop';bd.setAttribute('aria-hidden','true');
+  document.body.insertBefore(bd,document.body.firstChild);}
  var imgCache={};
  function loadFieldImg(pal){
-  if(imgCache[pal]){layer.style.backgroundImage='url("'+imgCache[pal]+'")';return}
-  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.55').then(function(r){return r.text()}).then(function(t){
+  if(imgCache[pal]){layer.style.backgroundImage='url("'+imgCache[pal]+'")';document.body.style.setProperty('--field-img','url("'+imgCache[pal]+'")');return}
+  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.56').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[pal]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
-   if((document.body.getAttribute('data-palette')||'nergi')===pal)
+   if((document.body.getAttribute('data-palette')||'nergi')===pal){
     layer.style.backgroundImage='url("'+imgCache[pal]+'")';
+    document.body.style.setProperty('--field-img','url("'+imgCache[pal]+'")');}
   }).catch(function(){});
  }
  function sync(){
