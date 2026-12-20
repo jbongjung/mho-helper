@@ -1002,6 +1002,75 @@ body:not([data-active-tab="today"]) .stage-moon{opacity:.35}
  body[data-daypart="night"] .stage-moon{top:128px;right:48px}
  header #navRunner{bottom:44px}
 }
+
+/* ===== v.32 몬스터별 필드 배경 =====
+   몬스터 사진을 확대해 깔던 방식(픽셀 깨짐)을 걷어내고, 각 몬스터 서식지 느낌의
+   필드 풍경 레이어(원경 산·하늘 / 중경 언덕·나무·바위 / 근경 지면)로 교체.
+   날씨·시간대·파티클·달·캐릭터·BGM은 그 위에 그대로 합성됨. */
+body[data-palette="zinogre"]{--field-sky1:#0a1830;--field-sky2:#1d3d63;--field-far:#21466e;--field-mid:#16304e;--field-near:#0a1a2e;--field-glow:#4db2ff}
+body[data-palette="ruga"]{--field-sky1:#2a1e0e;--field-sky2:#5c421c;--field-far:#6e5326;--field-mid:#4a3717;--field-near:#241806;--field-glow:#e8c85a}
+body[data-palette="ruga2"]{--field-sky1:#120a26;--field-sky2:#33205e;--field-far:#3d2870;--field-mid:#28184c;--field-near:#120826;--field-glow:#d84ae0}
+body[data-palette="teo"]{--field-sky1:#2e1408;--field-sky2:#6e2f10;--field-far:#7a3a18;--field-mid:#4e2410;--field-near:#221006;--field-glow:#ff8a3d}
+body[data-palette="volganos"]{--field-sky1:#200a04;--field-sky2:#571f08;--field-far:#66260c;--field-mid:#3f1808;--field-near:#180a04;--field-glow:#ff5a1f}
+body[data-palette="azure"]{--field-sky1:#0e2c44;--field-sky2:#2a6a96;--field-far:#35749e;--field-mid:#1e4c6c;--field-near:#0c283c;--field-glow:#7fd4f2}
+body[data-palette="dodogama"]{--field-sky1:#16222e;--field-sky2:#33506a;--field-far:#3d5c78;--field-mid:#273f54;--field-near:#101e2c;--field-glow:#8fd8f2}
+body[data-palette="uragaan"]{--field-sky1:#261a0c;--field-sky2:#5e421e;--field-far:#6e5028;--field-mid:#483416;--field-near:#201406;--field-glow:#e8a13a}
+body[data-palette="nergi"]{--field-sky1:#1c1410;--field-sky2:#43302a;--field-far:#4e3a32;--field-mid:#32241e;--field-near:#140e0a;--field-glow:#e0322a}
+body[data-palette="kushala"]{--field-sky1:#0e2422;--field-sky2:#26504c;--field-far:#2f5e58;--field-mid:#1c403c;--field-near:#0a201e;--field-glow:#2fa8a0}
+body[data-palette="rathalos"]{--field-sky1:#2a1a12;--field-sky2:#5e3a24;--field-far:#4e4630;--field-mid:#33402a;--field-near:#161f10;--field-glow:#e86a2c}
+body[data-palette="village"]{--field-sky1:#24381c;--field-sky2:#5e7a3a;--field-far:#6e8a4a;--field-mid:#465e2e;--field-near:#1e2e14;--field-glow:#e6be6e}
+body[data-palette="deviljho"]{--field-sky1:#101a0c;--field-sky2:#2c421e;--field-far:#364e26;--field-mid:#223416;--field-near:#0c1608;--field-glow:#a8d94e}
+body[data-palette="light"]{--field-sky1:#7a9ab8;--field-sky2:#c8d8c0;--field-far:#7a9470;--field-mid:#55704a;--field-near:#2e4426;--field-glow:#ffb37a}
+#heroBg{background-image:none!important;opacity:1;
+ background:linear-gradient(180deg,var(--field-sky1,#1c1410),var(--field-sky2,#3a2517) 56%,var(--field-near,#140e0a))}
+#heroBg::before{display:none}
+#heroBg::after{background:linear-gradient(180deg,rgba(6,4,6,.22),rgba(6,4,6,.10) 42%,rgba(6,4,6,.78) 100%)}
+.stage-ridge{display:none}
+#fieldLayer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+ background:radial-gradient(560px 300px at 78% 8%,color-mix(in srgb,var(--field-glow,#ff8a3d) 34%,transparent),transparent 68%),
+  linear-gradient(180deg,var(--field-sky1,#1c1410),var(--field-sky2,#3a2517) 58%,var(--field-near,#140e0a))}
+#fieldLayer::before{content:"";position:absolute;inset:-12% -20%;pointer-events:none;
+ background:radial-gradient(420px 220px at 22% 30%,color-mix(in srgb,var(--field-glow,#ff8a3d) 20%,transparent),transparent 70%);
+ animation:fieldGlow 11s ease-in-out infinite alternate}
+@keyframes fieldGlow{from{transform:translateX(-2.5%) translateY(0);opacity:.65}to{transform:translateX(2.5%) translateY(10px);opacity:1}}
+#fieldLayer svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:82%;display:block}
+#fieldLayer .fl-far{fill:var(--field-far,#4e3a32);opacity:.82;animation:fieldDrift 30s ease-in-out infinite alternate}
+#fieldLayer .fl-mid{fill:var(--field-mid,#32241e);opacity:.94;animation:fieldDrift 21s ease-in-out infinite alternate-reverse}
+#fieldLayer .fl-near{fill:var(--field-near,#140e0a)}
+@keyframes fieldDrift{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+#fieldLayer .f-group{display:none}
+body[data-field="forest"] .f-trees,body[data-field="meadow"] .f-trees,body[data-field="swamp"] .f-trees{display:block}
+body[data-field="meadow"] .f-flowers{display:block}
+body[data-field="crystal"] .f-crystals,body[data-field="thorn"] .f-crystals{display:block}
+body[data-field="thorn"] .f-spikes{display:block}
+body[data-field="volcano"] .f-lava{display:block}
+body[data-field="storm"] .f-stream,body[data-field="highland"] .f-stream{display:block}
+body[data-field="storm"] .f-clouds,body[data-field="highland"] .f-clouds,body[data-field="meadow"] .f-clouds{display:block}
+#fieldLayer .f-trees path{fill:var(--field-near,#140e0a);opacity:.92}
+#fieldLayer .f-crystals polygon{fill:color-mix(in srgb,var(--field-glow,#ff8a3d) 62%,#fff);opacity:.8;
+ animation:crystalTwinkle 3.6s ease-in-out infinite alternate}
+#fieldLayer .f-crystals polygon:nth-child(2n){animation-delay:-1.4s;opacity:.55}
+@keyframes crystalTwinkle{from{opacity:.42}to{opacity:.92}}
+#fieldLayer .f-spikes polygon{fill:#0d0a08;opacity:.95}
+#fieldLayer .f-lava path{fill:none;stroke:#ff6a1f;stroke-width:5;stroke-linecap:round;opacity:.9;
+ filter:drop-shadow(0 0 7px rgba(255,106,31,.85));stroke-dasharray:14 9;animation:lavaFlow 2.8s linear infinite}
+#fieldLayer .f-lava ellipse{fill:#ff7a2f;opacity:.85;filter:drop-shadow(0 0 12px rgba(255,122,47,.9))}
+@keyframes lavaFlow{to{stroke-dashoffset:-46}}
+#fieldLayer .f-stream path{fill:none;stroke:color-mix(in srgb,var(--field-glow,#4db2ff) 72%,#fff);stroke-width:6;
+ stroke-linecap:round;opacity:.62;stroke-dasharray:18 12;animation:streamFlow 3.4s linear infinite}
+@keyframes streamFlow{to{stroke-dashoffset:-60}}
+#fieldLayer .f-clouds ellipse{fill:rgba(255,255,255,.20);animation:cloudDrift 24s ease-in-out infinite alternate}
+#fieldLayer .f-clouds ellipse:nth-child(2n){animation-duration:32s;opacity:.7}
+@keyframes cloudDrift{from{transform:translateX(-16px)}to{transform:translateX(20px)}}
+#fieldLayer .f-flowers circle{fill:#f2d06b;opacity:.9}
+#fieldLayer .f-flowers circle:nth-child(3n){fill:#f2a7c3}
+#fieldLayer .f-flowers circle:nth-child(4n){fill:#fff6e0}
+body.motion-off #fieldLayer::before,body.motion-off #fieldLayer .fl-far,body.motion-off #fieldLayer .fl-mid,
+body.motion-off #fieldLayer .f-crystals polygon,body.motion-off #fieldLayer .f-lava path,
+body.motion-off #fieldLayer .f-stream path,body.motion-off #fieldLayer .f-clouds ellipse{animation:none}
+@media(prefers-reduced-motion:reduce){#fieldLayer::before,#fieldLayer .fl-far,#fieldLayer .fl-mid,
+ #fieldLayer .f-crystals polygon,#fieldLayer .f-lava path,#fieldLayer .f-stream path,
+ #fieldLayer .f-clouds ellipse{animation:none}}
 </style>
 </head>
 <body>
@@ -1018,7 +1087,7 @@ body:not([data-active-tab="today"]) .stage-moon{opacity:.35}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 </div></div>
 <p style="font-weight:700">for 길드원 DR 동균 춘엽 영국 재봉 DRC 성이 우림 재홍 태준</p>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.31</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.32</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1294,9 +1363,9 @@ body:not([data-active-tab="today"]) .stage-moon{opacity:.35}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.31"></script>
-<script src="app.js?v=2026.12.20.31"></script>
-<script src="runner.js?v=2026.12.20.31"></script>
+<script src="data.js?v=2026.12.20.32"></script>
+<script src="app.js?v=2026.12.20.32"></script>
+<script src="runner.js?v=2026.12.20.32"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1396,7 +1465,7 @@ body:not([data-active-tab="today"]) .stage-moon{opacity:.35}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.31", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.32", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1476,7 +1545,7 @@ body:not([data-active-tab="today"]) .stage-moon{opacity:.35}
   });
   if(!hero)hero="네르기간테";
   var el=document.getElementById("heroBg");
-  if(el&&MON_IMG[hero])el.style.backgroundImage="url("+MON_IMG[hero]+")";var ri=document.getElementById("navRunnerImg");if(ri&&MON_IMG[hero])ri.src=MON_IMG[hero];
+  if(el)el.style.backgroundImage="none";var ri=document.getElementById("navRunnerImg");if(ri&&MON_IMG[hero])ri.src=MON_IMG[hero];
   var THEME={"네르기간테":"#d92b2b","크샬다오라":"#2fa8a0","테오-테스카토르":"#e86a2c","테오 테스카토르":"#e86a2c","리오레우스":"#e2483d","레이기에나":"#5cc6d6","루가 에알다":"#a583e8","진오우거":"#4db2ff","볼가노스":"#ff5a1f","리오레우스 아종":"#38b6e8","도도가마루":"#5aa9e6","우라간킨":"#e8a13a"};
   document.body.classList.add("themed");
   document.body.setAttribute("data-event-monster",hero);
@@ -1492,7 +1561,7 @@ body:not([data-active-tab="today"]) .stage-moon{opacity:.35}
   var PAL_FRAME={"azure":14,"dodogama":13};
   function monImg(name){return name==="테오-테스카토르"?TEO_IMG:(typeof MON_IMG!=="undefined"?MON_IMG[name]:null)}
   var PAL_RUNNER=window.PAL_RUNNER||{}; // 테마 14종 전부 투명 캐릭터(runner.js). 사진 폴백 없음
-  function setHeroImg(img,runner){var hb=document.getElementById("heroBg");if(hb)hb.style.backgroundImage="url("+img+")";var ri2=document.getElementById("navRunnerImg");if(ri2&&runner)ri2.src=runner;}
+  function setHeroImg(img,runner){var hb=document.getElementById("heroBg");if(hb)hb.style.backgroundImage="none";var ri2=document.getElementById("navRunnerImg");if(ri2&&runner)ri2.src=runner;}
   var iconCache={};
   function updateAppIcon(id){
    // 앱 아이콘도 테마 따라: 웹은 파비콘·홈화면 아이콘(apple-touch)·theme-color를 테마 캐릭터로 바꾸고,
@@ -1522,7 +1591,7 @@ body:not([data-active-tab="today"]) .stage-moon{opacity:.35}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.31";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.32";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2309,6 +2378,40 @@ lastY=y;tick=false})},{passive:true});})();
  var lastPart=document.body.getAttribute('data-daypart');
  setInterval(function(){var cur=document.body.getAttribute('data-daypart');
    if(cur!==lastPart){lastPart=cur;buildParticles()}},60000);
+})();
+</script>
+<script>
+/* v.32 몬스터별 필드 배경 — 사진 확대 대신 서식지 풍경 레이어. 로직·저장·ID 무변경 */
+(function(){
+ var fx=document.getElementById('stageFx');if(!fx||document.getElementById('fieldLayer'))return;
+ var FIELD={'zinogre':'storm','ruga':'crystal','ruga2':'crystal','teo':'volcano','volganos':'volcano',
+  'azure':'highland','dodogama':'crystal','uragaan':'volcano','nergi':'thorn','kushala':'storm',
+  'rathalos':'forest','village':'meadow','deviljho':'swamp','light':'forest'};
+ var layer=document.createElement('div');layer.id='fieldLayer';layer.setAttribute('aria-hidden','true');
+ layer.innerHTML='<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+  +'<g class="f-group f-clouds"><ellipse cx="150" cy="52" rx="92" ry="20"/><ellipse cx="430" cy="34" rx="120" ry="24"/><ellipse cx="690" cy="66" rx="100" ry="20"/></g>'
+  +'<path class="fl-far" d="M-30 360 L-30 210 L90 96 L185 178 L300 62 L415 172 L520 84 L640 186 L735 110 L830 196 L830 360 Z"/>'
+  +'<path class="fl-mid" d="M-30 360 L-30 268 L120 188 L255 258 L390 176 L525 262 L665 192 L830 272 L830 360 Z"/>'
+  +'<g class="f-group f-lava"><path d="M300 92 L338 168 L322 238 L366 316"/><path d="M520 112 L492 190 L528 262"/><ellipse cx="400" cy="332" rx="150" ry="18"/></g>'
+  +'<g class="f-group f-stream"><path d="M210 196 C300 240 250 282 360 318 C440 344 560 330 660 356"/></g>'
+  +'<g class="f-group f-crystals"><polygon points="96,318 122,238 148,318"/><polygon points="132,322 150,268 172,322"/><polygon points="612,320 642,226 674,320"/><polygon points="660,324 682,262 706,324"/><polygon points="392,330 410,278 430,330"/></g>'
+  +'<g class="f-group f-spikes"><polygon points="60,330 86,252 104,330"/><polygon points="150,334 182,240 202,334"/><polygon points="580,332 614,238 636,332"/><polygon points="690,334 718,256 738,334"/></g>'
+  +'<path class="fl-near" d="M-30 360 L-30 318 C140 292 260 326 420 310 C580 294 700 324 830 306 L830 360 Z"/>'
+  +'<g class="f-group f-trees">'
+  +'<path d="M52 330 L74 262 L86 292 L98 262 L120 330 L92 330 L92 344 L80 344 L80 330 Z"/>'
+  +'<path d="M150 336 L176 252 L190 288 L204 252 L230 336 L196 336 L196 350 L184 350 L184 336 Z"/>'
+  +'<path d="M596 334 L620 256 L634 290 L648 256 L672 334 L640 334 L640 348 L628 348 L628 334 Z"/>'
+  +'<path d="M700 338 L724 268 L736 296 L748 268 L772 338 L742 338 L742 350 L730 350 L730 338 Z"/></g>'
+  +'<g class="f-group f-flowers"><circle cx="120" cy="338" r="4"/><circle cx="210" cy="346" r="4"/><circle cx="320" cy="336" r="4"/><circle cx="470" cy="344" r="4"/><circle cx="580" cy="336" r="4"/><circle cx="690" cy="346" r="4"/><circle cx="265" cy="352" r="3.4"/><circle cx="530" cy="352" r="3.4"/></g>'
+  +'</svg>';
+ fx.insertBefore(layer,fx.firstChild);
+ function sync(){
+  var pal=document.body.getAttribute('data-palette')||'nergi';
+  document.body.setAttribute('data-field',FIELD[pal]||'forest');
+  var hb=document.getElementById('heroBg');if(hb)hb.style.backgroundImage='none';
+ }
+ sync();
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-palette']});
 })();
 </script>
 
