@@ -1,103 +1,154 @@
 {
- "note": "실제 몬헌 필드 이미지를 웹에서 가져와 클립아트/회화 풍으로 가공한 배경. 원본 권리는 각 권리자에게 있음.",
+ "note": "몬스터헌터 아웃랜더스 실제 지역(거목의 벌판·열사 평원·부패의 심연·찬란한 군도·시즌1 용암 호수)을 베이스로 그림판 클립아트 풍으로 다시 그린 오리지널 배경. 지역 정보 출처는 아래 source_page, 원본 권리는 각 권리자에게 있음.",
+ "regions": {
+  "giantwood": {
+   "name": "거목의 벌판",
+   "chapter": "챕터 1",
+   "areas": "변방 · 진흙 늪지 · 구름안개의 숲",
+   "weather": "비 · 뇌우",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
+  },
+  "searing": {
+   "name": "열사 평원",
+   "chapter": "챕터 2",
+   "areas": "사막 오아시스 · 모래바다",
+   "weather": "먼지바람 · 모래 폭풍",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
+  },
+  "abyss": {
+   "name": "부패의 심연",
+   "chapter": "챕터 5",
+   "areas": "어둠의 협곡 · 휘광의 호숫가",
+   "weather": "광무(자광무)",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
+  },
+  "archipelago": {
+   "name": "찬란한 군도",
+   "chapter": "챕터 6",
+   "areas": "소금가시 사구 · 포자섬",
+   "weather": "강풍 · 포자바람",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
+  },
+  "magma": {
+   "name": "용암 호수",
+   "chapter": "시즌1 (12/25)",
+   "areas": "용암 호수 · 화산",
+   "weather": "-",
+   "source_page": "https://www.instagram.com/p/DgueeEHD0N3/"
+  }
+ },
  "sources": [
   {
    "theme": "zinogre",
    "theme_name": "진오우거",
-   "field": "수몰림 Flooded Forest (MHRise)",
-   "image_url": "https://cdn.capcom-unity.com/2020/12/MHRise_Flooded-Forest_2-1024x576.jpg",
-   "page_url": "https://news.capcomusa.com/tag/ghosttrick/page/23"
+   "region": "거목의 벌판",
+   "area": "구름안개의 숲 뇌우",
+   "mapping_basis": "미확인 — 시즌1 특별 사냥 몬스터라 출현 지역 미확인, 뇌우 날씨의 거목의 벌판을 서식지 기준으로 선택",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
   },
   {
    "theme": "ruga",
    "theme_name": "루가 에알다",
-   "field": "용결정의 땅 결정동굴 Elder's Recess (MHW)",
-   "image_url": "https://images.steamusercontent.com/ugc/9803321869556433322/3F2C52240FDB9CC225521A58DA5F5FA15AE5CDD6/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false",
-   "page_url": null
+   "region": "찬란한 군도",
+   "area": "포자섬 금빛 버섯",
+   "mapping_basis": "챕터 6 찬란한 군도 스토리 등장 기준",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
   },
   {
    "theme": "ruga2",
    "theme_name": "변모한 루가 에알다",
-   "field": "용결정의 땅 Elder's Recess (MHW)",
-   "image_url": "https://files.vgtimes.com/gallery/thumb/152313/mhw-elders-recess.webp",
-   "page_url": "https://vgtimes.com/games/monster-hunter-world/artworks/"
+   "region": "용암 호수",
+   "area": "용암 호수 보라 결정 밤",
+   "mapping_basis": "시즌1 지배자 챌린지 기준",
+   "source_page": "https://www.instagram.com/p/DgueeEHD0N3/"
   },
   {
    "theme": "teo",
    "theme_name": "테오 테스카토르",
-   "field": "개밋둑 황야 Wildspire Waste (MHW)",
-   "image_url": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2019/08/MHW-Wildspire-Wastes-Mountainn.jpg?q=50&fit=crop&w=825&dpr=1.5",
-   "page_url": "https://gamerant.com/hidden-areas-didnt-know-existed-monster-hunter-world-video-game/"
+   "region": "열사 평원",
+   "area": "모래바다 · 먼 화산",
+   "mapping_basis": "미확인 — 시즌1 후반 이벤트 몬스터, 사막 서식지 기준으로 열사 평원 선택",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
   },
   {
    "theme": "volganos",
    "theme_name": "볼가노스",
-   "field": "용결정의 땅 용암지대 Elder's Recess (MHW)",
-   "image_url": "https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/locations/mhw_volcanic.jpg",
-   "page_url": "https://monsterhunter.tools/mhw/monsters/rajang/"
+   "region": "용암 호수",
+   "area": "용암 호수 용암 분출",
+   "mapping_basis": "시즌1 신규 몬스터·새 지역 용암 호수 기준",
+   "source_page": "https://www.instagram.com/p/DgueeEHD0N3/"
   },
   {
    "theme": "azure",
    "theme_name": "리오레우스 아종",
-   "field": "개밋둑 황야 Wildspire Waste (MHW)",
-   "image_url": "https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/locations/mhw_wildspire.jpg",
-   "page_url": "https://monsterhunter.tools/mhw/monsters/goldRathian/"
+   "region": "용암 호수",
+   "area": "용암 호수 바위 첨탑",
+   "mapping_basis": "시즌1 신규 몬스터·새 지역 용암 호수 기준",
+   "source_page": "https://www.instagram.com/p/DgueeEHD0N3/"
   },
   {
    "theme": "dodogama",
    "theme_name": "도도가마루",
-   "field": "바다 건너 극한지 Hoarfrost Reach (MHWI)",
-   "image_url": "https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/locations/mhw_hoarfrostReach.jpg",
-   "page_url": "https://monsterhunter.tools/apps/speedruns/?srSpeedrunner=Peppo"
+   "region": "용암 호수",
+   "area": "용암 호수 식은 용암·결정",
+   "mapping_basis": "시즌1 신규 몬스터·새 지역 용암 호수 기준",
+   "source_page": "https://www.instagram.com/p/DgueeEHD0N3/"
   },
   {
    "theme": "uragaan",
    "theme_name": "우라간킨",
-   "field": "용암동굴 Lava Caverns (MHRise)",
-   "image_url": "https://static0.thegamerimages.com/wordpress/wp-content/uploads/2022/06/MHR_Lava_Caverns_001.jpeg?&fit=crop&w=1600&h=900",
-   "page_url": "https://www.thegamer.com/monster-hunter-rise-lava-caverns-relic-record-locations/"
+   "region": "용암 호수",
+   "area": "용암 호수 현무암 기둥",
+   "mapping_basis": "시즌1 신규 몬스터·새 지역 용암 호수 기준",
+   "source_page": "https://www.instagram.com/p/DgueeEHD0N3/"
   },
   {
    "theme": "nergi",
    "theme_name": "네르기간테",
-   "field": "용결정의 땅 결정지대 Elder's Recess (MHW)",
-   "image_url": "https://d1lss44hh2trtw.cloudfront.net/assets/article/2018/02/12/Monster-Hunter-World-Sight-all-Monsters-in-the-Elders-Recess_1200x500.jpg",
-   "page_url": "https://www.shacknews.com/article/103299/monster-hunter-world-sight-all-monsters-in-the-elders-recess"
+   "region": "부패의 심연",
+   "area": "어둠의 협곡 검은 가시",
+   "mapping_basis": "미확인 — 고룡이라 출현 지역 미확인, 어두운 서식지 기준으로 부패의 심연 선택",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
   },
   {
    "theme": "kushala",
    "theme_name": "크샬다오라",
-   "field": "육산호의 대지 Coral Highlands (MHW)",
-   "image_url": "https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/locations/mhw_coralHighlands.jpg",
-   "page_url": "https://monsterhunter.tools/mhw/monsters/namielle/"
+   "region": "찬란한 군도",
+   "area": "소금가시 사구 강풍·산호",
+   "mapping_basis": "미확인 — 바람 고룡이라 강풍 날씨의 찬란한 군도를 서식지 기준으로 선택",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
   },
   {
    "theme": "rathalos",
    "theme_name": "리오레우스",
-   "field": "고대수의 숲 Ancient Forest (MHW)",
-   "image_url": "https://capcomgermany.com/files/base/content/bilder/news/monster_hunter/WORLD_AncientForest_Social-1920x600.jpg",
-   "page_url": "https://www.CAPCOMGERMANY.COM/news/monster-hunter-zurueck-zu-world-astera-ruft"
+   "region": "거목의 벌판",
+   "area": "변방 벌판 거목 둥지",
+   "mapping_basis": "거목의 벌판 출현 확인 (융광종 포함)",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
   },
   {
    "theme": "village",
    "theme_name": "마을(푸케푸케)",
-   "field": "아스테라 Astera (MHW)",
-   "image_url": "https://gadgetsmagazine.com.ph/wp-content/uploads/2018/05/MonHun-World4.jpg",
-   "page_url": "https://gadgetsmagazine.com.ph/page/815?search=http%25252525253A%25252525252F%25252525252Fwww.gadgetsmagazine.com.ph%25252525252Fcategory%25252525252Fsnapshots"
+   "region": "거목의 벌판",
+   "area": "마을 캠프",
+   "mapping_basis": "푸케푸케 거목의 벌판 출현 확인, 마을은 거목의 벌판 옆",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
   },
   {
    "theme": "deviljho",
    "theme_name": "이블조",
-   "field": "독기의 계곡 Rotten Vale (MHW)",
-   "image_url": "https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/locations/mhw_rotted.jpg",
-   "page_url": "https://monsterhunter.tools/mhw/monsters/bruteTigrex/"
+   "region": "부패의 심연",
+   "area": "휘광의 호숫가 늪",
+   "mapping_basis": "미확인 — 출현 지역 미확인, 어두운 늪 서식지 기준으로 부패의 심연 선택",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
   },
   {
    "theme": "light",
    "theme_name": "밝은 테마(안쟈나프)",
-   "field": "고대수의 숲 Ancient Forest (MHW)",
-   "image_url": "https://clan.fastly.steamstatic.com/images/33171098/2080f07bf63426f15d88b6c5ef81768a7b2f9ab1.jpg",
-   "page_url": "https://store.steampowered.com/oldnews/?l=indonesian&appids=582010&enddate=1730444400&appgroupname=Monster+Hunter%3A+World&feed=steam_community_announcements"
+   "region": "거목의 벌판",
+   "area": "진흙 늪지 햇살 공터",
+   "mapping_basis": "안쟈나프 거목의 벌판 출현 확인",
+   "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
   }
  ]
 }
