@@ -456,8 +456,8 @@ body.hero-roar header{animation:stageShake .45s ease}
 @keyframes fxRing{to{transform:scale(5.2);opacity:0}}
 .fx-say{position:fixed;z-index:302;pointer-events:none;transform:translate(-50%,-100%);
  background:rgba(20,14,10,.82);color:#fff;font-size:13px;font-weight:700;padding:6px 11px;border-radius:99px;
- border:.5px solid rgba(255,255,255,.45);white-space:nowrap;animation:fxSay 1.25s ease forwards}
-@keyframes fxSay{0%{opacity:0;transform:translate(-50%,-70%) scale(.8)}16%{opacity:1;transform:translate(-50%,-118%) scale(1.05)}28%{transform:translate(-50%,-108%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-138%)}}
+ border:.5px solid rgba(255,255,255,.45);white-space:nowrap;animation:fxSay 2.6s ease forwards}
+@keyframes fxSay{0%{opacity:0;transform:translate(-50%,-70%) scale(.8)}7%{opacity:1;transform:translate(-50%,-118%) scale(1.05)}12%{transform:translate(-50%,-108%) scale(1)}88%{opacity:1}100%{opacity:0;transform:translate(-50%,-138%)}}
 body.motion-off #stageFx{display:none}
 @media(prefers-reduced-motion:reduce){#stageFx{display:none}.fx-ring,.fx-say{display:none}}
 #navRunner.rage img{filter:drop-shadow(0 0 10px #ff2a1a) saturate(1.6);animation:rageShake .18s ease-in-out infinite alternate}
@@ -1615,7 +1615,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.77</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.78</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1925,9 +1925,9 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.77"></script>
-<script src="app.js?v=2026.12.20.77"></script>
-<script src="runner.js?v=2026.12.20.77"></script>
+<script src="data.js?v=2026.12.20.78"></script>
+<script src="app.js?v=2026.12.20.78"></script>
+<script src="runner.js?v=2026.12.20.78"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2027,7 +2027,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.77", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.78", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2171,7 +2171,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.77";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.78";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2549,9 +2549,11 @@ lastY=y;tick=false})},{passive:true});})();
   ring.style.left=x+'px';ring.style.top=y+'px';document.body.appendChild(ring);
   setTimeout(function(){ring.remove()},700);}
  function say(x,y,txt,dur){if(motionOff())return;
+  dur=dur||2600;
   var b=document.createElement('div');b.className='fx-say';b.textContent=txt;
   b.style.left=Math.max(64,Math.min(window.innerWidth-64,x))+'px';b.style.top=y+'px';
-  document.body.appendChild(b);setTimeout(function(){b.remove()},dur||1300);}
+  b.style.animationDuration=dur+'ms';
+  document.body.appendChild(b);setTimeout(function(){b.remove()},dur);}
  function runnerJump(){if(!runner)return;runner.classList.remove('jump');void runner.offsetWidth;runner.classList.add('jump')}
  /* --- 몹 눌렀을 때 반응 (대사 120+ · 연타 콤보 · 기술 · 분노) --- */
  var COMMON=['크르릉!','사냥 준비 완료!','오늘도 한 판!','소재는 챙겼어?','꼬리부터 노려!','수레는 싫어…','회복약 챙겼지?','날카로움 확인!','섬광탄 준비!','함정 깔 타이밍!','부위 파괴 노려봐!','피로하면 고기 먹어!','핫드링크 챙겨!','쿨드링크도!','연마는 기본!','슬링어 탄 주워!','환경생물 귀엽지?','발자국 따라가자!','영역 다툼 구경!','포획이냐 수렵이냐!','귀환옥 아껴!','버프 음식 먹었어?','수면 가면 폭탄!','마비면 다굴!','독이면 해독제!','기절 조심!','포효에 굴러!','뒤에서 치지 마!','길드 퀘스트 가자!','오늘 운 좋은데?'];
@@ -2624,7 +2626,7 @@ lastY=y;tick=false})},{passive:true});})();
    if(taps>=12&&Date.now()-aoeAt>20000){aoeAt=Date.now();taps=0;
     clearTimeout(rageTimer);runner.classList.remove('rage');
     runner.classList.remove('skill');void runner.offsetWidth;runner.classList.add('skill');
-    aoeFx(m);say(x,y,'광역기!! '+(m?m.skill:''),2400);}
+    aoeFx(m);say(x,y,'광역기!! '+(m?m.skill:''),3400);}
    else if(taps>=8){runner.classList.add('rage');clearTimeout(rageTimer);
     rageTimer=setTimeout(function(){runner.classList.remove('rage');taps=0;
      var rr=runner.getBoundingClientRect();say(rr.left+rr.width/2,Math.max(120,rr.top-8),'후… 진정했다')},3200);
@@ -2633,13 +2635,13 @@ lastY=y;tick=false})},{passive:true});})();
     skillFx(x,y+20,m);say(x,y,m?m.skill:'기술 시전!');}
    else if(taps===3){burst(x,y+24,16,true);say(x,y,'놀랐잖아! 3연타!');}
    else{burst(x,y+24,10+taps*2,false);say(x,y,nextLine());}});}
- /* idle 행동: 10~15초마다 기지개·혼잣말(정보 대사 위주, 말풍선 3.4초) */
+ /* idle 행동: 10~15초마다 기지개·혼잣말(정보 대사 위주, 말풍선 5.2초) */
  (function idleLoop(){setTimeout(function(){
   if(!motionOff()&&!document.hidden&&runner&&!turfActive&&!document.body.classList.contains('bgm-open')){
    runner.classList.remove('stretch');void runner.offsetWidth;runner.classList.add('stretch');
    var r=runner.getBoundingClientRect();
    say(r.left+r.width/2,Math.max(120,r.top-8),
-    Math.random()<0.22?IDLE[Math.floor(Math.random()*IDLE.length)]:nextLine(),3400);}
+    Math.random()<0.22?IDLE[Math.floor(Math.random()*IDLE.length)]:nextLine(),5200);}
   idleLoop();
  },10000+Math.random()*5000);})();
 
@@ -2750,70 +2752,70 @@ lastY=y;tick=false})},{passive:true});})();
   header.appendChild(rival);void rival.offsetWidth;
   rival.style.left=friendly?'calc(50% - 96px)':'18px';rival.style.opacity='1';
   var cx=hr.left+hr.width/2,by=hr.bottom-112;
-  function foeSay(txt,dur){var p=turfPos(rival);say(p.x,p.y,txt,dur||1900)}
-  function heroSay(txt,dur){var p=turfPos(runner);say(p.x,p.y,txt,dur||1900)}
+  function foeSay(txt,dur){var p=turfPos(rival);say(p.x,p.y,txt,dur||3000)}
+  function heroSay(txt,dur){var p=turfPos(runner);say(p.x,p.y,txt,dur||3000)}
   if(friendly){ /* --- 잡담 모드: 나란히 앉아 수다 --- */
-   say(cx,by,'💬 잡담 타임! '+MON_NAME[pal]+' & '+MON_NAME[foe],2400);
+   say(cx,by,'💬 잡담 타임! '+MON_NAME[pal]+' & '+MON_NAME[foe],3200);
    var pairs=shuffled(CHAT_PAIRS).slice(0,3);
-   turfLater(1100,function(){foeSay(pick(TURF_TALK[foe].c))});
-   turfLater(2100,function(){heroSay(pick(TURF_TALK[pal].c))});
+   turfLater(1300,function(){foeSay(pick(TURF_TALK[foe].c),2700)});
+   turfLater(2900,function(){heroSay(pick(TURF_TALK[pal].c),2700)});
    pairs.forEach(function(pr,i){
-    turfLater(3100+i*1800,function(){foeSay(pr[0],1700)});
-    turfLater(4000+i*1800,function(){heroSay(pr[1],1700);
+    turfLater(4500+i*3100,function(){foeSay(pr[0],2700)});
+    turfLater(6050+i*3100,function(){heroSay(pr[1],2700);
      if(i===1){runner.classList.remove('stretch');void runner.offsetWidth;runner.classList.add('stretch');
       var p=turfPos(runner);burst(p.x,p.y+16,10,false);}});
    });
-   turfLater(8800,function(){foeSay('또 놀러 올게! 👋',1900);
+   turfLater(14300,function(){foeSay('또 놀러 올게! 👋',2800);
     rival.classList.add('flee');rival.style.left='-96px';rival.style.opacity='0';});
-   turfLater(9700,function(){heroSay('잘 가! 다음에 또 봐',1900);runnerJump();});
-   turfLater(10900,turfEnd);
+   turfLater(15900,function(){heroSay('잘 가! 다음에 또 봐',2800);runnerJump();});
+   turfLater(17900,turfEnd);
    return;
   }
   /* --- 영역다툼: 대화 주고받으며 사투 --- */
-  say(cx,by,'⚔ 영역다툼! '+MON_NAME[pal]+' vs '+MON_NAME[foe],2600);
-  turfLater(1100,function(){rival.classList.add('growl');
-   foeSay(pick(TURF_TALK[foe].t),2000);});
-  turfLater(2300,function(){rival.classList.remove('growl');
-   heroSay(pick(TURF_TALK[pal].r),2000);});
-  turfLater(3400,function(){foeSay('말로 안 되면 몸으로!',1700);});
+  say(cx,by,'⚔ 영역다툼! '+MON_NAME[pal]+' vs '+MON_NAME[foe],3400);
+  turfLater(1300,function(){rival.classList.add('growl');
+   foeSay(pick(TURF_TALK[foe].t),2800);});
+  turfLater(3000,function(){rival.classList.remove('growl');
+   heroSay(pick(TURF_TALK[pal].r),2800);});
+  turfLater(4700,function(){foeSay('말로 안 되면 몸으로!',2400);});
   function clash(big){
    var h=header.getBoundingClientRect(),mx=h.left+h.width/2,my=h.bottom-62;
    burst(mx,my,big?26:18,true);
    skillFx(mx-16,my,MON[pal]);skillFx(mx+16,my,MON[foe]);
    rival.classList.add('hit');runner.classList.add('hit');
    setTimeout(function(){if(rival)rival.classList.remove('hit');runner.classList.remove('hit')},420);}
-  turfLater(4400,function(){ /* 1차 돌진 */
+  turfLater(6100,function(){ /* 1차 돌진 */
    rival.classList.add('charge');runner.classList.add('charge');
    rival.style.left='calc(50% - 68px)';runner.style.right='calc(50% - 68px)';});
-  turfLater(4950,function(){clash(false);
+  turfLater(6650,function(){clash(false);
    rival.classList.remove('charge');runner.classList.remove('charge');
    rival.style.left='calc(50% - 118px)';runner.style.right='calc(50% - 118px)';
-   foeSay(pick(TURF_COMMON.hurt),1500);});
-  turfLater(6100,function(){heroSay('아직 멀었어!',1500);});
-  turfLater(7200,function(){ /* 기술 교환 + 한마디씩 */
-   heroSay(pick(TURF_COMMON.skill)+(MON[pal]?MON[pal].skill:'받아라!'),1700);
-   turfLater(800,function(){foeSay(pick(TURF_COMMON.skillReply),1400);});
-   turfLater(1600,function(){foeSay(pick(TURF_COMMON.skill)+(MON[foe]?MON[foe].skill:'흥!'),1700);});
-   turfLater(2400,function(){heroSay(pick(TURF_COMMON.skillReply),1400);});});
-  turfLater(9800,function(){ /* 2차 돌진 */
+   foeSay(pick(TURF_COMMON.hurt),2400);});
+  turfLater(8400,function(){heroSay('아직 멀었어!',2200);});
+  turfLater(9800,function(){ /* 기술 교환 + 한마디씩 */
+   heroSay(pick(TURF_COMMON.skill)+(MON[pal]?MON[pal].skill:'받아라!'),2600);
+   turfLater(1500,function(){foeSay(pick(TURF_COMMON.skillReply),2200);});
+   turfLater(3000,function(){foeSay(pick(TURF_COMMON.skill)+(MON[foe]?MON[foe].skill:'흥!'),2600);});
+   turfLater(4500,function(){heroSay(pick(TURF_COMMON.skillReply),2200);});});
+  turfLater(16800,function(){ /* 2차 돌진 */
    rival.classList.add('charge');runner.classList.add('charge');
    rival.style.left='calc(50% - 68px)';runner.style.right='calc(50% - 68px)';});
-  turfLater(10350,function(){clash(true);
+  turfLater(17350,function(){clash(true);
    rival.classList.remove('charge');runner.classList.remove('charge');});
-  turfLater(11000,function(){
+  turfLater(18200,function(){
    if(Math.random()<0.7){ /* 상대 도망 */
-    foeSay(pick(TURF_COMMON.lose),1900);
+    foeSay(pick(TURF_COMMON.lose),2900);
     rival.classList.add('flee');rival.style.left='-96px';rival.style.opacity='0';
-    turfLater(900,function(){heroSay(pick(TURF_COMMON.win),2200);runnerJump();});
+    turfLater(1700,function(){heroSay(pick(TURF_COMMON.win),3100);runnerJump();});
    }else{ /* 주인공이 밀려남 */
     runner.style.right='10px';runner.classList.add('hit');
     setTimeout(function(){runner.classList.remove('hit')},500);
-    foeSay(pick(TURF_COMMON.win),1900);
-    turfLater(1000,function(){if(!rival)return;
+    foeSay(pick(TURF_COMMON.win),2900);
+    turfLater(1700,function(){if(!rival)return;
      rival.classList.add('flee');rival.style.left='-96px';rival.style.opacity='0';
-     heroSay(pick(TURF_COMMON.lose),2200);});
+     heroSay(pick(TURF_COMMON.lose),3100);});
    }});
-  turfLater(13400,turfEnd);
+  turfLater(22800,turfEnd);
  }
  /* 첫 등장은 업데이트 후 곧 볼 수 있게 50초 뒤, 이후 1.5~2.5분 간격 확률 */
  (function turfLoop(first){setTimeout(function(){
@@ -3319,7 +3321,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.77').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.78').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -3591,8 +3593,9 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘·테마 패널에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.20.78",d:"12월 20일",items:["말풍선이 더 오래 떠서 대화를 천천히 읽을 수 있어요"]},
   {v:"2026.12.20.77",d:"12월 20일",items:["영역다툼이 더 자주, 서로 대화하며 싸워요","친한 몬스터끼리는 잡담 모드 — 나란히 앉아 수다"]},
-  {v:"2026.12.20.77",d:"12월 20일",items:["캐릭터가 수다스러워짐 — 몬스터 약점·생태 정보를 넌지시 알려줘요","릴리즈노트 5개씩 페이지로 보기"]},
+  {v:"2026.12.20.76",d:"12월 20일",items:["캐릭터가 수다스러워짐 — 몬스터 약점·생태 정보를 넌지시 알려줘요","릴리즈노트 5개씩 페이지로 보기"]},
   {v:"2026.12.20.74",d:"12월 20일",items:["릴리즈노트 과거 변경도 접어서 볼 수 있게 정리"]},
   {v:"2026.12.20.73",d:"12월 20일",items:["릴리즈노트 추가 — 뭐가 바뀌었는지 여기서 확인","상단 버튼 순서: 팔레트 · 알람 · 릴리즈노트 · 출처"]},
   {v:"2026.12.20.72",d:"12월 20일",items:["영역다툼 이벤트 — 가끔 다른 몬스터가 난입해 사투","캐릭터 12연타하면 화면 전체 광역기"]},
@@ -3600,7 +3603,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.20.77",KEY="mho-release-seen";
+ var CUR="2026.12.20.78",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
