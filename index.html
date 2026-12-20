@@ -717,6 +717,12 @@ body:not([data-active-tab="today"]) #urgent{display:none}
 /* 개념글: 비공식 vs 공략 구분 */
 #dcLeaks .row-item{border-left:3px dashed #a78bfa;padding-left:12px;background:color-mix(in srgb,#7c6bd9 7%,transparent);border-radius:0 12px 12px 0}
 #dcPosts .row-item{border-left:3px solid var(--accent);padding-left:12px}
+.dc-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0 4px}
+.dc-pager button{min-width:96px;min-height:46px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--sep);
+ background:var(--card2);color:var(--text);font-size:15px;font-weight:800;cursor:pointer;box-shadow:var(--edge)}
+.dc-pager button:active{transform:scale(.97)}
+.dc-pager button:disabled{opacity:.35;cursor:default;transform:none}
+.dc-pager .dc-page-info{font-size:15px;font-weight:800;color:var(--text);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
 .dc-kind{font-weight:800}
 .dc-kind.unofficial{color:#c4b5fd;background:rgba(124,107,217,.22)}
 .dc-kind.guide{color:var(--accent);background:var(--accent-soft)}
@@ -1537,7 +1543,7 @@ body.themed[data-palette="light"][data-theme="glass"] .g-row{
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.62</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.63</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1598,12 +1604,21 @@ body.themed[data-palette="light"][data-theme="glass"] .g-row{
 </section>
 
 <section class="tab" id="tab-dc">
-<p class="sec-title">데이터 마이닝</p>
-<p class="sec-note">비공식 · 공식 발표 전 변경 가능</p>
+<div class="seg" data-seg="dc">
+<button data-sub="season" class="on">시즌정보</button><button data-sub="guide">정보공략</button>
+</div>
+<div class="sub on" id="sub-dc-season">
+<p class="sec-title">시즌정보</p>
+<p class="sec-note">데이터 마이닝·유출·신캐 소식 · 비공식 · 공식 발표 전 변경 가능</p>
 <div class="group" id="dcLeaks"></div>
-<p class="sec-title" style="margin-top:22px">디시 개념글 공략</p>
+<div class="dc-pager" id="dcSeasonPager"></div>
+</div>
+<div class="sub" id="sub-dc-guide">
+<p class="sec-title">정보공략</p>
 <p class="sec-note" id="dcNote">정보·공략만 · 4시간마다 갱신</p>
 <div class="group" id="dcPosts"></div>
+<div class="dc-pager" id="dcGuidePager"></div>
+</div>
 </section>
 
 <section class="tab" id="tab-spend">
@@ -1930,7 +1945,7 @@ body.themed[data-palette="light"][data-theme="glass"] .g-row{
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.62", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.63", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2687,6 +2702,7 @@ lastY=y;tick=false})},{passive:true});})();
   [['dcLeaks','비공식','unofficial'],['dcPosts','공략','guide']].forEach(function(cfg){
    document.querySelectorAll('#'+cfg[0]+' .row-item').forEach(function(row){
     if(row.dataset.v23)return;row.dataset.v23='1';
+    if(cfg[0]==='dcLeaks'&&row.dataset.kind!=='unofficial')return;
     var box=row.querySelector('div');if(!box)return;
     var chip=document.createElement('span');chip.className='chip dc-kind '+cfg[2];chip.textContent=cfg[1];
     box.insertBefore(chip,box.firstChild);

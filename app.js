@@ -725,13 +725,45 @@ renderMonsters();
 
 
 let DC_POSTS=[],DC_LEAKS=[];
+const DC_PAGE_SIZE=5,dcPage={season:0,guide:0};
 function dcPending(x){return !x.summary||x.summary.includes("요약은 다음")}
+/* 시즌정보: 데이터 마이닝·유출·신캐·미래시 + 시즌 패치노트/신캐 예상처럼 시즌 소식 성격인 글 */
+function dcIsSeason(x){return !!(x.unofficial||x.spoiler||/패치노트|데이터 ?마이닝|유출|신캐|미래시|시즌 ?\d.*(안내|소개|pv)/i.test(x.title||""))}
+function dcLists(){
+ const season=[...DC_LEAKS],guide=[];
+ DC_POSTS.forEach(x=>{(dcIsSeason(x)?season:guide).push(x)});
+ season.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ return {season,guide};
+}
 function renderDcList(elId,list,attr){
  const el=$(elId);if(!el)return;
- el.innerHTML=list.length?list.map((x,i)=>'<div class="row-item" role="button" tabindex="0" '+attr+'="'+i+'" style="cursor:pointer"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'<b>'+esc(x.title)+'</b><div class="d">'+esc(dcPending(x)?"요약 준비 중 — 눌러서 확인":x.summary)+'</div></div><div aria-hidden="true" style="align-self:center;color:var(--muted)">›</div></div>').join(""):'<div class="row-item"><div class="d">아직 수집된 글이 없어요.</div></div>';
+ el.innerHTML=list.length?list.map((x,i)=>'<div class="row-item" role="button" tabindex="0" data-kind="'+(x.unofficial?"unofficial":"official")+'" '+attr+'="'+i+'" style="cursor:pointer"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'<b>'+esc(x.title)+'</b><div class="d">'+esc(dcPending(x)?"요약 준비 중 — 눌러서 확인":x.summary)+'</div></div><div aria-hidden="true" style="align-self:center;color:var(--muted)">›</div></div>').join(""):'<div class="row-item"><div class="d">아직 수집된 글이 없어요.</div></div>';
  el.querySelectorAll("["+attr+"]").forEach(node=>{const open=()=>openDc(list,+node.getAttribute(attr));node.addEventListener("click",open);node.addEventListener("keydown",e=>{if(e.key==="Enter")open()})});
 }
-function renderDcPosts(){renderDcList("dcPosts",DC_POSTS,"data-dc");renderDcList("dcLeaks",DC_LEAKS,"data-dcleak")}
+function renderDcPager(pagerId,key,total){
+ const el=$(pagerId);if(!el)return;
+ const pages=Math.max(1,Math.ceil(total/DC_PAGE_SIZE));
+ dcPage[key]=Math.min(Math.max(0,dcPage[key]),pages-1);
+ el.innerHTML='<button type="button" data-dcpage="prev"'+(dcPage[key]<=0?" disabled":"")+'>‹ 이전</button>'
+  +'<span class="dc-page-info">'+(dcPage[key]+1)+' / '+pages+'</span>'
+  +'<button type="button" data-dcpage="next"'+(dcPage[key]>=pages-1?" disabled":"")+'>다음 ›</button>';
+ el.querySelectorAll("[data-dcpage]").forEach(btn=>btn.onclick=()=>{
+  dcPage[key]+=btn.dataset.dcpage==="next"?1:-1;
+  renderDcPosts();
+  const seg=document.querySelector('.seg[data-seg="dc"]');
+  if(seg)seg.scrollIntoView({behavior:"smooth",block:"start"});
+ });
+}
+function renderDcPosts(){
+ const {season,guide}=dcLists();
+ const sPages=Math.max(1,Math.ceil(season.length/DC_PAGE_SIZE)),gPages=Math.max(1,Math.ceil(guide.length/DC_PAGE_SIZE));
+ dcPage.season=Math.min(Math.max(0,dcPage.season),sPages-1);
+ dcPage.guide=Math.min(Math.max(0,dcPage.guide),gPages-1);
+ renderDcList("dcLeaks",season.slice(dcPage.season*DC_PAGE_SIZE,(dcPage.season+1)*DC_PAGE_SIZE),"data-dcleak");
+ renderDcList("dcPosts",guide.slice(dcPage.guide*DC_PAGE_SIZE,(dcPage.guide+1)*DC_PAGE_SIZE),"data-dc");
+ renderDcPager("dcSeasonPager","season",season.length);
+ renderDcPager("dcGuidePager","guide",guide.length);
+}
 function dcMobileUrl(u){
  const m=String(u||"").match(/[?&]no=(\d+)/);
  return m?"https://m.dcinside.com/board/mhmobile/"+m[1]:u;
