@@ -151,10 +151,10 @@ function timelineHTML(e){if(!e.timeline||!e.timeline.length)return "";
   +e.timeline.map((sec,ci)=>'<p class="g-cat"><span class="g-dot" style="background:'+colors[ci%colors.length]+'"></span>'+esc(sec[0])+'</p>'
     +sec[1].map(item=>rowHTML(sec,item,ci%colors.length)).join("")).join("")
   +'</div>'
-  +'<p class="ko-cap">세로선은 오늘, 굵은 선은 12/25 시즌1 개막이에요. 한국 티저 영상 끝 ‘S1 전반 | 이벤트 캘린더’(12/25~01/22) 기준이고, 일정은 변동될 수 있어요. 날짜만 발표된 항목은 종료 시각을 게임 내에서 확인하세요.</p></div></details>'}
+  +'<p class="ko-cap">세로선 오늘 · 굵은 선 12/25 개막 · 티저 캘린더 기준 (12/25~01/22)</p></div></details>'}
 function videoHTML(e){if(!e.video)return "";
  const id=String(e.video).replace(/[^A-Za-z0-9_-]/g,"");
- return '<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(e.videoTitle||"시즌1 한국 티저 영상")+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="ko-cap">'+esc(e.videoTitle||"영상")+' · 앱 안에서 바로 재생돼요</p>'}
+ return '<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(e.videoTitle||"시즌1 한국 티저 영상")+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="ko-cap">'+esc(e.videoTitle||"영상")+'</p>'}
 function applyS1Frames(){if(!window.S1_FRAMES)return;document.querySelectorAll("img[data-s1frame]").forEach(img=>{const src=window.S1_FRAMES[+img.dataset.s1frame];if(src)img.src=src})}
 function loadS1Frames(){if(window.S1_FRAMES){setTimeout(applyS1Frames,0);return}if(window.__s1FramesLoading)return;window.__s1FramesLoading=true;const sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.6";sc.onload=applyS1Frames;document.head.appendChild(sc)}
 function galleryHTML(e){if(!e.gallery||!e.gallery.length)return "";
@@ -253,7 +253,7 @@ function allEventsGanttHTML(live,intro){
  return '<div class="gantt-wrap"><p class="gantt-title">전체 이벤트 간트차트</p><p class="small">중복 없이 한 줄씩 · 줄을 누르면 사진과 상세가 팝업으로 떠요</p>'
   +'<div class="gantt" style="--today:'+pct(today).toFixed(1)+'%;--open:'+pct(open).toFixed(1)+'%">'
   +'<div class="g-axis">'+axis+'</div>'+html+'</div>'
-  +'<p class="ko-cap">세로선은 오늘, 굵은 금색 선은 12/25 시즌1 개막이에요. 시작일이 발표 안 된 진행 중 이벤트는 막대를 왼쪽 끝부터 그렸어요.</p></div>';
+  +'<p class="ko-cap">세로선 오늘 · 금색 선 12/25 개막</p></div>';
 }
 function renderEvents(){
  const sorted=[...(NEWS_EVENTS||EVENTS)].sort((a,b)=>((b.pin?1:0)-(a.pin?1:0))||((a.ends?new Date(a.ends):Infinity)-(b.ends?new Date(b.ends):Infinity)));
@@ -356,7 +356,7 @@ function renderSpend(){
  $("spendList").innerHTML=state.spend.length?[...state.spend].reverse().map(s=>
   '<div class="row-item"><div style="flex:1"><span class="t">'+esc(s.name)+'</span> '+won(s.amt)+'<div class="d">'+esc(s.date)+'</div></div>'
   +'<button class="del" data-delspend="'+s.id+'">×</button></div>').join("")
-  :'<div class="row-item"><span class="small">아직 기록이 없어요. 위에서 추가해 보세요.</span></div>';
+  :'<div class="row-item"><span class="small">기록 없음</span></div>';
  document.querySelectorAll("[data-delspend]").forEach(b=>b.onclick=()=>{
   state.spend=state.spend.filter(s=>s.id!==b.dataset.delspend);save();renderSpend()});
 }
@@ -387,7 +387,7 @@ function gearTable(g){
   +(g.note?'<p class="small" style="margin-top:6px">'+esc(g.note)+"</p>":"");
 }
 function dealerGear(c){
- if(c.name==="스티리아")return {weapon:"광익 히포그리프 (지배자) / 융광종 스노우플레처Ⅵ (얼음)",apex:"광익 히포그리프",armor:["융광종 기에나헬름Ⅵ","융광종 기에나메일Ⅵ","융광종 우르무암Ⅵ","체인벨트Ⅵ","하이메탈그리브Ⅵ"],skills:"얼음속성 대미지 UP Lv7 · 모으기 강사 Lv5 · 탄도 강화 Lv1",core:"삽화-크샬다오라",coreEffect:"속성 대미지 +10%, 파괴 부위에는 18% (S0 한정)",set:"강룡의 폭풍 위엄 2세트 + 삽화의 빙상 4세트",options:"얼음속성 대미지 · 회심률",note:"DC 교복 기준 직접 조작 딜러 세팅. 마비활은 서폿 세팅에서만 써요. 모으기 강사 Lv7·회심격【속성】 Lv3 구성은 Game8 범용 대안이에요."};
+ if(c.name==="스티리아")return {weapon:"광익 히포그리프 (지배자) / 융광종 스노우플레처Ⅵ (얼음)",apex:"광익 히포그리프",armor:["융광종 기에나헬름Ⅵ","융광종 기에나메일Ⅵ","융광종 우르무암Ⅵ","체인벨트Ⅵ","하이메탈그리브Ⅵ"],skills:"얼음속성 대미지 UP Lv7 · 모으기 강사 Lv5 · 탄도 강화 Lv1",core:"삽화-크샬다오라",coreEffect:"속성 대미지 +10%, 파괴 부위에는 18% (S0 한정)",set:"강룡의 폭풍 위엄 2세트 + 삽화의 빙상 4세트",options:"얼음속성 대미지 · 회심률",note:"DC 교복 기준. 마비활은 서폿용. 대안: 모으기 강사 Lv7·회심격【속성】 Lv3 (Game8)"};
  if(!c.gear.note.includes("서포트 특화"))return c.gear;
  const g=Object.assign({},c.gear);
  g.weapon="속성 무기 ("+c.element+") — 지배자 무기 "+c.gear.apex+" 목표";
@@ -502,8 +502,8 @@ function renderVisage(){
  document.querySelector("#visageTable tbody").innerHTML=VISAGE_SETS.map(s=>
   "<tr><td>"+esc(s[0])+"</td><td>"+esc(s[1])+"</td><td>"+esc(s[2])+"</td></tr>").join("");
 }
-$("sources").innerHTML="<p>세팅·티어는 2026-12-17 확인 기준(GameWith 무기별 최강 장비 12/12 업데이트), 과금표는 MHO 과금 플래너 11/30 업데이트 기준이에요. 평가는 갈릴 수 있고 일부 가격은 추정이라 실제와 다를 수 있어요. 체크와 기록은 이 브라우저에만 저장되고 서버로 안 보내요. 모험가·몬스터 그림은 오리지널 아이콘이에요.</p><ul>"
- +SOURCES.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+"</a>"+(s[2]?' <span class="chip">'+esc(s[2])+' 원문</span>':"")+(s[3]?'<div class="small">'+esc(s[3])+"</div>":"")+"</li>").join("")+"</ul><p>영어·일본어 출처는 이벤트 카드 안 ‘한국어 번역 정리’에 핵심을 한국어로 옮겨뒀어요. 원문 링크는 확인용이에요.</p>";
+$("sources").innerHTML="<p>세팅·티어 2026-12-17 · 과금표 2026-11-30 · 일부 가격 추정</p><ul>"
+ +SOURCES.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+"</a>"+(s[2]?' <span class="chip">'+esc(s[2])+' 원문</span>':"")+(s[3]?'<div class="small">'+esc(s[3])+"</div>":"")+"</li>").join("")+"</ul>";
 
 // 모험가 아바타 (오리지널 아이콘: 속성 색 + 무기 그림 + 이름 첫 글자)
 const EL_COLOR={"불":"#e2483d","물":"#2f7fd0","번개":"#c9930a","얼음":"#3aa6b9","용":"#7a4fd0"};
@@ -626,11 +626,11 @@ function openMonster(i){
    +'<tr><td style="color:var(--muted)">둔기(타격) 약점</td><td>'+esc(hitzOf(m).blunt)+'</td></tr>'
    +'<tr><td style="color:var(--muted)">탄(사격) 약점</td><td>'+esc(hitzOf(m).shot)+'</td></tr>'
    +(hitzOf(m).note?'<tr><td style="color:var(--muted)">육질 메모</td><td>'+esc(hitzOf(m).note)+'</td></tr>':"")
-   :'<tr><td style="color:var(--muted)">부위별 육질</td><td>확인된 자료가 없어요. 인게임 도감을 확인하세요.</td></tr>')
+   :'<tr><td style="color:var(--muted)">부위별 육질</td><td>자료 없음</td></tr>')
   +'<tr><td style="color:var(--muted)">파괴 부위</td><td>'+esc(m.parts)+'</td></tr>'
   +'<tr><td style="color:var(--muted)">부위 파괴 소재</td><td>'+esc(m.mats)+'</td></tr></table>'
   +'<p style="margin-top:12px;font-size:14.5px">'+esc(m.note)+'</p>'
-  +'<p class="small" style="margin-top:10px">융광종은 약점 부위를 파괴하면 융광 폭주가 풀려요. 정확한 육질은 인게임 도감을 확인하세요.</p>';
+  +'<p class="small" style="margin-top:10px">융광종: 약점 부위 파괴 시 융광 폭주 해제</p>';
  const mf=$("monFavBtn");if(mf)mf.onclick=()=>{toggleFavMon(m.name);openMonster(i)};
  $("monSheet").classList.add("on");
  document.body.style.overflow="hidden";
@@ -699,7 +699,7 @@ function openEndemicMap(name){
   +regs.map(r=>'<div class="row-item" style="display:block"><b>'+esc(r.name)+'</b> <span class="chip">'+esc(r.chapter)+'</span>'
     +'<div class="d">세부 지역: '+esc(r.areas)+'</div>'
     +'<div class="d">'+(spotCount[r.name]?'낚시터 '+spotCount[r.name]+'곳 (지역 전체 기준)':'낚시터 수 출처에 없음')+' · 악천후: '+esc(r.weather)+'</div></div>').join("")
-  +'<p class="sec-note">출현 시간·날씨 조건은 출처에 없어요. 미끼를 맞춰 낚시터에서 낚으면 돼요.</p>'
+  +'<p class="sec-note">시간·날씨 조건 출처 없음</p>'
   +'</div></div>'
   +'<p class="small dc-foot" style="margin:0">출처: GameWith 낚시 가이드 · <a href="'+FISH_MAP_URL+'" target="_blank" rel="noopener">낚시 가이드 원문 열기 ›</a></p>';
   $("dcSheet").classList.add("on");document.body.style.overflow="hidden";return;
@@ -738,7 +738,7 @@ function openDc(list,i){
  const x=(list||DC_POSTS)[i];if(!x)return;
  const pending=dcPending(x);
  const points=(x.points&&x.points.length)?x.points:(pending?[]:String(x.summary).split(/(?<=[.。])\s+/).filter(s=>s.trim().length>4));
- const summaryHtml=pending?'<p class="sec-note">요약은 아직 준비 중이에요. 원문 탭에서 바로 보세요.</p>'
+ const summaryHtml=pending?'<p class="sec-note">요약 준비 중</p>'
  :'<p class="sec-title" style="font-size:16px">요약</p><p class="sec-note" style="font-size:15px;color:var(--text)">'+esc(x.summary)+'</p>'
  +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>';
  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(x.title)+'</p>'
@@ -764,12 +764,12 @@ fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).
  const ok=Object.values(n.source_status||{}).filter(s=>s.status===200).length;
  const total=Object.keys(n.source_status||{}).length;
  if(n.dc_posts){DC_POSTS=n.dc_posts.filter(x=>x.category==="정보"||x.category==="공략")} if(n.dc_leaks){DC_LEAKS=n.dc_leaks} renderDcPosts()
- if(n.dc_note)$("dcNote").textContent=n.dc_note;
+ /* dcNote는 짧은 고정 문구 유지 */
  const ageH=n.checked_at?(Date.now()-new Date(n.checked_at))/3600000:999;
- const stale=ageH>12?" · ⚠ 확인이 오래됐어요. 다음 자동 점검에서 갱신돼요":"";
- const changed=(n.changed_sources&&n.changed_sources.length)?" · 소스 변경 감지 "+n.changed_sources.length+"곳(다음 점검에서 반영)":"";
- const fa=$("freshAuto");if(fa)fa.textContent="자동 수집 "+String(n.checked_at||"").replace("T"," ").slice(5,16)+" KST"+(ageH>12?" · 오래됨":"");
- $("newsFresh").textContent="데이터 확인: "+String(n.checked_at||"").replace("T"," ").slice(0,16)+" KST · 공개 소스 "+ok+"/"+total+" 접근 가능 · 종료 이벤트는 자동으로 접혀요"+stale+changed;
+ const stale=ageH>12?" · 오래됨":"";
+ const changed=(n.changed_sources&&n.changed_sources.length)?" · 변경 "+n.changed_sources.length+"곳":"";
+ const fa=$("freshAuto");if(fa)fa.textContent=String(n.checked_at||"").replace("T"," ").slice(5,16)+" KST"+(ageH>12?" · 오래됨":"");
+ $("newsFresh").textContent=String(n.checked_at||"").replace("T"," ").slice(0,16)+" KST"+stale+changed;
  renderEvents()}).catch(()=>{});renderBudget();renderPacks();renderSpend();renderChars();renderVisage();renderHero();
 setInterval(()=>{renderTasks();renderEvents()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderTasks();renderEvents()}});
