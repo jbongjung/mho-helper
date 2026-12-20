@@ -1120,6 +1120,27 @@ body.motion-off .stage-moon::before{animation:none}
 body.motion-off .fc,body.motion-off .fc .wing{animation:none!important}
 @media(prefers-reduced-motion:reduce){.fc,.fc .wing{animation:none!important}}
 @media(min-width:768px){.fc{width:56px;height:48px}}
+
+/* ===== v.34 아늑한 필드 일러스트 질감 =====
+   시안처럼 부드러운 능선 겹·해달 헤일로·종이 질감·따뜻한 빛 번짐.
+   몬스터 사진 확대 없음, 제목·칩·BGM 가독성 유지. */
+#fieldLayer{background:
+ radial-gradient(620px 340px at 76% 6%,color-mix(in srgb,var(--field-glow,#ff8a3d) 40%,transparent),transparent 68%),
+ radial-gradient(520px 300px at 14% 34%,color-mix(in srgb,var(--field-glow,#ff8a3d) 18%,transparent),transparent 72%),
+ linear-gradient(180deg,var(--field-sky1,#1c1410),var(--field-sky2,#3a2517) 56%,var(--field-near,#140e0a))}
+#fieldLayer::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+ background-image:radial-gradient(rgba(255,246,230,.16) 1px,transparent 1.4px),radial-gradient(rgba(0,0,0,.14) 1px,transparent 1.4px);
+ background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+#fieldLayer .fl-far{opacity:.62;filter:blur(1.6px)}
+#fieldLayer .fl-mid{opacity:.86;filter:blur(.7px)}
+#fieldLayer .fl-near{opacity:.97}
+#fieldLayer svg{filter:saturate(1.06) brightness(1.03)}
+body[data-theme="notebook"] #fieldLayer{filter:sepia(.32) saturate(.92) brightness(1.08)}
+body[data-theme="glass"] #fieldLayer{filter:saturate(1.12) brightness(1.05)}
+body[data-theme="contrast"] #fieldLayer{filter:saturate(1.18) contrast(1.06)}
+.stage-moon{filter:drop-shadow(0 0 26px rgba(255,214,140,.55))}
+header h1,header>p{text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6)}
+body[data-palette="light"] header h1,body[data-palette="light"] header>p{text-shadow:0 1px 10px rgba(255,250,240,.65)}
 </style>
 </head>
 <body>
@@ -1136,7 +1157,7 @@ body.motion-off .fc,body.motion-off .fc .wing{animation:none!important}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 </div></div>
 <p style="font-weight:700">for 길드원 DR 동균 춘엽 영국 재봉 DRC 성이 우림 재홍 태준</p>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.33</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.34</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1412,9 +1433,9 @@ body.motion-off .fc,body.motion-off .fc .wing{animation:none!important}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.33"></script>
-<script src="app.js?v=2026.12.20.33"></script>
-<script src="runner.js?v=2026.12.20.33"></script>
+<script src="data.js?v=2026.12.20.34"></script>
+<script src="app.js?v=2026.12.20.34"></script>
+<script src="runner.js?v=2026.12.20.34"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1514,7 +1535,7 @@ body.motion-off .fc,body.motion-off .fc .wing{animation:none!important}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.33", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.34", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1615,7 +1636,21 @@ body.motion-off .fc,body.motion-off .fc .wing{animation:none!important}
   function updateAppIcon(id){
    // 앱 아이콘도 테마 따라: 웹은 파비콘·홈화면 아이콘(apple-touch)·theme-color를 테마 캐릭터로 바꾸고,
    // 안드로이드 앱은 네이티브 브리지로 런처 아이콘 별칭을 교체해요.
-   try{var last=localStorage.getItem("mho-icon-pal");if(last!==id&&window.MhoNative&&typeof MhoNative.setIconTheme==="function"){MhoNative.setIconTheme(id);localStorage.setItem("mho-icon-pal",id)}}catch(e){}
+   // 런처 아이콘 교체는 실행 중 하면 앱이 닫힐 수 있어, 백그라운드로 나갈 때만 보낸다.
+   // 테마·배경·BGM·캐릭터는 즉시 바뀌고 아이콘만 안전하게 뒤따라 바뀐다.
+   try{
+    if(window.MhoNative&&typeof MhoNative.setIconTheme==="function"){
+     localStorage.setItem("mho-icon-pending",id);
+     if(!window.__mhoIconFlushBound){window.__mhoIconFlushBound=true;
+      var flushIcon=function(){try{var pend=localStorage.getItem("mho-icon-pending");
+       if(pend&&pend!==localStorage.getItem("mho-icon-pal")){
+        MhoNative.setIconTheme(pend);localStorage.setItem("mho-icon-pal",pend);
+        localStorage.removeItem("mho-icon-pending")}}catch(e){}};
+      document.addEventListener("visibilitychange",function(){if(document.hidden)flushIcon()});
+      window.addEventListener("pagehide",flushIcon);
+     }
+    }
+   }catch(e){}
    var pal=PALETTES.filter(function(x){return x[0]===id})[0];if(!pal)return;
    var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",pal[2][0]);
    function setLinks(url){
@@ -1640,7 +1675,7 @@ body.motion-off .fc,body.motion-off .fc .wing{animation:none!important}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.33";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.34";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
