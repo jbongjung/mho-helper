@@ -423,6 +423,43 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
  #navRunner{top:6px}
 }
 @media(prefers-reduced-motion:reduce){#tabInk{transition:none}.particle{display:none}}
+
+/* ===== v.13 Stage FX: 배경 애니메이션·파티클·몹 반응 (additive, 기능 보호) ===== */
+header{overflow:hidden;isolation:isolate}
+header h1,header>p,#webDownload,#iosHome{position:relative;z-index:2}
+#stageFx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#stageParticles{position:absolute;inset:0;width:100%;height:100%}
+.stage-glow{position:absolute;inset:-18%;background:
+ radial-gradient(38% 30% at 18% 22%,color-mix(in srgb,var(--accent) 42%,transparent),transparent 70%),
+ radial-gradient(34% 28% at 84% 14%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%),
+ radial-gradient(46% 34% at 55% 96%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 72%);
+ mix-blend-mode:screen;opacity:.55;animation:glowBreathe 7s ease-in-out infinite;
+ transform:translate(calc(var(--px,0)*16px),calc(var(--py,0)*10px))}
+@keyframes glowBreathe{0%,100%{opacity:.38;scale:1}50%{opacity:.68;scale:1.06}}
+.stage-mist{position:absolute;left:-30%;width:160%;height:74px;border-radius:50%;
+ background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.20),transparent 70%);
+ filter:blur(14px);animation:mistDrift 16s ease-in-out infinite alternate}
+.stage-mist.m1{bottom:6%}.stage-mist.m2{bottom:26%;animation-duration:23s;animation-delay:-9s;opacity:.6}
+@keyframes mistDrift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.stage-sweep{position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.13) 50%,transparent 58%);
+ transform:translateX(-70%);animation:stageSweep 9s ease-in-out infinite}
+@keyframes stageSweep{0%,58%{transform:translateX(-70%)}88%,100%{transform:translateX(70%)}}
+body.hero-roar #heroBg{animation:heroRoarTap .7s cubic-bezier(.2,1.4,.3,1)}
+@keyframes heroRoarTap{0%{transform:scale(1.03)}32%{transform:scale(1.13) translateY(-5px);filter:saturate(1.5) contrast(1.2)}58%{transform:scale(1.08) translateY(2px)}100%{transform:scale(1.03)}}
+body.hero-roar header{animation:stageShake .45s ease}
+@keyframes stageShake{0%,100%{transform:none}25%{transform:translateX(-2px)}55%{transform:translateX(2px)}80%{transform:translateX(-1px)}}
+#navRunner{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#navRunner.react img{animation:runnerReact .65s cubic-bezier(.2,1.8,.3,1)}
+@keyframes runnerReact{0%{transform:none}30%{transform:translateY(-16px) rotate(-9deg) scale(1.14,.9)}55%{transform:translateY(2px) scale(.9,1.12)}78%{transform:translateY(-6px) rotate(5deg)}100%{transform:none}}
+.fx-ring{position:fixed;width:14px;height:14px;margin:-7px;border:2px solid var(--accent);border-radius:50%;
+ pointer-events:none;z-index:301;animation:fxRing .65s ease-out forwards}
+@keyframes fxRing{to{transform:scale(5.2);opacity:0}}
+.fx-say{position:fixed;z-index:302;pointer-events:none;transform:translate(-50%,-100%);
+ background:rgba(20,14,10,.82);color:#fff;font-size:13px;font-weight:700;padding:6px 11px;border-radius:99px;
+ border:.5px solid rgba(255,255,255,.45);white-space:nowrap;animation:fxSay 1.25s ease forwards}
+@keyframes fxSay{0%{opacity:0;transform:translate(-50%,-70%) scale(.8)}16%{opacity:1;transform:translate(-50%,-118%) scale(1.05)}28%{transform:translate(-50%,-108%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-138%)}}
+body.motion-off #stageFx{display:none}
+@media(prefers-reduced-motion:reduce){#stageFx{display:none}.fx-ring,.fx-say{display:none}}
 </style>
 </head>
 <body>
@@ -433,7 +470,7 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.12</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.13</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-20 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
@@ -721,9 +758,9 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.12"></script>
-<script src="app.js?v=2026.12.20.12"></script>
-<script src="runner.js?v=2026.12.20.12"></script>
+<script src="data.js?v=2026.12.20.13"></script>
+<script src="app.js?v=2026.12.20.13"></script>
+<script src="runner.js?v=2026.12.20.13"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -823,7 +860,7 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.12", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.13", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -949,7 +986,7 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.12";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.13";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -1226,6 +1263,83 @@ lastY=y;tick=false})},{passive:true});})();
    p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d-14+'px');
    document.body.appendChild(p);(function(el){setTimeout(function(){el.remove()},650)})(p);}
  });
+})();
+</script>
+
+<script>
+/* v.13 Stage FX — 배경 파티클·빛·안개 + 몹/배경 탭 반응. 기존 로직·저장·ID 무변경 */
+(function(){
+ var header=document.querySelector('header'),runner=document.getElementById('navRunner');
+ if(!header)return;
+ var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function motionOff(){return reduced||document.body.classList.contains('motion-off')}
+ var fx=document.createElement('div');fx.id='stageFx';fx.setAttribute('aria-hidden','true');
+ fx.innerHTML='<div class="stage-glow"></div><div class="stage-mist m1"></div><div class="stage-mist m2"></div><canvas id="stageParticles"></canvas><div class="stage-sweep"></div>';
+ header.insertBefore(fx,header.firstChild.nextSibling);
+ /* --- 떠다니는 입자 (불씨·포자) --- */
+ var cv=fx.querySelector('#stageParticles'),ctx=cv.getContext('2d'),parts=[],W=0,H=0,accent='#ff8a3d',visible=true,raf=0;
+ function readAccent(){try{accent=getComputedStyle(document.body).getPropertyValue('--accent').trim()||accent}catch(e){}}
+ function resize(){var r=header.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  var n=Math.max(24,Math.min(72,Math.round(W*H/9000)));
+  parts=[];for(var i=0;i<n;i++)parts.push(spawn(true));}
+ function spawn(any){return{x:Math.random()*W,y:any?Math.random()*H:H+6,r:.8+Math.random()*2.2,
+  vy:-(.14+Math.random()*.42),ph:Math.random()*6.28,sw:.3+Math.random()*.9,a:.25+Math.random()*.6}}
+ function frame(t){raf=requestAnimationFrame(frame);
+  if(motionOff()||!visible||document.hidden)return;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=accent;
+  for(var i=0;i<parts.length;i++){var p=parts[i];
+   p.y+=p.vy;p.x+=Math.sin(t/1400+p.ph)*p.sw*.32;
+   if(p.y<-8||p.x<-8||p.x>W+8)parts[i]=p=spawn(false);
+   ctx.globalAlpha=p.a*(.55+.45*Math.sin(t/620+p.ph));
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();}
+  ctx.globalAlpha=1;}
+ readAccent();resize();raf=requestAnimationFrame(frame);
+ var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(resize,180)});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(header);
+ /* --- 포인터 패럴랙스 (빛 번짐만 살짝) --- */
+ header.addEventListener('pointermove',function(e){if(motionOff())return;
+  var r=header.getBoundingClientRect();
+  fx.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));
+  fx.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3));},{passive:true});
+ /* --- 공용 버스트·링·말풍선 --- */
+ function burst(x,y,n,big){if(motionOff())return;
+  for(var i=0;i<(n||12);i++){var p=document.createElement('span');p.className='particle';
+   var sz=big?5+Math.random()*6:4+Math.random()*5;p.style.width=sz+'px';p.style.height=sz+'px';
+   p.style.left=x+'px';p.style.top=y+'px';
+   var a=Math.random()*6.29,d=(big?44:28)+Math.random()*(big?64:40);
+   p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d-18+'px');
+   document.body.appendChild(p);(function(el){setTimeout(function(){el.remove()},680)})(p);}
+  var ring=document.createElement('span');ring.className='fx-ring';
+  ring.style.left=x+'px';ring.style.top=y+'px';document.body.appendChild(ring);
+  setTimeout(function(){ring.remove()},700);}
+ function say(x,y,txt){if(motionOff())return;
+  var b=document.createElement('div');b.className='fx-say';b.textContent=txt;
+  b.style.left=Math.max(64,Math.min(window.innerWidth-64,x))+'px';b.style.top=y+'px';
+  document.body.appendChild(b);setTimeout(function(){b.remove()},1300);}
+ function runnerJump(){if(!runner)return;runner.classList.remove('jump');void runner.offsetWidth;runner.classList.add('jump')}
+ /* --- 몹 눌렀을 때 반응 (연타 콤보) --- */
+ var taps=0,tapTimer=0,phrases=['크르릉!','사냥 준비 완료!','오늘도 한 판!','소재는 챙겼어?','꼬리부터 노려!'];
+ if(runner){runner.title='눌러봐';
+  runner.addEventListener('click',function(e){e.stopPropagation();
+   taps++;clearTimeout(tapTimer);tapTimer=setTimeout(function(){taps=0},1600);
+   runner.classList.remove('react');void runner.offsetWidth;runner.classList.add('react');runnerJump();
+   var r=runner.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+6;
+   burst(x,y+16,10+taps*3,taps>=4);
+   say(x,y,taps>=6?'화났다! (아님)':taps>=4?'그만 눌러!':taps===3?'3연타!':phrases[Math.floor(Math.random()*phrases.length)]);});}
+ /* --- 배경 눌렀을 때 포효 --- */
+ header.addEventListener('click',function(e){
+  if(e.target.closest('button,a,details,select,input,textarea,#navRunner'))return;
+  document.body.classList.remove('hero-roar');void header.offsetWidth;
+  document.body.classList.add('hero-roar');
+  setTimeout(function(){document.body.classList.remove('hero-roar')},760);
+  burst(e.clientX,e.clientY,16,true);runnerJump();});
+ /* --- 테마 바꾸면 몹이 반겨줌 + 입자 색 교체 --- */
+ var lastPal=document.body.getAttribute('data-palette');
+ new MutationObserver(function(){var cur=document.body.getAttribute('data-palette');
+  if(cur===lastPal)return;lastPal=cur;readAccent();runnerJump();
+  if(runner){var r=runner.getBoundingClientRect();burst(r.left+r.width/2,r.top+18,14,false)}})
+  .observe(document.body,{attributes:true,attributeFilter:['data-palette']});
 })();
 </script>
 </body>
