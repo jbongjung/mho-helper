@@ -1579,21 +1579,9 @@ header #navRunner.turf.hit img{transform:rotate(11deg) translateY(-7px)}
 body.bgm-open #turfRival{opacity:0!important}
 @media(min-width:768px){#turfRival{bottom:74px}}
 
-/* ===== v.72 분노 광역기 (화면 전체) ===== */
-#aoeFx{position:fixed;inset:0;z-index:290;pointer-events:none;opacity:0;
- background:radial-gradient(60% 50% at 50% 42%,var(--aoe-c,#ff7a2a) 0%,transparent 62%),
- radial-gradient(120% 90% at 50% 110%,var(--aoe-c,#ff7a2a) 0%,transparent 55%);
- mix-blend-mode:screen;animation:aoeFlash 2.4s ease-out forwards}
-@keyframes aoeFlash{0%{opacity:0}8%{opacity:.95}22%{opacity:.35}34%{opacity:.8}55%{opacity:.3}100%{opacity:0}}
-#aoeFx .aoe-ring{position:absolute;left:50%;top:42%;width:60px;height:60px;margin:-30px;border:4px solid var(--aoe-c,#ff7a2a);
- border-radius:50%;animation:aoeRing 1.1s cubic-bezier(.2,.8,.3,1) forwards}
-#aoeFx .aoe-ring.r2{animation-delay:.28s;border-width:2px}
-@keyframes aoeRing{from{transform:scale(.4);opacity:.95}to{transform:scale(16);opacity:0}}
-body.aoe-shake{animation:aoeShake .65s ease}
-@keyframes aoeShake{0%,100%{transform:none}15%{transform:translate(-6px,3px) rotate(-.4deg)}
- 35%{transform:translate(6px,-4px) rotate(.4deg)}55%{transform:translate(-4px,-2px)}
- 75%{transform:translate(4px,2px) rotate(.2deg)}}
-@media(prefers-reduced-motion:reduce){#aoeFx{display:none}body.aoe-shake{animation:none}}
+/* ===== v.79 분노 광역기: 캔버스 한 장 (렉 없이 화면 전체 폭발) ===== */
+#aoeFx{position:fixed;inset:0;z-index:290;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#aoeFx{display:none}}
 </style>
 </head>
 <body>
@@ -1615,7 +1603,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.78</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.79</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1925,9 +1913,9 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.78"></script>
-<script src="app.js?v=2026.12.20.78"></script>
-<script src="runner.js?v=2026.12.20.78"></script>
+<script src="data.js?v=2026.12.20.79"></script>
+<script src="app.js?v=2026.12.20.79"></script>
+<script src="runner.js?v=2026.12.20.79"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2027,7 +2015,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.78", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.79", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2171,7 +2159,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.78";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.79";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2646,39 +2634,88 @@ lastY=y;tick=false})},{passive:true});})();
  },10000+Math.random()*5000);})();
 
 
- /* --- 분노 광역기: 화면 전체 공격 (2~3초, 조작 방해 없음) --- */
+ /* --- 분노 광역기: 캔버스 한 장으로 화면 전체 폭발 (DOM 파티클·body 흔들림 없음) --- */
  function aoeFx(m){
   if(motionOff()||document.hidden)return;
-  var c=(m&&m.c)||'#ff7a2a';
-  var ov=document.createElement('div');ov.id='aoeFx';ov.setAttribute('aria-hidden','true');
-  ov.style.setProperty('--aoe-c',c);
-  ov.innerHTML='<span class="aoe-ring"></span><span class="aoe-ring r2"></span>';
-  document.body.appendChild(ov);setTimeout(function(){ov.remove()},2500);
-  document.body.classList.remove('aoe-shake');void document.body.offsetWidth;
-  document.body.classList.add('aoe-shake');
-  setTimeout(function(){document.body.classList.remove('aoe-shake')},700);
-  /* 화면 곳곳 파티클 폭발 (몬스터 속성 모양) */
-  for(var i=0;i<70;i++){(function(i){
-   setTimeout(function(){
-    var px=Math.random()*window.innerWidth,py=Math.random()*window.innerHeight*.85;
-    var p=document.createElement('span');p.className='fx-p';
-    var sz=6+Math.random()*12;p.style.width=sz+'px';p.style.height=sz+'px';
-    p.style.left=px+'px';p.style.top=py+'px';p.style.background=c;
-    if(m&&m.shape==='bolt')p.style.clipPath='polygon(55% 0,100% 0,60% 45%,95% 45%,25% 100%,40% 55%,5% 55%)';
-    else if(m&&m.shape==='shard')p.style.clipPath='polygon(50% 0,100% 80%,0 80%)';
-    else if(m&&m.shape==='ice')p.style.clipPath='polygon(50% 0,90% 35%,75% 100%,25% 100%,10% 35%)';
-    else if(m&&m.shape==='leaf')p.style.borderRadius='0 80% 0 80%';
-    else if(m&&m.shape==='rock')p.style.borderRadius='30%';
-    else p.style.borderRadius='50% 50% 50% 50%/60% 60% 40% 40%';
-    var a=Math.random()*6.29,d=60+Math.random()*130;
-    p.style.setProperty('--dx',Math.cos(a)*d+'px');
-    p.style.setProperty('--dy',Math.sin(a)*d-30+'px');
-    document.body.appendChild(p);
-    setTimeout(function(){p.remove()},820);
-   },Math.random()*650);
-  })(i);}
+  var c=(m&&m.c)||'#ff7a2a',shape=(m&&m.shape)||'flame';
   var r=runner?runner.getBoundingClientRect():null;
-  if(r)skillFx(r.left+r.width/2,r.top+20,m);
+  var W=window.innerWidth,H=window.innerHeight;
+  var ox=r?r.left+r.width/2:W/2,oy=r?r.top+r.height/2:H*.42;
+  var cv=document.createElement('canvas');cv.id='aoeFx';cv.setAttribute('aria-hidden','true');
+  var dpr=Math.min(window.devicePixelRatio||1,1.5);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  cv.style.width=W+'px';cv.style.height=H+'px';
+  document.body.appendChild(cv);
+  var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  /* 흔들림은 무대(header)만 — body를 흔들면 글래스 backdrop blur가 매 프레임 재계산됨 */
+  document.body.classList.remove('stage-shake');void header.offsetWidth;
+  document.body.classList.add('stage-shake');
+  setTimeout(function(){document.body.classList.remove('stage-shake')},430);
+  var parts=[],rings=[],streaks=[],t0=performance.now(),DUR=2400;
+  function spawn(x,y,n,spd,life){
+   for(var i=0;i<n;i++){var a=Math.random()*6.283,v=spd*(.25+Math.random());
+    parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-spd*.18,
+     sz:4+Math.random()*13,rot:Math.random()*6.283,vr:(Math.random()-.5)*.35,
+     born:performance.now()-t0,life:life*(.6+Math.random()*.7),
+     col:Math.random()<.22?'#ffffff':c});}}
+  spawn(ox,oy,170,15,1100);
+  rings.push({x:ox,y:oy,born:0,w:10},{x:ox,y:oy,born:180,w:6},{x:ox,y:oy,born:420,w:4});
+  for(var i=0;i<46;i++){var a2=Math.random()*6.283;
+   streaks.push({a:a2,len:.45+Math.random()*.75,w:1+Math.random()*3.2,born:Math.random()*260});}
+  var booms=[];
+  for(var b=0;b<9;b++)booms.push({x:Math.random()*W,y:Math.random()*H*.88,at:220+b*170+Math.random()*120,done:false});
+  function drawShape(p,alpha){
+   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+   ctx.globalAlpha=alpha;ctx.fillStyle=p.col;var s=p.sz;
+   ctx.beginPath();
+   if(shape==='bolt'){ctx.moveTo(s*.1,-s);ctx.lineTo(s*.75,-s);ctx.lineTo(s*.2,-s*.1);ctx.lineTo(s*.8,-s*.1);ctx.lineTo(-s*.5,s);ctx.lineTo(-s*.15,s*.12);ctx.lineTo(-s*.75,s*.12);}
+   else if(shape==='shard'){ctx.moveTo(0,-s);ctx.lineTo(s*.8,s*.75);ctx.lineTo(-s*.8,s*.75);}
+   else if(shape==='ice'){ctx.moveTo(0,-s);ctx.lineTo(s*.65,-s*.25);ctx.lineTo(s*.4,s);ctx.lineTo(-s*.4,s);ctx.lineTo(-s*.65,-s*.25);}
+   else if(shape==='leaf'){ctx.ellipse(0,0,s*.55,s,0,0,6.283);}
+   else if(shape==='rock'){for(var k=0;k<6;k++){var aa=k/6*6.283,rr=s*(k%2?.72:1);if(k===0)ctx.moveTo(Math.cos(aa)*rr,Math.sin(aa)*rr);else ctx.lineTo(Math.cos(aa)*rr,Math.sin(aa)*rr);}}
+   else if(shape==='wind'){ctx.arc(0,0,s,0,4.2);ctx.lineWidth=s*.42;ctx.strokeStyle=p.col;ctx.stroke();ctx.restore();return;}
+   else{ctx.moveTo(0,-s*1.25);ctx.quadraticCurveTo(s*.85,-s*.1,s*.45,s*.7);ctx.quadraticCurveTo(0,s*1.05,-s*.45,s*.7);ctx.quadraticCurveTo(-s*.85,-s*.1,0,-s*1.25);}
+   ctx.closePath();ctx.fill();ctx.restore();}
+  function frame(now){
+   var t=now-t0;
+   if(t>DUR){cv.remove();return;}
+   booms.forEach(function(bm){if(!bm.done&&t>=bm.at){bm.done=true;
+     spawn(bm.x,bm.y,34,9,900);rings.push({x:bm.x,y:bm.y,born:t,w:5});}});
+   if(t>240&&!frame.w2){frame.w2=true;spawn(ox,oy,110,19,1000);}
+   if(t>560&&!frame.w3){frame.w3=true;spawn(ox,oy,80,12,950);}
+   ctx.clearRect(0,0,W,H);
+   /* 캔버스 자체 흔들림 (합성만으로 처리, 레이아웃·blur 재계산 없음) */
+   var sh=Math.max(0,1-t/650)*9;
+   ctx.save();
+   if(sh>0)ctx.translate((Math.random()-.5)*2*sh,(Math.random()-.5)*2*sh);
+   /* 화면 전체 번쩍임: 흰 플래시 → 속성색으로 물듦 */
+   var fl=t<90?t/90:Math.max(0,1-(t-90)/700);
+   if(fl>0){ctx.globalAlpha=fl*.92;ctx.fillStyle='#ffffff';ctx.fillRect(-20,-20,W+40,H+40);}
+   var tint=Math.max(0,.55*(1-t/1900))*(t<140?t/140:1);
+   if(tint>0){ctx.globalAlpha=tint;ctx.fillStyle=c;ctx.fillRect(-20,-20,W+40,H+40);}
+   /* 방사형 빛줄기 */
+   ctx.lineCap='round';
+   streaks.forEach(function(st){var age=t-st.born;if(age<0||age>620)return;
+    var p=age/620,r1=30+p*Math.max(W,H)*.28,r2=r1+st.len*Math.max(W,H)*.34*(1-p*.55);
+    ctx.globalAlpha=(1-p)*.85;ctx.strokeStyle=Math.random()<.3?'#ffffff':c;ctx.lineWidth=st.w;
+    ctx.beginPath();ctx.moveTo(ox+Math.cos(st.a)*r1,oy+Math.sin(st.a)*r1);
+    ctx.lineTo(ox+Math.cos(st.a)*r2,oy+Math.sin(st.a)*r2);ctx.stroke();});
+   /* 충격파 링 */
+   rings.forEach(function(rg){var age=t-rg.born;if(age<0||age>950)return;
+    var p=age/950,rad=24+p*Math.max(W,H)*.95;
+    ctx.globalAlpha=(1-p)*.9;ctx.strokeStyle=c;ctx.lineWidth=Math.max(1,rg.w*(1-p));
+    ctx.beginPath();ctx.arc(rg.x,rg.y,rad,0,6.283);ctx.stroke();
+    ctx.globalAlpha=(1-p)*.5;ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(1,rg.w*.4*(1-p));
+    ctx.beginPath();ctx.arc(rg.x,rg.y,rad*.94,0,6.283);ctx.stroke();});
+   /* 파티클 수백 개, 전부 캔버스 안에서 */
+   for(var i=parts.length-1;i>=0;i--){var p=parts[i],age=t-p.born;
+    if(age<0)continue;
+    if(age>p.life){parts.splice(i,1);continue;}
+    p.x+=p.vx;p.y+=p.vy;p.vx*=.965;p.vy=p.vy*.965+.22;p.rot+=p.vr;
+    drawShape(p,Math.min(1,(1-age/p.life)*1.6));}
+   ctx.restore();
+   requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
  }
  /* --- 영역다툼: 가끔 다른 몬스터가 나타나 사투 (8~12초) --- */
  var MON_NAME={zinogre:'진오우거',ruga:'루가 에알다',ruga2:'변모한 루가 에알다',teo:'테오 테스카토르',
@@ -3321,7 +3358,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.78').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.79').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -3593,6 +3630,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘·테마 패널에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.20.79",d:"12월 20일",items:["광역기가 훨씬 화려해지고 렉은 줄었어요 — 화면 전체 폭발!"]},
   {v:"2026.12.20.78",d:"12월 20일",items:["말풍선이 더 오래 떠서 대화를 천천히 읽을 수 있어요"]},
   {v:"2026.12.20.77",d:"12월 20일",items:["영역다툼이 더 자주, 서로 대화하며 싸워요","친한 몬스터끼리는 잡담 모드 — 나란히 앉아 수다"]},
   {v:"2026.12.20.76",d:"12월 20일",items:["캐릭터가 수다스러워짐 — 몬스터 약점·생태 정보를 넌지시 알려줘요","릴리즈노트 5개씩 페이지로 보기"]},
@@ -3603,7 +3641,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.20.78",KEY="mho-release-seen";
+ var CUR="2026.12.20.79",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
