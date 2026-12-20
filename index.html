@@ -1592,6 +1592,36 @@ body.bgm-open #turfRival{opacity:0!important}
 /* ===== v.79 분노 광역기: 캔버스 한 장 (렉 없이 화면 전체 폭발) ===== */
 #aoeFx{position:fixed;inset:0;z-index:290;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#aoeFx{display:none}}
+
+/* ===== v.84 캐릭터 생활 이벤트: 날씨 반응·밥·나비·졸기·발자국 ===== */
+#navRunner .life-prop{position:absolute;right:-14px;top:-24px;z-index:5;font-size:27px;line-height:1;
+ pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));animation:lifePop .45s cubic-bezier(.2,1.8,.3,1)}
+#navRunner .life-prop.left{right:auto;left:-16px}
+@keyframes lifePop{0%{transform:scale(.3) translateY(8px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+header #navRunner.life-shake img{animation:lifeShake .14s ease-in-out 12 alternate}
+@keyframes lifeShake{from{transform:translateX(-3px) rotate(-5deg)}to{transform:translateX(3px) rotate(5deg)}}
+header #navRunner.life-munch img{animation:lifeMunch .42s ease-in-out 7}
+@keyframes lifeMunch{0%,100%{transform:none}40%{transform:translateY(3px) scale(1.08,.9)}70%{transform:translateY(-3px) scale(.96,1.06)}}
+header #navRunner.life-doze img{animation:lifeDoze 1.6s ease-in-out infinite}
+@keyframes lifeDoze{0%,100%{transform:rotate(0) translateY(0)}45%{transform:rotate(7deg) translateY(4px)}60%{transform:rotate(-3deg) translateY(0)}}
+header #navRunner.life-trip img{animation:lifeTrip .9s cubic-bezier(.2,1.4,.3,1)}
+@keyframes lifeTrip{0%{transform:none}35%{transform:translateY(-14px) rotate(-16deg)}65%{transform:translateY(4px) rotate(10deg) scale(1.1,.86)}100%{transform:none}}
+header #navRunner.life-hop img{animation:lifeHop .5s ease-in-out 5}
+@keyframes lifeHop{0%,100%{transform:translateY(0)}45%{transform:translateY(-13px) rotate(-4deg)}}
+.life-print{position:absolute;z-index:3;font-size:13px;line-height:1;pointer-events:none;opacity:0;
+ filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));animation:lifePrint 6s ease forwards}
+@keyframes lifePrint{0%{opacity:0}12%{opacity:.55}70%{opacity:.4}100%{opacity:0}}
+.name-ctl .row{flex-wrap:wrap}
+.name-ctl button[data-myname]{flex:1 1 30%}
+.name-ctl button.on{outline:2.5px solid var(--accent);outline-offset:2px}
+.name-ctl button.on::before{content:"✓ "}
+.name-ctl .name-custom{display:flex;gap:8px;margin-top:10px}
+.name-ctl .name-custom input{flex:1;min-width:0;min-height:42px;border-radius:10px;padding:0 12px;
+ border:1px solid var(--sep,rgba(255,255,255,.25));background:rgba(127,127,127,.12);color:inherit;font:inherit}
+body.motion-off .life-prop,body.motion-off .life-print{display:none}
+@media(prefers-reduced-motion:reduce){.life-prop,.life-print{display:none}
+ header #navRunner.life-shake img,header #navRunner.life-munch img,header #navRunner.life-doze img,
+ header #navRunner.life-trip img,header #navRunner.life-hop img{animation:none}}
 </style>
 </head>
 <body>
@@ -1613,7 +1643,7 @@ body.bgm-open #turfRival{opacity:0!important}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.83</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.84</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1922,9 +1952,9 @@ body.bgm-open #turfRival{opacity:0!important}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.83"></script>
-<script src="app.js?v=2026.12.20.83"></script>
-<script src="runner.js?v=2026.12.20.83"></script>
+<script src="data.js?v=2026.12.20.84"></script>
+<script src="app.js?v=2026.12.20.84"></script>
+<script src="runner.js?v=2026.12.20.84"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2032,7 +2062,7 @@ body.bgm-open #turfRival{opacity:0!important}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.83", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.84", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2176,7 +2206,7 @@ body.bgm-open #turfRival{opacity:0!important}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.83";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.84";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2926,6 +2956,153 @@ lastY=y;tick=false})},{passive:true});})();
    if(Math.random()<0.8)turfWar();
    turfLoop(false);
   },first?50000:90000+Math.random()*60000);})(true);
+
+ /* --- v.84 생활 이벤트: 날씨 반응·밥 시간·나비 쫓기·이름 부르기·카운트다운·졸기·발자국 --- */
+ var lifeBusy=false,lastRunnerTap=Date.now();
+ function myName(){try{return (localStorage.getItem('mho-my-name')||'').trim()}catch(e){return ''}}
+ function namePre(){var n=myName();return n?n+'님, ':''}
+ function canLife(){return !motionOff()&&!document.hidden&&runner&&!turfActive&&!lifeBusy&&
+  !document.body.classList.contains('bgm-open')&&taps===0&&!runner.classList.contains('rage')}
+ function sayRunner(txt,dur){var r=runner.getBoundingClientRect();
+  say(r.left+r.width/2,Math.max(120,r.top-8),txt,dur||4200,runner)}
+ function lifeProp(emoji,ms,leftSide){
+  var sp=document.createElement('span');sp.className='life-prop'+(leftSide?' left':'');
+  sp.textContent=emoji;sp.setAttribute('aria-hidden','true');runner.appendChild(sp);
+  setTimeout(function(){sp.remove()},ms||3400);return sp}
+ function lifeAct(cls,ms){runner.classList.remove(cls);void runner.offsetWidth;runner.classList.add(cls);
+  setTimeout(function(){runner.classList.remove(cls)},ms||2000)}
+ function lifeDone(ms){setTimeout(function(){lifeBusy=false},ms||3600)}
+ function weatherAct(){
+  var w=document.body.getAttribute('data-weather')||'clear';
+  var dp=document.body.getAttribute('data-daypart')||'';
+  lifeBusy=true;
+  if(w==='rain'||w==='thunder'){
+   lifeProp('☂️',4200);lifeAct('life-shake',1800);
+   sayRunner(pick(['비 온다! 우산 챙겼지?','젖으면 털어버릴 거야!','빗소리 들으면서 사냥 어때?']),4200);
+  }else if(w==='snow'){
+   lifeProp('⛄',4600,true);lifeAct('life-hop',1600);
+   sayRunner(pick(['눈이다! 눈사람 만들었어','발자국이 눈 위에 찍혀!','추우니까 핫드링크 챙겨!']),4400);
+  }else if(dp==='night'){
+   lifeProp('🌙',4200);lifeAct('life-doze',3400);
+   sayRunner(pick(['밤하늘 예쁘지? 은하수 봐','하품~ 졸리지만 사냥은 가야지','별똥별 보면 소원 빌어!']),4400);
+  }else if(w==='fog'||w==='cloud'){
+   lifeProp('☁️',3800);
+   sayRunner(pick(['안개 끼면 발자국 놓치기 쉬워','흐린 날엔 환경생물이 잘 보여','구름 뒤에 해가 숨었네']),4200);
+  }else{
+   lifeProp(dp==='evening'?'🌇':'☀️',3800);lifeAct('life-hop',1400);
+   sayRunner(pick(['날씨 좋다! 사냥 가기 딱이야','햇살 따뜻해서 졸려…','맑은 날엔 소재도 반짝여']),4200);
+  }
+  lifeDone(4600);}
+ function mealAct(){
+  lifeBusy=true;lifeProp('🍖',5200);lifeAct('life-munch',3000);
+  sayRunner(pick(['고기 굽는 중… 냄새 좋지?','밥 시간! 잘 구워져야 하는데','헌터는 밥심이야!']),3400);
+  setTimeout(function(){if(!canLife()&&!lifeBusy)return;
+   var r=runner.getBoundingClientRect();burst(r.left+r.width/2,r.top+10,14,false);
+   sayRunner(pick(['냠냠, 행복해! 버프 완료!','다 먹었다! 힘 충전!','고기 최고! 이제 사냥 가자']),3600);},3400);
+  lifeDone(7200);}
+ function chaseAct(){
+  lifeBusy=true;lifeProp('🦋',4200);lifeAct('life-hop',2600);
+  sayRunner(pick(['나비다! 잡아볼래!','환경생물 쫓아가는 중!','저기 토끼도 있어!']),3200);
+  setTimeout(function(){
+   if(Math.random()<0.55){lifeAct('life-trip',950);
+    sayRunner(pick(['아야, 넘어졌어… 나비는 빨라','놓쳤다! 다음엔 잡을 거야','꽈당! 그래도 귀엽지?']),3600);}
+   else{var r=runner.getBoundingClientRect();burst(r.left+r.width/2,r.top+8,12,false);
+    sayRunner(pick(['잡았다! …아, 놔줄게','나비가 인사하고 갔어','환경생물이랑 친해졌어!']),3600);}
+  },3000);
+  lifeDone(7000);}
+ function dozeAct(){
+  lifeBusy=true;lifeProp('💤',5600);lifeAct('life-doze',5600);
+  sayRunner(pick(['꾸벅꾸벅… 졸려…','잠깐만 눈 붙일게…','하품~ 안 졸려, 안 졸려…']),4400);
+  lifeDone(6000);}
+ function nameAct(){
+  lifeBusy=true;
+  var pctEl=document.getElementById('csPct'),pct=pctEl?parseFloat(pctEl.textContent):NaN;
+  var lines;
+  if(pct>=100)lines=[namePre()+'오늘 숙제 다 했네, 최고야!','숙제 100%! '+namePre()+'이제 쉬어'];
+  else if(!isNaN(pct)&&pct>0)lines=[namePre()+'오늘 숙제 '+Math.round(pct)+'% 했어, 조금만 더!','숙제 마저 하면 내가 응원할게, '+namePre().replace(/, $/,'')];
+  else lines=[namePre()+'오늘 숙제 했어?','보급 담당 상점 확인했어, '+namePre().replace(/, $/,'')+'?','모험단 파티 시간 챙겨, '+namePre().replace(/, $/,'')];
+  sayRunner(pick(lines),4400);lifeDone(4600);}
+ function countdownAct(){
+  lifeBusy=true;
+  var now=Date.now(),start=new Date('2026-12-25T05:00:00+09:00').getTime();
+  var maint=new Date('2026-12-23T04:00:00+09:00').getTime();
+  var recruit=new Date('2027-01-22T11:59:00+09:00').getTime();
+  var txt;
+  if(now<maint){var d1=Math.ceil((maint-now)/864e5);
+   txt='점검까지 '+(d1<=1?'내일이야! 12/23 04:00~11:00':'D-'+d1+'! 점검 전에 숙제 챙겨');}
+  else if(now<start){var ms=start-now,d2=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);
+   txt='시즌1 개막까지 '+(d2>0?'D-'+d2+'!':h+'시간!')+' 용암호수 간다!';}
+  else if(now<recruit){var d3=Math.ceil((recruit-now)/864e5);
+   txt='유미아·아르카야 모집 마감까지 D-'+d3+'이야';}
+  else txt='시즌1 진행 중! 새 이벤트 챙겨봐';
+  sayRunner(namePre()+txt,4600);lifeDone(4800);}
+ if(runner)runner.addEventListener('click',function(){lastRunnerTap=Date.now();
+  runner.classList.remove('life-doze');});
+ (function lifeLoop(first){setTimeout(function(){
+   if(canLife()){
+    var idleLong=Date.now()-lastRunnerTap>90000;
+    var w=document.body.getAttribute('data-weather')||'clear';
+    var dp=document.body.getAttribute('data-daypart')||'';
+    var pool=[];
+    if(idleLong)pool.push(dozeAct,dozeAct);
+    if(w==='rain'||w==='thunder'||w==='snow'||dp==='night')pool.push(weatherAct,weatherAct);
+    else pool.push(weatherAct);
+    pool.push(mealAct,chaseAct,countdownAct);
+    if(myName())pool.push(nameAct,nameAct);
+    pick(pool)();
+   }
+   lifeLoop(false);
+  },first?26000:38000+Math.random()*22000);})(true);
+ /* 발자국: 돌아다닌 자리에 남았다가 6초 뒤 사라짐 (최대 14개, 가벼운 DOM) */
+ var lastPrintX=null,printFlip=false;
+ setInterval(function(){
+  if(motionOff()||document.hidden||!runner||turfActive)return;
+  if(document.body.classList.contains('bgm-open'))return;
+  var hr=header.getBoundingClientRect(),rr=runner.getBoundingClientRect();
+  if(hr.bottom<0||hr.top>window.innerHeight)return;
+  var cx=rr.left-hr.left+rr.width/2;
+  if(lastPrintX!==null&&Math.abs(cx-lastPrintX)<30)return;
+  lastPrintX=cx;printFlip=!printFlip;
+  var prints=header.querySelectorAll('.life-print');
+  if(prints.length>=14)prints[0].remove();
+  var sp=document.createElement('span');sp.className='life-print';sp.textContent='🐾';
+  sp.setAttribute('aria-hidden','true');
+  sp.style.left=(cx-7+(printFlip?-5:5))+'px';
+  sp.style.bottom=(printFlip?8:15)+'px';
+  sp.style.transform='rotate('+(printFlip?-18:18)+'deg)';
+  header.appendChild(sp);
+  setTimeout(function(){sp.remove()},6100);
+ },900);
+ /* 이름 선택: 테마 패널에 길드원 목록 + 직접 입력 (기기별 저장, mho-my-name) */
+ (function namePicker(){
+  var panel=document.querySelector('#palSheet .panel');if(!panel)return;
+  var box=document.createElement('div');box.className='ui-ctl name-ctl';
+  var dr=['동균','춘엽','영국','재봉','현진'],drc=['성이','우림','재홍','태준'];
+  function btns(list){return list.map(function(n){
+   return '<button class="btn ghost small-btn" type="button" data-myname="'+n+'">'+n+'</button>'}).join('')}
+  box.innerHTML='<b>내 이름 (캐릭터가 불러줘요)</b>'+
+   '<div class="small" style="margin:6px 0 4px">DR</div><div class="row">'+btns(dr)+'</div>'+
+   '<div class="small" style="margin:10px 0 4px">DRC</div><div class="row">'+btns(drc)+'</div>'+
+   '<div class="name-custom"><input id="myNameInput" type="text" maxlength="12" placeholder="직접 입력" aria-label="내 이름 직접 입력">'+
+   '<button class="btn small-btn" type="button" id="myNameSave">저장</button>'+
+   '<button class="btn ghost small-btn" type="button" id="myNameClear">지우기</button></div>';
+  var firstCtl=panel.querySelector('.ui-ctl');
+  if(firstCtl)panel.insertBefore(box,firstCtl);else panel.appendChild(box);
+  var input=box.querySelector('#myNameInput');
+  function mark(){var cur=myName();
+   box.querySelectorAll('[data-myname]').forEach(function(b){
+    b.classList.toggle('on',b.getAttribute('data-myname')===cur);});
+   if(cur&&dr.concat(drc).indexOf(cur)<0)input.value=cur;}
+  function save(n){n=String(n||'').trim().slice(0,12);
+   try{if(n)localStorage.setItem('mho-my-name',n);else localStorage.removeItem('mho-my-name')}catch(e){}
+   lastRunnerTap=Date.now();mark();}
+  box.addEventListener('click',function(e){
+   var b=e.target.closest('[data-myname]');if(b){save(b.getAttribute('data-myname'));return}
+   if(e.target.id==='myNameSave')save(input.value);
+   if(e.target.id==='myNameClear'){input.value='';save('');}});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter')save(input.value)});
+  mark();
+ })();
  /* --- 배경 눌렀을 때 포효 --- */
  header.addEventListener('click',function(e){
   if(e.target.closest('button,a,details,select,input,textarea,#navRunner'))return;
@@ -3425,7 +3602,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.83').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.84').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -3665,6 +3842,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.20.84",d:"12월 20일",items:["캐릭터 생활 이벤트 — 날씨 반응, 고기 구워 먹기, 나비 쫓기, 졸기, 발자국","테마 패널에서 내 이름을 고르면 캐릭터가 이름으로 숙제·이벤트를 챙겨줘요","시즌1 카운트다운 혼잣말"]},
   {v:"2026.12.20.83",d:"12월 20일",items:["테마 패널의 릴리즈노트 다시 보기 버튼을 뺐어요 — 상단 아이콘으로 보세요"]},
   {v:"2026.12.20.82",d:"12월 20일",items:["도감에 대표 약점을 크게 표시해요 — 토비카가치는 물, 네르기간테는 번개로 정리","앱 1.26 보안 업데이트 — 외부 페이지가 앱 기능을 건드리지 못하게 막고, 앱 파일 서명을 확인한 뒤 설치해요","길드 공지 저장소를 정리했어요 — 기존 공지와 기록은 그대로예요"]},
   {v:"2026.12.20.81",d:"12월 20일",items:["말풍선에서 몬스터 이름은 분홍으로, 불·물·번개 등 속성은 속성별 색으로 강조돼요"]},
@@ -3680,7 +3858,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.20.83",KEY="mho-release-seen";
+ var CUR="2026.12.20.84",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
