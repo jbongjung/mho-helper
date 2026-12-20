@@ -368,6 +368,58 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 .ev-sheet-h{font-weight:800;color:var(--accent);margin:16px 0 6px}
 @media(prefers-reduced-motion:reduce){.ev-sheet,.ev-sheet-backdrop{animation:none}.g-btn{transition:none}}
 
+
+/* ===== v.11 Stage + Unified Sheet redesign (additive, 기능 보호) ===== */
+:root{--sheet-alpha:.96;--sheet:var(--card);--hair:1px solid var(--sep)}
+body[data-theme="guild"]{--sheet:#211913}
+body[data-theme="glass"]{--sheet-alpha:.72;--sheet:#2a2f33}
+body[data-theme="notebook"]{--sheet:#f4ecd9;--text:#2b2118;--muted:#6f5f4c;--card:#fbf6ea;--card2:#eadfc8;--sep:rgba(90,70,45,.22)}
+body[data-theme="contrast"]{--sheet:#000;--text:#fff;--muted:#e8e8e8;--card:#0a0a0a;--card2:#1c1c1c;--sep:rgba(255,255,255,.55);--accent:#ffb020}
+body{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+header{max-width:860px;padding:34px 22px 64px}
+#heroBg{height:100%;border-radius:0}
+main{position:relative;z-index:2;max-width:860px;margin:-34px auto 0;padding:10px 18px 34px;
+ background:color-mix(in srgb,var(--sheet) calc(var(--sheet-alpha)*100%),transparent);
+ backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+ border-top:var(--hair);border-radius:28px 28px 0 0;min-height:62dvh}
+.group{background:transparent;border-radius:0;padding:4px 2px 14px;margin-bottom:16px;border-bottom:var(--hair);box-shadow:none}
+.group.flush{padding:8px 2px 16px}
+.kpi{gap:0;border-top:var(--hair);border-bottom:var(--hair)}
+.kpi>div{background:transparent;border-radius:0;padding:12px 4px}
+.kpi>div+div{border-left:var(--hair)}
+.banner,.pack-card,.endemic-row,.task-card{border-radius:4px;box-shadow:none}
+#coupons{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none}
+#coupons::-webkit-scrollbar{display:none}
+#coupons .coupon{flex:0 0 82%;scroll-snap-align:start;padding:12px 14px 12px 2px;border-bottom:none}
+#coupons .coupon+.coupon{border-left:var(--hair);padding-left:14px}
+nav{position:sticky;top:8px;left:auto;transform:none;width:100%;margin:2px 0 16px;z-index:30;border-radius:18px}
+nav button{position:relative;z-index:1}
+nav button.on{background:transparent;box-shadow:none}
+#tabInk{position:absolute;top:7px;bottom:7px;border-radius:14px;background:var(--accent);z-index:0;
+ transition:left .45s cubic-bezier(.2,1.6,.3,1),width .45s cubic-bezier(.2,1.6,.3,1)}
+#navRunner{position:absolute;bottom:auto;top:-48px;left:6%;z-index:3;animation:roofRun 11s ease-in-out infinite}
+@keyframes roofRun{0%{left:5%;transform:scaleX(1)}46%{left:calc(100% - 92px);transform:scaleX(1)}50%{left:calc(100% - 88px);transform:scaleX(-1)}96%{left:6%;transform:scaleX(-1)}100%{left:5%;transform:scaleX(1)}}
+#navRunner.jump{animation:roofRun 11s ease-in-out infinite,runnerJump .55s cubic-bezier(.2,1.8,.3,1)}
+@keyframes runnerJump{0%{margin-top:0}40%{margin-top:-26px}100%{margin-top:0}}
+.bgm-details{position:absolute;top:84px;right:16px;z-index:6;margin:0;padding:0 14px;border-radius:99px;background:rgba(20,14,10,.55);color:#fff}
+.bgm-details summary{min-height:40px;display:flex;align-items:center;gap:6px;font-size:13px}
+.bgm-details .small{color:rgba(255,255,255,.8)}
+.bgm-details[open]{border-radius:18px;width:min(360px,calc(100vw - 32px));padding:4px 14px 12px;background:var(--card);color:var(--text)}
+.bgm-details[open] .small{color:var(--muted)}
+details .detail{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s ease}
+.particle{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:300;animation:burst .6s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.ui-ctl{border-top:var(--hair);margin-top:16px;padding-top:14px}
+.ui-ctl .row{flex-wrap:wrap}
+.ui-ctl button{flex:1 1 40%}
+body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:none!important;transition:none!important}
+@media(min-width:768px){
+ body{display:grid;grid-template-columns:38% 62%;height:100dvh;overflow:hidden;padding:0}
+ header{position:sticky;top:0;height:100dvh;overflow-y:auto;max-width:none;margin:0}
+ main{height:100dvh;overflow-y:auto;max-width:none;margin:0;border-radius:0;border-left:var(--hair)}
+ #navRunner{top:6px}
+}
+@media(prefers-reduced-motion:reduce){#tabInk{transition:none}.particle{display:none}}
 </style>
 </head>
 <body>
@@ -378,7 +430,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.10</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.11</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-20 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
@@ -666,9 +718,9 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.10"></script>
-<script src="app.js?v=2026.12.20.10"></script>
-<script src="runner.js?v=2026.12.20.10"></script>
+<script src="data.js?v=2026.12.20.11"></script>
+<script src="app.js?v=2026.12.20.11"></script>
+<script src="runner.js?v=2026.12.20.11"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -768,7 +820,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.10", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.11", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -894,7 +946,7 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.10";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.11";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -1112,6 +1164,66 @@ details[open]>.detail{animation:detailIn .32s ease backwards}
 window.addEventListener("scroll",function(){if(tick)return;tick=true;requestAnimationFrame(function(){var y=window.scrollY;var nav=document.querySelector("nav");
 if(nav){if(y>140&&y>lastY+6){nav.classList.add("nav-hidden");document.body.classList.add("nav-hidden")}else if(y<lastY-6||y<80){nav.classList.remove("nav-hidden");document.body.classList.remove("nav-hidden")}}
 lastY=y;tick=false})},{passive:true});})();
+</script>
+
+<script>
+(function(){
+ var main=document.querySelector('main'),nav=document.querySelector('nav'),runner=document.getElementById('navRunner');
+ if(main&&nav){main.insertBefore(nav,main.firstChild);
+  var ink=document.createElement('div');ink.id='tabInk';nav.appendChild(ink);
+  var moveInk=function(){var b=nav.querySelector('button.on');if(!b)return;ink.style.left=b.offsetLeft+'px';ink.style.width=b.offsetWidth+'px'};
+  nav.addEventListener('click',function(){setTimeout(moveInk,30)});
+  window.addEventListener('resize',moveInk);setTimeout(moveInk,60);setTimeout(moveInk,600);
+ }
+ if(main&&runner)main.insertBefore(runner,main.firstChild);
+ // 4종 UI 테마 + 시트 불투명도 + 모션 토글 (기존 몹 팔레트와 별개로 저장)
+ var themes=[['guild','다크 길드'],['glass','앰비언트 글래스'],['notebook','헌터 수첩'],['contrast','하이 콘트라스트']];
+ try{
+  var t=localStorage.getItem('mho-ui-theme');if(t)document.body.dataset.theme=t;
+  var o=localStorage.getItem('mho-sheet-alpha');if(o)document.documentElement.style.setProperty('--sheet-alpha',o);
+  if(localStorage.getItem('mho-motion')==='off')document.body.classList.add('motion-off');
+ }catch(e){}
+ var panel=document.querySelector('#palSheet .panel');
+ if(panel){
+  var box=document.createElement('div');box.className='ui-ctl';
+  box.innerHTML='<b>화면 스타일</b><p class="small" style="margin:4px 0 10px">몹 테마와 별개로 시트 분위기를 바꿔요.</p><div class="row">'+
+   themes.map(function(x){return '<button class="btn ghost small-btn" data-uitheme="'+x[0]+'">'+x[1]+'</button>'}).join('')+
+   '</div><label>시트 불투명도</label><input type="range" id="sheetAlpha" min="55" max="100" value="'+Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sheet-alpha')||.96)*100)+'">'+
+   '<label style="display:flex;justify-content:space-between;align-items:center">모션 <input type="checkbox" id="motionTgl" style="width:26px;height:26px;accent-color:var(--accent)"></label>';
+  panel.appendChild(box);
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-uitheme]');if(!b)return;
+   document.body.dataset.theme=b.dataset.uitheme;try{localStorage.setItem('mho-ui-theme',b.dataset.uitheme)}catch(err){}});
+  box.querySelector('#sheetAlpha').addEventListener('input',function(e){
+   var v=e.target.value/100;document.documentElement.style.setProperty('--sheet-alpha',v);
+   try{localStorage.setItem('mho-sheet-alpha',v)}catch(err){}});
+  var mt=box.querySelector('#motionTgl');mt.checked=!document.body.classList.contains('motion-off');
+  mt.addEventListener('change',function(){document.body.classList.toggle('motion-off',!mt.checked);
+   try{localStorage.setItem('mho-motion',mt.checked?'on':'off')}catch(err){}});
+ }
+ // 좌우 스와이프 탭 전환 (가로 스크롤 영역·입력 요소 제외)
+ var sx=0,sy=0,skip=false;
+ function start(x,y,e){sx=x;sy=y;skip=!!e.target.closest('input,select,textarea,nav,#coupons,.filters,.seg,table,.gantt-wrap,a,button')}
+ function end(x,y){if(skip)return;var dx=x-sx,dy=y-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
+  var btns=[].slice.call(nav.querySelectorAll('button[data-tab]'));
+  var i=btns.findIndex(function(b){return b.classList.contains('on')});
+  var n=dx<0?Math.min(i+1,btns.length-1):Math.max(i-1,0);if(n!==i)btns[n].click()}
+ if(main){main.addEventListener('touchstart',function(e){start(e.touches[0].clientX,e.touches[0].clientY,e)},{passive:true});
+  main.addEventListener('touchend',function(e){end(e.changedTouches[0].clientX,e.changedTouches[0].clientY)},{passive:true});
+  main.addEventListener('mousedown',function(e){start(e.clientX,e.clientY,e)});
+  main.addEventListener('mouseup',function(e){end(e.clientX,e.clientY)});}
+ // 숙제 체크 파티클 + 캐릭터 점프
+ document.addEventListener('change',function(e){
+  if(!e.target.matches('.row-item input[type=checkbox]')||!e.target.checked)return;
+  if(runner){runner.classList.remove('jump');void runner.offsetWidth;runner.classList.add('jump')}
+  if(document.body.classList.contains('motion-off'))return;
+  var r=e.target.getBoundingClientRect();
+  for(var i=0;i<10;i++){var p=document.createElement('span');p.className='particle';
+   p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';
+   var a=Math.random()*Math.PI*2,d=26+Math.random()*38;
+   p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d-14+'px');
+   document.body.appendChild(p);(function(el){setTimeout(function(){el.remove()},650)})(p);}
+ });
+})();
 </script>
 </body>
 </html>
