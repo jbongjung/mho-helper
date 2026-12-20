@@ -1615,7 +1615,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.75</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.76</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1925,9 +1925,9 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.75"></script>
-<script src="app.js?v=2026.12.20.75"></script>
-<script src="runner.js?v=2026.12.20.75"></script>
+<script src="data.js?v=2026.12.20.76"></script>
+<script src="app.js?v=2026.12.20.76"></script>
+<script src="runner.js?v=2026.12.20.76"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2027,7 +2027,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.75", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.76", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2171,7 +2171,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.75";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.76";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -3255,7 +3255,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.75').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.76').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -3527,7 +3527,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘·테마 패널에서 다시 보기 ===== */
 (function(){
  var NOTES=[
-  {v:"2026.12.20.75",d:"12월 20일",items:["캐릭터가 수다스러워짐 — 몬스터 약점·생태 정보를 넌지시 알려줘요"]},
+  {v:"2026.12.20.76",d:"12월 20일",items:["캐릭터가 수다스러워짐 — 몬스터 약점·생태 정보를 넌지시 알려줘요","릴리즈노트 5개씩 페이지로 보기"]},
   {v:"2026.12.20.74",d:"12월 20일",items:["릴리즈노트 과거 변경도 접어서 볼 수 있게 정리"]},
   {v:"2026.12.20.73",d:"12월 20일",items:["릴리즈노트 추가 — 뭐가 바뀌었는지 여기서 확인","상단 버튼 순서: 팔레트 · 알람 · 릴리즈노트 · 출처"]},
   {v:"2026.12.20.72",d:"12월 20일",items:["영역다툼 이벤트 — 가끔 다른 몬스터가 난입해 사투","캐릭터 12연타하면 화면 전체 광역기"]},
@@ -3535,26 +3535,44 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.20.75",KEY="mho-release-seen";
+ var CUR="2026.12.20.76",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
    return '<details class="rn-item"'+(openIt?" open":"")+'><summary><b>v'+n.v+'</b> <span class="small">'+n.d+'</span><span class="rn-chev">▾</span></summary><ul>'+
      n.items.map(function(i){return "<li>"+i+"</li>"}).join("")+"</ul></details>";
  }
+ var PER=5,page=0;
  function render(mode){
    if(mode==="new"){
      var cur=NOTES.filter(function(n){return n.v===CUR})[0]||NOTES[0];
      box.innerHTML=itemHtml(cur,true)+
        '<button class="btn ghost rn-more" id="rnMore" type="button">지난 변경 보기</button>';
      var more=document.getElementById("rnMore");
-     if(more)more.addEventListener("click",function(){render("all");});
+     if(more)more.addEventListener("click",function(){page=0;render("all");});
    }else{
-     box.innerHTML=NOTES.map(function(n,i){return itemHtml(n,i===0)}).join("");
+     var pages=Math.max(1,Math.ceil(NOTES.length/PER));
+     page=Math.max(0,Math.min(page,pages-1));
+     var slice=NOTES.slice(page*PER,page*PER+PER);
+     var html=slice.map(function(n,i){return itemHtml(n,i===0)}).join("");
+     if(pages>1){
+       html+='<div class="dc-pager rn-pager"><button type="button" data-rn="prev"'+(page===0?" disabled":"")+'>이전</button>';
+       for(var p=0;p<pages;p++)html+='<button type="button" class="dc-page-num'+(p===page?" on":"")+'" data-rn="'+p+'">'+(p+1)+'</button>';
+       html+='<span class="dc-page-info">'+(page+1)+" / "+pages+'</span>';
+       html+='<button type="button" data-rn="next"'+(page===pages-1?" disabled":"")+'>다음</button></div>';
+     }
+     box.innerHTML=html;
+     [].slice.call(box.querySelectorAll("[data-rn]")).forEach(function(b){
+       b.addEventListener("click",function(){
+         var v=b.getAttribute("data-rn");
+         page=v==="prev"?page-1:v==="next"?page+1:parseInt(v,10);
+         render("all");
+       });
+     });
    }
    var panel=sheet.querySelector(".panel"); if(panel)panel.scrollTop=0;
  }
- function open(mode){render(mode||"all");sheet.classList.add("on");}
+ function open(mode){if(mode!=="new")page=0;render(mode||"all");sheet.classList.add("on");}
  function close(){sheet.classList.remove("on");try{localStorage.setItem(KEY,CUR);}catch(e){}}
  document.getElementById("notesBtn").addEventListener("click",function(){open("all")});
  var again=document.getElementById("notesAgainBtn");
