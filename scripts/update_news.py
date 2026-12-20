@@ -39,9 +39,12 @@ def fetch(url, ua="mho-helper-freshness-check"):
         return r.status, r.read(600000).decode("utf-8", "ignore")
 
 
-# 본문 그림은 data-original의 viewimage.php 주소(확장자 없음)로 들어 있다
+# 본문 그림은 viewimage.php 주소(확장자 없음)로 들어 있다.
+# 모바일 페이지에서는 webp 그림이 m_webp.png 자리표시자+alt 해시로만 나와
+# 실제 주소를 못 뽑는다(2026-12-21, 38613). 데스크톱 페이지 write_div 안
+# img src에 실제 viewimage 주소가 그대로 있어 그쪽에서 뽑는다.
 DC_IMG_RE = re.compile(
-    r'data-original="(https://[a-z0-9.-]*dcinside\.(?:co\.kr|com)/[^"]+)"', re.I)
+    r'(?:data-original|src)="(https://[a-z0-9.-]*dcinside\.(?:co\.kr|com)/viewimage\.php[^"]+)"', re.I)
 # 디시콘·로딩 자리표시자는 본문 그림이 아니다
 DC_IMG_SKIP = ("nstatic", "dccon")
 
@@ -49,9 +52,13 @@ DC_IMG_SKIP = ("nstatic", "dccon")
 def fetch_post_images(no):
     """글 본문 그림 주소만 뽑는다. 원문 iframe 안에서 디시 지연 로딩이
     걸려 그림이 안 뜨는 경우가 있어, 앱이 그림 탭에서 직접 보여준다."""
-    _, page = fetch(f"https://m.dcinside.com/board/mhmobile/{no}",
-                    ua="Mozilla/5.0 (Linux; Android 14) mho-helper")
-    body = page.split('class="thum-txtin"', 1)[-1]
+    _, page = fetch(
+        f"https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no={no}",
+        ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+           "Chrome/120 Safari/537.36 mho-helper")
+    body = page.split('class="write_div"', 1)[-1]
+    # 본문 끝(댓글·추천 글 그림이 섞이지 않게)에서 자른다
+    body = body.split('id="img_numbering-tmpl"', 1)[0]
     imgs = []
     for u in DC_IMG_RE.findall(body):
         u = htmlmod.unescape(u)
@@ -70,7 +77,7 @@ def enrich_images(posts, budget=18):
     for x in posts:
         if filled >= budget:
             break
-        if x.get("images") is not None or not x.get("no"):
+        if x.get("images") or not x.get("no"):
             continue
         try:
             x["images"] = fetch_post_images(int(x["no"]))
