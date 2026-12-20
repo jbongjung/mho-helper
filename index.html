@@ -1525,6 +1525,16 @@ body.themed[data-palette="light"][data-theme="glass"] .tl-node,
 body.themed[data-palette="light"][data-theme="glass"] .tl-sec,
 body.themed[data-palette="light"][data-theme="glass"] .g-row{
  border:1px solid rgba(120,95,60,.28);box-shadow:inset 0 1px 0 rgba(255,252,244,.55),0 8px 24px rgba(90,70,45,.14)}
+
+/* ===== v.65 무대 배경 3종(그림판/실제 사진/수채화) + 순환 ===== */
+#fieldLayer{transition:filter 2.5s ease,opacity .9s ease}
+.ui-ctl .bg-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ui-ctl .bg-row .btn{flex:1 1 auto}
+body[data-theme] .ui-ctl button.btn.ghost[data-bgstyle],body[data-theme] .ui-ctl button.btn.ghost[data-bgmode]{
+ background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--text);border:1px solid var(--sep)}
+body[data-theme] .ui-ctl button.btn.ghost[data-bgstyle].on,body[data-theme] .ui-ctl button.btn.ghost[data-bgmode].on{
+ outline:2.5px solid var(--accent);outline-offset:2px;font-weight:900}
+@media(prefers-reduced-motion:reduce){#fieldLayer{transition:filter 2.5s ease}}
 </style>
 </head>
 <body>
@@ -1545,7 +1555,7 @@ body.themed[data-palette="light"][data-theme="glass"] .g-row{
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.64</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.65</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1845,9 +1855,9 @@ body.themed[data-palette="light"][data-theme="glass"] .g-row{
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.64"></script>
-<script src="app.js?v=2026.12.20.64"></script>
-<script src="runner.js?v=2026.12.20.64"></script>
+<script src="data.js?v=2026.12.20.65"></script>
+<script src="app.js?v=2026.12.20.65"></script>
+<script src="runner.js?v=2026.12.20.65"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1947,7 +1957,7 @@ body.themed[data-palette="light"][data-theme="glass"] .g-row{
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.64", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.65", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2091,7 +2101,7 @@ body.themed[data-palette="light"][data-theme="glass"] .g-row{
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.64";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.65";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2354,7 +2364,12 @@ lastY=y;tick=false})},{passive:true});})();
      return '<div class="alpha-row"><label for="alpha-'+a[0]+'">'+a[1]+'</label>'+
       '<input type="range" id="alpha-'+a[0]+'" min="'+a[4]+'" max="100" value="'+v+'">'+
       '<output id="alpha-'+a[0]+'-out">'+v+'%</output></div>'}).join('')+
-   '<label style="display:flex;justify-content:space-between;align-items:center">모션 <input type="checkbox" id="motionTgl" style="width:26px;height:26px;accent-color:var(--accent)"></label>';
+   '<label style="display:flex;justify-content:space-between;align-items:center">모션 <input type="checkbox" id="motionTgl" style="width:26px;height:26px;accent-color:var(--accent)"></label>'+
+   '<b style="display:block;margin-top:16px">무대 배경</b><div class="bg-row">'+
+   [['paint','그림판'],['photo','실제 사진'],['water','수채화풍']].map(function(x){return '<button class="btn ghost small-btn" data-bgstyle="'+x[0]+'">'+x[1]+'</button>'}).join('')+
+   '</div><div class="bg-row">'+
+   [['fixed','테마 고정'],['rotate','계속 바뀌기']].map(function(x){return '<button class="btn ghost small-btn" data-bgmode="'+x[0]+'">'+x[1]+'</button>'}).join('')+
+   '</div>';
   panel.appendChild(box);
   var markTheme=function(){box.querySelectorAll('[data-uitheme]').forEach(function(x){var on=x.dataset.uitheme===document.body.dataset.theme;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')})};
   markTheme();
@@ -2374,6 +2389,21 @@ lastY=y;tick=false})},{passive:true});})();
   var mt=box.querySelector('#motionTgl');mt.checked=!document.body.classList.contains('motion-off');
   mt.addEventListener('change',function(){document.body.classList.toggle('motion-off',!mt.checked);
    try{localStorage.setItem('mho-motion',mt.checked?'on':'off')}catch(err){}});
+  var markBg=function(){
+   var st='paint',md='fixed';
+   try{st=localStorage.getItem('mho-bg-style')||'paint';md=localStorage.getItem('mho-bg-mode')||'fixed'}catch(err){}
+   box.querySelectorAll('[data-bgstyle]').forEach(function(x){var on=x.dataset.bgstyle===st;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
+   box.querySelectorAll('[data-bgmode]').forEach(function(x){var on=x.dataset.bgmode===md;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});};
+  markBg();
+  box.addEventListener('click',function(e){
+   var b=e.target.closest('[data-bgstyle],[data-bgmode]');if(!b)return;
+   try{
+    if(b.dataset.bgstyle)localStorage.setItem('mho-bg-style',b.dataset.bgstyle);
+    if(b.dataset.bgmode)localStorage.setItem('mho-bg-mode',b.dataset.bgmode);
+   }catch(err){}
+   markBg();
+   document.dispatchEvent(new CustomEvent('mho-bg-change'));
+  });
  }
  // 좌우 스와이프 탭 전환 (가로 스크롤 영역·입력 요소 제외)
  var sx=0,sy=0,skip=false;
@@ -2992,25 +3022,61 @@ lastY=y;tick=false})},{passive:true});})();
   var bd=document.createElement('div');bd.id='glassBackdrop';bd.setAttribute('aria-hidden','true');
   document.body.insertBefore(bd,document.body.firstChild);}
  var imgCache={};
- function loadFieldImg(pal){
-  if(imgCache[pal]){layer.style.backgroundImage='url("'+imgCache[pal]+'")';document.body.style.setProperty('--field-img','url("'+imgCache[pal]+'")');return}
-  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.64').then(function(r){return r.text()}).then(function(t){
+ var REGION={'zinogre':'giantwood','rathalos':'giantwood','village':'giantwood','light':'giantwood',
+  'teo':'searing','nergi':'abyss','deviljho':'abyss','ruga':'archipelago','kushala':'archipelago',
+  'ruga2':'magma','volganos':'magma','azure':'magma','dodogama':'magma','uragaan':'magma'};
+ var REGIONS=['giantwood','searing','abyss','archipelago','magma'];
+ var rotateIdx=-1,currentKey='';
+ function bgStyle(){try{return localStorage.getItem('mho-bg-style')||'paint'}catch(e){return 'paint'}}
+ function bgMode(){try{return localStorage.getItem('mho-bg-mode')||'fixed'}catch(e){return 'fixed'}}
+ function fileFor(pal){
+  var st=bgStyle();
+  if(st==='paint'&&bgMode()!=='rotate')return pal;
+  var region=(bgMode()==='rotate'&&rotateIdx>=0)?REGIONS[rotateIdx]:(REGION[pal]||'giantwood');
+  if(st==='paint'){
+   var rep={'giantwood':'light','searing':'teo','abyss':'nergi','archipelago':'ruga','magma':'volganos'};
+   return rep[region];
+  }
+  return st+'-'+region;
+ }
+ function applyImg(key,url,fade){
+  var set=function(){layer.style.backgroundImage='url("'+url+'")';
+   document.body.style.setProperty('--field-img','url("'+url+'")');layer.style.opacity='1'};
+  if(fade&&currentKey&&currentKey!==key&&!document.body.classList.contains('motion-off')){
+   layer.style.opacity='.25';setTimeout(set,450);
+  }else set();
+  currentKey=key;
+ }
+ function loadFieldImg(pal,fade){
+  var key=fileFor(pal);
+  if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.65').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-   imgCache[pal]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
-   if((document.body.getAttribute('data-palette')||'nergi')===pal){
-    layer.style.backgroundImage='url("'+imgCache[pal]+'")';
-    document.body.style.setProperty('--field-img','url("'+imgCache[pal]+'")');}
+   imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+   if(fileFor(document.body.getAttribute('data-palette')||'nergi')===key)applyImg(key,imgCache[key],fade);
   }).catch(function(){});
  }
  function sync(){
   var pal=document.body.getAttribute('data-palette')||'nergi';
   document.body.setAttribute('data-field',FIELD[pal]||'forest');
   var hb=document.getElementById('heroBg');if(hb)hb.style.backgroundImage='none';
-  loadFieldImg(pal);
+  if(bgMode()==='rotate'&&rotateIdx<0)rotateIdx=Math.max(0,REGIONS.indexOf(REGION[pal]||'giantwood'));
+  loadFieldImg(pal,false);
  }
  sync();
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-palette']});
+ document.addEventListener('mho-bg-change',function(){
+  var pal=document.body.getAttribute('data-palette')||'nergi';
+  rotateIdx=Math.max(0,REGIONS.indexOf(REGION[pal]||'giantwood'));
+  loadFieldImg(pal,true);
+ });
+ setInterval(function(){
+  if(bgMode()!=='rotate'||document.hidden||document.body.classList.contains('motion-off'))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  rotateIdx=((rotateIdx<0?0:rotateIdx)+1)%REGIONS.length;
+  loadFieldImg(document.body.getAttribute('data-palette')||'nergi',true);
+ },30000);
 })();
 </script>
 
