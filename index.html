@@ -1592,6 +1592,9 @@ body.bgm-open #turfRival{opacity:0!important}
 /* ===== v.79 분노 광역기: 캔버스 한 장 (렉 없이 화면 전체 폭발) ===== */
 #aoeFx{position:fixed;inset:0;z-index:290;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#aoeFx{display:none}}
+/* ===== v.86 대표기술 임팩트: 캔버스 한 장 ===== */
+.sigFx{position:fixed;inset:0;z-index:288;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.sigFx{display:none}}
 
 /* ===== v.84 캐릭터 생활 이벤트: 날씨 반응·밥·나비·졸기·발자국 ===== */
 #navRunner .life-prop{position:absolute;right:-14px;top:-24px;z-index:5;font-size:27px;line-height:1;
@@ -1645,7 +1648,7 @@ body.motion-off .life-prop,body.motion-off .life-print{display:none}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.85</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.86</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1954,9 +1957,9 @@ body.motion-off .life-prop,body.motion-off .life-print{display:none}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.85"></script>
-<script src="app.js?v=2026.12.20.85"></script>
-<script src="runner.js?v=2026.12.20.85"></script>
+<script src="data.js?v=2026.12.20.86"></script>
+<script src="app.js?v=2026.12.20.86"></script>
+<script src="runner.js?v=2026.12.20.86"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2064,7 +2067,7 @@ body.motion-off .life-prop,body.motion-off .life-print{display:none}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.85", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.86", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2208,7 +2211,7 @@ body.motion-off .life-prop,body.motion-off .life-print{display:none}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.85";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.86";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2644,20 +2647,20 @@ lastY=y;tick=false})},{passive:true});})();
  var COMMON=['크르릉!','사냥 준비 완료!','오늘도 한 판!','소재는 챙겼어?','꼬리부터 노려!','수레는 싫어…','회복약 챙겼지?','날카로움 확인!','섬광탄 준비!','함정 깔 타이밍!','부위 파괴 노려봐!','피로하면 고기 먹어!','핫드링크 챙겨!','쿨드링크도!','연마는 기본!','슬링어 탄 주워!','환경생물 귀엽지?','발자국 따라가자!','영역 다툼 구경!','포획이냐 수렵이냐!','귀환옥 아껴!','버프 음식 먹었어?','수면 가면 폭탄!','마비면 다굴!','독이면 해독제!','기절 조심!','포효에 굴러!','뒤에서 치지 마!','길드 퀘스트 가자!','오늘 운 좋은데?'];
  var TIPS=['팁: 일일 숙제 13개, 리셋은 05:00이야','팁: 시즌1은 12/25 05:00 개막!','팁: 점검은 12/23 04:00~11:00이야','팁: 유미아·아르카야 모집은 1/22 11:59까지','팁: 쿠폰은 이벤트 탭에서 복사해','팁: 천장 계산은 과금 탭에 있어','팁: SSR 확률 0.6%, 90회 확정, 첫 픽업 120회','팁: 루타코인 150개가 1회야','팁: 보급 담당 상점 확인은 필수 숙제야','팁: 모험단 파티는 11:55·17:55 알람','팁: 토요일 격투장은 20:10 알람','팁: 약점 별점은 도감에서 봐','팁: 환경생물 32종은 핀 지도가 있어','팁: 물고기는 출현 위치만 정리돼 있어','팁: 세팅 탭에서 무기×속성 조합 봐','팁: 시즌0 종료 전에 환급 챙겨','팁: 공지 띠 눌러서 길드 공지 올려봐','팁: 테마 바꾸면 BGM이랑 아이콘도 바뀌어','팁: 간트차트 줄 누르면 상세 팝업 떠','팁: 개념글은 앱 안에서 원문 봐'];
  var MON={
-  zinogre:{skill:'뇌광충 방전!',c:'#4db2ff',shape:'bolt',lines:['등에 뇌광충이 모였다!','번개 맞으면 마비야!','초대전 상태 돌입!','꼬리 회전 조심해!','울음소리가 천둥 같지?']},
-  ruga:{skill:'금빛 결정 파편!',c:'#d8a84e',shape:'shard',lines:['금빛 결정이 반짝여','시즌1의 얼굴이야','결정 고원을 지켜','빛나면 눈부셔!','새 시즌 준비됐어?']},
-  ruga2:{skill:'보라 결정 폭주!',c:'#d84ae0',shape:'shard',lines:['변모했다… 보라빛으로','밤의 결정이 울려','장발이 흩날려','어둠이 깊어진다','조심해, 진심이야']},
-  teo:{skill:'슈퍼노바!',c:'#ff7a2a',shape:'flame',lines:['염국의 왕비 등장','분진 폭발 조심!','사막의 태양은 나야','화염 오라 뜨겁지?','왕의 위엄을 봐라']},
-  volganos:{skill:'용암 분출!',c:'#ff5a1f',shape:'flame',lines:['몸이 용암으로 덮였어','식은 껍질은 단단해','용암호에서 왔어','불씨 튀는 거 봐','뜨거우니 떨어져!']},
-  azure:{skill:'창공 급강하!',c:'#38b6e8',shape:'wind',lines:['하늘의 왕자, 아종이야','독 발톱 조심해','모래 평야 상공 순찰 중','화염 브레스 간다!','꼬리 공중 회전!']},
-  dodogama:{skill:'얼음 결정 뱉기!',c:'#5aa9e6',shape:'ice',lines:['파란 몸통 귀엽지?','턱에 얼음 모으는 중','용결정 맛있어','굴러다니는 게 특기','설귀수 아니야!']},
-  uragaan:{skill:'턱 찍기 지진!',c:'#e8a13a',shape:'rock',lines:['턱이 제일 단단해','굴러가면 못 막아','수면 가스 조심!','광석 협곡의 주인','진동으로 넘어뜨려!']},
-  nergi:{skill:'가시 파편 사격!',c:'#e0322a',shape:'shard',lines:['가시가 자라난다','멸진룡의 포효!','재생력이 장난 아니야','급강하 찍기 간다','고룡도 사냥해']},
-  kushala:{skill:'폭풍우 소환!',c:'#2fa8a0',shape:'wind',lines:['바람의 장막을 둘렀어','강철 껍질 단단하지','독에 약한 건 비밀이야','육산호 위를 날아','폭풍이 몰아친다']},
-  rathalos:{skill:'화염 브레스!',c:'#e2483d',shape:'flame',lines:['하늘의 왕이야','독 발톱 급강하!','고대수 숲 둥지 지켜','꼬리 자르면 소재 줘','리오레이아는 짝꿍']},
-  village:{skill:'독 꽃가루!',c:'#7fb069',shape:'leaf',lines:['캠프에서 쉬어가','꽃밭이 예쁘지?','독 꽃가루 조심해','등불 켜둘게','푸케푸케 귀엽지?']},
-  deviljho:{skill:'용속성 브레스!',c:'#a8d94e',shape:'flame',lines:['배고프다… 다 먹어버려','공폭룡 등장!','분노하면 근육이 부풀어','다른 몹도 물어뜯어','늪에서 기다렸어']},
-  light:{skill:'콧김 화염!',c:'#ff9a3d',shape:'flame',lines:['콧구멍에서 불 뿜어','고대수 숲 공터 좋아','돌진 조심해!','햇살 따뜻하지?','안쟈나프는 코가 포인트']}
+  zinogre:{fx:'thunder',skill:'뇌광충 방전!',c:'#4db2ff',shape:'bolt',lines:['등에 뇌광충이 모였다!','번개 맞으면 마비야!','초대전 상태 돌입!','꼬리 회전 조심해!','울음소리가 천둥 같지?']},
+  ruga:{fx:'crystal',skill:'금빛 결정 파편!',c:'#d8a84e',shape:'shard',lines:['금빛 결정이 반짝여','시즌1의 얼굴이야','결정 고원을 지켜','빛나면 눈부셔!','새 시즌 준비됐어?']},
+  ruga2:{fx:'crystal2',skill:'보라 결정 폭주!',c:'#d84ae0',shape:'shard',lines:['변모했다… 보라빛으로','밤의 결정이 울려','장발이 흩날려','어둠이 깊어진다','조심해, 진심이야']},
+  teo:{fx:'nova',skill:'슈퍼노바!',c:'#ff7a2a',shape:'flame',lines:['염국의 왕비 등장','분진 폭발 조심!','사막의 태양은 나야','화염 오라 뜨겁지?','왕의 위엄을 봐라']},
+  volganos:{fx:'lava',skill:'용암 분출!',c:'#ff5a1f',shape:'flame',lines:['몸이 용암으로 덮였어','식은 껍질은 단단해','용암호에서 왔어','불씨 튀는 거 봐','뜨거우니 떨어져!']},
+  azure:{fx:'dive',skill:'창공 급강하!',c:'#38b6e8',shape:'wind',lines:['하늘의 왕자, 아종이야','독 발톱 조심해','모래 평야 상공 순찰 중','화염 브레스 간다!','꼬리 공중 회전!']},
+  dodogama:{fx:'icespit',skill:'얼음 결정 뱉기!',c:'#5aa9e6',shape:'ice',lines:['파란 몸통 귀엽지?','턱에 얼음 모으는 중','용결정 맛있어','굴러다니는 게 특기','설귀수 아니야!']},
+  uragaan:{fx:'quake',skill:'턱 찍기 지진!',c:'#e8a13a',shape:'rock',lines:['턱이 제일 단단해','굴러가면 못 막아','수면 가스 조심!','광석 협곡의 주인','진동으로 넘어뜨려!']},
+  nergi:{fx:'spikes',skill:'가시 파편 사격!',c:'#e0322a',shape:'shard',lines:['가시가 자라난다','멸진룡의 포효!','재생력이 장난 아니야','급강하 찍기 간다','고룡도 사냥해']},
+  kushala:{fx:'tornado',skill:'폭풍우 소환!',c:'#2fa8a0',shape:'wind',lines:['바람의 장막을 둘렀어','강철 껍질 단단하지','독에 약한 건 비밀이야','육산호 위를 날아','폭풍이 몰아친다']},
+  rathalos:{fx:'breath',skill:'화염 브레스!',c:'#e2483d',shape:'flame',lines:['하늘의 왕이야','독 발톱 급강하!','고대수 숲 둥지 지켜','꼬리 자르면 소재 줘','리오레이아는 짝꿍']},
+  village:{fx:'pollen',skill:'독 꽃가루!',c:'#7fb069',shape:'leaf',lines:['캠프에서 쉬어가','꽃밭이 예쁘지?','독 꽃가루 조심해','등불 켜둘게','푸케푸케 귀엽지?']},
+  deviljho:{fx:'dragon',skill:'용속성 브레스!',c:'#a8d94e',shape:'flame',lines:['배고프다… 다 먹어버려','공폭룡 등장!','분노하면 근육이 부풀어','다른 몹도 물어뜯어','늪에서 기다렸어']},
+  light:{fx:'nostril',skill:'콧김 화염!',c:'#ff9a3d',shape:'flame',lines:['콧구멍에서 불 뿜어','고대수 숲 공터 좋아','돌진 조심해!','햇살 따뜻하지?','안쟈나프는 코가 포인트']}
  };
  var IDLE=['기지개 켜는 중…','하품~','꼬리 흔들흔들','오늘 날씨 좋네','사냥 가고 싶다','간식 없나?','졸려…','귀 쫑긋!'];
  /* 정보 대사: 도감 데이터(MONSTERS)에서 직접 생성 — 약점·부위·상태이상이 도감과 항상 일치 */
@@ -2717,9 +2720,9 @@ lastY=y;tick=false})},{passive:true});})();
    else if(taps>=8){runner.classList.add('rage');clearTimeout(rageTimer);
     rageTimer=setTimeout(function(){runner.classList.remove('rage');taps=0;
      var rr=runner.getBoundingClientRect();say(rr.left+rr.width/2,Math.max(120,rr.top-8),'후… 진정했다',2600,runner)},3200);
-    skillFx(x,y+20,m);say(x,y,'분노 모드!! '+(m?m.skill:''),2600,runner);}
+    skillFx(x,y+20,m);sigFx(x,y+20,1,m,true);say(x,y,'분노 모드!! '+(m?m.skill:''),2600,runner);}
    else if(taps===5){runner.classList.remove('skill');void runner.offsetWidth;runner.classList.add('skill');
-    skillFx(x,y+20,m);say(x,y,m?m.skill:'기술 시전!',2600,runner);}
+    skillFx(x,y+20,m);sigFx(x,y+20,1,m,false);say(x,y,m?m.skill:'기술 시전!',2600,runner);}
    else if(taps===3){burst(x,y+24,16,true);say(x,y,'놀랐잖아! 3연타!',2600,runner);}
    else{burst(x,y+24,10+taps*2,false);say(x,y,nextLine(),2600,runner);}});}
  /* idle 행동: 10~15초마다 기지개·혼잣말(정보 대사 위주, 말풍선 5.2초) */
@@ -2733,6 +2736,180 @@ lastY=y;tick=false})},{passive:true});})();
  },10000+Math.random()*5000);})();
 
 
+ /* --- 대표기술 임팩트: 종별 시그니처를 캔버스 한 장으로 (기술명만 외치지 않게) --- */
+ function sigFx(x,y,dir,m,big){
+  if(motionOff()||document.hidden||!m)return;
+  var W=window.innerWidth,H=window.innerHeight,c=m.c||'#ff7a2a',type=m.fx||'breath';
+  var cv=document.createElement('canvas');cv.className='sigFx';cv.setAttribute('aria-hidden','true');
+  var dpr=Math.min(window.devicePixelRatio||1,1.5);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  cv.style.width=W+'px';cv.style.height=H+'px';
+  document.body.appendChild(cv);
+  var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  document.body.classList.remove('stage-shake');void header.offsetWidth;
+  document.body.classList.add('stage-shake');
+  setTimeout(function(){document.body.classList.remove('stage-shake')},430);
+  var D=dir||0,SC=big?1.45:1,t0=performance.now(),DUR=1500;
+  var gy=Math.min(H-70,y+64); /* 지면 높이 */
+  var parts=[],bolts=[],rings=[],beams=[],orbs=[];
+  function P(px,py,vx,vy,sz,life,col,shape,grav){parts.push({x:px,y:py,vx:vx,vy:vy,sz:sz,life:life,col:col,shape:shape,g:grav==null?.25:grav,rot:Math.random()*6.28,vr:(Math.random()-.5)*.4,born:performance.now()-t0});}
+  function burst(px,py,n,spd,sz,life,col,shape){for(var i=0;i<n;i++){var a=Math.random()*6.28,v=spd*(.3+Math.random());
+   P(px,py,Math.cos(a)*v,Math.sin(a)*v-spd*.25,sz*(.5+Math.random()),life*(.6+Math.random()*.7),Math.random()<.25?'#ffffff':col,shape);}}
+  function bolt(bx,top,bot,col,w){var pts=[],n=9;for(var i=0;i<=n;i++){pts.push([bx+(i&&i<n?(Math.random()-.5)*34:0),top+(bot-top)*i/n]);}
+   bolts.push({pts:pts,col:col,w:w,born:performance.now()-t0,life:260});}
+  var emitters=[];
+  function every(ms,until,fn){emitters.push({ms:ms,until:until,fn:fn,next:0});}
+  /* 종별 연출 세팅 */
+  if(type==='thunder'){ /* 번개 기둥 + 뇌광충 */
+   for(var i=0;i<6;i++)(function(k){every(1,1,function(){});setTimeout(function(){
+     var bx=x+(Math.random()-.5)*300*SC;bolt(bx,Math.max(0,y-330),gy,'#bfe3ff',5);
+     burst(bx,gy,16,7,7,600,'#4db2ff','bolt');rings.push({x:bx,y:gy,born:performance.now()-t0,w:4});},k*110);})(i);
+   every(40,700,function(){P(x+(Math.random()-.5)*90,y+(Math.random()-.5)*70,(Math.random()-.5)*3,-1-Math.random()*2,5,700,'#ffe066','dot',-.02);});
+  }else if(type==='crystal'||type==='crystal2'){ /* 결정 폭발 */
+   var cc=type==='crystal'?'#ffd977':'#e08aff';
+   burst(x,y,90*SC,11,11,1000,cc,'shard');
+   for(var i2=0;i2<7;i2++){var gx=x+(Math.random()-.5)*260*SC;
+    orbs.push({kind:'spike',x:gx,y:gy,h:(70+Math.random()*90)*SC,w:16+Math.random()*14,col:cc,born:i2*70,life:1100});}
+   rings.push({x:x,y:y,born:0,w:7});
+  }else if(type==='nova'){ /* 슈퍼노바: 태양이 부풀다 폭발 */
+   orbs.push({kind:'sun',x:x,y:y-30,r:10,max:120*SC,col:'#ffb347',born:0,life:1500});
+   every(50,650,function(){var a=Math.random()*6.28;P(x+Math.cos(a)*70,y-30+Math.sin(a)*70,-Math.cos(a)*3,-Math.sin(a)*3,7,500,'#ff7a2a','flame',0);});
+   setTimeout(function(){burst(x,y-30,150*SC,15,13,1100,'#ff7a2a','flame');
+    rings.push({x:x,y:y-30,born:performance.now()-t0,w:10});},680);
+  }else if(type==='lava'){ /* 용암 간헐천 */
+   for(var i3=0;i3<5;i3++)(function(k){setTimeout(function(){
+     var gx2=x+(k-2)*70*SC+(Math.random()-.5)*30;
+     for(var j=0;j<36;j++)P(gx2,gy,(Math.random()-.5)*4,-9-Math.random()*9*SC,6+Math.random()*9,950,Math.random()<.3?'#ffd23d':'#ff5a1f','flame',.34);
+     rings.push({x:gx2,y:gy,born:performance.now()-t0,w:5});},k*130);})(i3);
+  }else if(type==='dive'){ /* 급강하 바람 칼날 */
+   for(var i4=0;i4<5;i4++)(function(k){setTimeout(function(){
+     beams.push({kind:'slash',x:x-D*40,y:y-90+k*36,dir:D||1,len:300*SC,col:'#7fd8ff',born:performance.now()-t0,life:520});
+     burst(x+(D||1)*160,y-40+k*30,12,6,7,600,'#38b6e8','wind');},k*100);})(i4);
+  }else if(type==='icespit'){ /* 얼음 결정 뱉기: 포물선 발사 후 산산조각 */
+   var tx=x+(D||1)*240*SC;
+   orbs.push({kind:'proj',x:x,y:y-10,tx:tx,ty:gy-10,col:'#aee2ff',born:0,life:620,shape:'ice'});
+   setTimeout(function(){burst(tx,gy-14,70,10,10,900,'#5aa9e6','ice');
+    rings.push({x:tx,y:gy-10,born:performance.now()-t0,w:6});
+    for(var j2=0;j2<24;j2++)P(tx+(Math.random()-.5)*160,gy-6,(Math.random()-.5)*2,-.5-Math.random(),5,900,'#dff4ff','dot',-.01);},620);
+  }else if(type==='quake'){ /* 턱 찍기 지진: 지면 균열+충격파+바위 */
+   rings.push({x:x,y:gy,born:0,w:9},{x:x,y:gy,born:160,w:6},{x:x,y:gy,born:340,w:4});
+   for(var i5=0;i5<46;i5++){var a5=-Math.PI*(.08+Math.random()*.84);
+    P(x,gy,Math.cos(a5)*(4+Math.random()*9)*SC,Math.sin(a5)*(5+Math.random()*8),7+Math.random()*10,950,Math.random()<.3?'#c98d4b':'#8a6a45','rock',.4);}
+   orbs.push({kind:'crack',x:x,y:gy,len:280*SC,col:'#ffd9a0',born:0,life:1100});
+  }else if(type==='spikes'){ /* 가시 파편 사격 */
+   for(var i6=0;i6<26;i6++)(function(k){setTimeout(function(){
+     var a6=(D? (D>0?0:Math.PI):Math.random()*6.28)+(Math.random()-.5)*.7;
+     P(x,y-16,Math.cos(a6)*(11+Math.random()*7)*SC,Math.sin(a6)*7-2,8+Math.random()*6,760,Math.random()<.3?'#ffb3ab':'#e0322a','shard',.12);},k*26);})(i6);
+  }else if(type==='tornado'){ /* 토네이도 기둥 */
+   orbs.push({kind:'tornado',x:x+(D||1)*130*SC,y:gy,h:300*SC,col:'#9fe8e0',born:0,life:1400});
+   every(30,1100,function(){var a7=Math.random()*6.28,rr=20+Math.random()*70;
+    P(x+(D||1)*130*SC+Math.cos(a7)*rr,gy-Math.random()*260,-Math.sin(a7)*6,-3-Math.random()*3,6,650,'#2fa8a0','wind',-.05);});
+  }else if(type==='pollen'){ /* 독 꽃가루 구름 */
+   every(36,900,function(){P(x+(D||1)*30,y-20,(D||1)*(2+Math.random()*3),(Math.random()-.5)*2,9+Math.random()*10,1100,Math.random()<.4?'#c9a7eb':'#7fb069','leaf',-.03);});
+   burst(x,y-16,34,5,8,900,'#a8d97a','leaf');
+  }else if(type==='nostril'){ /* 콧김 화염 쌍제트 */
+   every(24,760,function(){[-14,14].forEach(function(off){
+     P(x+(D||1)*26,y-24+off*.4,(D||1)*(8+Math.random()*6)*SC,off*.12+(Math.random()-.5)*2,8+Math.random()*9,620,Math.random()<.35?'#ffd23d':'#ff7a2a','flame',-.06);});});
+  }else{ /* breath / dragon: 브레스 빔 */
+   var dc=type==='dragon'?'#c6ff5e':'#ffb347';
+   beams.push({kind:'beam',x:x,y:y-14,dir:D||1,len:340*SC,col:type==='dragon'?'#8fe03a':'#ff6a2a',core:'#ffffff',born:0,life:950});
+   every(22,820,function(){P(x+(D||1)*(40+Math.random()*260*SC),y-14+(Math.random()-.5)*44,(D||1)*(3+Math.random()*5),(Math.random()-.5)*3-1,8+Math.random()*10,640,Math.random()<.3?dc:c,'flame',-.08);});
+   if(type==='dragon')for(var i8=0;i8<5;i8++)(function(k){setTimeout(function(){
+     bolt(x+(D||1)*(60+k*60*SC),y-120,y+40,'#ff5a4e',3);},k*130);})(i8);
+  }
+  function drawShape(p,alpha){
+   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+   ctx.globalAlpha=alpha;ctx.fillStyle=p.col;var s=p.sz;ctx.beginPath();
+   if(p.shape==='bolt'){ctx.moveTo(s*.1,-s);ctx.lineTo(s*.75,-s);ctx.lineTo(s*.2,-s*.1);ctx.lineTo(s*.8,-s*.1);ctx.lineTo(-s*.5,s);ctx.lineTo(-s*.15,s*.12);ctx.lineTo(-s*.75,s*.12);}
+   else if(p.shape==='shard'){ctx.moveTo(0,-s);ctx.lineTo(s*.8,s*.75);ctx.lineTo(-s*.8,s*.75);}
+   else if(p.shape==='ice'){ctx.moveTo(0,-s);ctx.lineTo(s*.65,-s*.25);ctx.lineTo(s*.4,s);ctx.lineTo(-s*.4,s);ctx.lineTo(-s*.65,-s*.25);}
+   else if(p.shape==='leaf'){ctx.ellipse(0,0,s*.55,s,0,0,6.283);}
+   else if(p.shape==='rock'){for(var k=0;k<6;k++){var aa=k/6*6.283,rr=s*(k%2?.72:1);if(k===0)ctx.moveTo(Math.cos(aa)*rr,Math.sin(aa)*rr);else ctx.lineTo(Math.cos(aa)*rr,Math.sin(aa)*rr);}}
+   else if(p.shape==='wind'){ctx.arc(0,0,s,0,4.2);ctx.lineWidth=s*.42;ctx.strokeStyle=p.col;ctx.stroke();ctx.restore();return;}
+   else if(p.shape==='dot'){ctx.arc(0,0,s*.55,0,6.283);}
+   else{ctx.moveTo(0,-s*1.25);ctx.quadraticCurveTo(s*.85,-s*.1,s*.45,s*.7);ctx.quadraticCurveTo(0,s*1.05,-s*.45,s*.7);ctx.quadraticCurveTo(-s*.85,-s*.1,0,-s*1.25);}
+   ctx.closePath();ctx.fill();ctx.restore();}
+  function frame(now){
+   var t=now-t0;
+   if(t>DUR){cv.remove();return;}
+   emitters.forEach(function(e){while(t>=e.next&&e.next<=e.until){e.fn();e.next+=e.ms;}});
+   ctx.clearRect(0,0,W,H);
+   var sh=Math.max(0,1-t/520)*7*SC;
+   ctx.save();
+   if(sh>0)ctx.translate((Math.random()-.5)*2*sh,(Math.random()-.5)*2*sh);
+   /* 번쩍임 */
+   var fl=t<80?t/80:Math.max(0,1-(t-80)/420);
+   if(fl>0){ctx.globalAlpha=fl*.5;ctx.fillStyle='#ffffff';ctx.fillRect(-20,-20,W+40,H+40);}
+   /* 빔·베기 */
+   beams.forEach(function(b){var age=t-b.born;if(age<0||age>b.life)return;
+    var p=age/b.life,alpha=Math.sin(Math.min(1,p)*Math.PI);
+    ctx.lineCap='round';
+    if(b.kind==='beam'){
+     var ex=b.x+b.dir*b.len*Math.min(1,p*2.2);
+     [[46,.35,b.col],[26,.75,b.col],[11,.95,b.core]].forEach(function(L){
+      ctx.globalAlpha=alpha*L[1];ctx.strokeStyle=L[2];ctx.lineWidth=L[0]*(1-p*.35);
+      ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(ex,b.y+(Math.random()-.5)*6);ctx.stroke();});
+     ctx.globalAlpha=alpha;ctx.fillStyle=b.core;
+     ctx.beginPath();ctx.arc(ex,b.y,20*(1-p*.4),0,6.283);ctx.fill();
+    }else{ /* slash */
+     ctx.globalAlpha=alpha*.9;ctx.strokeStyle=b.col;ctx.lineWidth=7*(1-p)+2;
+     ctx.beginPath();ctx.moveTo(b.x,b.y);
+     ctx.quadraticCurveTo(b.x+b.dir*b.len*.55,b.y+52,b.x+b.dir*b.len,b.y+96);ctx.stroke();
+     ctx.globalAlpha=alpha*.5;ctx.strokeStyle='#ffffff';ctx.lineWidth=2.5;
+     ctx.beginPath();ctx.moveTo(b.x,b.y+8);
+     ctx.quadraticCurveTo(b.x+b.dir*b.len*.55,b.y+60,b.x+b.dir*b.len,b.y+104);ctx.stroke();
+    }});
+   /* 오브류: 태양·결정 기둥·토네이도·발사체·균열 */
+   orbs.forEach(function(o){var age=t-o.born;if(age<0||age>o.life)return;
+    var p=age/o.life;
+    if(o.kind==='sun'){
+     var r=o.max*(p<.45?(.15+.85*(p/.45)):(1-(p-.45)*1.5));
+     if(r<=2)return;
+     var g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,r);
+     g.addColorStop(0,'#ffffff');g.addColorStop(.35,'#ffd23d');g.addColorStop(.75,o.col);g.addColorStop(1,'rgba(255,90,31,0)');
+     ctx.globalAlpha=.95;ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,r,0,6.283);ctx.fill();
+    }else if(o.kind==='spike'){
+     var hh=o.h*Math.min(1,p*3)*(p>.8?1-(p-.8)*4:1);if(hh<=2)return;
+     ctx.globalAlpha=.92;ctx.fillStyle=o.col;ctx.beginPath();
+     ctx.moveTo(o.x,o.y-hh);ctx.lineTo(o.x+o.w,o.y);ctx.lineTo(o.x-o.w,o.y);ctx.closePath();ctx.fill();
+     ctx.globalAlpha=.55;ctx.fillStyle='#ffffff';ctx.beginPath();
+     ctx.moveTo(o.x,o.y-hh);ctx.lineTo(o.x+o.w*.4,o.y);ctx.lineTo(o.x,o.y);ctx.closePath();ctx.fill();
+    }else if(o.kind==='tornado'){
+     var grow=Math.min(1,p*2.4)*(p>.82?1-(p-.82)*4.5:1);if(grow<=0)return;
+     for(var k=0;k<16;k++){var yy=o.y-(o.h*grow)*k/16,rr2=(14+k*7)*grow,off=Math.sin(t/90+k*1.3)*rr2*.45;
+      ctx.globalAlpha=.5*(1-k/22);ctx.strokeStyle=o.col;ctx.lineWidth=6-k*.22;
+      ctx.beginPath();ctx.ellipse(o.x+off,yy,rr2,rr2*.32,0,0,6.283);ctx.stroke();}
+    }else if(o.kind==='proj'){
+     var px=o.x+(o.tx-o.x)*p,py=o.y+(o.ty-o.y)*p-Math.sin(p*Math.PI)*110;
+     drawShape({x:px,y:py,rot:t/60,sz:20,col:o.col,shape:o.shape},1);
+     if(Math.random()<.8)P(px,py,(Math.random()-.5)*2,1,5,420,'#dff4ff','dot',0);
+    }else if(o.kind==='crack'){
+     ctx.globalAlpha=(1-p)*.95;ctx.strokeStyle=o.col;ctx.lineCap='round';
+     [-1,1].forEach(function(sd){ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(o.x,o.y);
+      var cx2=o.x,cy2=o.y;for(var k2=0;k2<6;k2++){cx2+=sd*o.len/6*(0.7+Math.random()*.2);cy2+=(Math.random()-.3)*10;
+       ctx.lineTo(cx2,cy2);}ctx.stroke();});
+    }});
+   /* 번개 */
+   bolts.forEach(function(b){var age=t-b.born;if(age<0||age>b.life)return;
+    var alpha=1-age/b.life;ctx.lineCap='round';ctx.lineJoin='round';
+    [[b.w*2.6,.3,b.col],[b.w,.95,'#ffffff']].forEach(function(L){
+     ctx.globalAlpha=alpha*L[1];ctx.strokeStyle=L[2];ctx.lineWidth=L[0];
+     ctx.beginPath();b.pts.forEach(function(pt,i){if(i===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1]);});ctx.stroke();});});
+   /* 충격파 링 */
+   rings.forEach(function(rg){var age=t-rg.born;if(age<0||age>800)return;
+    var p=age/800,rad=18+p*300*SC;
+    ctx.globalAlpha=(1-p)*.9;ctx.strokeStyle=c;ctx.lineWidth=Math.max(1,rg.w*(1-p));
+    ctx.beginPath();ctx.arc(rg.x,rg.y,rad,0,6.283);ctx.stroke();});
+   /* 파티클 */
+   for(var i=parts.length-1;i>=0;i--){var pp=parts[i],age2=t-pp.born;
+    if(age2<0)continue;
+    if(age2>pp.life){parts.splice(i,1);continue;}
+    pp.x+=pp.vx;pp.y+=pp.vy;pp.vx*=.97;pp.vy=pp.vy*.97+pp.g;pp.rot+=pp.vr;
+    drawShape(pp,Math.min(1,(1-age2/pp.life)*1.7));}
+   ctx.restore();
+   requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+ }
  /* --- 분노 광역기: 캔버스 한 장으로 화면 전체 폭발 (DOM 파티클·body 흔들림 없음) --- */
  function aoeFx(m){
   if(motionOff()||document.hidden)return;
@@ -2930,8 +3107,10 @@ lastY=y;tick=false})},{passive:true});})();
   turfLater(8400,function(){heroSay('아직 멀었어!',2200);});
   turfLater(9800,function(){ /* 기술 교환 + 한마디씩 */
    heroSay(pick(TURF_COMMON.skill)+(MON[pal]?MON[pal].skill:'받아라!'),2600);
+   (function(){var hp=turfPos(runner);sigFx(hp.x,hp.y+26,-1,MON[pal],true);})();
    turfLater(1500,function(){foeSay(pick(TURF_COMMON.skillReply),2200);});
-   turfLater(3000,function(){foeSay(pick(TURF_COMMON.skill)+(MON[foe]?MON[foe].skill:'흥!'),2600);});
+   turfLater(3000,function(){foeSay(pick(TURF_COMMON.skill)+(MON[foe]?MON[foe].skill:'흥!'),2600);
+    if(rival){var fp=turfPos(rival);sigFx(fp.x,fp.y+26,1,MON[foe],true);}});
    turfLater(4500,function(){heroSay(pick(TURF_COMMON.skillReply),2200);});});
   turfLater(16800,function(){ /* 2차 돌진 */
    rival.classList.add('charge');runner.classList.add('charge');
@@ -3604,7 +3783,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.85').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.86').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -3844,6 +4023,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.20.86",d:"12월 20일",items:["대표기술이 진짜로 나가요 — 번개 기둥·슈퍼노바·토네이도·브레스 빔 등 14종 임팩트","영역다툼 기술 교환 때도 서로 기술을 쏴요"]},
   {v:"2026.12.20.85",d:"12월 20일",items:["내 이름 버튼과 직접 입력 칸 크기를 균일하게 키웠어요"]},
   {v:"2026.12.20.84",d:"12월 20일",items:["캐릭터 생활 이벤트 — 날씨 반응, 고기 구워 먹기, 나비 쫓기, 졸기, 발자국","테마 패널에서 내 이름을 고르면 캐릭터가 이름으로 숙제·이벤트를 챙겨줘요","시즌1 카운트다운 혼잣말"]},
   {v:"2026.12.20.83",d:"12월 20일",items:["테마 패널의 릴리즈노트 다시 보기 버튼을 뺐어요 — 상단 아이콘으로 보세요"]},
@@ -3861,7 +4041,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.20.85",KEY="mho-release-seen";
+ var CUR="2026.12.20.86",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
