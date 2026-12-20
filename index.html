@@ -1347,6 +1347,25 @@ body[data-theme="notebook"] #gnMeta{opacity:.65}
 .team-names{letter-spacing:.01em}
 @media(max-width:380px){.team-row{font-size:12.5px;gap:6px}.guild-teams{padding-right:64px}}
 @media(min-width:768px){.team-row{font-size:14.5px}}
+/* ===== v.46 전 탭 무대 내용 동일 =====
+   홈 외 탭에서 header>p를 display:none!important로 숨기던 옛 규칙 때문에
+   최신화 줄이 사라지고 제목이 아래로 내려가던 문제 수정.
+   제목·DR/DRC 팀 칩·최신화 줄·환경생물·해달을 6개 탭 전부 동일하게 표시. */
+body:not([data-active-tab="today"]) header>p.fresh-line{display:flex!important}
+body:not([data-active-tab="today"]) .guild-teams{display:flex!important}
+body:not([data-active-tab="today"]) #fieldCreatures{display:block!important}
+body:not([data-active-tab="today"]) .stage-moon{opacity:1!important}
+body:not([data-active-tab="today"]) #webDownload:not([style*="display: none"]){display:block!important}
+body:not([data-active-tab="today"]) #iosHome[style*="display: block"]{display:block!important}
+@media(max-width:767px){
+ header,body:not([data-active-tab="today"]) header{min-height:428px;padding:20px 20px 84px}
+}
+@media(max-width:430px){
+ header,body:not([data-active-tab="today"]) header{min-height:422px;padding:16px 18px 80px}
+}
+@media(min-width:768px){
+ body:not([data-active-tab="today"]) header{padding-bottom:110px}
+}
 </style>
 </head>
 <body>
@@ -1367,7 +1386,7 @@ body[data-theme="notebook"] #gnMeta{opacity:.65}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.45</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.46</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1658,9 +1677,9 @@ body[data-theme="notebook"] #gnMeta{opacity:.65}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.45"></script>
-<script src="app.js?v=2026.12.20.45"></script>
-<script src="runner.js?v=2026.12.20.45"></script>
+<script src="data.js?v=2026.12.20.46"></script>
+<script src="app.js?v=2026.12.20.46"></script>
+<script src="runner.js?v=2026.12.20.46"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1760,7 +1779,7 @@ body[data-theme="notebook"] #gnMeta{opacity:.65}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.45", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.46", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1900,7 +1919,7 @@ body[data-theme="notebook"] #gnMeta{opacity:.65}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.45";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.46";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2775,7 +2794,7 @@ lastY=y;tick=false})},{passive:true});})();
  var imgCache={};
  function loadFieldImg(pal){
   if(imgCache[pal]){layer.style.backgroundImage='url("'+imgCache[pal]+'")';return}
-  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.45').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.46').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[pal]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
