@@ -1375,6 +1375,37 @@ header>p.fresh-line{display:flex}
 @media(min-width:768px){
  header{padding-bottom:110px}
 }
+
+/* ===== v.51 크림 시트 대비 보강 =====
+   수첩(크림)·밝은 테마에서 본문/보조 글자가 옅고 카드 경계가 흐릿하던 문제.
+   글자는 진하게(대비 7:1 이상), 카드는 시트보다 밝게, 경계선은 진하게. */
+body[data-theme="notebook"],body.themed[data-palette][data-theme="notebook"]{
+ --sheet:#f1e6cf;--text:#241a10;--muted:#57452f;--card:#fffdf6;--card2:#e7d7b8;
+ --sep:rgba(90,70,45,.40);--accent-soft:color-mix(in srgb,var(--accent) 20%,#fffdf6)}
+body.themed[data-palette="light"]{--muted:#5f4f3a;--card2:#e9dbc2;--sep:rgba(90,70,50,.32)}
+body[data-theme="notebook"] .small,body[data-theme="notebook"] .sec-note,body[data-theme="notebook"] .sub,
+body[data-theme="notebook"] .pack-sub,body[data-theme="notebook"] .mon .parts,body[data-theme="notebook"] .sources-box,
+body[data-theme="notebook"] .g-axis span,body[data-theme="notebook"] .cross-summary>div{color:var(--muted)}
+body[data-theme="notebook"] .group,body[data-theme="notebook"] .banner,body[data-theme="notebook"] .pack-card,
+body[data-theme="notebook"] .endemic-row,body[data-theme="notebook"] .task-card,body[data-theme="notebook"] .g-row,
+body[data-theme="notebook"] .region-card,body[data-theme="notebook"] .guide-box{
+ background:var(--card);border:1px solid var(--sep);box-shadow:0 2px 8px rgba(90,70,45,.10)}
+body[data-theme="notebook"] .chip,body.themed[data-palette="light"] .chip{
+ background:var(--card2);color:#4a3a26;border:1px solid rgba(90,70,45,.35)}
+body[data-theme="notebook"] .seg button,body[data-theme="notebook"] .filters button,
+body[data-theme="notebook"] .g-filters button,body[data-theme="notebook"] .dc-tabs button{color:#57452f}
+body[data-theme="notebook"] .seg button.on,body[data-theme="notebook"] .filters button.on,
+body[data-theme="notebook"] .g-filters button.on,body[data-theme="notebook"] .dc-tabs button.on,
+body[data-theme="notebook"] nav button.on{color:#241a10;font-weight:800}
+body[data-theme="notebook"] .btn.ghost{color:#241a10;border-color:rgba(90,70,45,.45)}
+body[data-theme="notebook"] input[type=text],body[data-theme="notebook"] input[type=number],
+body[data-theme="notebook"] input[type=date],body[data-theme="notebook"] select,body[data-theme="notebook"] textarea{
+ background:#fffdf6;color:#241a10;border:1px solid rgba(90,70,45,.35)}
+/* 글래스+밝은 테마: 반투명 크림 위에서도 글자가 읽히게 시트 불투명도 상향 */
+body.themed[data-palette="light"][data-theme="glass"] main{
+ background-color:color-mix(in srgb,var(--sheet,#f4efe6) 82%,transparent)}
+body.themed[data-palette="light"][data-theme="glass"] .sheet .panel{
+ background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--text)}
 </style>
 </head>
 <body>
@@ -1395,7 +1426,7 @@ header>p.fresh-line{display:flex}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.50</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.51</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1686,9 +1717,9 @@ header>p.fresh-line{display:flex}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.50"></script>
-<script src="app.js?v=2026.12.20.50"></script>
-<script src="runner.js?v=2026.12.20.50"></script>
+<script src="data.js?v=2026.12.20.51"></script>
+<script src="app.js?v=2026.12.20.51"></script>
+<script src="runner.js?v=2026.12.20.51"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1788,7 +1819,7 @@ header>p.fresh-line{display:flex}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.50", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.51", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1928,7 +1959,7 @@ header>p.fresh-line{display:flex}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.50";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.51";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2803,7 +2834,7 @@ lastY=y;tick=false})},{passive:true});})();
  var imgCache={};
  function loadFieldImg(pal){
   if(imgCache[pal]){layer.style.backgroundImage='url("'+imgCache[pal]+'")';return}
-  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.50').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.51').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[pal]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
