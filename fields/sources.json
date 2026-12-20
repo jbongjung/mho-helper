@@ -151,12 +151,12 @@
    "source_page": "https://wiki.eso-ui.com/index.php/Category:Monster_Hunter_Outlanders_-_Regions"
   }
  ],
- "photo_watercolor": {
-  "note": "v.65 무대 배경 실제 사진·수채화풍. 사진은 지역 스크린샷을 1200x675 webp로 줄인 것, 수채화풍은 같은 사진을 가공한 것. 원본 권리는 각 권리자에게 있음.",
+ "photo_oil": {
+  "note": "v.66 무대 배경 실제 사진·유화풍. 사진은 지역 스크린샷을 1200x675 webp로 줄인 것, 유화풍은 같은 사진을 Kuwahara 색덩어리·붓터치·캔버스 질감으로 강하게 가공한 것. 원본 권리는 각 권리자에게 있음.",
   "styles": {
    "paint": "기존 테마별 그림판 배경(fields/<theme>.b64.txt)",
    "photo": "fields/photo-<region>.b64.txt",
-   "water": "fields/water-<region>.b64.txt"
+   "oil": "fields/oil-<region>.b64.txt (구 water 저장값도 유화풍으로 인식)"
   },
   "photos": [
    {
