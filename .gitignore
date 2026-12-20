@@ -1,0 +1,10 @@
+# 서명 키·비밀번호는 절대 공개 저장소에 올리지 않는다
+*.keystore
+*.jks
+keystore.pass
+*.idsig
+mho-app.apk
+.env
+.env.*
+__pycache__/
+.DS_Store

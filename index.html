@@ -162,6 +162,9 @@ details[open] summary .chev{transform:rotate(90deg)}
 .mon .weak{font-size:13px;font-weight:700;margin-top:2px}
 .mon .parts{font-size:12.5px;color:var(--muted);margin-top:3px}
 .weak-stars{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:5px;align-items:center}
+.weak-rep{margin:6px 12px 0;font-size:13px;color:var(--muted)}
+.weak-rep b{font-size:16px;color:var(--accent);font-weight:900}
+#monDetail .weak-rep{margin-left:0}
 .weak-chip{display:inline-flex;align-items:center;gap:2px;font-size:12.5px;color:#c9971c;letter-spacing:1px;white-space:nowrap}
 .weak-chip img{width:17px;height:17px;object-fit:contain}
 .weak-name{color:var(--muted);font-weight:700;letter-spacing:0}
@@ -1610,7 +1613,7 @@ body.bgm-open #turfRival{opacity:0!important}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.81</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.82</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1920,9 +1923,9 @@ body.bgm-open #turfRival{opacity:0!important}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.81"></script>
-<script src="app.js?v=2026.12.20.81"></script>
-<script src="runner.js?v=2026.12.20.81"></script>
+<script src="data.js?v=2026.12.20.82"></script>
+<script src="app.js?v=2026.12.20.82"></script>
+<script src="runner.js?v=2026.12.20.82"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1948,8 +1951,16 @@ body.bgm-open #turfRival{opacity:0!important}
     if(dlBusy)return; dlBusy=true;
     if(dl)dl.textContent='앱 파일 준비 중…';
     if(wd)wd.textContent='앱 파일 다운로드 중…';
+    // 앱 1.26+는 인자 없이 호출하면 네이티브가 직접 받아 서명 검증 후 설치 안내.
+    var vcNow=0;try{if(window.MhoNative&&typeof MhoNative.getVersionCode==='function')vcNow=MhoNative.getVersionCode()|0}catch(e){}
+    if(vcNow>=27&&typeof MhoNative.downloadApk==='function'){
+      MhoNative.downloadApk();
+      if(dl)dl.textContent='앱 다운로드';
+      if(wd)wd.textContent='안드로이드 앱 다운로드';
+      dlBusy=false;return;
+    }
     fetch('./mho-app.b64.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
-      // 새 앱(1.11+)에서는 네이티브가 바로 저장·설치 안내까지 한다.
+      // 구버전 앱(1.11~1.25)은 기존 방식대로 base64를 넘긴다.
       if(window.MhoNative&&typeof MhoNative.downloadApk==='function'){
         MhoNative.downloadApk(t.replace(/\s/g,''));
       }else{
@@ -2022,7 +2033,7 @@ body.bgm-open #turfRival{opacity:0!important}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.81", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.82", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2166,7 +2177,7 @@ body.bgm-open #turfRival{opacity:0!important}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.81";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.82";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2622,13 +2633,15 @@ lastY=y;tick=false})},{passive:true});})();
  var INFO=[];
  try{
   if(typeof MONSTERS!=='undefined'){
-   var WT=['{n}{p} {w} 약점이래~','쉿, {n} 잡을 땐 {w} 무기 챙겨','{n}? {w}로 때리면 아프대','알려줄까? {n} 약점은 {w}이야'];
+   var WT=['{n}{p} 대표 약점은 {w}이래~','쉿, {n} 잡을 땐 {w} 무기 챙겨','{n}? {w}로 때리면 아프대','알려줄까? {n} 대표 약점은 {w}이야'];
    MONSTERS.forEach(function(mo,i){
     if(!mo||mo.kind==='소형'||!mo.weak||mo.weak==='자료 없음')return;
-    if(mo.weak.indexOf('갈림')>=0)INFO.push(mo.name+' 약점은 자료마다 갈린대, 도감 확인해봐');
-    else if(mo.weak.indexOf('없음')===0)INFO.push(mo.name+'은 최고 약점 속성이 없대, 꼬리를 노려봐');
-    else var lc=mo.name.charCodeAt(mo.name.length-1),pp=(lc>=0xAC00&&lc<=0xD7A3&&(lc-0xAC00)%28)?'은':'는';
-    INFO.push(WT[i%WT.length].replace('{n}',mo.name).replace('{p}',pp).replace('{w}',mo.weak));
+    var rep=(typeof MON_REP!=='undefined')?MON_REP[mo.name]:null;
+    var lc=mo.name.charCodeAt(mo.name.length-1),pp=(lc>=0xAC00&&lc<=0xD7A3&&(lc-0xAC00)%28)?'은':'는';
+    if(rep)INFO.push(WT[i%WT.length].replace('{n}',mo.name).replace('{p}',pp).replace('{w}',rep));
+    if(mo.name==='토비카가치')INFO.push('토비카가치는 ★3 약점이 없어서 불·물·얼음이 다 무난하대, 대표 표시는 물이야');
+    if(mo.name==='볼보로스')INFO.push('볼보로스는 진흙 부위엔 물, 떨어진 몸통엔 불이 잘 듣는대');
+    if(mo.name==='쥬라토도스')INFO.push('쥬라토도스는 진흙을 두르면 물이 잘 듣는대');
     if(mo.parts&&mo.parts!=='-')INFO.push(mo.name+pp+' '+mo.parts+' 부수면 소재 나온대');
     if(mo.status&&mo.status!=='-')INFO.push(mo.name+'한테 '+mo.status.split('·')[0]+' 잘 듣는대~');
     if(mo.note&&mo.note.length<=42)INFO.push(mo.name+': '+mo.note.replace(/요\.$/,'대').replace(/세요\.$/,'봐'));
@@ -3413,7 +3426,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.81').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.82').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -3500,16 +3513,14 @@ lastY=y;tick=false})},{passive:true});})();
 
 <script>
 /* ===== 길드 공지: 누구나 올리기, 새 공지가 기존 공지 교체 =====
-   저장소는 텔레그래프(telegra.ph) 전용 계정 페이지 2개(본+백업)가 1순위,
-   옛 공용 저장소(restful-api.dev)는 폴백. 일부 기기에서 옛 저장소 읽기가
-   계속 실패해서 교체함. 토큰은 공지 전용 계정이라 노출돼도 피해는 공지
-   교체 수준. 표시는 textContent만 써서 HTML이 실행되지 않음. */
+   저장소는 텔레그래프(telegra.ph) 전용 계정 페이지 2개(본+백업, 계정 분리).
+   토큰은 공지 전용 계정이라 노출돼도 피해는 공지 교체 수준.
+   표시는 textContent만 써서 HTML이 실행되지 않음. */
 (function(){
  var TG_TOKEN="8c980c86c1874d75aac811f075ab963210aad667e9142deaca07124b1cfc";
- var TG_PAGES=["mho-dr-guild-notice-12-20-2","mho-dr-guild-notice-backup-12-20"];
+ var TG_TOKEN_BACKUP="13325ec7546219f33f2d7cb3b72f5a94d13f49c784b84200903666c18226";
+ var TG_PAGES=["mho-dr-guild-notice-12-20-2","mho-dr-guild-notice-backup-12-20-2"];
  var TG_API="https://api.telegra.ph/";
- var OLD_IDS=["ff808181a2289a8e01a29136a9ac32bd","ff808181a2289a8e01a291370aca32be"];
- var OLD_API="https://api.restful-api.dev/objects/";
  var CACHE_KEY="mho-guild-notice-cache";
  var DEFAULT_TEXT="아직 공지가 없어요. 눌러서 첫 공지를 올려보세요!";
  var bar=document.getElementById("guildNotice"),gnText=document.getElementById("gnText"),gnMeta=document.getElementById("gnMeta");
@@ -3521,6 +3532,7 @@ lastY=y;tick=false})},{passive:true});})();
   if(!d||typeof d!=="object")return null;
   var text=clean(d.text,120);if(!text)return null;
   var ts=Number(d.ts);if(!isFinite(ts)||ts<=0)ts=0;
+  if(ts>Date.now()+10*60*1000)return null; /* 미래 시각 공지로 고정되는 것 방지 */
   return {text:text,author:clean(d.author,12),ts:ts};
  }
  function fmtTime(ts){
@@ -3579,52 +3591,25 @@ lastY=y;tick=false})},{passive:true});})();
  }
  function tgPut(path,payload){
   var body=new URLSearchParams();
-  body.set("access_token",TG_TOKEN);
+  body.set("access_token",TG_PAGES.indexOf(path)===1?TG_TOKEN_BACKUP:TG_TOKEN);
   body.set("title",path.replace(/-12-20(-\d+)?$/,""));
   body.set("content",JSON.stringify([{tag:"p",children:[JSON.stringify(payload)]}]));
   return timedFetch(TG_API+"editPage/"+path,{method:"POST",body:body},15000)
    .then(function(r){return r.ok?r.json():null})
    .then(function(j){return !!(j&&j.ok)}).catch(function(){return false});
  }
- /* --- 옛 저장소: 폴백 --- */
- function oldFetchOnce(id){
-  return timedFetch(OLD_API+id+"?t="+Date.now(),{},10000)
-   .then(function(r){return r.ok?r.json():null})
-   .then(function(j){return j?valid(j.data):null}).catch(function(){return null});
- }
- function fetchOld(){
-  return Promise.all(OLD_IDS.map(oldFetchOnce)).then(function(list){return bestOf(list)});
- }
- function oldPut(id,payload){
-  return timedFetch(OLD_API+id,{method:"PUT",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({name:"mho-dr-guild-notice",data:payload})},12000)
-   .then(function(r){return r.ok}).catch(function(){return false});
- }
  var refreshing=false,refreshStarted=0,failStreak=0;
  function refresh(){
   if(refreshing&&Date.now()-refreshStarted<45000)return;
   refreshing=true;refreshStarted=Date.now();
   fetchTelegraph().then(function(best){
-   if(best){
-    failStreak=0;render(best);writeCache(best);refreshing=false;
-    /* 옛 버전 앱이 옛 저장소에만 올린 더 새 공지가 있으면 따라잡아 옮긴다 */
-    fetchOld().then(function(old){
-     if(old&&old.ts>best.ts){render(old);writeCache(old);
-      TG_PAGES.forEach(function(p){tgPut(p,old)});}
-    }).catch(function(){});
-    return;
-   }
-   return fetchOld().then(function(old){
-    refreshing=false;
-    if(old){failStreak=0;render(old);writeCache(old);}
-    else{
-     failStreak++;
-     var cached=readCache();
-     if(cached){render(cached);
-      if(failStreak>=2)gnMeta.textContent=(gnMeta.textContent?gnMeta.textContent+" · ":"")+"↻ 불러오기 실패, 눌러서 재시도";}
-     else render(null);
-    }
-   });
+   refreshing=false;
+   if(best){failStreak=0;render(best);writeCache(best);return;}
+   failStreak++;
+   var cached=readCache();
+   if(cached){render(cached);
+    if(failStreak>=2)gnMeta.textContent=(gnMeta.textContent?gnMeta.textContent+" · ":"")+"↻ 불러오기 실패, 눌러서 재시도";}
+   else render(null);
   }).catch(function(){refreshing=false;failStreak++;});
  }
  function openSheet(){
@@ -3648,14 +3633,10 @@ lastY=y;tick=false})},{passive:true});})();
   var payload={text:text,author:author,ts:Date.now()};
   /* 올리는 폰 시계가 느리면 새 공지 ts가 옛 공지보다 작아져 최신 판정에서 밀림.
      올리기 전에 현재 공지를 읽어 ts를 그보다 크게 보장한다. */
-  Promise.all([fetchTelegraph(),fetchOld()]).then(function(bests){
-   bests.forEach(function(n){if(n&&n.ts>=payload.ts)payload.ts=n.ts+1});
+  fetchTelegraph().then(function(best){
+   if(best&&best.ts>=payload.ts)payload.ts=Math.min(best.ts+1,Date.now()+9*60*1000);
    var tgWrites=TG_PAGES.map(function(p){return tgPut(p,payload)});
-   var oldWrites=OLD_IDS.map(function(id){return oldPut(id,payload)});
-   return Promise.all(tgWrites).then(function(oks){
-    Promise.all(oldWrites).catch(function(){});
-    return oks.some(Boolean);
-   });
+   return Promise.all(tgWrites).then(function(oks){return oks.some(Boolean);});
   }).then(function(ok){
    submitEl.disabled=false;
    if(ok){
@@ -3685,6 +3666,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘·테마 패널에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.20.82",d:"12월 20일",items:["도감에 대표 약점을 크게 표시해요 — 토비카가치는 물, 네르기간테는 번개로 정리","앱 1.26 보안 업데이트 — 외부 페이지가 앱 기능을 건드리지 못하게 막고, 앱 파일 서명을 확인한 뒤 설치해요","길드 공지 저장소를 정리했어요 — 기존 공지와 기록은 그대로예요"]},
   {v:"2026.12.20.81",d:"12월 20일",items:["말풍선에서 몬스터 이름은 분홍으로, 불·물·번개 등 속성은 속성별 색으로 강조돼요"]},
   {v:"2026.12.20.80",d:"12월 20일",items:["말풍선이 몬스터를 따라다녀요 — 말하다 혼자 떠나지 않아요"]},
   {v:"2026.12.20.79",d:"12월 20일",items:["광역기가 훨씬 화려해지고 렉은 줄었어요 — 화면 전체 폭발!"]},
@@ -3698,7 +3680,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.20.81",KEY="mho-release-seen";
+ var CUR="2026.12.20.82",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){

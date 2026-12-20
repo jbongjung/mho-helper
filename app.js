@@ -579,8 +579,9 @@ function renderMonsters(){
   if(monFilter.endsWith("약점")){
    const el=monFilter.replace(" 약점","");
    const raw=(typeof MON_WEAK!=="undefined")?MON_WEAK[m.name]:null;
-   const hit=raw?raw.split("|")[0].split(" ").some(t=>t===el+"3")
-                :(m.weak===el||m.weak.startsWith(el+"·")||m.weak.startsWith(el+" (")||m.weak.includes("·"+el));
+   const rep=(typeof MON_REP!=="undefined")?MON_REP[m.name]:null;
+   const hit=(rep&&rep.split("·").includes(el))||(raw?raw.split("|")[0].split(" ").some(t=>t===el+"3")
+                :(m.weak===el||m.weak.startsWith(el+"·")||m.weak.startsWith(el+" (")||m.weak.includes("·"+el)));
    if(!hit)return false;}
   if(q&&!m.name.includes(q))return false;
   return true});
@@ -607,7 +608,9 @@ const seg=raw.split("|");
 const chip=t=>{const mm=t.match(/^(.+?)([23])$/);if(!mm)return esc(t);const name=mm[1],stars="★".repeat(+mm[2]);
 const icon=WEAK_ICON[name]?'<img src="https://img.gamewith.jp/article_tools/mhoutlanders/gacha/'+WEAK_ICON[name]+'.png" alt="" loading="lazy">':'<span class="weak-name">'+esc(name)+'</span>';
 return '<span class="weak-chip" title="'+esc(name)+' '+stars+'" aria-label="'+esc(name)+' 약점 '+stars+'">'+icon+'<span aria-hidden="true">'+stars+'</span></span>'};
-return '<div class="weak-stars">'+seg[0].split(" ").map(chip).join("")+'</div>'
+const rep=(typeof MON_REP!=="undefined")?MON_REP[m.name]:null;
+const repHtml=rep?'<div class="weak-rep">대표 약점 <b>'+esc(rep)+'</b>'+(m.name==="토비카가치"?' <span class="small">(★3 없음 · 불·얼음도 ★2)</span>':m.name==="볼보로스"?' <span class="small">(진흙 부위는 물)</span>':m.name==="쥬라토도스"?' <span class="small">(진흙 시 물)</span>':"")+'</div>':"";
+return repHtml+'<div class="weak-stars">'+seg[0].split(" ").map(chip).join("")+'</div>'
 +'<div class="weak-stars status">'+seg[1].split(" ").map(chip).join("")+'</div>'
 +'<div class="parts">약점 부위: '+esc(seg[2])+'</div>';
 }
@@ -780,7 +783,7 @@ function openDc(list,i){
  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(x.title)+'</p>'
  +'<p style="margin:6px 0 0"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식 데이터 마이닝</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'</p></div>'
  +'<div class="dc-tabs" role="tablist"><button type="button" class="on" data-dctab="orig">원문</button><button type="button" data-dctab="sum">요약·핵심</button></div>'
- +'<div class="dc-body"><iframe class="dc-frame" data-dcpane="orig" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="no-referrer"></iframe>'
+ +'<div class="dc-body"><iframe class="dc-frame" data-dcpane="orig" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>'
  +'<div class="dc-summary" data-dcpane="sum" hidden>'+summaryHtml+'</div></div>'
  +'<p class="small dc-foot" style="margin:0">원문이 안 보이면 <a href="'+esc(x.url)+'" target="_blank" rel="noopener">여기서 열어주세요 ›</a></p>';
  document.querySelectorAll("[data-dctab]").forEach(btn=>btn.addEventListener("click",()=>{
