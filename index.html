@@ -487,6 +487,60 @@ details>.detail>*{min-height:0}
 .bgm-details[open] .row{flex-wrap:wrap}
 .bgm-details[open] select{min-width:0;flex:1 1 180px}
 @media(min-width:768px){.bgm-details[open]{right:auto;left:16px;width:min(380px,calc(38vw - 32px))}}
+
+/* ===== v.16 BGM 감성 팝업: 시트·탭 바·캐릭터 위에 바텀시트로 올라옴 ===== */
+.bgm-backdrop{position:fixed;inset:0;z-index:120;background:rgba(8,5,10,.58);
+ backdrop-filter:blur(6px) saturate(120%);-webkit-backdrop-filter:blur(6px) saturate(120%);
+ animation:bgmFade .28s ease}
+@keyframes bgmFade{from{opacity:0}to{opacity:1}}
+body.bgm-open{overflow:hidden}
+body.bgm-open main{overflow:hidden}
+.bgm-details .bgm-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;margin-left:2px}
+.bgm-details .bgm-eq i{width:3px;height:4px;border-radius:2px;background:currentColor;opacity:.75}
+body.bgm-playing .bgm-eq i{animation:bgmEq .7s ease-in-out infinite alternate}
+body.bgm-playing .bgm-eq i:nth-child(2){animation-delay:-.25s}
+body.bgm-playing .bgm-eq i:nth-child(3){animation-delay:-.45s}
+body.bgm-playing .bgm-eq i:nth-child(4){animation-delay:-.12s}
+@keyframes bgmEq{from{height:3px}to{height:12px}}
+.bgm-details[open]{position:fixed;z-index:121;left:50%;right:auto;top:auto;
+ bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+ width:min(440px,calc(100vw - 20px));max-height:min(82dvh,640px);overflow-y:auto;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ padding:8px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:28px;
+ color:var(--text);border:.5px solid color-mix(in srgb,var(--accent) 45%,var(--sep));
+ background:
+  radial-gradient(120% 70% at 85% -10%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 62%),
+  radial-gradient(90% 60% at 0% 110%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 65%),
+  color-mix(in srgb,var(--card) 94%,transparent);
+ backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+ box-shadow:0 24px 64px rgba(0,0,0,.55),0 0 0 .5px rgba(255,255,255,.06) inset;
+ animation:bgmPop .46s cubic-bezier(.2,1.35,.3,1)}
+@keyframes bgmPop{from{opacity:0;transform:translateX(-50%) translateY(72px) scale(.97)}
+ to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.bgm-details[open]::before{content:"";display:block;width:42px;height:5px;border-radius:99px;
+ margin:2px auto 4px;background:color-mix(in srgb,var(--muted) 55%,transparent)}
+.bgm-details[open] summary{position:sticky;top:0;z-index:2;background:transparent;
+ min-height:44px;font-size:15px;font-weight:800}
+.bgm-details[open] summary .chev{margin-left:auto;transform:rotate(90deg);transition:transform .3s ease}
+.bgm-details[open]>.detail{animation:none}
+.bgm-hero{display:flex;gap:14px;align-items:center;margin:6px 0 14px}
+.bgm-disc{flex:0 0 64px;width:64px;height:64px;border-radius:50%;position:relative;
+ background:radial-gradient(circle at 50% 50%,var(--accent) 0 17%,#17121c 18% 34%,#241c2e 35% 52%,#17121c 53% 70%,#241c2e 71% 100%);
+ box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 22px color-mix(in srgb,var(--accent) 45%,transparent)}
+.bgm-disc::after{content:"";position:absolute;inset:46%;border-radius:50%;background:var(--card)}
+body.bgm-playing .bgm-disc{animation:bgmSpin 5s linear infinite}
+@keyframes bgmSpin{to{transform:rotate(360deg)}}
+.bgm-hero b{font-size:17px}
+.bgm-hero .small{margin:4px 0 0;line-height:1.5}
+.bgm-details[open] .row{gap:10px}
+.bgm-details[open] select{min-height:48px;border-radius:14px}
+.bgm-details[open] #bgmBtn{min-height:48px;border-radius:14px;font-size:15px;font-weight:800;
+ box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 45%,transparent)}
+.bgm-note{margin:14px 2px 0;line-height:1.6}
+@media(min-width:768px){.bgm-details[open]{left:50%;right:auto;width:min(440px,calc(100vw - 40px))}}
+@media(prefers-reduced-motion:reduce){.bgm-backdrop,.bgm-details[open]{animation:none}
+ body.bgm-playing .bgm-disc,body.bgm-playing .bgm-eq i{animation:none}}
+body.motion-off .bgm-backdrop,body.motion-off .bgm-details[open]{animation:none}
 </style>
 </head>
 <body>
@@ -497,16 +551,16 @@ details>.detail>*{min-height:0}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 <button class="pal-btn" id="palBtn" aria-label="색상 테마 고르기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="#e0322a" stroke="none"/><circle cx="12" cy="7.5" r="1.4" fill="#e8c85a" stroke="none"/><circle cx="15.5" cy="10" r="1.4" fill="#2fa8a0" stroke="none"/><circle cx="9" cy="15" r="1.4" fill="#7fb069" stroke="none"/></svg></button>
 <button class="src-btn" id="srcBtn" aria-label="출처 열기">출처</button>
-<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.15</p>
+<p>숙제 · 이벤트 · 개념글 · 과금 · 세팅 · 도감<br>체크와 기록은 각자 브라우저에만 저장돼요. · v2026.12.20.16</p>
 <p class="fresh-line"><span class="chip" id="freshAuto">자동 수집 확인 중</span><span class="chip" id="freshCurated">세팅·도감 큐레이션 2026-12-20 기준</span><span class="chip">시즌 0 · 12/25 04:59 종료</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
-<details class="bgm-details"><summary>배경 BGM <span class="small">공식 음원 · 눌러서 열기</span><span class="chev">›</span></summary><div class="detail">
-<b>배경 BGM</b> <span class="small">전부 공식 게임 음원이에요. 유튜브로 재생하고, 재생을 눌렀을 때만 불러와서 첫 화면이 느려지지 않아요. 루가 에알다·변모한 루가 에알다는 전용 OST가 아직 공개되지 않아 공식 트레일러·시즌1 티저 음원으로 재생해요. 색상 테마를 고르면 BGM도 그 몹으로 바뀌어요.</span>
-<div class="row" style="margin-top:10px"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
+<details class="bgm-details"><summary>배경 BGM <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <span class="small">공식 음원 · 눌러서 열기</span><span class="chev">›</span></summary><div class="detail">
+<div class="bgm-hero"><div class="bgm-disc" aria-hidden="true"></div><div><b>배경 BGM</b><p class="small" id="bgmDesc"></p></div></div>
+<div class="row"><select id="bgmSel" aria-label="BGM 테마 선택"></select><button class="btn" id="bgmBtn" style="flex:0 0 96px">재생</button></div>
 <div id="bgmEmbed" style="display:none"></div>
-<p class="small" id="bgmDesc" style="margin:8px 2px 0"></p>
+<p class="small bgm-note">전부 공식 게임 음원이에요. 유튜브로 재생하고, 재생을 눌렀을 때만 불러와서 첫 화면이 느려지지 않아요. 루가 에알다·변모한 루가 에알다는 전용 OST가 아직 공개되지 않아 공식 트레일러·시즌1 티저 음원으로 재생해요. 색상 테마를 고르면 BGM도 그 몹으로 바뀌어요.</p>
 </div></details>
 </header>
 <main>
@@ -785,9 +839,9 @@ details>.detail>*{min-height:0}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.15"></script>
-<script src="app.js?v=2026.12.20.15"></script>
-<script src="runner.js?v=2026.12.20.15"></script>
+<script src="data.js?v=2026.12.20.16"></script>
+<script src="app.js?v=2026.12.20.16"></script>
+<script src="runner.js?v=2026.12.20.16"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -887,7 +941,7 @@ details>.detail>*{min-height:0}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.15", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.16", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1013,7 +1067,7 @@ details>.detail>*{min-height:0}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.15";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.16";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -1400,6 +1454,31 @@ lastY=y;tick=false})},{passive:true});})();
   s.innerHTML='<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 13l5 5L20 6"/></svg>';
   document.body.appendChild(s);setTimeout(function(){s.remove()},520);
  });
+})();
+</script>
+<script>
+/* v.16 BGM 팝업: 열리면 header 쌓임 맥락 밖(body)으로 옮겨 시트·탭 바·캐릭터 위에 띄우고, 닫으면 원래 자리로 복귀 */
+(function(){
+ var d=document.querySelector('.bgm-details');if(!d)return;
+ var home=document.createComment('bgm-home');d.parentNode.insertBefore(home,d);
+ var back=null,btn=document.getElementById('bgmBtn');
+ function syncPlaying(){document.body.classList.toggle('bgm-playing',!!btn&&btn.textContent.trim()==='정지')}
+ if(btn)new MutationObserver(syncPlaying).observe(btn,{childList:true,characterData:true,subtree:true});
+ syncPlaying();
+ d.addEventListener('toggle',function(){
+  if(d.open){
+   back=document.createElement('div');back.className='bgm-backdrop';back.setAttribute('aria-hidden','true');
+   back.addEventListener('click',function(){d.open=false});
+   document.body.appendChild(back);document.body.appendChild(d);
+   document.body.classList.add('bgm-open');
+   if(btn)setTimeout(function(){try{btn.focus({preventScroll:true})}catch(e){}},60);
+  }else{
+   if(back){back.remove();back=null}
+   document.body.classList.remove('bgm-open');
+   home.parentNode.insertBefore(d,home.nextSibling);
+  }
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open)d.open=false});
 })();
 </script>
 </body>
