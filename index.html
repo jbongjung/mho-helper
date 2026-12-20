@@ -1491,6 +1491,32 @@ body[data-theme="guild"] nav{background-color:color-mix(in srgb,color-mix(in srg
 .ui-ctl .alpha-row input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
 .ui-ctl .alpha-row output{flex:0 0 42px;text-align:right;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){#glassBackdrop{transition:none}}
+
+/* ===== v.57 수첩 카드 톤 이어붙이기 =====
+   v.51에서 카드를 순백(#fffdf6)으로 올려 크림 시트와 동떨어져 톡 튀었음.
+   카드는 시트보다 살짝만 밝은 따뜻한 종이 톤으로, 경계선은 부드럽게.
+   글자 대비는 그대로(본문 #241a10, 보조 #57452f). */
+body[data-theme="notebook"],body.themed[data-palette][data-theme="notebook"]{
+ --card:#f7eed8;--card2:#ecdcbd;--sep:rgba(90,70,45,.26);
+ --accent-soft:color-mix(in srgb,var(--accent) 18%,#f7eed8)}
+body[data-theme="notebook"] .group,body[data-theme="notebook"] .banner,body[data-theme="notebook"] .pack-card,
+body[data-theme="notebook"] .endemic-row,body[data-theme="notebook"] .task-card,body[data-theme="notebook"] .g-row,
+body[data-theme="notebook"] .region-card,body[data-theme="notebook"] .guide-box{
+ border:1px solid rgba(90,70,45,.22);box-shadow:0 1px 4px rgba(90,70,45,.07)}
+body[data-theme="notebook"] input[type=text],body[data-theme="notebook"] input[type=number],
+body[data-theme="notebook"] input[type=date],body[data-theme="notebook"] select,body[data-theme="notebook"] textarea{
+ background:#f7eed8;border:1px solid rgba(90,70,45,.28)}
+/* 밝은 테마(안쟈나프)도 카드 순백 톡 튐 완화: 수첩/글래스/길드 공통 */
+body.themed[data-palette="light"]{--card:#f9f1df;--card2:#eee0c6;--sep:rgba(90,70,50,.24)}
+body.themed[data-palette="light"][data-theme="glass"] .pack-card,
+body.themed[data-palette="light"][data-theme="glass"] .mon,
+body.themed[data-palette="light"][data-theme="glass"] .region-card,
+body.themed[data-palette="light"][data-theme="glass"] .endemic-row,
+body.themed[data-palette="light"][data-theme="glass"] .guide-box,
+body.themed[data-palette="light"][data-theme="glass"] .tl-node,
+body.themed[data-palette="light"][data-theme="glass"] .tl-sec,
+body.themed[data-palette="light"][data-theme="glass"] .g-row{
+ border:1px solid rgba(120,95,60,.28);box-shadow:inset 0 1px 0 rgba(255,252,244,.55),0 8px 24px rgba(90,70,45,.14)}
 </style>
 </head>
 <body>
@@ -1511,7 +1537,7 @@ body[data-theme="guild"] nav{background-color:color-mix(in srgb,color-mix(in srg
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.56</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.57</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
