@@ -1221,7 +1221,7 @@ body:not([data-active-tab="today"]) #fieldCreatures{display:none}
 
 /* ===== v.37 필드 비트맵 배경: 테마마다 서식지 일러스트 =====
    색만 다른 산 실루엣(SVG)을 걷어내고, 고대수 숲·모래 평야·화산·육산호 등
-   필드 지형이 한눈에 구분되는 오리지널 비트맵 일러스트(fields/*.webp)를 깐다.
+   실제 필드 이미지를 클립아트/회화 풍으로 가공한 배경(fields/*.webp, 출처 fields/sources.json)을 깐다.
    날씨·시간대·파티클·환경생물·캐릭터·칩/BGM은 그 위에 그대로 합성됨. */
 #fieldLayer{background-size:cover;background-position:center 42%;
  animation:fieldKen 30s ease-in-out infinite alternate}
@@ -1232,6 +1232,56 @@ body:not([data-active-tab="today"]) #fieldCreatures{display:none}
 body[data-palette="light"] #fieldLayer::after{background:linear-gradient(180deg,rgba(30,24,16,.16),rgba(30,24,16,.02) 36%,rgba(24,18,12,.30) 78%,rgba(20,14,10,.62) 100%)}
 body.motion-off #fieldLayer{animation:none}
 @media(prefers-reduced-motion:reduce){#fieldLayer{animation:none}}
+
+/* ===== v.38 실제 필드 클립아트 배경 + 환경생물 생물별 움직임 =====
+   배경·생물·캐릭터가 한 그림처럼: 생물은 작게, 부드러운 그림자·빛 번짐으로 배경에 녹임.
+   나비 날개는 몸통 축 기준 접힘/펼침 동기, 새는 날갯짓+활공, 개구리·토끼는 포물선 점프,
+   도마뱀은 기어가며 꼬리 흔들기, 반딧불이는 빛 깜빡이며 떠다니기. 기계적 동일 흔들림 금지. */
+.fc{width:27px;height:23px;opacity:.94;filter:saturate(.92) drop-shadow(0 3px 5px rgba(0,0,0,.35)) drop-shadow(0 0 7px color-mix(in srgb,var(--field-glow,#ffb37a) 45%,transparent))}
+.fc svg{filter:blur(.15px)}
+/* 나비·나방: 좌우 날개가 몸통(24,21) 축으로 동시에 접혔다 펼쳐짐, 완급 있는 속도 */
+.fc-butterfly .wing,.fc-moth .wing{transform-box:view-box;transform-origin:24px 21px;animation:fcFold 1.15s cubic-bezier(.45,.05,.35,1) infinite}
+.fc-butterfly .wing2,.fc-moth .wing2{animation-delay:0s}
+.fc-moth .wing{animation-duration:1.7s}
+@keyframes fcFold{0%,100%{transform:scaleX(1) rotate(0deg)}38%{transform:scaleX(.28) rotate(-4deg)}55%{transform:scaleX(.42) rotate(-2deg)}78%{transform:scaleX(.92) rotate(2deg)}}
+.fc-butterfly{animation:fcButterflyPath 8.5s ease-in-out infinite alternate}
+@keyframes fcButterflyPath{0%{transform:translate(0,0) rotate(-4deg)}28%{transform:translate(16px,-17px) rotate(5deg)}55%{transform:translate(30px,-6px) rotate(-3deg)}80%{transform:translate(42px,-20px) rotate(4deg)}100%{transform:translate(52px,-9px) rotate(-2deg)}}
+.fc-moth{animation:fcMothPath 10s ease-in-out infinite alternate}
+@keyframes fcMothPath{0%{transform:translate(0,0) rotate(3deg)}50%{transform:translate(24px,-12px) rotate(-4deg)}100%{transform:translate(44px,-4px) rotate(3deg)}}
+/* 새·까마귀: 날갯짓 구간과 활공 구간이 번갈아, 몸은 오르내림 */
+.fc-bird .wing,.fc-crow .wing{transform-box:view-box;transform-origin:24px 21px;animation:fcFlapGlide 2.6s ease-in-out infinite}
+.fc-crow .wing{animation-duration:3.4s}
+@keyframes fcFlapGlide{0%,12%,24%,36%{transform:rotate(-24deg)}6%,18%,30%{transform:rotate(20deg)}48%,78%{transform:rotate(-7deg)}100%{transform:rotate(-24deg)}}
+.fc-bird{animation:fcBirdPath 12s ease-in-out infinite alternate}
+.fc-crow{animation:fcBirdPath 14s ease-in-out infinite alternate}
+@keyframes fcBirdPath{0%{transform:translate(0,2px) rotate(-2deg)}30%{transform:translate(24px,-13px) rotate(3deg)}62%{transform:translate(44px,-7px) rotate(0deg)}100%{transform:translate(62px,-16px) rotate(-3deg)}}
+/* 잠자리: 날개 고속 미세 진동 + 제자리 호버링 후 급이동 */
+.fc-dragonfly .wing{transform-box:view-box;transform-origin:24px 13px;animation:fcBuzz .16s ease-in-out infinite alternate;opacity:.75}
+.fc-dragonfly .wing2{animation-delay:-.08s}
+@keyframes fcBuzz{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.fc-dragonfly{animation:fcHover 6.5s ease-in-out infinite alternate}
+@keyframes fcHover{0%,34%{transform:translate(0,0)}44%,72%{transform:translate(26px,-10px)}82%,100%{transform:translate(40px,-4px)}}
+/* 반딧불이: 빛 깜빡임 + 느린 떠다님 */
+.fc-firefly{animation:fcDrift 7s ease-in-out infinite alternate}
+.fc-firefly svg{animation:fcGlowPulse 2.3s ease-in-out infinite}
+.fc-firefly .wing{transform-box:view-box;transform-origin:24px 16px;animation:fcBuzz .3s ease-in-out infinite alternate}
+@keyframes fcGlowPulse{0%,100%{filter:brightness(.82) drop-shadow(0 0 2px rgba(255,233,138,.35))}45%{filter:brightness(1.35) drop-shadow(0 0 11px rgba(255,233,138,.95))}62%{filter:brightness(.95) drop-shadow(0 0 4px rgba(255,233,138,.5))}}
+@keyframes fcDrift{0%{transform:translate(0,0)}38%{transform:translate(14px,-11px)}70%{transform:translate(27px,-3px)}100%{transform:translate(36px,-14px)}}
+/* 개구리·토끼: 웅크림→포물선 점프→착지 눌림, 쉬는 구간 */
+.fc-frog{animation:fcLeap 3.4s ease-in-out infinite}
+.fc-rabbit{animation:fcLeap 3.9s ease-in-out infinite}
+@keyframes fcLeap{0%,52%,100%{transform:translate(0,0) scale(1,1)}60%{transform:translate(2px,1px) scale(1.1,.86)}72%{transform:translate(13px,-17px) scale(.93,1.1) rotate(-5deg)}84%{transform:translate(24px,0) scale(1.12,.85)}92%{transform:translate(26px,0) scale(1,1)}}
+/* 도마뱀: 기어가며 몸통 좌우 흔들림 + 꼬리 물결 */
+.fc-lizard{animation:fcCrawlBody 11s ease-in-out infinite alternate}
+.fc-lizard .tail{transform-box:view-box;transform-origin:14px 26px;animation:fcTail .85s ease-in-out infinite alternate}
+@keyframes fcTail{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+@keyframes fcCrawlBody{0%{transform:translateX(0) rotate(0deg) scaleX(1)}18%{transform:translateX(13px) rotate(2.5deg) scaleX(1)}36%{transform:translateX(27px) rotate(-2.5deg) scaleX(1)}48%{transform:translateX(38px) rotate(0deg) scaleX(1)}56%{transform:translateX(40px) rotate(0deg) scaleX(-1)}74%{transform:translateX(24px) rotate(2.5deg) scaleX(-1)}100%{transform:translateX(4px) rotate(-2deg) scaleX(-1)}}
+/* 산양: 풀 뜯듯 고개 숙이는 느린 흔들림 */
+.fc-goat{animation:fcGraze 5.5s ease-in-out infinite alternate}
+@keyframes fcGraze{0%,38%{transform:translateY(0) rotate(0deg)}62%,100%{transform:translateY(2px) rotate(3.5deg)}}
+body.motion-off .fc,body.motion-off .fc .wing,body.motion-off .fc .tail,body.motion-off .fc svg{animation:none!important}
+@media(prefers-reduced-motion:reduce){.fc,.fc .wing,.fc .tail,.fc svg{animation:none!important}}
+@media(min-width:768px){.fc{width:34px;height:29px}}
 </style>
 </head>
 <body>
@@ -1248,7 +1298,7 @@ body.motion-off #fieldLayer{animation:none}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 </div></div>
 <p style="font-weight:700">for 길드원 DR 동균 춘엽 영국 재봉 DRC 성이 우림 재홍 태준</p>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.37</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.38</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1524,9 +1574,9 @@ body.motion-off #fieldLayer{animation:none}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.37"></script>
-<script src="app.js?v=2026.12.20.37"></script>
-<script src="runner.js?v=2026.12.20.37"></script>
+<script src="data.js?v=2026.12.20.38"></script>
+<script src="app.js?v=2026.12.20.38"></script>
+<script src="runner.js?v=2026.12.20.38"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1626,7 +1676,7 @@ body.motion-off #fieldLayer{animation:none}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.37", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.38", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1766,7 +1816,7 @@ body.motion-off #fieldLayer{animation:none}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.37";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.38";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2583,7 +2633,7 @@ lastY=y;tick=false})},{passive:true});})();
  var imgCache={};
  function loadFieldImg(pal){
   if(imgCache[pal]){layer.style.backgroundImage='url("'+imgCache[pal]+'")';return}
-  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.37').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.38').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[pal]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -2614,7 +2664,7 @@ lastY=y;tick=false})},{passive:true});})();
   firefly:'<svg viewBox="0 0 48 40"><circle cx="24" cy="24" r="13" fill="#ffe98a" opacity=".35"/><g class="wing"><ellipse cx="15" cy="13" rx="10" ry="5" fill="#fff" opacity=".75" transform="rotate(-28 15 13)"/></g><g class="wing wing2"><ellipse cx="33" cy="13" rx="10" ry="5" fill="#fff" opacity=".75" transform="rotate(28 33 13)"/></g><ellipse cx="24" cy="23" rx="8" ry="10" fill="#6a5a2e"/><ellipse cx="24" cy="28" rx="6" ry="6" fill="#ffe98a"/><circle cx="24" cy="13" r="5.5" fill="#4a3f22"/><circle cx="22" cy="12" r="1.4" fill="#fff"/><circle cx="26" cy="12" r="1.4" fill="#fff"/></svg>',
   frog:'<svg viewBox="0 0 48 40"><ellipse cx="13" cy="33" rx="9" ry="5" fill="#4e9a4e"/><ellipse cx="35" cy="33" rx="9" ry="5" fill="#4e9a4e"/><ellipse cx="24" cy="25" rx="15" ry="12" fill="#74c46a"/><ellipse cx="24" cy="30" rx="10" ry="7" fill="#e8f6d8"/><circle cx="15" cy="13" r="6" fill="#74c46a"/><circle cx="33" cy="13" r="6" fill="#74c46a"/><circle cx="15" cy="13" r="3.4" fill="#fff"/><circle cx="33" cy="13" r="3.4" fill="#fff"/><circle cx="15" cy="14" r="1.9" fill="#221a12"/><circle cx="33" cy="14" r="1.9" fill="#221a12"/><path d="M17 25 Q24 30 31 25" stroke="#2e6b2e" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="11" cy="23" r="3" fill="#f6b8c8" opacity=".85"/><circle cx="37" cy="23" r="3" fill="#f6b8c8" opacity=".85"/></svg>',
   dragonfly:'<svg viewBox="0 0 48 40"><g class="wing"><ellipse cx="13" cy="11" rx="13" ry="4.4" fill="#bfeaff" opacity=".8" transform="rotate(-18 13 11)"/></g><g class="wing wing2"><ellipse cx="35" cy="11" rx="13" ry="4.4" fill="#bfeaff" opacity=".8" transform="rotate(18 35 11)"/></g><path d="M24 12 L22 36 Q24 39 26 36 L24 12Z" fill="#2fa8a0"/><circle cx="24" cy="10" r="6" fill="#3ec6ba"/><circle cx="21" cy="9" r="2.6" fill="#174a52"/><circle cx="27" cy="9" r="2.6" fill="#174a52"/><circle cx="22" cy="8" r=".9" fill="#fff"/><circle cx="28" cy="8" r=".9" fill="#fff"/></svg>',
-  lizard:'<svg viewBox="0 0 48 40"><path d="M8 30 Q-2 34 3 24 Q8 18 14 24Z" fill="#d96a2e"/><ellipse cx="25" cy="26" rx="15" ry="9" fill="#f08a3d"/><path d="M16 19 L21 11 L26 18 L31 10 L35 19Z" fill="#ffcf5e"/><circle cx="38" cy="21" r="7.5" fill="#f6a04e"/><ellipse cx="26" cy="30" rx="10" ry="5" fill="#ffe3c2"/><circle cx="40" cy="19" r="2.2" fill="#221a12"/><circle cx="41" cy="18" r=".8" fill="#fff"/><circle cx="42" cy="25" r="2.4" fill="#f6b8c8"/><path d="M14 33 l-3 5 M34 33 l3 5" stroke="#d96a2e" stroke-width="4" stroke-linecap="round"/></svg>',
+  lizard:'<svg viewBox="0 0 48 40"><path class="tail" d="M8 30 Q-2 34 3 24 Q8 18 14 24Z" fill="#d96a2e"/><ellipse cx="25" cy="26" rx="15" ry="9" fill="#f08a3d"/><path d="M16 19 L21 11 L26 18 L31 10 L35 19Z" fill="#ffcf5e"/><circle cx="38" cy="21" r="7.5" fill="#f6a04e"/><ellipse cx="26" cy="30" rx="10" ry="5" fill="#ffe3c2"/><circle cx="40" cy="19" r="2.2" fill="#221a12"/><circle cx="41" cy="18" r=".8" fill="#fff"/><circle cx="42" cy="25" r="2.4" fill="#f6b8c8"/><path d="M14 33 l-3 5 M34 33 l3 5" stroke="#d96a2e" stroke-width="4" stroke-linecap="round"/></svg>',
   moth:'<svg viewBox="0 0 48 40"><circle cx="24" cy="22" r="14" fill="#ff9a52" opacity=".28"/><g class="wing"><ellipse cx="13" cy="15" rx="12" ry="8" fill="#8a4a3a" transform="rotate(-22 13 15)"/></g><g class="wing wing2"><ellipse cx="35" cy="15" rx="12" ry="8" fill="#a85a42" transform="rotate(22 35 15)"/></g><ellipse cx="24" cy="23" rx="5" ry="11" fill="#5e3428"/><circle cx="24" cy="12" r="5" fill="#5e3428"/><circle cx="22" cy="11" r="1.6" fill="#ffd9a0"/><circle cx="26" cy="11" r="1.6" fill="#ffd9a0"/></svg>',
   rabbit:'<svg viewBox="0 0 48 40"><ellipse cx="17" cy="9" rx="4.6" ry="10" fill="#eef4fb" transform="rotate(-9 17 9)"/><ellipse cx="28" cy="8" rx="4.6" ry="10" fill="#eef4fb" transform="rotate(8 28 8)"/><ellipse cx="17" cy="10" rx="2.2" ry="6.4" fill="#f6b8c8" transform="rotate(-9 17 10)"/><ellipse cx="28" cy="9" rx="2.2" ry="6.4" fill="#f6b8c8" transform="rotate(8 28 9)"/><ellipse cx="23" cy="29" rx="14" ry="10" fill="#f7fbff"/><circle cx="33" cy="20" r="9" fill="#f7fbff"/><circle cx="36" cy="18" r="2.1" fill="#221a12"/><circle cx="37" cy="17" r=".8" fill="#fff"/><ellipse cx="41" cy="22" rx="2.2" ry="1.6" fill="#f28aa8"/><circle cx="10" cy="29" r="5" fill="#fff"/></svg>',
   crow:'<svg viewBox="0 0 48 40"><path d="M7 25 Q0 20 4 12 Q11 17 14 22Z" fill="#241f2e"/><ellipse cx="24" cy="24" rx="14" ry="10" fill="#38304a"/><circle cx="35" cy="16" r="8" fill="#443a5c"/><path class="wing" d="M18 20 Q9 5 25 8 Q31 15 26 24Z" fill="#241f2e"/><path d="M42 15 L49 18 L42 21Z" fill="#554a70"/><circle cx="37" cy="14" r="2.2" fill="#e0322a"/><circle cx="38" cy="13" r=".8" fill="#fff"/></svg>',
@@ -2642,7 +2692,7 @@ lastY=y;tick=false})},{passive:true});})();
   if(f===cur)return;cur=f;box.innerHTML='';
   (SETS[f]||SETS.nergi).forEach(function(c,i){
    var el=document.createElement('div');
-   el.className='fc '+c[1];el.setAttribute('style',c[2]+';animation-delay:-'+(i*1.7)+'s');
+   el.className='fc fc-'+c[0]+' '+c[1];el.setAttribute('style',c[2]+';animation-delay:-'+(i*1.7)+'s');
    el.innerHTML=T[c[0]];
    el.addEventListener('click',function(){
     el.classList.remove('react');void el.offsetWidth;el.classList.add('react');

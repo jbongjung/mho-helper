@@ -1,0 +1,103 @@
+{
+ "note": "실제 몬헌 필드 이미지를 웹에서 가져와 클립아트/회화 풍으로 가공한 배경. 원본 권리는 각 권리자에게 있음.",
+ "sources": [
+  {
+   "theme": "zinogre",
+   "theme_name": "진오우거",
+   "field": "수몰림 Flooded Forest (MHRise)",
+   "image_url": "https://cdn.capcom-unity.com/2020/12/MHRise_Flooded-Forest_2-1024x576.jpg",
+   "page_url": "https://news.capcomusa.com/tag/ghosttrick/page/23"
+  },
+  {
+   "theme": "ruga",
+   "theme_name": "루가 에알다",
+   "field": "용결정의 땅 결정동굴 Elder's Recess (MHW)",
+   "image_url": "https://images.steamusercontent.com/ugc/9803321869556433322/3F2C52240FDB9CC225521A58DA5F5FA15AE5CDD6/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false",
+   "page_url": null
+  },
+  {
+   "theme": "ruga2",
+   "theme_name": "변모한 루가 에알다",
+   "field": "용결정의 땅 Elder's Recess (MHW)",
+   "image_url": "https://files.vgtimes.com/gallery/thumb/152313/mhw-elders-recess.webp",
+   "page_url": "https://vgtimes.com/games/monster-hunter-world/artworks/"
+  },
+  {
+   "theme": "teo",
+   "theme_name": "테오 테스카토르",
+   "field": "개밋둑 황야 Wildspire Waste (MHW)",
+   "image_url": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2019/08/MHW-Wildspire-Wastes-Mountainn.jpg?q=50&fit=crop&w=825&dpr=1.5",
+   "page_url": "https://gamerant.com/hidden-areas-didnt-know-existed-monster-hunter-world-video-game/"
+  },
+  {
+   "theme": "volganos",
+   "theme_name": "볼가노스",
+   "field": "용결정의 땅 용암지대 Elder's Recess (MHW)",
+   "image_url": "https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/locations/mhw_volcanic.jpg",
+   "page_url": "https://monsterhunter.tools/mhw/monsters/rajang/"
+  },
+  {
+   "theme": "azure",
+   "theme_name": "리오레우스 아종",
+   "field": "개밋둑 황야 Wildspire Waste (MHW)",
+   "image_url": "https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/locations/mhw_wildspire.jpg",
+   "page_url": "https://monsterhunter.tools/mhw/monsters/goldRathian/"
+  },
+  {
+   "theme": "dodogama",
+   "theme_name": "도도가마루",
+   "field": "바다 건너 극한지 Hoarfrost Reach (MHWI)",
+   "image_url": "https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/locations/mhw_hoarfrostReach.jpg",
+   "page_url": "https://monsterhunter.tools/apps/speedruns/?srSpeedrunner=Peppo"
+  },
+  {
+   "theme": "uragaan",
+   "theme_name": "우라간킨",
+   "field": "용암동굴 Lava Caverns (MHRise)",
+   "image_url": "https://static0.thegamerimages.com/wordpress/wp-content/uploads/2022/06/MHR_Lava_Caverns_001.jpeg?&fit=crop&w=1600&h=900",
+   "page_url": "https://www.thegamer.com/monster-hunter-rise-lava-caverns-relic-record-locations/"
+  },
+  {
+   "theme": "nergi",
+   "theme_name": "네르기간테",
+   "field": "용결정의 땅 결정지대 Elder's Recess (MHW)",
+   "image_url": "https://d1lss44hh2trtw.cloudfront.net/assets/article/2018/02/12/Monster-Hunter-World-Sight-all-Monsters-in-the-Elders-Recess_1200x500.jpg",
+   "page_url": "https://www.shacknews.com/article/103299/monster-hunter-world-sight-all-monsters-in-the-elders-recess"
+  },
+  {
+   "theme": "kushala",
+   "theme_name": "크샬다오라",
+   "field": "육산호의 대지 Coral Highlands (MHW)",
+   "image_url": "https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/locations/mhw_coralHighlands.jpg",
+   "page_url": "https://monsterhunter.tools/mhw/monsters/namielle/"
+  },
+  {
+   "theme": "rathalos",
+   "theme_name": "리오레우스",
+   "field": "고대수의 숲 Ancient Forest (MHW)",
+   "image_url": "https://capcomgermany.com/files/base/content/bilder/news/monster_hunter/WORLD_AncientForest_Social-1920x600.jpg",
+   "page_url": "https://www.CAPCOMGERMANY.COM/news/monster-hunter-zurueck-zu-world-astera-ruft"
+  },
+  {
+   "theme": "village",
+   "theme_name": "마을(푸케푸케)",
+   "field": "아스테라 Astera (MHW)",
+   "image_url": "https://gadgetsmagazine.com.ph/wp-content/uploads/2018/05/MonHun-World4.jpg",
+   "page_url": "https://gadgetsmagazine.com.ph/page/815?search=http%25252525253A%25252525252F%25252525252Fwww.gadgetsmagazine.com.ph%25252525252Fcategory%25252525252Fsnapshots"
+  },
+  {
+   "theme": "deviljho",
+   "theme_name": "이블조",
+   "field": "독기의 계곡 Rotten Vale (MHW)",
+   "image_url": "https://monsterhunter.tools/img/projects/monsterhunter.tools/assets/img/locations/mhw_rotted.jpg",
+   "page_url": "https://monsterhunter.tools/mhw/monsters/bruteTigrex/"
+  },
+  {
+   "theme": "light",
+   "theme_name": "밝은 테마(안쟈나프)",
+   "field": "고대수의 숲 Ancient Forest (MHW)",
+   "image_url": "https://clan.fastly.steamstatic.com/images/33171098/2080f07bf63426f15d88b6c5ef81768a7b2f9ab1.jpg",
+   "page_url": "https://store.steampowered.com/oldnews/?l=indonesian&appids=582010&enddate=1730444400&appgroupname=Monster+Hunter%3A+World&feed=steam_community_announcements"
+  }
+ ]
+}
