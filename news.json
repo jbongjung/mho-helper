@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21T00:25:48+09:00",
+ "checked_at": "2026-12-21T05:42:26+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -61,8 +61,8 @@
    "new_candidates": 0,
    "pages": 3,
    "total": 30,
-   "leak_new": 1,
-   "leak_total": 15,
+   "leak_new": 0,
+   "leak_total": 14,
    "leak_errors": []
   }
  },
@@ -1233,5 +1233,5 @@
    "spoiler": true
   }
  ],
- "last_attempt_at": "2026-12-21T00:25:48+09:00"
+ "last_attempt_at": "2026-12-21T05:42:26+09:00"
 }
