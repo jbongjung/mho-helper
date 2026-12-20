@@ -773,8 +773,13 @@ function dcMobileUrl(u){
  const m=String(u||"").match(/[?&]no=(\d+)/);
  return m?"https://m.dcinside.com/board/mhmobile/"+m[1]:u;
 }
+function dcImgOk(u){return /^https:\/\/[a-z0-9.-]*dcinside\.(co\.kr|com)\//i.test(String(u||""))}
 function openDc(list,i){
  const x=(list||DC_POSTS)[i];if(!x)return;
+ const dcImgs=(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,16);
+ const imgsHtml=dcImgs.length?'<div class="dc-imgs" data-dcpane="imgs" hidden>'
+  +dcImgs.map((u,n)=>'<figure><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(u)+'" alt="원문 그림 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>그림 '+(n+1)+' / '+dcImgs.length+' · 누르면 크게 보기</figcaption></figure>').join("")
+  +'</div>':"";
  const pending=dcPending(x);
  const points=(x.points&&x.points.length)?x.points:(pending?[]:String(x.summary).split(/(?<=[.。])\s+/).filter(s=>s.trim().length>4));
  const summaryHtml=pending?'<p class="sec-note">요약 준비 중</p>'
@@ -782,8 +787,11 @@ function openDc(list,i){
  +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>';
  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(x.title)+'</p>'
  +'<p style="margin:6px 0 0"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식 데이터 마이닝</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'</p></div>'
- +'<div class="dc-tabs" role="tablist"><button type="button" class="on" data-dctab="orig">원문</button><button type="button" data-dctab="sum">요약·핵심</button></div>'
- +'<div class="dc-body"><iframe class="dc-frame" data-dcpane="orig" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>'
+ +'<div class="dc-tabs" role="tablist"><button type="button" class="on" data-dctab="orig">원문</button>'
+ +(dcImgs.length?'<button type="button" data-dctab="imgs">그림 '+dcImgs.length+'</button>':"")
+ +'<button type="button" data-dctab="sum">요약·핵심</button></div>'
+ +'<div class="dc-body"><iframe class="dc-frame" data-dcpane="orig" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin"></iframe>'
+ +imgsHtml
  +'<div class="dc-summary" data-dcpane="sum" hidden>'+summaryHtml+'</div></div>'
  +'<p class="small dc-foot" style="margin:0">원문이 안 보이면 <a href="'+esc(x.url)+'" target="_blank" rel="noopener">여기서 열어주세요 ›</a></p>';
  document.querySelectorAll("[data-dctab]").forEach(btn=>btn.addEventListener("click",()=>{

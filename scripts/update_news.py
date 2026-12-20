@@ -39,6 +39,47 @@ def fetch(url, ua="mho-helper-freshness-check"):
         return r.status, r.read(600000).decode("utf-8", "ignore")
 
 
+# 본문 그림은 data-original의 viewimage.php 주소(확장자 없음)로 들어 있다
+DC_IMG_RE = re.compile(
+    r'data-original="(https://[a-z0-9.-]*dcinside\.(?:co\.kr|com)/[^"]+)"', re.I)
+# 디시콘·로딩 자리표시자는 본문 그림이 아니다
+DC_IMG_SKIP = ("nstatic", "dccon")
+
+
+def fetch_post_images(no):
+    """글 본문 그림 주소만 뽑는다. 원문 iframe 안에서 디시 지연 로딩이
+    걸려 그림이 안 뜨는 경우가 있어, 앱이 그림 탭에서 직접 보여준다."""
+    _, page = fetch(f"https://m.dcinside.com/board/mhmobile/{no}",
+                    ua="Mozilla/5.0 (Linux; Android 14) mho-helper")
+    body = page.split('class="thum-txtin"', 1)[-1]
+    imgs = []
+    for u in DC_IMG_RE.findall(body):
+        u = htmlmod.unescape(u)
+        if any(s in u.lower() for s in DC_IMG_SKIP):
+            continue
+        if u not in imgs:
+            imgs.append(u)
+        if len(imgs) >= 16:
+            break
+    return imgs
+
+
+def enrich_images(posts, budget=18):
+    """그림 주소가 없는 글만 한 번에 budget건까지 채운다(실패하면 다음 점검 재시도)."""
+    filled = 0
+    for x in posts:
+        if filled >= budget:
+            break
+        if x.get("images") is not None or not x.get("no"):
+            continue
+        try:
+            x["images"] = fetch_post_images(int(x["no"]))
+            filled += 1
+        except Exception:
+            continue
+    return filled
+
+
 def check_sources(prev_status):
     status, changed = {}, []
     for key, url in SOURCES.items():
@@ -203,6 +244,8 @@ def main():
         news["dc_leaks"] = leaks
     elif news.get("dc_leaks"):
         leaks = news["dc_leaks"]
+    enrich_images(posts)
+    enrich_images(leaks)
     status["dc_recommend"] = ({"status": "error", "error": dc_errors[0]}
                               if dc_errors and not posts
                               else {"status": 200, "new_candidates": new_count,
