@@ -46,6 +46,7 @@ document.querySelectorAll(".seg[data-seg]").forEach(seg=>{
  seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
   seg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll('[id^="sub-'+seg.dataset.seg+'-"]').forEach(p=>p.classList.toggle("on",p.id==="sub-"+seg.dataset.seg+"-"+b.dataset.sub));
+  if(seg.dataset.seg==="dc"&&typeof dcPage!=="undefined"){dcPage[b.dataset.sub]=0;if(typeof renderDcPosts==="function")renderDcPosts()}
  })});
 
 // 숙제
@@ -744,11 +745,12 @@ function renderDcPager(pagerId,key,total){
  const el=$(pagerId);if(!el)return;
  const pages=Math.max(1,Math.ceil(total/DC_PAGE_SIZE));
  dcPage[key]=Math.min(Math.max(0,dcPage[key]),pages-1);
+ let nums="";for(let p=0;p<pages;p++)nums+='<button type="button" class="dc-page-num'+(p===dcPage[key]?" on":"")+'" data-dcpage="'+p+'"'+(p===dcPage[key]?' aria-current="page"':"")+'>'+(p+1)+'</button>';
  el.innerHTML='<button type="button" data-dcpage="prev"'+(dcPage[key]<=0?" disabled":"")+'>‹ 이전</button>'
-  +'<span class="dc-page-info">'+(dcPage[key]+1)+' / '+pages+'</span>'
+  +nums
   +'<button type="button" data-dcpage="next"'+(dcPage[key]>=pages-1?" disabled":"")+'>다음 ›</button>';
  el.querySelectorAll("[data-dcpage]").forEach(btn=>btn.onclick=()=>{
-  dcPage[key]+=btn.dataset.dcpage==="next"?1:-1;
+  dcPage[key]=btn.dataset.dcpage==="next"?dcPage[key]+1:btn.dataset.dcpage==="prev"?dcPage[key]-1:+btn.dataset.dcpage;
   renderDcPosts();
   const seg=document.querySelector('.seg[data-seg="dc"]');
   if(seg)seg.scrollIntoView({behavior:"smooth",block:"start"});
