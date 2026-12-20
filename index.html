@@ -1537,7 +1537,7 @@ body.themed[data-palette="light"][data-theme="glass"] .g-row{
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.61</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.62</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1930,7 +1930,7 @@ body.themed[data-palette="light"][data-theme="glass"] .g-row{
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.61", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.62", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2431,10 +2431,10 @@ lastY=y;tick=false})},{passive:true});})();
   var ring=document.createElement('span');ring.className='fx-ring';
   ring.style.left=x+'px';ring.style.top=y+'px';document.body.appendChild(ring);
   setTimeout(function(){ring.remove()},700);}
- function say(x,y,txt){if(motionOff())return;
+ function say(x,y,txt,dur){if(motionOff())return;
   var b=document.createElement('div');b.className='fx-say';b.textContent=txt;
   b.style.left=Math.max(64,Math.min(window.innerWidth-64,x))+'px';b.style.top=y+'px';
-  document.body.appendChild(b);setTimeout(function(){b.remove()},1300);}
+  document.body.appendChild(b);setTimeout(function(){b.remove()},dur||1300);}
  function runnerJump(){if(!runner)return;runner.classList.remove('jump');void runner.offsetWidth;runner.classList.add('jump')}
  /* --- 몹 눌렀을 때 반응 (대사 120+ · 연타 콤보 · 기술 · 분노) --- */
  var COMMON=['크르릉!','사냥 준비 완료!','오늘도 한 판!','소재는 챙겼어?','꼬리부터 노려!','수레는 싫어…','회복약 챙겼지?','날카로움 확인!','섬광탄 준비!','함정 깔 타이밍!','부위 파괴 노려봐!','피로하면 고기 먹어!','핫드링크 챙겨!','쿨드링크도!','연마는 기본!','슬링어 탄 주워!','환경생물 귀엽지?','발자국 따라가자!','영역 다툼 구경!','포획이냐 수렵이냐!','귀환옥 아껴!','버프 음식 먹었어?','수면 가면 폭탄!','마비면 다굴!','독이면 해독제!','기절 조심!','포효에 굴러!','뒤에서 치지 마!','길드 퀘스트 가자!','오늘 운 좋은데?'];
@@ -2495,14 +2495,15 @@ lastY=y;tick=false})},{passive:true});})();
     skillFx(x,y+20,m);say(x,y,m?m.skill:'기술 시전!');}
    else if(taps===3){burst(x,y+24,16,true);say(x,y,'놀랐잖아! 3연타!');}
    else{burst(x,y+24,10+taps*2,false);say(x,y,nextLine());}});}
- /* idle 행동: 가끔 기지개·대사 */
- setInterval(function(){if(motionOff()||document.hidden||!runner)return;
-  if(document.body.classList.contains('bgm-open'))return;
-  if(Math.random()<0.45)return;
-  runner.classList.remove('stretch');void runner.offsetWidth;runner.classList.add('stretch');
-  if(Math.random()<0.6){var r=runner.getBoundingClientRect();
-   say(r.left+r.width/2,Math.max(120,r.top-8),Math.random()<0.5?IDLE[Math.floor(Math.random()*IDLE.length)]:nextLine());}
- },26000);
+ /* idle 행동: 12~18초마다 기지개·혼잣말(말풍선 3초) */
+ (function idleLoop(){setTimeout(function(){
+  if(!motionOff()&&!document.hidden&&runner&&!document.body.classList.contains('bgm-open')){
+   runner.classList.remove('stretch');void runner.offsetWidth;runner.classList.add('stretch');
+   var r=runner.getBoundingClientRect();
+   say(r.left+r.width/2,Math.max(120,r.top-8),
+    Math.random()<0.5?IDLE[Math.floor(Math.random()*IDLE.length)]:nextLine(),3000);}
+  idleLoop();
+ },12000+Math.random()*6000);})();
  /* --- 배경 눌렀을 때 포효 --- */
  header.addEventListener('click',function(e){
   if(e.target.closest('button,a,details,select,input,textarea,#navRunner'))return;
