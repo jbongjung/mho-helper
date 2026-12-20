@@ -777,6 +777,15 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 38857,
+   "title": "익스 버스 잘 타는법",
+   "date": "2026-12-20",
+   "recommend": "10",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38857",
+   "category": "정보",
+   "summary": "익스트림 융광종 버스 탑승 공략. 속성 맞는 SSR이 없으면 주인공 교란 헤보로 수면·철갑탄 기절·섬광 격추를 맡아 버스기사의 딜 타임을 벌어주는 게 핵심이고, 융광치치·레이기에나·리오레우스·흑디아·융광흑디아·리오레이아 아종별로 동반자와 섬광 타이밍을 정리했어요."
+  },
+  {
    "no": 38183,
    "title": "시즌 1 패치노트 요약 번역본",
    "date": "2026-12-19",
@@ -786,10 +795,19 @@
    "summary": "공식 영어 패치노트 요약 번역. 시즌0 지배자 무기 제니 전액 환급, 레어도 12~14 무기 환급(총 상한 100만 제니), 익명 의뢰→긴급 의뢰 개편, 주인공 무기·스티리아·페퍼 조정 등 시즌1 변경 핵심을 정리한 글."
   },
   {
+   "no": 38533,
+   "title": "몬스터헌터 아웃랜더스 육성 계산기",
+   "date": "2026-12-19",
+   "recommend": "13",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38533",
+   "category": "공략",
+   "summary": "커뮤니티 육성 계산기 소개 글. 모험가·동반자(유미아·비틀라나 등 신캐 포함)를 담아 부족한 제니·필요 에너지·예상 기간을 합산하고, 스크린샷으로 재료 보유량을 읽어 채우며, 의뢰 사냥 보상 2배 이벤트와 제니 수급 콘텐츠까지 반영해요. 계산기 링크는 원문에 있어요."
+  },
+  {
    "no": 38613,
    "title": "ssr 캐릭터 육성 소모 재화 2짤 정리",
    "date": "2026-12-19",
-   "recommend": "12",
+   "recommend": "13",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38613",
    "category": "정보",
    "summary": "SSR 캐릭터 육성에 드는 소모 재화를 이미지 2장으로 정리한 글. 단계별 수치표는 원문 이미지에서 확인하세요."
@@ -802,6 +820,15 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37623",
    "category": "정보",
    "summary": "둥지사냥에서 잡은 다른 몬스터 소재도 2배로 뻥튀기된다는 팁. 소재 파밍할 때 둥지사냥을 같이 돌리면 이득."
+  },
+  {
+   "no": 37922,
+   "title": "캐릭터 / 동반자 풀육성 재화 필요량....jpg",
+   "date": "2026-12-18",
+   "recommend": "6",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37922",
+   "category": "정보",
+   "summary": "캐릭터 80레벨·풀각인과 동반자 풀육성에 드는 재화 필요량을 이미지로 정리한 글. 버던트/클리어·아쿠아/글림·미스틱/쉬머와 공명석·명석 표기 대응도 적혀 있고, 수치표는 원문 이미지에서 확인하세요."
   },
   {
    "no": 37199,
@@ -1018,33 +1045,6 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=29233",
    "category": "정보",
    "summary": "융광 삽화 효과로 신캐 컨셉을 예측하는 법. 삽화 효과는 해당 몬스터 컨셉 캐릭터용으로 설계돼 있어, 새 융광 삽화가 풀리면 신캐 속성·운용을 어느 정도 예측 가능(커뮤니티 추측)."
-  },
-  {
-   "no": 27552,
-   "title": "핫산해왔음. (과금플래너 업데이트)",
-   "date": "2026-11-30",
-   "recommend": "9",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=27552",
-   "category": "정보",
-   "summary": "MHO 과금 플래너 업데이트 소식. 아카하네 코인 탭 분리, 패키지 직접 입력, 월 플랜 추천, 월정액 300코인 계산 수정."
-  },
-  {
-   "no": 26765,
-   "title": "[초보공략] 프레야의 A to Z 모음",
-   "date": "2026-11-29",
-   "recommend": 9,
-   "summary": "프레야 장비·삽화·운용 모음. 핵심 딜은 염무 종식, 수면 시 회전 내려찍기 연계.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=26765",
-   "category": "정보"
-  },
-  {
-   "no": 22878,
-   "title": "헤보관련 계속 질문 반복되니 현시점 헤보 세팅 한번 정리해봄",
-   "date": "2026-11-26",
-   "recommend": 23,
-   "summary": "헤비보우건 속성별(물/불/얼음/번개) 무기·방어구 세팅 정리. 번개 헤보 평가가 특히 높음.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=22878",
-   "category": "정보"
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
