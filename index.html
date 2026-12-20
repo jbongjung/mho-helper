@@ -1615,7 +1615,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.76</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.77</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1925,9 +1925,9 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.76"></script>
-<script src="app.js?v=2026.12.20.76"></script>
-<script src="runner.js?v=2026.12.20.76"></script>
+<script src="data.js?v=2026.12.20.77"></script>
+<script src="app.js?v=2026.12.20.77"></script>
+<script src="runner.js?v=2026.12.20.77"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2027,7 +2027,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.76", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.77", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2171,7 +2171,7 @@ body.aoe-shake{animation:aoeShake .65s ease}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.76";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.77";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2690,8 +2690,48 @@ lastY=y;tick=false})},{passive:true});})();
  var rival=null;
  function turfEnd(){turfTimers.forEach(clearTimeout);turfTimers=[];turfActive=false;
   if(rival){rival.remove();rival=null}
-  if(runner){runner.classList.remove('turf','charge','hit');runner.style.right='';}}
- function turfPos(el){var r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top-8}}
+  if(runner){runner.classList.remove('turf','charge','hit','stretch');runner.style.right='';}}
+ function turfPos(el){var r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:Math.max(120,r.top-8)}}
+ function pick(a){return a[Math.floor(Math.random()*a.length)]}
+ /* 몬스터별 성격 대사: 도발(t)·받아치기(r)·잡담(c) */
+ var TURF_TALK={
+  zinogre:{t:['번개 소리 들려? 내 영역이야!','뇌광충이 벌써 모였어!'],r:['번개는 무섭지 않아!','천둥소리만 요란하네!'],c:['오늘 번개 기운이 좋아','뇌광충이 간지러워']},
+  ruga:{t:['금빛 결정은 내 거야!','빛나는 영역에 함부로!'],r:['결정보다 내가 빛나!','시즌 주인공은 나야!'],c:['결정이 오늘따라 반짝여','새 시즌 얘기 들었어?']},
+  ruga2:{t:['어둠의 결정이 울린다…','보라빛 밤은 내 영역'],r:['어둠 속에서도 안 져!','장발 휘날리며 간다!'],c:['밤바람이 시원하네','결정 소리가 맑아']},
+  teo:{t:['왕의 영역에 발을 들였군','분진이 이미 깔렸어!'],r:['왕비님, 오늘은 안 물러나!','태양은 하나면 족해!'],c:['사막 바람이 뜨겁군','왕좌는 편한가 몰라']},
+  volganos:{t:['용암호는 내 목욕탕이야!','뜨거우면 물러나!'],r:['껍질 식으면 약해지잖아!','불씨 정도로는 안 돼!'],c:['용암 목욕 최고야','몸이 따끈따끈해']},
+  azure:{t:['창공은 아종의 것이야!','급강하 준비 완료!'],r:['하늘의 왕은 나야!','독 발톱은 조심할게!'],c:['오늘 상승기류가 좋아','모래 평야가 잘 보여']},
+  dodogama:{t:['여긴 내 간식 창고야!','턱에 모은 거 건드리지 마!'],r:['귀엽다고 봐주진 않아!','굴러오는 건 피할게!'],c:['용결정 맛있더라','턱이 무거워졌어']},
+  uragaan:{t:['광석 협곡의 주인이 왔다!','턱 찍기 맛 좀 볼래?'],r:['굴러오면 옆으로 피하지!','수면 가스는 반칙이야!'],c:['광석 씹는 맛이 좋아','턱이 튼튼해졌어']},
+  nergi:{t:['고룡도 사냥하는 몸이야!','가시가 다 자랐어!'],r:['재생 전에 끝내주지!','멸진룡, 오늘은 내 차례!'],c:['가시가 새로 났어','포효 연습 중이야']},
+  kushala:{t:['폭풍의 영역에 들어왔군','바람 장막은 못 뚫어!'],r:['독은… 아니, 정면승부다!','바람은 피하면 그만!'],c:['산호 위 바람이 좋아','껍질이 반짝이지?']},
+  rathalos:{t:['하늘의 왕 둥지 앞이야!','화염 브레스 준비!'],r:['왕좌는 오늘 바뀐다!','꼬리는 조심할게!'],c:['둥지 전망이 최고야','레이아는 잘 지내']},
+  village:{t:['캠프 앞은 평화 구역이야!','꽃밭 밟으면 혼나!'],r:['꽃가루는 살살 뿌려줘!','캠프 밥은 맛있지!'],c:['오늘 꽃이 활짝 폈어','등불 켜둘게, 쉬어가']},
+  deviljho:{t:['배고프다… 너 먹어도 돼?','공폭룡의 식사 시간!'],r:['먹히기 전에 도망… 아니 싸운다!','근육 부풀기 전에!'],c:['뭐 먹을 거 없어?','늪에서 낮잠 잤어']},
+  light:{t:['공터는 내 낮잠 자리야!','콧김 화염 나간다!'],r:['코부터 노리면… 안 돼!','돌진은 옆으로 피하지!'],c:['햇살이 따뜻하네','콧구멍이 간질간질']}
+ };
+ var TURF_COMMON={
+  hurt:['크윽… 제법이네!','아야! 방심했어!','이 정도쯤이야!'],
+  skill:['받아라! ','이게 내 진심이다! ','맛 좀 봐라! '],
+  skillReply:['그 기술, 피했어!','아슬아슬했다!','나도 간다!'],
+  win:['내 영역이다! 크르릉!','다음엔 더 강해져서 와!','오늘은 내 승리야!'],
+  lose:['다음엔 안 져…','흥, 오늘은 봐준다!','기억해둬, 복수할 거야!']
+ };
+ var CHAT_PAIRS=[
+  ['요즘 사냥꾼들 많이 보여?','응, 숙제하러 매일 와'],
+  ['소재는 잘 모이고 있어?','꼬리 소재가 제일 귀해'],
+  ['날씨 얘기 들었어?','비 오면 발자국 지워져'],
+  ['밥은 먹었어?','고기 구워 먹는 냄새 나더라'],
+  ['시즌1 준비는 됐어?','새 지역 간다던데 설레'],
+  ['오늘 컨디션 어때?','날카로움 풀충전이야'],
+  ['환경생물 봤어? 귀엽더라','나비랑 토끼가 놀고 있어'],
+  ['영역다툼은 피곤해','맞아, 오늘은 평화롭게']
+ ];
+ /* 친한 조합: 서식지가 겹치거나 온순한 종끼리는 잡담 모드 */
+ var FRIENDLY={'village|dodogama':1,'village|light':1,'village|rathalos':1,'dodogama|light':1,
+  'ruga|ruga2':1,'rathalos|azure':1,'zinogre|light':1,'uragaan|volganos':1,'dodogama|uragaan':1,
+  'village|zinogre':1};
+ function isFriendly(a,b){return !!FRIENDLY[[a,b].sort().join('|')]}
  function turfWar(){
   if(turfActive||motionOff()||document.hidden||!runner)return;
   if(document.body.classList.contains('bgm-open')||taps>0||runner.classList.contains('rage'))return;
@@ -2699,63 +2739,87 @@ lastY=y;tick=false})},{passive:true});})();
   var pool=Object.keys(MON_NAME).filter(function(k){return k!==pal&&window.PAL_RUNNER&&PAL_RUNNER[k]});
   if(!pool.length||!PAL_RUNNER[pal])return;
   var foe=pool[Math.floor(Math.random()*pool.length)];
+  var friendly=isFriendly(pal,foe);
   turfActive=true;
-  /* 현재 위치에서 부드럽게 오른쪽 자리로 */
   var hr=header.getBoundingClientRect(),rr=runner.getBoundingClientRect();
   runner.style.right=Math.max(0,hr.right-rr.right)+'px';
   runner.classList.add('turf');void runner.offsetWidth;
-  runner.style.right='18px';
+  runner.style.right=friendly?'calc(50% - 96px)':'18px';
   rival=document.createElement('div');rival.id='turfRival';rival.setAttribute('aria-hidden','true');
   var im=document.createElement('img');im.alt='';im.src=PAL_RUNNER[foe];rival.appendChild(im);
   header.appendChild(rival);void rival.offsetWidth;
-  rival.style.left='18px';rival.style.opacity='1';
+  rival.style.left=friendly?'calc(50% - 96px)':'18px';rival.style.opacity='1';
   var cx=hr.left+hr.width/2,by=hr.bottom-112;
+  function foeSay(txt,dur){var p=turfPos(rival);say(p.x,p.y,txt,dur||1900)}
+  function heroSay(txt,dur){var p=turfPos(runner);say(p.x,p.y,txt,dur||1900)}
+  if(friendly){ /* --- 잡담 모드: 나란히 앉아 수다 --- */
+   say(cx,by,'💬 잡담 타임! '+MON_NAME[pal]+' & '+MON_NAME[foe],2400);
+   var pairs=shuffled(CHAT_PAIRS).slice(0,3);
+   turfLater(1100,function(){foeSay(pick(TURF_TALK[foe].c))});
+   turfLater(2100,function(){heroSay(pick(TURF_TALK[pal].c))});
+   pairs.forEach(function(pr,i){
+    turfLater(3100+i*1800,function(){foeSay(pr[0],1700)});
+    turfLater(4000+i*1800,function(){heroSay(pr[1],1700);
+     if(i===1){runner.classList.remove('stretch');void runner.offsetWidth;runner.classList.add('stretch');
+      var p=turfPos(runner);burst(p.x,p.y+16,10,false);}});
+   });
+   turfLater(8800,function(){foeSay('또 놀러 올게! 👋',1900);
+    rival.classList.add('flee');rival.style.left='-96px';rival.style.opacity='0';});
+   turfLater(9700,function(){heroSay('잘 가! 다음에 또 봐',1900);runnerJump();});
+   turfLater(10900,turfEnd);
+   return;
+  }
+  /* --- 영역다툼: 대화 주고받으며 사투 --- */
   say(cx,by,'⚔ 영역다툼! '+MON_NAME[pal]+' vs '+MON_NAME[foe],2600);
   turfLater(1100,function(){rival.classList.add('growl');
-   var p=turfPos(rival);say(p.x,p.y,'크르릉! 여긴 내 영역이야!',2000);});
+   foeSay(pick(TURF_TALK[foe].t),2000);});
   turfLater(2300,function(){rival.classList.remove('growl');
-   var p=turfPos(runner);say(p.x,p.y,'어디서 굴러온 녀석이!',2000);});
+   heroSay(pick(TURF_TALK[pal].r),2000);});
+  turfLater(3400,function(){foeSay('말로 안 되면 몸으로!',1700);});
   function clash(big){
    var h=header.getBoundingClientRect(),mx=h.left+h.width/2,my=h.bottom-62;
    burst(mx,my,big?26:18,true);
    skillFx(mx-16,my,MON[pal]);skillFx(mx+16,my,MON[foe]);
    rival.classList.add('hit');runner.classList.add('hit');
    setTimeout(function(){if(rival)rival.classList.remove('hit');runner.classList.remove('hit')},420);}
-  turfLater(3600,function(){ /* 1차 돌진 */
+  turfLater(4400,function(){ /* 1차 돌진 */
    rival.classList.add('charge');runner.classList.add('charge');
    rival.style.left='calc(50% - 68px)';runner.style.right='calc(50% - 68px)';});
-  turfLater(4150,function(){clash(false);
+  turfLater(4950,function(){clash(false);
    rival.classList.remove('charge');runner.classList.remove('charge');
    rival.style.left='calc(50% - 118px)';runner.style.right='calc(50% - 118px)';
-   var p=turfPos(rival);say(p.x,p.y,'크윽…!',1400);});
-  turfLater(5400,function(){ /* 기술 교환 */
-   var p=turfPos(runner);say(p.x,p.y,MON[pal]?MON[pal].skill:'받아라!',1500);
-   var q=turfPos(rival);setTimeout(function(){if(turfActive&&rival)say(q.x,q.y,MON[foe]?MON[foe].skill:'흥!',1500)},650);});
-  turfLater(7000,function(){ /* 2차 돌진 */
+   foeSay(pick(TURF_COMMON.hurt),1500);});
+  turfLater(6100,function(){heroSay('아직 멀었어!',1500);});
+  turfLater(7200,function(){ /* 기술 교환 + 한마디씩 */
+   heroSay(pick(TURF_COMMON.skill)+(MON[pal]?MON[pal].skill:'받아라!'),1700);
+   turfLater(800,function(){foeSay(pick(TURF_COMMON.skillReply),1400);});
+   turfLater(1600,function(){foeSay(pick(TURF_COMMON.skill)+(MON[foe]?MON[foe].skill:'흥!'),1700);});
+   turfLater(2400,function(){heroSay(pick(TURF_COMMON.skillReply),1400);});});
+  turfLater(9800,function(){ /* 2차 돌진 */
    rival.classList.add('charge');runner.classList.add('charge');
    rival.style.left='calc(50% - 68px)';runner.style.right='calc(50% - 68px)';});
-  turfLater(7550,function(){clash(true);
+  turfLater(10350,function(){clash(true);
    rival.classList.remove('charge');runner.classList.remove('charge');});
-  turfLater(8200,function(){
+  turfLater(11000,function(){
    if(Math.random()<0.7){ /* 상대 도망 */
+    foeSay(pick(TURF_COMMON.lose),1900);
     rival.classList.add('flee');rival.style.left='-96px';rival.style.opacity='0';
-    var p=turfPos(runner);say(p.x,p.y,'내 영역이다! 크르릉!',2400);
-    runnerJump();
+    turfLater(900,function(){heroSay(pick(TURF_COMMON.win),2200);runnerJump();});
    }else{ /* 주인공이 밀려남 */
     runner.style.right='10px';runner.classList.add('hit');
     setTimeout(function(){runner.classList.remove('hit')},500);
-    var q=turfPos(rival);say(q.x,q.y,'흥, 오늘은 봐준다!',2000);
-    turfLater(900,function(){if(!rival)return;
+    foeSay(pick(TURF_COMMON.win),1900);
+    turfLater(1000,function(){if(!rival)return;
      rival.classList.add('flee');rival.style.left='-96px';rival.style.opacity='0';
-     var p2=turfPos(runner);say(p2.x,p2.y,'다음엔 안 져…',2200);});
+     heroSay(pick(TURF_COMMON.lose),2200);});
    }});
-  turfLater(10400,turfEnd);
+  turfLater(13400,turfEnd);
  }
- /* 첫 등장은 업데이트 후 곧 볼 수 있게 50초 뒤, 이후 3~5분 간격 확률 */
+ /* 첫 등장은 업데이트 후 곧 볼 수 있게 50초 뒤, 이후 1.5~2.5분 간격 확률 */
  (function turfLoop(first){setTimeout(function(){
-   if(Math.random()<0.75)turfWar();
+   if(Math.random()<0.8)turfWar();
    turfLoop(false);
-  },first?50000:180000+Math.random()*120000);})(true);
+  },first?50000:90000+Math.random()*60000);})(true);
  /* --- 배경 눌렀을 때 포효 --- */
  header.addEventListener('click',function(e){
   if(e.target.closest('button,a,details,select,input,textarea,#navRunner'))return;
@@ -3255,7 +3319,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.20.76').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.20.77').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -3527,7 +3591,8 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘·테마 패널에서 다시 보기 ===== */
 (function(){
  var NOTES=[
-  {v:"2026.12.20.76",d:"12월 20일",items:["캐릭터가 수다스러워짐 — 몬스터 약점·생태 정보를 넌지시 알려줘요","릴리즈노트 5개씩 페이지로 보기"]},
+  {v:"2026.12.20.77",d:"12월 20일",items:["영역다툼이 더 자주, 서로 대화하며 싸워요","친한 몬스터끼리는 잡담 모드 — 나란히 앉아 수다"]},
+  {v:"2026.12.20.77",d:"12월 20일",items:["캐릭터가 수다스러워짐 — 몬스터 약점·생태 정보를 넌지시 알려줘요","릴리즈노트 5개씩 페이지로 보기"]},
   {v:"2026.12.20.74",d:"12월 20일",items:["릴리즈노트 과거 변경도 접어서 볼 수 있게 정리"]},
   {v:"2026.12.20.73",d:"12월 20일",items:["릴리즈노트 추가 — 뭐가 바뀌었는지 여기서 확인","상단 버튼 순서: 팔레트 · 알람 · 릴리즈노트 · 출처"]},
   {v:"2026.12.20.72",d:"12월 20일",items:["영역다툼 이벤트 — 가끔 다른 몬스터가 난입해 사투","캐릭터 12연타하면 화면 전체 광역기"]},
@@ -3535,7 +3600,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.20.76",KEY="mho-release-seen";
+ var CUR="2026.12.20.77",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
