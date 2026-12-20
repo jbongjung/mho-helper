@@ -1071,6 +1071,55 @@ body.motion-off #fieldLayer .f-stream path,body.motion-off #fieldLayer .f-clouds
 @media(prefers-reduced-motion:reduce){#fieldLayer::before,#fieldLayer .fl-far,#fieldLayer .fl-mid,
  #fieldLayer .f-crystals polygon,#fieldLayer .f-lava path,#fieldLayer .f-stream path,
  #fieldLayer .f-clouds ellipse{animation:none}}
+
+/* ===== v.33 환경생물 + 태양 ===== */
+.stage-moon{overflow:visible}
+.stage-moon::before{content:"";position:absolute;inset:-72%;border-radius:50%;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,rgba(255,214,120,.34) 0deg 4deg,transparent 4deg 13deg);
+ -webkit-mask-image:radial-gradient(circle,transparent 30%,#000 42%,transparent 71%);
+ mask-image:radial-gradient(circle,transparent 30%,#000 42%,transparent 71%);
+ animation:sunRays 46s linear infinite;opacity:.85}
+@keyframes sunRays{to{transform:rotate(360deg)}}
+.stage-moon::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),
+  radial-gradient(circle at 66% 62%,rgba(255,150,40,.35),transparent 30%),
+  radial-gradient(circle at 42% 72%,rgba(255,120,30,.28),transparent 26%),
+  radial-gradient(circle at 60% 34%,rgba(255,190,80,.30),transparent 24%);
+ box-shadow:inset -10px -12px 22px rgba(190,90,10,.38),inset 6px 8px 16px rgba(255,255,255,.55),0 0 34px rgba(255,205,110,.75),0 0 90px rgba(255,170,70,.38)}
+body[data-daypart="dawn"] .stage-moon,body[data-daypart="evening"] .stage-moon{width:60px;height:60px}
+body[data-daypart="dawn"] .stage-moon::before,body[data-daypart="evening"] .stage-moon::before{background:repeating-conic-gradient(from 0deg,rgba(255,150,80,.36) 0deg 5deg,transparent 5deg 14deg)}
+body[data-daypart="noon"] .stage-moon::after{box-shadow:inset -8px -10px 20px rgba(210,150,20,.34),inset 6px 8px 16px rgba(255,255,255,.7),0 0 42px rgba(255,235,150,.9),0 0 110px rgba(255,215,110,.5)}
+body[data-daypart="night"] .stage-moon::before{opacity:0;animation:none}
+body[data-daypart="night"] .stage-moon::after{
+ background:radial-gradient(circle at 36% 38%,rgba(190,175,140,.5) 0 9%,transparent 12%),
+  radial-gradient(circle at 62% 58%,rgba(185,170,135,.45) 0 12%,transparent 16%),
+  radial-gradient(circle at 48% 74%,rgba(195,180,145,.4) 0 7%,transparent 10%),
+  radial-gradient(circle at 32% 28%,rgba(255,255,255,.9),transparent 36%);
+ box-shadow:inset -12px -10px 24px rgba(90,80,60,.5),inset 6px 8px 16px rgba(255,255,255,.5),0 0 34px rgba(240,225,180,.55)}
+body[data-weather="rain"] .stage-moon::before,body[data-weather="thunder"] .stage-moon::before,body[data-weather="fog"] .stage-moon::before{opacity:.12}
+body.motion-off .stage-moon::before{animation:none}
+@media(prefers-reduced-motion:reduce){.stage-moon::before{animation:none}}
+#fieldCreatures{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.fc{position:absolute;width:44px;height:38px;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));-webkit-tap-highlight-color:transparent}
+.fc svg{width:100%;height:100%;overflow:visible;display:block}
+.fc .wing{transform-origin:50% 55%;animation:fcWing .38s ease-in-out infinite alternate}
+.fc .wing2{animation-delay:-.19s}
+@keyframes fcWing{from{transform:rotate(-16deg) scaleY(.82)}to{transform:rotate(18deg) scaleY(1.08)}}
+.fc-fly{animation:fcFly 11s ease-in-out infinite alternate}
+@keyframes fcFly{0%{transform:translate(0,0) rotate(-3deg)}38%{transform:translate(46px,-20px) rotate(4deg)}72%{transform:translate(88px,-6px) rotate(-2deg)}100%{transform:translate(118px,-26px) rotate(3deg)}}
+.fc-flutter{animation:fcFlutter 7s ease-in-out infinite alternate}
+@keyframes fcFlutter{0%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(30px,-24px) rotate(7deg)}100%{transform:translate(58px,-4px) rotate(-4deg)}}
+.fc-hop{animation:fcHop 2.6s ease-in-out infinite}
+@keyframes fcHop{0%,58%,100%{transform:translateY(0) scale(1,1)}66%{transform:translateY(-3px) scale(1.06,.9)}78%{transform:translateY(-17px) scale(.94,1.08)}88%{transform:translateY(0) scale(1.08,.9)}}
+.fc-crawl{animation:fcCrawl 13s ease-in-out infinite alternate}
+@keyframes fcCrawl{0%{transform:translateX(0) scaleX(1)}46%{transform:translateX(64px) scaleX(1)}54%{transform:translateX(70px) scaleX(-1)}100%{transform:translateX(6px) scaleX(-1)}}
+.fc-bob{animation:fcBob 3.2s ease-in-out infinite alternate}
+@keyframes fcBob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.fc.react{animation:fcReact .55s cubic-bezier(.2,1.9,.3,1)!important}
+@keyframes fcReact{0%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-24px) scale(.9,1.12) rotate(-5deg)}100%{transform:translateY(0) scale(1,1)}}
+body.motion-off .fc,body.motion-off .fc .wing{animation:none!important}
+@media(prefers-reduced-motion:reduce){.fc,.fc .wing{animation:none!important}}
+@media(min-width:768px){.fc{width:56px;height:48px}}
 </style>
 </head>
 <body>
@@ -1087,7 +1136,7 @@ body.motion-off #fieldLayer .f-stream path,body.motion-off #fieldLayer .f-clouds
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 </div></div>
 <p style="font-weight:700">for 길드원 DR 동균 춘엽 영국 재봉 DRC 성이 우림 재홍 태준</p>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.32</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.33</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1363,9 +1412,9 @@ body.motion-off #fieldLayer .f-stream path,body.motion-off #fieldLayer .f-clouds
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.32"></script>
-<script src="app.js?v=2026.12.20.32"></script>
-<script src="runner.js?v=2026.12.20.32"></script>
+<script src="data.js?v=2026.12.20.33"></script>
+<script src="app.js?v=2026.12.20.33"></script>
+<script src="runner.js?v=2026.12.20.33"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1465,7 +1514,7 @@ body.motion-off #fieldLayer .f-stream path,body.motion-off #fieldLayer .f-clouds
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.32", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.33", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1591,7 +1640,7 @@ body.motion-off #fieldLayer .f-stream path,body.motion-off #fieldLayer .f-clouds
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.32";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.33";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2415,5 +2464,53 @@ lastY=y;tick=false})},{passive:true});})();
 })();
 </script>
 
+<script>
+/* v.33 환경생물 — 필드마다 작은 애니 캐릭터. 눌리면 점프 반응. 로직·저장·ID 무변경 */
+(function(){
+ var header=document.querySelector('header');if(!header||document.getElementById('fieldCreatures'))return;
+ var box=document.createElement('div');box.id='fieldCreatures';box.setAttribute('aria-hidden','true');
+ header.appendChild(box);
+ var T={
+  bird:'<svg viewBox="0 0 48 40"><path d="M8 24 Q2 18 5 12 Q12 16 15 21Z" fill="#3a6ea8"/><ellipse cx="24" cy="23" rx="14" ry="10" fill="#6fb3e8"/><ellipse cx="27" cy="27" rx="9" ry="6" fill="#eaf6ff"/><circle cx="35" cy="16" r="8" fill="#8fc9f2"/><path class="wing" d="M18 20 Q8 6 24 8 Q30 14 26 23Z" fill="#2f6fb0"/><path d="M42 16 L48 18 L42 21Z" fill="#f2a93b"/><circle cx="37" cy="14" r="2.2" fill="#221a12"/><circle cx="38" cy="13" r=".8" fill="#fff"/><circle cx="39" cy="21" r="2.6" fill="#f6b8c8" opacity=".8"/></svg>',
+  butterfly:'<svg viewBox="0 0 48 40"><g class="wing"><ellipse cx="14" cy="14" rx="12" ry="9" fill="#f2a7c3" transform="rotate(-24 14 14)"/><ellipse cx="15" cy="28" rx="10" ry="7" fill="#c99ae8" transform="rotate(20 15 28)"/></g><g class="wing wing2"><ellipse cx="34" cy="14" rx="12" ry="9" fill="#f6c3d8" transform="rotate(24 34 14)"/><ellipse cx="33" cy="28" rx="10" ry="7" fill="#a8d8f0" transform="rotate(-20 33 28)"/></g><ellipse cx="24" cy="21" rx="3.4" ry="10" fill="#4a3560"/><circle cx="24" cy="10" r="4" fill="#4a3560"/><path d="M22 7 Q16 0 12 2 M26 7 Q32 0 36 2" stroke="#4a3560" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+  firefly:'<svg viewBox="0 0 48 40"><circle cx="24" cy="24" r="13" fill="#ffe98a" opacity=".35"/><g class="wing"><ellipse cx="15" cy="13" rx="10" ry="5" fill="#fff" opacity=".75" transform="rotate(-28 15 13)"/></g><g class="wing wing2"><ellipse cx="33" cy="13" rx="10" ry="5" fill="#fff" opacity=".75" transform="rotate(28 33 13)"/></g><ellipse cx="24" cy="23" rx="8" ry="10" fill="#6a5a2e"/><ellipse cx="24" cy="28" rx="6" ry="6" fill="#ffe98a"/><circle cx="24" cy="13" r="5.5" fill="#4a3f22"/><circle cx="22" cy="12" r="1.4" fill="#fff"/><circle cx="26" cy="12" r="1.4" fill="#fff"/></svg>',
+  frog:'<svg viewBox="0 0 48 40"><ellipse cx="13" cy="33" rx="9" ry="5" fill="#4e9a4e"/><ellipse cx="35" cy="33" rx="9" ry="5" fill="#4e9a4e"/><ellipse cx="24" cy="25" rx="15" ry="12" fill="#74c46a"/><ellipse cx="24" cy="30" rx="10" ry="7" fill="#e8f6d8"/><circle cx="15" cy="13" r="6" fill="#74c46a"/><circle cx="33" cy="13" r="6" fill="#74c46a"/><circle cx="15" cy="13" r="3.4" fill="#fff"/><circle cx="33" cy="13" r="3.4" fill="#fff"/><circle cx="15" cy="14" r="1.9" fill="#221a12"/><circle cx="33" cy="14" r="1.9" fill="#221a12"/><path d="M17 25 Q24 30 31 25" stroke="#2e6b2e" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="11" cy="23" r="3" fill="#f6b8c8" opacity=".85"/><circle cx="37" cy="23" r="3" fill="#f6b8c8" opacity=".85"/></svg>',
+  dragonfly:'<svg viewBox="0 0 48 40"><g class="wing"><ellipse cx="13" cy="11" rx="13" ry="4.4" fill="#bfeaff" opacity=".8" transform="rotate(-18 13 11)"/></g><g class="wing wing2"><ellipse cx="35" cy="11" rx="13" ry="4.4" fill="#bfeaff" opacity=".8" transform="rotate(18 35 11)"/></g><path d="M24 12 L22 36 Q24 39 26 36 L24 12Z" fill="#2fa8a0"/><circle cx="24" cy="10" r="6" fill="#3ec6ba"/><circle cx="21" cy="9" r="2.6" fill="#174a52"/><circle cx="27" cy="9" r="2.6" fill="#174a52"/><circle cx="22" cy="8" r=".9" fill="#fff"/><circle cx="28" cy="8" r=".9" fill="#fff"/></svg>',
+  lizard:'<svg viewBox="0 0 48 40"><path d="M8 30 Q-2 34 3 24 Q8 18 14 24Z" fill="#d96a2e"/><ellipse cx="25" cy="26" rx="15" ry="9" fill="#f08a3d"/><path d="M16 19 L21 11 L26 18 L31 10 L35 19Z" fill="#ffcf5e"/><circle cx="38" cy="21" r="7.5" fill="#f6a04e"/><ellipse cx="26" cy="30" rx="10" ry="5" fill="#ffe3c2"/><circle cx="40" cy="19" r="2.2" fill="#221a12"/><circle cx="41" cy="18" r=".8" fill="#fff"/><circle cx="42" cy="25" r="2.4" fill="#f6b8c8"/><path d="M14 33 l-3 5 M34 33 l3 5" stroke="#d96a2e" stroke-width="4" stroke-linecap="round"/></svg>',
+  moth:'<svg viewBox="0 0 48 40"><circle cx="24" cy="22" r="14" fill="#ff9a52" opacity=".28"/><g class="wing"><ellipse cx="13" cy="15" rx="12" ry="8" fill="#8a4a3a" transform="rotate(-22 13 15)"/></g><g class="wing wing2"><ellipse cx="35" cy="15" rx="12" ry="8" fill="#a85a42" transform="rotate(22 35 15)"/></g><ellipse cx="24" cy="23" rx="5" ry="11" fill="#5e3428"/><circle cx="24" cy="12" r="5" fill="#5e3428"/><circle cx="22" cy="11" r="1.6" fill="#ffd9a0"/><circle cx="26" cy="11" r="1.6" fill="#ffd9a0"/></svg>',
+  rabbit:'<svg viewBox="0 0 48 40"><ellipse cx="17" cy="9" rx="4.6" ry="10" fill="#eef4fb" transform="rotate(-9 17 9)"/><ellipse cx="28" cy="8" rx="4.6" ry="10" fill="#eef4fb" transform="rotate(8 28 8)"/><ellipse cx="17" cy="10" rx="2.2" ry="6.4" fill="#f6b8c8" transform="rotate(-9 17 10)"/><ellipse cx="28" cy="9" rx="2.2" ry="6.4" fill="#f6b8c8" transform="rotate(8 28 9)"/><ellipse cx="23" cy="29" rx="14" ry="10" fill="#f7fbff"/><circle cx="33" cy="20" r="9" fill="#f7fbff"/><circle cx="36" cy="18" r="2.1" fill="#221a12"/><circle cx="37" cy="17" r=".8" fill="#fff"/><ellipse cx="41" cy="22" rx="2.2" ry="1.6" fill="#f28aa8"/><circle cx="10" cy="29" r="5" fill="#fff"/></svg>',
+  crow:'<svg viewBox="0 0 48 40"><path d="M7 25 Q0 20 4 12 Q11 17 14 22Z" fill="#241f2e"/><ellipse cx="24" cy="24" rx="14" ry="10" fill="#38304a"/><circle cx="35" cy="16" r="8" fill="#443a5c"/><path class="wing" d="M18 20 Q9 5 25 8 Q31 15 26 24Z" fill="#241f2e"/><path d="M42 15 L49 18 L42 21Z" fill="#554a70"/><circle cx="37" cy="14" r="2.2" fill="#e0322a"/><circle cx="38" cy="13" r=".8" fill="#fff"/></svg>',
+  goat:'<svg viewBox="0 0 48 40"><ellipse cx="22" cy="25" rx="14" ry="9.5" fill="#e8e2d4"/><circle cx="36" cy="17" r="8" fill="#f2ecdd"/><path d="M31 11 Q26 2 20 5 M39 10 Q39 1 33 2" stroke="#b8a888" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M36 24 l-2 7 l6-2Z" fill="#d8cdb4"/><circle cx="38" cy="15" r="2" fill="#221a12"/><ellipse cx="43" cy="20" rx="2.6" ry="2" fill="#c8b898"/><path d="M14 32 v7 M30 32 v7" stroke="#d8cdb4" stroke-width="4.4" stroke-linecap="round"/><path d="M8 21 Q3 16 7 12" stroke="#e8e2d4" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
+ };
+ var SETS={
+  forest:[['bird','fc-fly','left:4%;top:118px'],['butterfly','fc-flutter','left:38%;top:150px'],['firefly','fc-bob','left:10%;bottom:96px']],
+  meadow:[['butterfly','fc-flutter','left:6%;top:132px'],['bird','fc-fly','left:30%;top:104px'],['rabbit','fc-hop','left:8%;bottom:64px']],
+  swamp:[['frog','fc-hop','left:7%;bottom:66px'],['dragonfly','fc-flutter','left:36%;top:126px'],['firefly','fc-bob','left:16%;top:168px']],
+  volcano:[['lizard','fc-crawl','left:6%;bottom:62px'],['moth','fc-flutter','left:34%;top:124px'],['firefly','fc-bob','left:14%;top:164px']],
+  crystal:[['butterfly','fc-flutter','left:8%;top:126px'],['rabbit','fc-hop','left:10%;bottom:64px'],['firefly','fc-bob','left:42%;top:158px']],
+  thorn:[['crow','fc-fly','left:4%;top:110px'],['lizard','fc-crawl','left:8%;bottom:62px'],['moth','fc-flutter','left:40%;top:148px']],
+  storm:[['bird','fc-fly','left:4%;top:116px'],['dragonfly','fc-flutter','left:40%;top:150px'],['goat','fc-bob','left:7%;bottom:62px']],
+  highland:[['goat','fc-bob','left:7%;bottom:62px'],['bird','fc-fly','left:28%;top:106px'],['butterfly','fc-flutter','left:44%;top:150px']]
+ };
+ var cur='';
+ function build(){
+  var f=document.body.getAttribute('data-field')||'forest';
+  if(f===cur)return;cur=f;box.innerHTML='';
+  (SETS[f]||SETS.forest).forEach(function(c,i){
+   var el=document.createElement('div');
+   el.className='fc '+c[1];el.setAttribute('style',c[2]+';animation-delay:-'+(i*1.7)+'s');
+   el.innerHTML=T[c[0]];
+   el.addEventListener('click',function(){
+    el.classList.remove('react');void el.offsetWidth;el.classList.add('react');
+    setTimeout(function(){el.classList.remove('react')},600);
+   });
+   box.appendChild(el);
+  });
+ }
+ build();
+ new MutationObserver(build).observe(document.body,{attributes:true,attributeFilter:['data-field']});
+ setTimeout(build,400);
+})();
+</script>
 </body>
 </html>
