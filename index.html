@@ -653,6 +653,70 @@ body.themed[data-palette="dodogama"] .seg button.on{color:#1c1608}
 #coupons>details>summary{min-height:48px}
 #coupons .detail .coupon:last-child{border-bottom:none}
 
+
+/* ===== v.23 리팩토링: 하단 독·슬림 헤더·탭별 개선 (additive, ID·저장·로직 무변경) ===== */
+main{padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;left:50%;right:auto;top:auto;transform:translateX(-50%);
+ bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(680px,calc(100% - 20px));
+ margin:0;z-index:65;border-radius:26px;padding:6px 5px;
+ background:color-mix(in srgb,var(--card) 82%,transparent);
+ border:1px solid color-mix(in srgb,var(--accent) 28%,var(--sep));
+ box-shadow:var(--edge),0 18px 44px rgba(0,0,0,.42)}
+nav.nav-hidden{transform:translateX(-50%) translateY(150%);opacity:0;pointer-events:none}
+nav button{min-height:52px;font-size:10.5px;border-radius:19px}
+#tabInk{top:6px;bottom:6px;border-radius:19px}
+#navRunner{position:fixed;top:auto;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:64}
+body.nav-hidden #navRunner{opacity:0;pointer-events:none}
+@media(min-width:768px){
+ nav{left:calc(38% + 31%);width:min(680px,calc(62% - 28px))}
+ main{padding-bottom:168px}
+ #navRunner{animation:none;left:auto;right:22px}
+}
+/* 홈 외 탭: 풀 배너·십자 요약 숨기고 슬림 헤더만 */
+.slim-head{display:none;align-items:center;gap:10px;padding:2px 2px 14px;border-bottom:var(--hair);margin-bottom:14px}
+.slim-head b{font-size:21px;letter-spacing:-.02em}
+.slim-head .dday{margin-left:auto;padding:5px 11px;border-radius:99px;font-size:12.5px;font-weight:800;
+ color:#fff;background:var(--accent);box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 42%,transparent)}
+body:not([data-active-tab="today"]) .slim-head{display:flex}
+body:not([data-active-tab="today"]) .cross-summary,
+body:not([data-active-tab="today"]) #urgent{display:none}
+body:not([data-active-tab="today"]) header{padding-bottom:44px}
+body:not([data-active-tab="today"]) header>p,
+body:not([data-active-tab="today"]) #webDownload,
+body:not([data-active-tab="today"]) #iosHome{display:none!important}
+.tab.on{animation:tabIn .32s var(--ease)}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.progress>div{transition:width .65s var(--ease)}
+/* 간트 필터 + 썸네일 폴백 타일 */
+.g-filters{display:flex;gap:7px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin:10px 0 4px;padding-bottom:2px}
+.g-filters::-webkit-scrollbar{display:none}
+.g-filters button{flex:0 0 auto;min-height:38px;padding:8px 15px;border-radius:99px;border:1px solid var(--sep);
+ background:var(--card2);color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer}
+.g-filters button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
+.g-tile{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;
+ box-shadow:var(--edge),inset 0 -14px 24px rgba(0,0,0,.28)}
+.g-row[hidden],.g-cat[hidden]{display:none!important}
+/* 도감 카드 간결화: 핵심 약점 부위 칩만 */
+.mon>.parts{display:none}
+.mon-core-part{display:block;margin:8px 12px 0;padding:6px 9px;border-radius:9px;font-size:12px;font-weight:700;
+ color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mon .weak-stars{padding-left:12px;padding-right:12px}
+#monFilters{scrollbar-width:none}
+.mon-set-btn{width:100%;min-height:50px;margin-top:16px;border-radius:14px;font-size:15px}
+.sheet .panel{animation:sheetUp2 .38s var(--ease)}
+@keyframes sheetUp2{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
+/* 개념글: 비공식 vs 공략 구분 */
+#dcLeaks .row-item{border-left:3px dashed #a78bfa;padding-left:12px;background:color-mix(in srgb,#7c6bd9 7%,transparent);border-radius:0 12px 12px 0}
+#dcPosts .row-item{border-left:3px solid var(--accent);padding-left:12px}
+.dc-kind{font-weight:800}
+.dc-kind.unofficial{color:#c4b5fd;background:rgba(124,107,217,.22)}
+.dc-kind.guide{color:var(--accent);background:var(--accent-soft)}
+/* 공유 카드 버튼 */
+.share-card-btn{width:100%;min-height:50px;margin-top:14px;border-radius:14px}
+@media(prefers-reduced-motion:reduce){.tab.on,.sheet .panel{animation:none}nav{transition:none}}
+body.motion-off .tab.on,body.motion-off .sheet .panel{animation:none}
+
 </style>
 </head>
 <body>
@@ -669,7 +733,7 @@ body.themed[data-palette="dodogama"] .seg button.on{color:#1c1608}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 </div></div>
 <p style="font-weight:700">for 길드원 DR 동균 춘엽 영국 재봉 DRC 성이 우림 재홍 태준</p>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.22</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.23</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -945,9 +1009,9 @@ body.themed[data-palette="dodogama"] .seg button.on{color:#1c1608}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.22"></script>
-<script src="app.js?v=2026.12.20.22"></script>
-<script src="runner.js?v=2026.12.20.22"></script>
+<script src="data.js?v=2026.12.20.23"></script>
+<script src="app.js?v=2026.12.20.23"></script>
+<script src="runner.js?v=2026.12.20.23"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1047,7 +1111,7 @@ body.themed[data-palette="dodogama"] .seg button.on{color:#1c1608}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.22", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.23", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1173,7 +1237,7 @@ body.themed[data-palette="dodogama"] .seg button.on{color:#1c1608}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.22";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.23";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -1614,5 +1678,179 @@ lastY=y;tick=false})},{passive:true});})();
  });
 })();
 </script>
+
+<script>
+/* v.23 리팩토링 인터랙션 — 표시·동선만, 데이터·저장·계산 로직 무변경 */
+(function(){
+ var main=document.querySelector('main'),nav=document.querySelector('nav');if(!main||!nav)return;
+ /* main의 backdrop-filter가 fixed 기준을 바꿔서 독·캐릭터를 body로 빼냄 */
+ document.body.appendChild(nav);
+ var runnerEl=document.getElementById('navRunner');if(runnerEl)document.body.appendChild(runnerEl);
+ var NAMES={today:'숙제',events:'이벤트',dc:'개념글',spend:'과금',settings:'세팅',monsters:'도감'};
+ var slim=document.createElement('div');slim.className='slim-head';slim.setAttribute('aria-hidden','true');
+ slim.innerHTML='<b id="slimTitle">숙제</b><span class="dday" id="slimDday">D-4</span>';
+ var firstTab=main.querySelector('.tab');if(firstTab)main.insertBefore(slim,firstTab);
+ function syncTab(){
+  var b=nav.querySelector('button.on'),id=b?b.dataset.tab:'today';
+  document.body.dataset.activeTab=id;
+  var t=document.getElementById('slimTitle');if(t)t.textContent=NAMES[id]||id;
+  var cs=document.getElementById('csDday'),sd=document.getElementById('slimDday');
+  if(cs&&sd)sd.textContent=cs.textContent;
+  var ink=document.getElementById('tabInk');
+  if(ink&&b){ink.style.left=b.offsetLeft+'px';ink.style.width=b.offsetWidth+'px'}
+ }
+ nav.addEventListener('click',function(){setTimeout(syncTab,40)});
+ window.addEventListener('resize',syncTab);syncTab();setTimeout(syncTab,700);
+ var csEl=document.getElementById('csDday');
+ if(csEl)new MutationObserver(syncTab).observe(csEl,{childList:true,characterData:true,subtree:true});
+
+ /* 간트: 필터 칩 + 중복 썸네일 폴백 */
+ var gFilter='all';
+ function classify(row){
+  var txt=row.textContent||'';
+  if(/드롭|소재 2배|2배 드롭/.test(txt))return 'drop';
+  if(/모집|체험/.test(txt))return 'recruit';
+  return 'event';
+ }
+ function applyGFilter(){
+  document.querySelectorAll('.gantt .g-row').forEach(function(r){
+   r.hidden=!(gFilter==='all'||classify(r)===gFilter);
+  });
+  document.querySelectorAll('.gantt .g-cat').forEach(function(cat){
+   var n=cat.nextElementSibling,any=false;
+   while(n&&!n.classList.contains('g-cat')){if(n.classList.contains('g-row')&&!n.hidden)any=true;n=n.nextElementSibling}
+   cat.hidden=!any;
+  });
+  document.querySelectorAll('.g-filters button').forEach(function(b){b.classList.toggle('on',b.dataset.gf===gFilter)});
+ }
+ function enhanceGantt(){
+  document.querySelectorAll('.gantt-wrap').forEach(function(wrap){
+   if(wrap.dataset.v23)return;wrap.dataset.v23='1';
+   var seen={},colors=['#e4572e','#d7263d','#2fa8a0','#7c6bd9','#e8b93e','#4a90d9'],ci=0;
+   wrap.querySelectorAll('img.g-thumb').forEach(function(img){
+    var src=img.getAttribute('src')||'';
+    if(src&&seen[src]){
+     var row=img.closest('.g-row'),label=row?row.textContent.trim().slice(0,1):'◆';
+     var tile=document.createElement('span');tile.className='g-thumb g-tile';
+     tile.style.background='linear-gradient(145deg,'+colors[ci++%colors.length]+',#2b1a12)';
+     tile.textContent=label;img.replaceWith(tile);
+    }else seen[src]=1;
+   });
+   var bar=document.createElement('div');bar.className='g-filters';bar.setAttribute('role','tablist');
+   bar.innerHTML=[['all','전체'],['recruit','모집'],['event','이벤트'],['drop','드롭']]
+    .map(function(x){return '<button type="button" data-gf="'+x[0]+'"'+(x[0]===gFilter?' class="on"':'')+'>'+x[1]+'</button>'}).join('');
+   bar.addEventListener('click',function(e){var b=e.target.closest('[data-gf]');if(!b)return;gFilter=b.dataset.gf;applyGFilter()});
+   ['touchstart','mousedown'].forEach(function(t){bar.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+   var g=wrap.querySelector('.gantt');if(g)wrap.insertBefore(bar,g);
+  });
+  applyGFilter();
+ }
+ /* 도감 카드: 핵심 약점 부위 칩 */
+ function enhanceMons(){
+  document.querySelectorAll('#monGrid .mon').forEach(function(card){
+   if(card.dataset.v23)return;card.dataset.v23='1';
+   var part=null;
+   card.querySelectorAll(':scope > .parts').forEach(function(p){
+    if(!part&&p.textContent.indexOf('약점 부위')===0)part=p.textContent.replace('약점 부위:','').trim();
+   });
+   if(part){var chip=document.createElement('span');chip.className='mon-core-part';chip.textContent='약점 '+part;card.appendChild(chip)}
+  });
+ }
+ /* 개념글 배지 */
+ function enhanceDc(){
+  [['dcLeaks','비공식','unofficial'],['dcPosts','공략','guide']].forEach(function(cfg){
+   document.querySelectorAll('#'+cfg[0]+' .row-item').forEach(function(row){
+    if(row.dataset.v23)return;row.dataset.v23='1';
+    var box=row.querySelector('div');if(!box)return;
+    var chip=document.createElement('span');chip.className='chip dc-kind '+cfg[2];chip.textContent=cfg[1];
+    box.insertBefore(chip,box.firstChild);
+   });
+  });
+ }
+ /* 도감 상세 → 세팅 연결 */
+ function enhanceMonDetail(){
+  var detail=document.getElementById('monDetail');
+  if(!detail||detail.querySelector('.mon-set-btn')||!detail.textContent.trim())return;
+  var btn=document.createElement('button');btn.type='button';btn.className='btn mon-set-btn';
+  btn.textContent='추천 무기·속성 세팅 보기';
+  btn.addEventListener('click',function(){
+   var txt=detail.textContent,els=['불','물','번개','얼음','용'],pick='범용';
+   for(var i=0;i<els.length;i++){if(txt.indexOf(els[i]+'★★★')>=0||txt.indexOf(els[i]+' ★★★')>=0){pick=els[i];break}}
+   if(pick==='범용')for(var j=0;j<els.length;j++){if(txt.indexOf(els[j]+'★★')>=0){pick=els[j];break}}
+   var close=document.getElementById('monClose');if(close)close.click();
+   var navBtn=nav.querySelector('button[data-tab="settings"]');if(navBtn)navBtn.click();
+   setTimeout(function(){
+    var hero=document.querySelector('#settingsSeg button[data-settings="hero"]');if(hero)hero.click();
+    var builds=document.querySelector('.seg[data-seg="hero"] button[data-sub="builds"]');if(builds)builds.click();
+    setTimeout(function(){
+     var eb=document.querySelector('#heroBuildElements button[data-be="'+pick+'"]');if(eb)eb.click();
+     var target=document.getElementById('heroBuildDetail');
+     if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+    },60);
+   },60);
+  });
+  detail.appendChild(btn);
+ }
+ /* 과금 공유 카드 */
+ function addShareBtn(){
+  var host=document.getElementById('simHistory');
+  if(!host||document.getElementById('shareCardBtn'))return;
+  var btn=document.createElement('button');btn.type='button';btn.id='shareCardBtn';
+  btn.className='btn ghost share-card-btn';btn.textContent='공유 카드 저장';
+  btn.addEventListener('click',shareCard);
+  host.parentNode.insertBefore(btn,host.nextSibling);
+ }
+ function txt(id){var e=document.getElementById(id);return e?e.textContent.trim():''}
+ function shareCard(){
+  var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;
+  var c=cv.getContext('2d');
+  var grad=c.createLinearGradient(0,0,1080,1350);
+  grad.addColorStop(0,'#2b1a12');grad.addColorStop(.62,'#1c110b');grad.addColorStop(1,'#3a1c0d');
+  c.fillStyle=grad;c.fillRect(0,0,1080,1350);
+  c.fillStyle='#ff7a2f';c.fillRect(0,0,1080,14);
+  c.fillStyle='#fff3e6';c.font='900 92px sans-serif';c.fillText('몬헌 DR',84,168);
+  c.fillStyle='#ffb37a';c.font='700 42px sans-serif';c.fillText('뽑기 현황',86,232);
+  var banner=document.getElementById('simBanner');
+  var rows=[
+   ['모집',banner?banner.options[banner.selectedIndex].text:'-'],
+   ['누적 뽑기',txt('simTotal')||'0회'],
+   ['SSR 천장 스택',txt('simPity')||'0'],
+   ['픽업 SSR',txt('simPickup')||'0개'],
+   ['지금 가능',txt('calcPulls')||'0회'],
+   ['SSR 확정까지',txt('calcTo90')||'-'],
+   ['첫 픽업까지',txt('calcTo120')||'-']
+  ];
+  var y=380;
+  rows.forEach(function(r){
+   c.fillStyle='rgba(255,243,230,.62)';c.font='600 40px sans-serif';c.fillText(r[0],86,y);
+   c.fillStyle='#fff3e6';c.font='800 52px sans-serif';c.textAlign='right';c.fillText(r[1],994,y);c.textAlign='left';
+   c.strokeStyle='rgba(255,179,122,.28)';c.beginPath();c.moveTo(86,y+34);c.lineTo(994,y+34);c.stroke();
+   y+=112;
+  });
+  c.fillStyle='rgba(255,243,230,.55)';c.font='600 34px sans-serif';
+  c.fillText(new Date().toLocaleDateString('ko-KR')+' · 몬헌 DR',86,1268);
+  cv.toBlob(function(blob){
+   if(!blob)return;
+   var file=null;
+   try{file=new File([blob],'mho-share-card.png',{type:'image/png'})}catch(e){}
+   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:'몬헌 DR 뽑기 현황'}).catch(function(){});
+    return;
+   }
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mho-share-card.png';
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  },'image/png');
+ }
+ function enhance(){enhanceGantt();enhanceMons();enhanceDc();enhanceMonDetail();addShareBtn()}
+ enhance();
+ var pending=false;
+ new MutationObserver(function(){
+  if(pending)return;pending=true;
+  requestAnimationFrame(function(){pending=false;enhance()});
+ }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 </html>
