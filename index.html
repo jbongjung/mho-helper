@@ -959,6 +959,49 @@ body.motion-off #skyCanvas,body.motion-off #skyFlash{display:none}
  .bgm-details:not([open]){max-width:calc(100vw - 186px);padding:0 10px}
  #skyChip{max-width:138px;padding:8px 10px;font-size:12px}
 }
+
+/* ===== v.31 상단 무대 위치 복구 =====
+   원인: .title-row{position:relative}라서 absolute인 BGM 알약·버튼 묶음이
+   헤더가 아닌 제목 줄(무대 아래쪽) 기준으로 붙어 길드원 줄·최신화 줄을 덮었음.
+   제목 줄을 static으로 돌려 두 요소가 헤더 우상단에 붙게 하고,
+   날씨 칩·해/달·캐릭터·본문 글자가 서로 겹치지 않게 자리를 다시 나눔. */
+header{position:relative}
+.title-row{position:static}
+.bgm-details:not([open]){top:calc(12px + env(safe-area-inset-top,0px));right:14px}
+.head-actions{top:calc(60px + env(safe-area-inset-top,0px));right:14px}
+#skyChip{top:calc(12px + env(safe-area-inset-top,0px));left:14px;height:40px;display:flex;align-items:center}
+#heroBg{background-position:center 26%;opacity:.88}
+#heroBg::after{background:linear-gradient(180deg,rgba(8,5,8,.34),rgba(8,5,8,.28) 38%,rgba(8,5,8,.86) 100%)}
+header>p{padding-right:88px;line-height:1.45}
+header>p.fresh-line{padding-right:88px}
+header #navRunner{bottom:34px;width:64px;height:48px;z-index:3}
+/* 해·달: 상단 칩/BGM/버튼 줄 아래, 제목 위 빈 공간에만 작게 */
+.stage-moon{width:52px;height:52px}
+body[data-daypart="dawn"] .stage-moon{top:108px;left:30px;right:auto}
+body[data-daypart="morning"] .stage-moon{top:88px;left:47%;right:auto}
+body[data-daypart="noon"] .stage-moon{top:80px;right:46%;left:auto;width:46px;height:46px}
+body[data-daypart="evening"] .stage-moon{top:112px;right:34px;left:auto}
+body[data-daypart="night"] .stage-moon{top:96px;right:34px;left:auto}
+body:not([data-active-tab="today"]) .stage-moon{opacity:.35}
+@media(max-width:430px){
+ header{min-height:356px;padding:18px 18px 78px}
+ header h1{font-size:34px}
+ header>p{font-size:13.5px}
+ .stage-moon{width:48px;height:48px}
+ body[data-daypart="noon"] .stage-moon{width:42px;height:42px}
+}
+@media(min-width:768px){
+ .bgm-details:not([open]){top:22px;right:24px}
+ .head-actions{top:74px;right:24px}
+ #skyChip{top:22px;left:24px}
+ .stage-moon{width:72px;height:72px}
+ body[data-daypart="dawn"] .stage-moon{top:150px;left:44px}
+ body[data-daypart="morning"] .stage-moon{top:118px;left:52%}
+ body[data-daypart="noon"] .stage-moon{top:104px;width:60px;height:60px}
+ body[data-daypart="evening"] .stage-moon{top:150px;right:48px}
+ body[data-daypart="night"] .stage-moon{top:128px;right:48px}
+ header #navRunner{bottom:44px}
+}
 </style>
 </head>
 <body>
@@ -975,7 +1018,7 @@ body.motion-off #skyCanvas,body.motion-off #skyFlash{display:none}
 <button class="bell-btn" id="bellBtn" aria-label="알림·알람 설정 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
 </div></div>
 <p style="font-weight:700">for 길드원 DR 동균 춘엽 영국 재봉 DRC 성이 우림 재홍 태준</p>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.30</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.31</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1251,9 +1294,9 @@ body.motion-off #skyCanvas,body.motion-off #skyFlash{display:none}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.30"></script>
-<script src="app.js?v=2026.12.20.30"></script>
-<script src="runner.js?v=2026.12.20.30"></script>
+<script src="data.js?v=2026.12.20.31"></script>
+<script src="app.js?v=2026.12.20.31"></script>
+<script src="runner.js?v=2026.12.20.31"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1353,7 +1396,7 @@ body.motion-off #skyCanvas,body.motion-off #skyFlash{display:none}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.30", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.31", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1479,7 +1522,7 @@ body.motion-off #skyCanvas,body.motion-off #skyFlash{display:none}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.30";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.31";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
