@@ -61,8 +61,9 @@ function renderTasks(){
  // 05:00(KST) 주기가 바뀌면 지난 체크를 바로 정리 (앱을 켜둔 채 날짜가 넘어가도 초기화)
  let pruned=false;Object.keys(state.checks).forEach(k=>{const pp=k.split(":")[0];if(pp!==dk&&pp!==wk){delete state.checks[k];pruned=true}});
  if(pruned)save();
- const daily=[...DAILY_TASKS,...state.custom.filter(c=>c.period==="daily")];
- const weekly=[...WEEKLY_TASKS,...state.custom.filter(c=>c.period==="weekly")];
+ const byPriority=(a,b)=>(a.p||2)-(b.p||2);
+ const daily=[...DAILY_TASKS,...state.custom.filter(c=>c.period==="daily")].sort(byPriority);
+ const weekly=[...WEEKLY_TASKS,...state.custom.filter(c=>c.period==="weekly")].sort(byPriority);
  $("dailyList").innerHTML=daily.filter(t=>t.p<3).map(t=>taskHTML(t,dk)).join("");
  $("dailyExtra").innerHTML=daily.filter(t=>t.p>=3).map(t=>taskHTML(t,dk)).join("");
  $("weeklyList").innerHTML=weekly.map(t=>taskHTML(t,wk)).join("");
