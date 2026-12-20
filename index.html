@@ -692,10 +692,6 @@ body.nav-hidden #navRunner{opacity:0;pointer-events:none}
 body:not([data-active-tab="today"]) .slim-head{display:flex}
 body:not([data-active-tab="today"]) .cross-summary,
 body:not([data-active-tab="today"]) #urgent{display:none}
-body:not([data-active-tab="today"]) header{padding-bottom:44px}
-body:not([data-active-tab="today"]) header>p,
-body:not([data-active-tab="today"]) #webDownload,
-body:not([data-active-tab="today"]) #iosHome{display:none!important}
 .tab.on{animation:tabIn .32s var(--ease)}
 @keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .progress>div{transition:width .65s var(--ease)}
@@ -853,7 +849,6 @@ body.themed[data-palette][data-theme="contrast"]{--accent:#ff6a00}
 header{min-height:352px;padding:20px 20px 84px;display:flex;flex-direction:column}
 header .title-row{margin-top:auto}
 header h1{font-size:38px;letter-spacing:-.03em;line-height:1.05}
-body:not([data-active-tab="today"]) header{min-height:238px;padding-bottom:64px}
 #heroBg{background-size:cover;background-position:center 22%}
 #heroBg::after{background:linear-gradient(180deg,rgba(8,5,8,.18),rgba(8,5,8,.30) 46%,rgba(8,5,8,.82) 100%)}
 main{margin-top:-30px}
@@ -994,7 +989,6 @@ body[data-daypart="morning"] .stage-moon{top:88px;left:47%;right:auto}
 body[data-daypart="noon"] .stage-moon{top:80px;right:46%;left:auto;width:46px;height:46px}
 body[data-daypart="evening"] .stage-moon{top:112px;right:34px;left:auto}
 body[data-daypart="night"] .stage-moon{top:96px;right:34px;left:auto}
-body:not([data-active-tab="today"]) .stage-moon{opacity:.35}
 @media(max-width:430px){
  header{min-height:356px;padding:18px 18px 78px}
  header h1{font-size:34px}
@@ -1209,7 +1203,6 @@ body[data-daypart="night"] .stage-moon{top:98px;left:auto;right:20%}
 /* 환경생물: 작게, 제목·길드원·시간 글자 위를 지나가지 않는 하늘/능선 빈 공간에만 */
 .fc{width:30px;height:26px}
 #fieldCreatures{z-index:2}
-body:not([data-active-tab="today"]) #fieldCreatures{display:none}
 @keyframes fcFly{0%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(34px,-11px) rotate(4deg)}100%{transform:translate(56px,-4px) rotate(-2deg)}}
 @keyframes fcFlutter{0%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(18px,-13px) rotate(7deg)}100%{transform:translate(34px,-3px) rotate(-4deg)}}
 @keyframes fcHop{0%,58%,100%{transform:translateY(0) scale(1,1)}66%{transform:translateY(-2px) scale(1.06,.9)}78%{transform:translateY(-11px) scale(.94,1.08)}88%{transform:translateY(0) scale(1.08,.9)}}
@@ -1299,13 +1292,8 @@ body.motion-off .fc,body.motion-off .fc .wing,body.motion-off .fc .tail,body.mot
    홈 366px / 다른 탭 238px로 갈리던 규칙을 덮어 6개 탭 전부 같은 무대 높이·제목 위치.
    길드원/최신화 줄·환경생물·해달도 전 탭 동일 표시. 공지 띠는 하늘 자리 고정. */
 header{min-height:428px}
-body:not([data-active-tab="today"]) header{min-height:428px;padding-bottom:84px}
-body:not([data-active-tab="today"]) header>p{display:block}
-body:not([data-active-tab="today"]) #fieldCreatures{display:block}
-body:not([data-active-tab="today"]) .stage-moon{opacity:1}
 @media(max-width:430px){
  header{min-height:422px;padding:16px 18px 80px}
- body:not([data-active-tab="today"]) header{min-height:422px;padding:16px 18px 80px}
 }
 #guildNotice{position:relative;z-index:4;display:flex;align-items:center;gap:9px;
  margin-top:84px;min-height:54px;padding:9px 12px;border-radius:16px;cursor:pointer;
@@ -1347,26 +1335,6 @@ body[data-theme="notebook"] #gnMeta{opacity:.65}
 .team-names{letter-spacing:.01em}
 @media(max-width:380px){.team-row{font-size:11.5px;gap:5px}.guild-teams{padding-right:52px}}
 @media(min-width:768px){.team-row{font-size:14.5px}}
-/* ===== v.46 전 탭 무대 내용 동일 =====
-   홈 외 탭에서 header>p를 display:none!important로 숨기던 옛 규칙 때문에
-   최신화 줄이 사라지고 제목이 아래로 내려가던 문제 수정.
-   제목·DR/DRC 팀 칩·최신화 줄·환경생물·해달을 6개 탭 전부 동일하게 표시. */
-body:not([data-active-tab="today"]) header>p.fresh-line{display:flex!important}
-body:not([data-active-tab="today"]) .guild-teams{display:flex!important}
-body:not([data-active-tab="today"]) #fieldCreatures{display:block!important}
-body:not([data-active-tab="today"]) .stage-moon{opacity:1!important}
-body:not([data-active-tab="today"]) #webDownload:not([style*="display: none"]){display:block!important}
-body:not([data-active-tab="today"]) #iosHome[style*="display: block"]{display:block!important}
-@media(max-width:767px){
- header,body:not([data-active-tab="today"]) header{min-height:428px;padding:20px 20px 84px}
-}
-@media(max-width:430px){
- header,body:not([data-active-tab="today"]) header{min-height:422px;padding:16px 18px 80px}
-}
-@media(min-width:768px){
- body:not([data-active-tab="today"]) header{padding-bottom:110px}
-}
-
 /* ===== v.48 필드 그림 시간대 틴트 =====
    필드 비트맵 자체가 새벽 주황빛·아침 맑게·점심 밝게·저녁 노을빛·밤 어둡고 푸르게 물듦.
    시간대 판정은 기존 data-daypart(1분마다 재판정), 전환은 2.5초로 부드럽게.
@@ -1392,6 +1360,21 @@ body[data-daypart="night"] .team-row,body[data-daypart="evening"] .team-row{text
 body[data-daypart="evening"] .fc{filter:sepia(.3) saturate(1.05) brightness(.85) drop-shadow(0 3px 5px rgba(0,0,0,.4))}
 body[data-daypart="night"] .fc{filter:brightness(.68) saturate(.75) drop-shadow(0 3px 5px rgba(0,0,0,.5))}
 @media(prefers-reduced-motion:reduce){#fieldLayer,.fc{transition:none}}
+/* ===== v.49 전 탭 무대 완전 동일 =====
+   옛 슬림 헤더 규칙(다른 탭 padding/min-height, header>p 숨김, 환경생물 숨김,
+   해달 투명도)을 전부 삭제하고, 무대 규격을 탭 조건 없이 하나로 고정.
+   6개 탭 전부 높이·패딩·제목 위치·팀 칩·최신화 줄이 픽셀 단위로 동일. */
+header{min-height:428px;padding:20px 20px 84px}
+header>p.fresh-line{display:flex}
+.guild-teams{display:flex}
+#fieldCreatures{display:block}
+.stage-moon{opacity:1}
+@media(max-width:430px){
+ header{min-height:422px;padding:16px 18px 80px}
+}
+@media(min-width:768px){
+ header{padding-bottom:110px}
+}
 </style>
 </head>
 <body>
@@ -1412,7 +1395,7 @@ body[data-daypart="night"] .fc{filter:brightness(.68) saturate(.75) drop-shadow(
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.48</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.20.49</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1703,9 +1686,9 @@ body[data-daypart="night"] .fc{filter:brightness(.68) saturate(.75) drop-shadow(
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.20.48"></script>
-<script src="app.js?v=2026.12.20.48"></script>
-<script src="runner.js?v=2026.12.20.48"></script>
+<script src="data.js?v=2026.12.20.49"></script>
+<script src="app.js?v=2026.12.20.49"></script>
+<script src="runner.js?v=2026.12.20.49"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -1805,7 +1788,7 @@ body[data-daypart="night"] .fc{filter:brightness(.68) saturate(.75) drop-shadow(
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.20.48", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.20.49", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -1945,7 +1928,7 @@ body[data-daypart="night"] .fc{filter:brightness(.68) saturate(.75) drop-shadow(
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.48";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.20.49";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2820,7 +2803,7 @@ lastY=y;tick=false})},{passive:true});})();
  var imgCache={};
  function loadFieldImg(pal){
   if(imgCache[pal]){layer.style.backgroundImage='url("'+imgCache[pal]+'")';return}
-  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.48').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+pal+'.b64.txt?v=2026.12.20.49').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[pal]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
