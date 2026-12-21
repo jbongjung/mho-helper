@@ -1803,6 +1803,16 @@ body[data-theme="notebook"] #qnaSheet .panel{background:#f7eed8!important}
 body[data-theme="contrast"] #qnaSheet .panel{background:#000!important}
 #qnaSheet .grab{display:none}
 #qnaSheet .sheet-x{top:calc(12px + env(safe-area-inset-top))}
+
+/* v.104 iOS식 제스처: 탭 스와이프 따라오기·시트 끌어 닫기·가장자리 뒤로가기 */
+body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+main,.sheet .panel{touch-action:pan-y;overscroll-behavior:contain}
+section.tab{will-change:transform}
+.sheet .panel{will-change:transform}
+.sheet.dragging .panel{animation:none!important;transition:none!important}
+.sheet .grab{cursor:grab}
+nav button,.btn{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+@media(prefers-reduced-motion:reduce){section.tab,.sheet .panel{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1825,7 +1835,7 @@ body[data-theme="contrast"] #qnaSheet .panel{background:#000!important}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.103</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.104</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2157,9 +2167,9 @@ body[data-theme="contrast"] #qnaSheet .panel{background:#000!important}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.21.103"></script>
-<script src="app.js?v=2026.12.21.103"></script>
-<script src="runner.js?v=2026.12.21.103"></script>
+<script src="data.js?v=2026.12.21.104"></script>
+<script src="app.js?v=2026.12.21.104"></script>
+<script src="runner.js?v=2026.12.21.104"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2267,7 +2277,7 @@ body[data-theme="contrast"] #qnaSheet .panel{background:#000!important}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.21.103", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.21.104", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2411,7 +2421,7 @@ body[data-theme="contrast"] #qnaSheet .panel{background:#000!important}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.103";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.104";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -2715,17 +2725,162 @@ lastY=y;tick=false})},{passive:true});})();
    document.dispatchEvent(new CustomEvent('mho-bg-change'));
   });
  }
- // 좌우 스와이프 탭 전환 (가로 스크롤 영역·입력 요소 제외)
- var sx=0,sy=0,skip=false;
- function start(x,y,e){sx=x;sy=y;skip=!!e.target.closest('input,select,textarea,nav,.filters,.seg,table,.gantt-wrap,a,button')}
- function end(x,y){if(skip)return;var dx=x-sx,dy=y-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
-  var btns=[].slice.call(nav.querySelectorAll('button[data-tab]'));
-  var i=btns.findIndex(function(b){return b.classList.contains('on')});
-  var n=dx<0?Math.min(i+1,btns.length-1):Math.max(i-1,0);if(n!==i)btns[n].click()}
- if(main){main.addEventListener('touchstart',function(e){start(e.touches[0].clientX,e.touches[0].clientY,e)},{passive:true});
-  main.addEventListener('touchend',function(e){end(e.changedTouches[0].clientX,e.changedTouches[0].clientY)},{passive:true});
-  main.addEventListener('mousedown',function(e){start(e.clientX,e.clientY,e)});
-  main.addEventListener('mouseup',function(e){end(e.clientX,e.clientY)});}
+ /* v.104 iOS식 제스처: 탭 스와이프(손가락 따라오기·고무줄·속도 판정),
+    시트/팝업 아래로 끌어 닫기, 왼쪽 가장자리 뒤로가기, 오른쪽 가장자리 다음 탭.
+    세로 스크롤·가로 스크롤 영역·입력 요소·캐릭터 연타와 충돌하지 않게 제외한다. */
+ (function(){
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function motionOff(){return reduced||document.body.classList.contains('motion-off')}
+  function tabBtns(){return nav?[].slice.call(nav.querySelectorAll('button[data-tab]')):[]}
+  function tabIndex(btns){return btns.findIndex(function(b){return b.classList.contains('on')})}
+  function goTab(dir){var btns=tabBtns(),i=tabIndex(btns);if(i<0)return false;
+   var n=Math.max(0,Math.min(btns.length-1,i+dir));if(n===i)return false;btns[n].click();return true}
+  function inHScroll(el){for(var n=el;n&&n!==document.body;n=n.parentElement){
+    if(n.scrollWidth>n.clientWidth+4){var ox=getComputedStyle(n).overflowX;
+     if(ox==='auto'||ox==='scroll')return true}}return false}
+  var SKIP='input,select,textarea,nav,.filters,.seg,table,.gantt-wrap,a,button,iframe,[contenteditable="true"],#navRunner,#miniRunner,.sheet';
+  /* --- 탭 좌우 스와이프 --- */
+  var ts=null;
+  if(main){
+   main.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1||document.querySelector('.sheet.on')){ts=null;return}
+    var t=e.touches[0];
+    if(t.clientX<26||t.clientX>window.innerWidth-26){ts=null;return} /* 가장자리는 뒤로가기 담당 */
+    ts={x:t.clientX,y:t.clientY,t:Date.now(),lock:0,
+        skip:!!e.target.closest(SKIP)||inHScroll(e.target),
+        sec:main.querySelector('section.tab.on')};
+   },{passive:true});
+   main.addEventListener('touchmove',function(e){
+    if(!ts||ts.skip||e.touches.length!==1)return;
+    var t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;
+    if(!ts.lock){
+     if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.4)ts.lock=1;
+     else if(Math.abs(dy)>10){ts.skip=true;return}
+     else return;
+    }
+    if(ts.lock){e.preventDefault();
+     if(ts.sec&&!motionOff()){
+      var btns=tabBtns(),i=tabIndex(btns);
+      var edge=(dx>0&&i<=0)||(dx<0&&i>=btns.length-1);
+      var move=dx*(edge?0.22:0.55);move=Math.max(-96,Math.min(96,move));
+      ts.sec.style.transition='none';
+      ts.sec.style.transform='translateX('+move+'px)';
+     }}
+   },{passive:false});
+   function tabEnd(e){
+    if(!ts)return;var st=ts;ts=null;if(st.skip||!st.lock)return;
+    var t=e.changedTouches[0],dx=t.clientX-st.x;
+    var dt=Math.max(1,Date.now()-st.t),vel=dx/dt;
+    var dir=0;
+    if(dx<-56||(dx<-24&&vel<-0.45))dir=1;
+    else if(dx>56||(dx>24&&vel>0.45))dir=-1;
+    if(st.sec){st.sec.style.transition=motionOff()?'':'transform .22s cubic-bezier(.2,.9,.25,1)';
+     st.sec.style.transform='';
+     var sec=st.sec;setTimeout(function(){sec.style.transition=''},260);}
+    if(dir)setTimeout(function(){goTab(dir)},motionOff()?0:40);
+   }
+   main.addEventListener('touchend',tabEnd,{passive:true});
+   main.addEventListener('touchcancel',tabEnd,{passive:true});
+   /* 마우스 드래그는 기존처럼 놓을 때 판정만 */
+   var ms=null;
+   main.addEventListener('mousedown',function(e){
+    ms={x:e.clientX,y:e.clientY,skip:!!e.target.closest(SKIP)||inHScroll(e.target)}});
+   main.addEventListener('mouseup',function(e){
+    if(!ms||ms.skip){ms=null;return}
+    var dx=e.clientX-ms.x,dy=e.clientY-ms.y;ms=null;
+    if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
+    goTab(dx<0?1:-1);});
+  }
+  /* --- 시트 끌어 닫기 + 가장자리 뒤로가기/다음 탭 --- */
+  var ds=null;
+  function closeSheetEl(sheet){
+   var x=sheet.querySelector('.sheet-x');
+   if(x)x.click();else sheet.classList.remove('on');
+  }
+  function resetPanel(st,animate){
+   if(!st.panel)return;
+   st.panel.style.transition=animate&&!motionOff()?'transform .24s cubic-bezier(.2,.9,.25,1)':'';
+   st.panel.style.transform='';
+   if(st.dim)st.dim.style.opacity='';
+   var panel=st.panel,sheet=st.sheet;
+   setTimeout(function(){panel.style.transition='';
+    if(sheet)sheet.classList.remove('dragging')},280);
+  }
+  document.addEventListener('touchstart',function(e){
+   if(e.touches.length!==1){ds=null;return}
+   var t=e.touches[0],sheet=e.target.closest?e.target.closest('.sheet.on'):null;
+   if(e.target.closest&&e.target.closest('input,select,textarea,iframe,[contenteditable="true"],#navRunner,#miniRunner')){ds=null;return}
+   if(sheet){
+    if(e.target.closest('button,a')){ds=null;return}
+    ds={kind:'sheet',sheet:sheet,panel:sheet.querySelector('.panel'),
+        dim:sheet.querySelector('.dim'),x:t.clientX,y:t.clientY,t:Date.now(),mode:0};
+   }else if(t.clientX<26||t.clientX>window.innerWidth-26){
+    if(e.target.closest&&e.target.closest('button,a,nav')){ds=null;return}
+    ds={kind:t.clientX<26?'edge-back':'edge-fwd',x:t.clientX,y:t.clientY,t:Date.now(),mode:0,
+        sec:main?main.querySelector('section.tab.on'):null};
+   }else ds=null;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+   if(!ds||e.touches.length!==1)return;
+   var t=e.touches[0],dx=t.clientX-ds.x,dy=t.clientY-ds.y;
+   if(!ds.mode){
+    if(ds.kind==='sheet'){
+     if(ds.panel&&ds.panel.scrollTop<=0&&dy>10&&dy>Math.abs(dx)*1.3)ds.mode='y';
+     else if(ds.x<26&&dx>10&&dx>Math.abs(dy)*1.3)ds.mode='x';
+     else if(Math.abs(dx)>14||Math.abs(dy)>14){ds=null;return}
+     else return;
+    }else{
+     var want=ds.kind==='edge-back'?dx:-dx;
+     if(want>10&&want>Math.abs(dy)*1.3)ds.mode='x';
+     else if(Math.abs(dx)>14||Math.abs(dy)>14){ds=null;return}
+     else return;
+    }
+    if(ds.sheet)ds.sheet.classList.add('dragging');
+   }
+   e.preventDefault();
+   if(ds.kind==='sheet'&&ds.panel&&!motionOff()){
+    if(ds.mode==='y'){
+     var my=Math.max(0,dy);
+     ds.panel.style.transform='translateY('+my+'px)';
+     if(ds.dim)ds.dim.style.opacity=String(Math.max(0.15,1-my/420));
+    }else{
+     var mx=Math.max(0,dx);
+     ds.panel.style.transform='translateX('+mx+'px)';
+     if(ds.dim)ds.dim.style.opacity=String(Math.max(0.15,1-mx/420));
+    }
+   }else if(ds.sec&&!motionOff()){
+    var mv=Math.max(-96,Math.min(96,dx*0.5));
+    ds.sec.style.transition='none';
+    ds.sec.style.transform='translateX('+mv+'px)';
+   }
+  },{passive:false});
+  function dragEnd(e){
+   if(!ds)return;var st=ds;ds=null;if(!st.mode)return;
+   var t=e.changedTouches[0],dx=t.clientX-st.x,dy=t.clientY-st.y;
+   var dt=Math.max(1,Date.now()-st.t);
+   if(st.kind==='sheet'){
+    var close=st.mode==='y'?(dy>110||(dy>36&&dy/dt>0.55))
+                           :(dx>90||(dx>30&&dx/dt>0.55));
+    if(close){
+     if(st.panel&&!motionOff()){
+      st.panel.style.transition='transform .2s ease-in';
+      st.panel.style.transform=st.mode==='y'?'translateY(105%)':'translateX(105%)';
+      if(st.dim)st.dim.style.opacity='0';
+      setTimeout(function(){closeSheetEl(st.sheet);resetPanel(st,false)},190);
+     }else{closeSheetEl(st.sheet);resetPanel(st,false)}
+    }else resetPanel(st,true);
+   }else{
+    if(st.sec){st.sec.style.transition=motionOff()?'':'transform .22s cubic-bezier(.2,.9,.25,1)';
+     st.sec.style.transform='';
+     var sec=st.sec;setTimeout(function(){sec.style.transition=''},260);}
+    var want=st.kind==='edge-back'?dx:-dx;
+    if(want>70||(want>28&&want/dt>0.5))
+     setTimeout(function(){goTab(st.kind==='edge-back'?-1:1)},motionOff()?0:40);
+   }
+  }
+  document.addEventListener('touchend',dragEnd,{passive:true});
+  document.addEventListener('touchcancel',dragEnd,{passive:true});
+ })();
  // 숙제 체크 파티클 + 캐릭터 점프
  document.addEventListener('change',function(e){
   if(!e.target.matches('.row-item input[type=checkbox]')||!e.target.checked)return;
@@ -4016,7 +4171,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.21.103').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.21.104').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4600,7 +4755,8 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
-  {v:"2026.12.21.103",d:"12월 21일",items:["공지 아래 QnA 미리보기에 질문자 이름이 보여요 — 답변자 이름도 같이 표시돼요"]},
+  {v:"2026.12.21.104",d:"12월 21일",items:["아이폰식 슬라이드 제스처 — 탭을 좌우로 밀면 손가락을 따라 움직이고, 시트·팝업은 아래로 끌어 닫을 수 있어요","화면 왼쪽 가장자리를 밀면 뒤로가기(팝업 닫기·이전 탭), 오른쪽 가장자리는 다음 탭으로 가요"]},
+  {v:"2026.12.21.104",d:"12월 21일",items:["공지 아래 QnA 미리보기에 질문자 이름이 보여요 — 답변자 이름도 같이 표시돼요"]},
   {v:"2026.12.21.102",d:"12월 21일",items:["길드 QnA를 전체 화면 팝업으로 바꿨어요 — 뒤 화면과 겹쳐 글자가 섞이던 것을 없앴어요"]},
   {v:"2026.12.21.101",d:"12월 21일",items:["길드 QnA 답변 쓸 때 키보드가 입력창을 가리던 것을 고쳤어요 — 시트가 키보드 위로 올라와요"]},
   {v:"2026.12.21.100",d:"12월 21일",items:["길드 QnA 답변 입력창이 투명하게 비치던 것을 고쳤어요 — 시트와 입력 칸이 또렷하게 보여요","QnA 새 질문·답변 알림을 앱 1.28에서 5분마다 확인하고 팝업으로 알려줘요 (앱 업데이트 필요)"]},
@@ -4635,7 +4791,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.21.103",KEY="mho-release-seen";
+ var CUR="2026.12.21.104",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
