@@ -1813,6 +1813,29 @@ section.tab{will-change:transform}
 .sheet .grab{cursor:grab}
 nav button,.btn{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 @media(prefers-reduced-motion:reduce){section.tab,.sheet .panel{transition:none!important}}
+
+/* v.105 플로팅 독 길게 누르기 빠른 메뉴 (iOS식) */
+#dockMenu{position:fixed;z-index:400;width:min(264px,calc(100vw - 24px));
+ background:color-mix(in srgb,var(--card) 94%,transparent);color:var(--text);
+ border:1px solid color-mix(in srgb,var(--sep) 70%,transparent);border-radius:20px;
+ box-shadow:0 18px 44px rgba(0,0,0,.38),0 4px 14px rgba(0,0,0,.22);
+ padding:6px;opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom center;
+ pointer-events:none;transition:opacity .18s var(--ease),transform .22s cubic-bezier(.3,1.4,.4,1);
+ backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4)}
+#dockMenu.on{opacity:1;transform:none;pointer-events:auto}
+#dockMenu .dm-title{font-size:12px;font-weight:800;opacity:.65;padding:8px 12px 4px}
+#dockMenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+ background:none;border:none;color:var(--text);font-size:15px;font-weight:600;
+ padding:11px 12px;border-radius:14px;cursor:pointer;min-height:44px}
+#dockMenu button .dm-ico{flex:0 0 auto;width:22px;text-align:center;font-size:16px}
+#dockMenu button.hot{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+#dockMenu button.danger{color:#e03131}
+body[data-theme="contrast"] #dockMenu{background:#000;border-color:#ff6a00;color:#fff}
+body[data-theme="contrast"] #dockMenu button{color:#fff}
+body[data-theme="notebook"] #dockMenu{background:rgba(247,238,216,.97);color:#241a10}
+body[data-theme="notebook"] #dockMenu button{color:#241a10}
+nav button.pressing{transform:scale(1.14)}
+@media(prefers-reduced-motion:reduce){#dockMenu{transition:none}}
 </style>
 </head>
 <body>
@@ -1835,7 +1858,7 @@ nav button,.btn{-webkit-touch-callout:none;user-select:none;-webkit-user-select:
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.104</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.105</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2167,9 +2190,10 @@ nav button,.btn{-webkit-touch-callout:none;user-select:none;-webkit-user-select:
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.21.104"></script>
-<script src="app.js?v=2026.12.21.104"></script>
-<script src="runner.js?v=2026.12.21.104"></script>
+<div id="dockMenu" role="menu" aria-hidden="true"></div>
+<script src="data.js?v=2026.12.21.105"></script>
+<script src="app.js?v=2026.12.21.105"></script>
+<script src="runner.js?v=2026.12.21.105"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2277,7 +2301,7 @@ nav button,.btn{-webkit-touch-callout:none;user-select:none;-webkit-user-select:
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.21.104", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.21.105", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2421,7 +2445,7 @@ nav button,.btn{-webkit-touch-callout:none;user-select:none;-webkit-user-select:
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.104";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.105";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4171,7 +4195,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.21.104').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.21.105').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4755,8 +4779,9 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.21.105",d:"12월 21일",items:["플로팅 독 꾹 누르기 빠른 메뉴 — 숙제 전체 체크·쿠폰·테마·도감 검색 같은 걸 바로 열어요","꾹 누른 채 밀어 올리면 항목이 강조되고, 손 떼면 바로 실행돼요"]},
   {v:"2026.12.21.104",d:"12월 21일",items:["아이폰식 슬라이드 제스처 — 탭을 좌우로 밀면 손가락을 따라 움직이고, 시트·팝업은 아래로 끌어 닫을 수 있어요","화면 왼쪽 가장자리를 밀면 뒤로가기(팝업 닫기·이전 탭), 오른쪽 가장자리는 다음 탭으로 가요"]},
-  {v:"2026.12.21.104",d:"12월 21일",items:["공지 아래 QnA 미리보기에 질문자 이름이 보여요 — 답변자 이름도 같이 표시돼요"]},
+  {v:"2026.12.21.103",d:"12월 21일",items:["공지 아래 QnA 미리보기에 질문자 이름이 보여요 — 답변자 이름도 같이 표시돼요"]},
   {v:"2026.12.21.102",d:"12월 21일",items:["길드 QnA를 전체 화면 팝업으로 바꿨어요 — 뒤 화면과 겹쳐 글자가 섞이던 것을 없앴어요"]},
   {v:"2026.12.21.101",d:"12월 21일",items:["길드 QnA 답변 쓸 때 키보드가 입력창을 가리던 것을 고쳤어요 — 시트가 키보드 위로 올라와요"]},
   {v:"2026.12.21.100",d:"12월 21일",items:["길드 QnA 답변 입력창이 투명하게 비치던 것을 고쳤어요 — 시트와 입력 칸이 또렷하게 보여요","QnA 새 질문·답변 알림을 앱 1.28에서 5분마다 확인하고 팝업으로 알려줘요 (앱 업데이트 필요)"]},
@@ -4791,7 +4816,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.21.104",KEY="mho-release-seen";
+ var CUR="2026.12.21.105",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
@@ -4886,6 +4911,135 @@ lastY=y;tick=false})},{passive:true});})();
   [120,350,650].forEach(function(ms){setTimeout(function(){applyKb();scrollField();},ms)});
  });
  sync();applyKb();
+})();
+</script>
+
+<script>
+/* ===== v.105 플로팅 독 길게 누르기 빠른 메뉴 =====
+   iOS 홈 화면 아이콘 꾹 누르기처럼: 길게 누르면 탭별 빠른 기능 메뉴가 뜨고,
+   손 떼지 않고 밀어 올리면 항목이 강조되며 떼면 실행. 그냥 떼면 메뉴가 남아 탭해서 고를 수도 있다. */
+(function(){
+ var nav=document.querySelector('nav'),menu=document.getElementById('dockMenu');
+ if(!nav||!menu)return;
+ function go(tab){var b=nav.querySelector('button[data-tab="'+tab+'"]');if(b)b.click();}
+ function sub(seg,name){var b=document.querySelector('.seg[data-seg="'+seg+'"] button[data-sub="'+name+'"]');if(b)b.click();}
+ function focusEl(id){setTimeout(function(){var e=document.getElementById(id);if(!e)return;
+   e.scrollIntoView({block:'center',behavior:'smooth'});try{e.focus({preventScroll:true})}catch(_){e.focus()}},80);}
+ function scrollTop(){setTimeout(function(){window.scrollTo({top:0,behavior:'smooth'})},60);}
+ function checkAllDaily(){
+   go('today');sub('today','daily');
+   setTimeout(function(){
+     document.querySelectorAll('#dailyList [data-check],#dailyExtra [data-check]').forEach(function(c){
+       if(!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}});
+   },80);}
+ function resetDaily(){
+   go('today');sub('today','daily');
+   setTimeout(function(){
+     document.querySelectorAll('#dailyList [data-check],#dailyExtra [data-check]').forEach(function(c){
+       if(c.checked){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));}});
+   },80);}
+ var MENUS={
+  today:{title:'숙제 빠른 기능',items:[
+    ['✅','일일 숙제 전체 체크',checkAllDaily],
+    ['↺','일일 체크 초기화',resetDaily,'danger'],
+    ['🗓️','주간 숙제 보기',function(){go('today');sub('today','weekly');scrollTop();}],
+    ['➕','내 숙제 추가',function(){go('today');sub('today','custom');focusEl('customName');}]]},
+  events:{title:'이벤트 빠른 기능',items:[
+    ['🔥','진행 중 이벤트',function(){go('events');sub('events','live');scrollTop();}],
+    ['🗺️','시즌 로드맵',function(){go('events');sub('events','roadmap');scrollTop();}],
+    ['🎟️','쿠폰 보기',function(){go('events');sub('events','coupons');scrollTop();}]]},
+  dc:{title:'개념글 빠른 기능',items:[
+    ['🌌','시즌정보',function(){go('dc');sub('dc','season');scrollTop();}],
+    ['📖','정보공략',function(){go('dc');sub('dc','guide');scrollTop();}],
+    ['💬','길드 QnA 열기',function(){var b=document.getElementById('guildQnaBar');if(b)b.click();}]]},
+  spend:{title:'과금 빠른 기능',items:[
+    ['🧮','천장 계산',function(){go('spend');sub('spend','calc');scrollTop();}],
+    ['📊','팩 효율 순위',function(){go('spend');sub('spend','packs');scrollTop();}],
+    ['🧾','내 과금 기록',function(){go('spend');sub('spend','log');scrollTop();}],
+    ['🎟️','쿠폰 보기',function(){go('events');sub('events','coupons');scrollTop();}]]},
+  settings:{title:'세팅 빠른 기능',items:[
+    ['⚔️','무기×속성 세팅',function(){go('settings');
+       var b=document.querySelector('#settingsSeg button[data-settings="hero"]');if(b)b.click();
+       sub('hero','builds');scrollTop();}],
+    ['🔍','모험가 검색',function(){go('settings');
+       var b=document.querySelector('#settingsSeg button[data-settings="chars"]');if(b)b.click();
+       sub('chars','list');focusEl('charSearch');}],
+    ['🎨','테마 고르기',function(){var b=document.getElementById('palBtn');if(b)b.click();}]]},
+  monsters:{title:'도감 빠른 기능',items:[
+    ['🔍','몬스터 검색',function(){go('monsters');focusEl('monSearch');}],
+    ['🐉','대형 몬스터',function(){go('monsters');
+       var b=document.querySelector('#monSizeSeg button[data-monsize="대형"]');if(b)b.click();scrollTop();}],
+    ['🦋','환경생물',function(){go('monsters');
+       var b=document.querySelector('#monSizeSeg button[data-monsize="환경생물"]');if(b)b.click();scrollTop();}],
+    ['🐟','물고기',function(){go('monsters');
+       var b=document.querySelector('#monSizeSeg button[data-monsize="물고기"]');if(b)b.click();scrollTop();}]]}
+ };
+ var timer=0,pressBtn=null,open=false,hotIdx=-1,suppressClick=false,startX=0,startY=0,moved=false;
+ function closeMenu(){open=false;hotIdx=-1;menu.classList.remove('on');menu.setAttribute('aria-hidden','true');}
+ function openMenu(btn){
+   var def=MENUS[btn.dataset.tab];if(!def)return;
+   menu.innerHTML='<div class="dm-title">'+def.title+'</div>'+def.items.map(function(it,i){
+     return '<button type="button" role="menuitem" data-dm="'+i+'"'+(it[3]?' class="'+it[3]+'"':'')+
+       '><span class="dm-ico">'+it[0]+'</span>'+it[1]+'</button>';}).join('');
+   var r=btn.getBoundingClientRect(),nr=nav.getBoundingClientRect();
+   menu.style.left=Math.max(12,Math.min(window.innerWidth-276,r.left+r.width/2-132))+'px';
+   menu.style.bottom=(window.innerHeight-nr.top+10)+'px';
+   menu.classList.add('on');menu.setAttribute('aria-hidden','false');open=true;hotIdx=-1;
+   if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
+   menu.querySelectorAll('button[data-dm]').forEach(function(b){
+     b.addEventListener('click',function(){runItem(btn,+b.dataset.dm);});});
+ }
+ function runItem(btn,i){
+   var def=MENUS[btn.dataset.tab];closeMenu();
+   if(def&&def.items[i])def.items[i][2]();
+ }
+ function setHot(i){
+   hotIdx=i;
+   menu.querySelectorAll('button[data-dm]').forEach(function(b,j){b.classList.toggle('hot',j===i);});
+ }
+ function hotFromPoint(x,y){
+   var el=document.elementFromPoint(x,y);
+   var b=el&&el.closest?el.closest('#dockMenu button[data-dm]'):null;
+   setHot(b?+b.dataset.dm:-1);
+ }
+ nav.addEventListener('pointerdown',function(e){
+   var btn=e.target.closest?e.target.closest('button[data-tab]'):null;
+   if(!btn)return;
+   pressBtn=btn;startX=e.clientX;startY=e.clientY;moved=false;
+   clearTimeout(timer);
+   timer=setTimeout(function(){
+     if(!pressBtn)return;
+     suppressClick=true;btn.classList.add('pressing');
+     setTimeout(function(){btn.classList.remove('pressing')},180);
+     openMenu(btn);
+   },420);
+ });
+ nav.addEventListener('pointermove',function(e){
+   if(!pressBtn)return;
+   if(Math.abs(e.clientX-startX)>12||Math.abs(e.clientY-startY)>12)moved=true;
+   if(open)hotFromPoint(e.clientX,e.clientY);
+   else if(moved)clearTimeout(timer);
+ });
+ function endPress(e,cancelled){
+   clearTimeout(timer);
+   if(open&&pressBtn){
+     if(!cancelled&&hotIdx>=0)runItem(pressBtn,hotIdx);
+     /* 강조 없이 떼면 메뉴를 남겨 탭으로 고르게 한다 */
+   }
+   pressBtn=null;
+ }
+ nav.addEventListener('pointerup',function(e){endPress(e,false);});
+ nav.addEventListener('pointercancel',function(e){endPress(e,true);closeMenu();});
+ /* 길게 누른 뒤 손 떼면 따라오는 click으로 탭이 바뀌지 않게 */
+ nav.addEventListener('click',function(e){
+   if(suppressClick){suppressClick=false;e.preventDefault();e.stopPropagation();}
+ },true);
+ /* 메뉴 밖을 누르면 닫기 */
+ document.addEventListener('pointerdown',function(e){
+   if(open&&!menu.contains(e.target)&&!nav.contains(e.target))closeMenu();
+ },true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+ nav.addEventListener('contextmenu',function(e){e.preventDefault();});
 })();
 </script>
 </body>
