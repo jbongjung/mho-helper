@@ -1756,6 +1756,11 @@ header{min-height:480px}
 .qna-ans-form textarea{min-height:60px!important}
 .qna-ans-submit{width:100%;min-height:46px;margin-top:10px;border-radius:13px;font-size:14.5px}
 .qna-empty{font-size:14px;color:var(--muted);padding:18px 2px;line-height:1.6}
+.qna-ans-meta{display:flex;align-items:center;gap:8px}
+.qna-del{margin-left:auto;border:1px solid var(--sep);background:transparent;color:#e03131;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;min-height:32px}
+.qna-del:active{transform:scale(.96)}
+.qna-del:disabled{opacity:.5}
+body.kb-open{padding-bottom:calc(var(--kb-inset,0px) + 24px)}
 .qna-tools{margin-top:10px}
 .qna-tools input{width:100%;box-sizing:border-box;border:1px solid var(--sep);border-radius:13px;background:var(--card2);color:var(--text);padding:11px 13px;font-size:14.5px;font-family:inherit}
 .qna-filters{display:flex;gap:8px;margin-top:10px}
@@ -1848,7 +1853,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.112</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.113</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2180,9 +2185,9 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.21.112"></script>
-<script src="app.js?v=2026.12.21.112"></script>
-<script src="runner.js?v=2026.12.21.112"></script>
+<script src="data.js?v=2026.12.21.113"></script>
+<script src="app.js?v=2026.12.21.113"></script>
+<script src="runner.js?v=2026.12.21.113"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2290,7 +2295,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.21.112", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.21.113", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2434,7 +2439,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.112";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.113";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4184,7 +4189,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.21.112').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.21.113').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4465,9 +4470,17 @@ lastY=y;tick=false})},{passive:true});})();
   var out=[],seen={};
   d.items.forEach(function(it){var v=validItem(it);if(v&&!seen[v.id]){seen[v.id]=1;out.push(v)}});
   out.sort(function(x,y){return y.ts-x.ts});
-  return out.slice(0,MAX_Q);
+  var del=[];
+  if(Array.isArray(d.deleted))d.deleted.forEach(function(id){var v=cleanLine(id,40);if(v&&del.indexOf(v)<0)del.push(v)});
+  out=out.slice(0,MAX_Q);
+  out.deleted=del.slice(-200);
+  if(del.length)out.forEach(function(q){q.answers=q.answers.filter(function(a){return del.indexOf(a.id)<0})});
+  return out;
  }
  function mergeItems(a,b){
+  var del=[];
+  [a,b].forEach(function(list){if(list&&Array.isArray(list.deleted))list.deleted.forEach(function(id){if(del.indexOf(id)<0)del.push(id)})});
+  del=del.slice(-200);
   var map={};
   (a||[]).concat(b||[]).forEach(function(it){
    if(!it)return;
@@ -4480,7 +4493,10 @@ lastY=y;tick=false})},{passive:true});})();
   });
   var out=Object.keys(map).map(function(k){return map[k]});
   out.sort(function(x,y){return y.ts-x.ts});
-  return out.slice(0,MAX_Q);
+  out=out.slice(0,MAX_Q);
+  out.deleted=del;
+  if(del.length)out.forEach(function(q){q.answers=q.answers.filter(function(x){return del.indexOf(x.id)<0})});
+  return out;
  }
  function fmtTime(ts){
   try{
@@ -4547,7 +4563,16 @@ lastY=y;tick=false})},{passive:true});})();
    q.answers.forEach(function(a){
     var ab=el("div","qna-ans");
     ab.appendChild(el("p","qna-a",a.text));
-    ab.appendChild(el("p","qna-meta",metaOf(a)));
+    var metaRow=el("div","qna-ans-meta");
+    metaRow.appendChild(el("p","qna-meta",metaOf(a)));
+    var me=myName();
+    if(ownIds().indexOf(a.id)>=0||(me&&a.author===me)){
+     var del=el("button","qna-del","지우기");del.type="button";
+     del.setAttribute("aria-label","내 답변 지우기");
+     del.addEventListener("click",function(){deleteAnswer(q,a,del)});
+     metaRow.appendChild(del);
+    }
+    ab.appendChild(metaRow);
     box.appendChild(ab);
    });
    var toggle=el("button","qna-ans-toggle","답변 달기");toggle.type="button";
@@ -4627,7 +4652,7 @@ lastY=y;tick=false})},{passive:true});})();
  }
  function writeCache(lastPost){
   try{var prev={};try{prev=JSON.parse(localStorage.getItem(CACHE_KEY)||"{}")}catch(e){}
-   localStorage.setItem(CACHE_KEY,JSON.stringify({data:{v:1,items:items},lastPost:lastPost||prev.lastPost||0}));}catch(e){}
+   localStorage.setItem(CACHE_KEY,JSON.stringify({data:{v:1,items:items,deleted:items.deleted||[]},lastPost:lastPost||prev.lastPost||0}));}catch(e){}
  }
  function lastPostAt(){try{return Number((JSON.parse(localStorage.getItem(CACHE_KEY)||"{}")).lastPost)||0}catch(e){return 0}}
  function timedFetch(url,opts,ms){
@@ -4689,7 +4714,7 @@ lastY=y;tick=false})},{passive:true});})();
   /* 올리기 전에 최신본을 읽어 합친다 — 다른 길드원이 방금 올린 글·답변이 지워지지 않게 */
   return fetchRemote().then(function(remote){
    var merged=mergeItems(nextItems,remote||[]);
-   var data={v:1,items:merged};
+   var data={v:1,items:merged,deleted:merged.deleted||[]};
    return Promise.all(TG_PAGES.map(function(p){return tgPut(p,data)}))
     .then(function(oks){return {ok:oks.some(Boolean),items:merged}});
   });
@@ -4739,6 +4764,19 @@ lastY=y;tick=false})},{passive:true});})();
    }else statusEl.textContent="올리기에 실패했어. 연결 확인하고 다시 눌러줘.";
   }).catch(function(){askEl.disabled=false;statusEl.textContent="올리기에 실패했어. 연결 확인하고 다시 눌러줘."});
  });
+ function deleteAnswer(q,a,btn){
+  if(!window.confirm("이 답변을 지울까요?"))return;
+  btn.disabled=true;statusEl.textContent="답변 지우는 중…";
+  var next=items.map(function(it){
+   if(it.id!==q.id)return it;
+   return {id:it.id,text:it.text,author:it.author,ts:it.ts,answers:it.answers.filter(function(x){return x.id!==a.id})};
+  });
+  next.deleted=(items.deleted||[]).concat([a.id]).slice(-200);
+  publish(next).then(function(res){
+   if(res.ok){items=res.items;writeCache();render();statusEl.textContent="답변 지웠어!";}
+   else{btn.disabled=false;statusEl.textContent="지우기에 실패했어. 연결 확인하고 다시 눌러줘.";}
+  }).catch(function(){btn.disabled=false;statusEl.textContent="지우기에 실패했어. 연결 확인하고 다시 눌러줘."});
+ }
  function postAnswer(q,ta,submit){
   var text=clean(ta.value,300),author=cleanLine(nameEl.value,12)||myName();
   if(!text){statusEl.textContent="답변 내용을 입력해줘.";ta.focus({preventScroll:true});return}
@@ -4773,6 +4811,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.21.113",d:"12월 21일",items:["길드 QnA 내 답변을 지울 수 있어요 — 내 답변 아래 지우기 버튼","QnA 답변 쓸 때 키보드가 대화와 입력창을 가리던 것을 고쳤어요"]},
   {v:"2026.12.21.112",d:"12월 21일",items:["길드 QnA를 개념글 탭 안에 직접 넣었어요 — 공지 아래 QnA를 누르면 그 탭으로 가요","탭을 오갈 때 보던 위치를 기억해요 — 최상단으로 튀지 않아요"]},
   {v:"2026.12.21.111",d:"12월 21일",items:["빠른 메뉴를 누르면 해당 숙제·이벤트 위치로 화면이 내려가요"]},
   {v:"2026.12.21.110",d:"12월 21일",items:["세팅 빠른 메뉴에서 테마 고르기를 뺐어요 — 테마는 상단 팔레트 버튼으로 골라요"]},
@@ -4817,7 +4856,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.21.112",KEY="mho-release-seen";
+ var CUR="2026.12.21.113",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
@@ -4887,8 +4926,22 @@ lastY=y;tick=false})},{passive:true});})();
  var kb=0,scrollTimer=0;
  function scrollField(){
   var el=document.activeElement;
-  if(!isField(el)||!el.closest||!el.closest('.sheet.on'))return;
-  try{el.scrollIntoView({block:'center',behavior:'auto'})}catch(e){}
+  if(!isField(el))return;
+  /* QnA 탭처럼 시트 밖 입력도 키보드 위 보이는 영역으로 올린다.
+     답변 폼이면 폼 전체(입력+올리기 버튼)가 보이게 폼 기준으로 맞춘다. */
+  var target=(el.closest&&el.closest('.qna-ans-form'))||el;
+  try{
+   var vv=window.visualViewport;
+   var visTop=vv?vv.offsetTop:0;
+   var visBottom=vv?(vv.offsetTop+vv.height):window.innerHeight;
+   var r=target.getBoundingClientRect();
+   var margin=16;
+   if(r.bottom>visBottom-margin){
+    window.scrollBy({top:r.bottom-(visBottom-margin),behavior:'auto'});
+   }else if(r.top<visTop+margin){
+    window.scrollBy({top:r.top-(visTop+margin),behavior:'auto'});
+   }
+  }catch(e){try{target.scrollIntoView({block:'center',behavior:'auto'})}catch(_){}}
  }
  function applyKb(){
   var vv=window.visualViewport;
