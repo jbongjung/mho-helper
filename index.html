@@ -1836,6 +1836,12 @@ body[data-theme="notebook"] #dockMenu{background:rgba(247,238,216,.97);color:#24
 body[data-theme="notebook"] #dockMenu button{color:#241a10}
 nav button.pressing{transform:scale(1.14)}
 @media(prefers-reduced-motion:reduce){#dockMenu{transition:none}}
+
+/* v.107 플로팅 독 슬라이드: 독 위에서 좌우로 밀면 인디케이터가 손가락을 따라가고
+   손 떼면 그 탭으로 넘어감. 꾹 누르기 메뉴·탭 눌러 이동과 충돌하지 않게 가로 잠금 후에만 동작 */
+nav{touch-action:none}
+nav.scrubbing #tabInk{transition:none}
+nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 </style>
 </head>
 <body>
@@ -1858,7 +1864,7 @@ nav button.pressing{transform:scale(1.14)}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.106</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.107</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2191,9 +2197,9 @@ nav button.pressing{transform:scale(1.14)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.21.106"></script>
-<script src="app.js?v=2026.12.21.106"></script>
-<script src="runner.js?v=2026.12.21.106"></script>
+<script src="data.js?v=2026.12.21.107"></script>
+<script src="app.js?v=2026.12.21.107"></script>
+<script src="runner.js?v=2026.12.21.107"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2301,7 +2307,7 @@ nav button.pressing{transform:scale(1.14)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.21.106", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.21.107", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2445,7 +2451,7 @@ nav button.pressing{transform:scale(1.14)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.106";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.107";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4195,7 +4201,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.21.106').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.21.107').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4779,6 +4785,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.21.107",d:"12월 21일",items:["플로팅 독에서 좌우로 밀면 다음 메뉴로 넘어가요 — 인디케이터가 손가락을 따라가고, 손 떼면 그 탭이 열려요","빠른 메뉴가 열려 있을 때 독 버튼을 한 번 더 누르면 닫혀요"]},
   {v:"2026.12.21.106",d:"12월 21일",items:["플로팅 독 빠른 메뉴 항목을 눌러도 안 넘어가던 것을 고쳤어요 — 천장 계산·쿠폰·테마 같은 항목이 바로 열려요"]},
   {v:"2026.12.21.105",d:"12월 21일",items:["플로팅 독 꾹 누르기 빠른 메뉴 — 숙제 전체 체크·쿠폰·테마·도감 검색 같은 걸 바로 열어요","꾹 누른 채 밀어 올리면 항목이 강조되고, 손 떼면 바로 실행돼요"]},
   {v:"2026.12.21.104",d:"12월 21일",items:["아이폰식 슬라이드 제스처 — 탭을 좌우로 밀면 손가락을 따라 움직이고, 시트·팝업은 아래로 끌어 닫을 수 있어요","화면 왼쪽 가장자리를 밀면 뒤로가기(팝업 닫기·이전 탭), 오른쪽 가장자리는 다음 탭으로 가요"]},
@@ -4817,7 +4824,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.21.106",KEY="mho-release-seen";
+ var CUR="2026.12.21.107",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
@@ -4979,7 +4986,24 @@ lastY=y;tick=false})},{passive:true});})();
        var b=document.querySelector('#monSizeSeg button[data-monsize="물고기"]');if(b)b.click();scrollTop();}]]}
  };
  var timer=0,pressBtn=null,open=false,hotIdx=-1,startX=0,startY=0,moved=false;
- function closeMenu(){open=false;hotIdx=-1;menu.classList.remove('on');menu.setAttribute('aria-hidden','true');}
+ var menuBtn=null,pressWasOpen=false,pressMenuBtn=null;
+ var sliding=false,slideBtn=null,pressT=0,lastX=0,lastT=0,velX=0;
+ function dockBtns(){return [].slice.call(nav.querySelectorAll('button[data-tab]'))}
+ function btnAtX(x){var btns=dockBtns(),best=btns[0],bd=1e9;
+   btns.forEach(function(b){var r=b.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));
+     if(d<bd){bd=d;best=b}});return best}
+ function setScrub(btn){
+   if(!btn||btn===slideBtn)return;slideBtn=btn;
+   dockBtns().forEach(function(b){b.classList.toggle('scrub',b===btn)});
+   var ink=document.getElementById('tabInk');
+   if(ink){ink.style.left=btn.offsetLeft+'px';ink.style.width=btn.offsetWidth+'px'}
+   if(navigator.vibrate)try{navigator.vibrate(6)}catch(_){}}
+ function clearScrub(restore){
+   dockBtns().forEach(function(b){b.classList.remove('scrub')});
+   nav.classList.remove('scrubbing');slideBtn=null;
+   if(restore){var on=nav.querySelector('button.on'),ink=document.getElementById('tabInk');
+     if(on&&ink){ink.style.left=on.offsetLeft+'px';ink.style.width=on.offsetWidth+'px'}}}
+ function closeMenu(){open=false;hotIdx=-1;menuBtn=null;menu.classList.remove('on');menu.setAttribute('aria-hidden','true');}
  function openMenu(btn){
    var def=MENUS[btn.dataset.tab];if(!def)return;
    menu.innerHTML='<div class="dm-title">'+def.title+'</div>'+def.items.map(function(it,i){
@@ -4988,7 +5012,7 @@ lastY=y;tick=false})},{passive:true});})();
    var r=btn.getBoundingClientRect(),nr=nav.getBoundingClientRect();
    menu.style.left=Math.max(12,Math.min(window.innerWidth-276,r.left+r.width/2-132))+'px';
    menu.style.bottom=(window.innerHeight-nr.top+10)+'px';
-   menu.classList.add('on');menu.setAttribute('aria-hidden','false');open=true;hotIdx=-1;
+   menu.classList.add('on');menu.setAttribute('aria-hidden','false');open=true;hotIdx=-1;menuBtn=btn;
    if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
    menu.querySelectorAll('button[data-dm]').forEach(function(b){
      b.addEventListener('click',function(){suppressUntil=0;suppressBtn=null;runItem(btn,+b.dataset.dm);});});
@@ -5008,11 +5032,13 @@ lastY=y;tick=false})},{passive:true});})();
  }
  nav.addEventListener('pointerdown',function(e){
    var btn=e.target.closest?e.target.closest('button[data-tab]'):null;
-   if(!btn)return;
+   if(!btn||(e.isPrimary===false)||(e.button&&e.button!==0))return;
    pressBtn=btn;startX=e.clientX;startY=e.clientY;moved=false;
+   pressWasOpen=open;pressMenuBtn=menuBtn;
+   sliding=false;slideBtn=null;pressT=Date.now();lastX=e.clientX;lastT=pressT;velX=0;
    clearTimeout(timer);
    timer=setTimeout(function(){
-     if(!pressBtn)return;
+     if(!pressBtn||sliding)return;
      suppressBtn=btn;suppressUntil=Date.now()+900;btn.classList.add('pressing');
      setTimeout(function(){btn.classList.remove('pressing')},180);
      openMenu(btn);
@@ -5020,19 +5046,52 @@ lastY=y;tick=false})},{passive:true});})();
  });
  nav.addEventListener('pointermove',function(e){
    if(!pressBtn)return;
-   if(Math.abs(e.clientX-startX)>12||Math.abs(e.clientY-startY)>12)moved=true;
-   if(open)hotFromPoint(e.clientX,e.clientY);
-   else if(moved)clearTimeout(timer);
+   var dx=e.clientX-startX,dy=e.clientY-startY,now=Date.now();
+   if(now>lastT){velX=velX*0.6+((e.clientX-lastX)/(now-lastT))*0.4;lastX=e.clientX;lastT=now}
+   if(Math.abs(dx)>12||Math.abs(dy)>12)moved=true;
+   if(open){hotFromPoint(e.clientX,e.clientY);return}
+   if(!sliding&&Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.2){
+     /* 가로로 밀기 시작: 꾹 누르기 메뉴는 취소하고 슬라이드 모드로 */
+     sliding=true;clearTimeout(timer);nav.classList.add('scrubbing');
+     try{nav.setPointerCapture(e.pointerId)}catch(_){}
+     setScrub(btnAtX(e.clientX));
+   }else if(sliding){
+     setScrub(btnAtX(e.clientX));
+   }else if(moved)clearTimeout(timer);
  });
  function endPress(e,cancelled){
    clearTimeout(timer);
+   if(sliding&&pressBtn){
+     /* 슬라이드 뒤 따라오는 자연 클릭은 막고, 손가락 아래 탭으로 직접 이동.
+        같은 탭에서 빠르게 튕겼으면 방향대로 다음/이전 탭으로 */
+     suppressBtn=pressBtn;suppressUntil=Date.now()+900;
+     var target=slideBtn,btns=dockBtns(),dx=e.clientX-startX;
+     if(!cancelled&&target===pressBtn&&(Math.abs(dx)>36||Math.abs(velX)>0.45)){
+       var i=btns.indexOf(pressBtn),dir=dx<0||velX<-0.45?1:-1;
+       target=btns[Math.max(0,Math.min(btns.length-1,i+dir))];
+     }
+     var goIt=!cancelled&&target&&!target.classList.contains('on');
+     clearScrub(!goIt);
+     sliding=false;pressBtn=null;pressWasOpen=false;pressMenuBtn=null;
+     if(goIt)go(target.dataset.tab);
+     return;
+   }
+   if(pressWasOpen&&pressBtn&&!moved&&Date.now()-pressT<420){
+     /* 메뉴가 열린 상태에서 독 버튼을 한 번 더 톡 누르면 토글 닫기.
+        다른 탭 버튼이면 메뉴를 닫고 그 탭으로 이동. 꾹 누르면(420ms+) 메뉴 유지/교체 */
+     suppressBtn=pressBtn;suppressUntil=Date.now()+900;
+     var sameBtn=pressBtn===pressMenuBtn,targetTab=pressBtn.dataset.tab;
+     closeMenu();pressBtn=null;pressWasOpen=false;pressMenuBtn=null;
+     if(!sameBtn)go(targetTab);
+     return;
+   }
    if(open&&pressBtn){
      /* 손 떼는 순간 뒤따라오는 자연 클릭만 잠깐 막는다(만료 있음) */
      suppressBtn=pressBtn;suppressUntil=Date.now()+900;
      if(!cancelled&&hotIdx>=0)runItem(pressBtn,hotIdx);
      /* 강조 없이 떼면 메뉴를 남겨 탭으로 고르게 한다 */
    }
-   pressBtn=null;
+   pressBtn=null;pressWasOpen=false;pressMenuBtn=null;
  }
  nav.addEventListener('pointerup',function(e){endPress(e,false);});
  nav.addEventListener('pointercancel',function(e){endPress(e,true);closeMenu();});
