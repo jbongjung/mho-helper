@@ -777,27 +777,28 @@ function dcImgOk(u){return /^https:\/\/[a-z0-9.-]*dcinside\.(co\.kr|com)\//i.tes
 function openDc(list,i){
  const x=(list||DC_POSTS)[i];if(!x)return;
  const dcImgs=(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,16);
- const imgsHtml=dcImgs.length?'<div class="dc-imgs" data-dcpane="imgs">'
-  +dcImgs.map((u,n)=>'<figure><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(u)+'" alt="원문 그림 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>그림 '+(n+1)+' / '+dcImgs.length+' · 누르면 크게 보기</figcaption></figure>').join("")
-  +'</div>':"";
+ const imgFig=(u,n)=>'<figure><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(u)+'" alt="원문 그림 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>그림 '+(n+1)+' · 누르면 크게 보기</figcaption></figure>';
+ const imgsHtml=dcImgs.length?'<div class="dc-imgs">'+dcImgs.map(imgFig).join("")+'</div>':"";
+ const bodyBlocks=(Array.isArray(x.body)?x.body:[]).filter(b=>b&&(b.t||dcImgOk(b.img)));
+ let imgN=0;
+ const bodyHtml=bodyBlocks.length?'<div class="dc-body-render">'+bodyBlocks.map(b=>b.img?imgFig(b.img,imgN++):'<p>'+esc(b.t).replace(/\n/g,"<br>")+'</p>').join("")+'</div>'
+  :'<iframe class="dc-frame" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin"></iframe>';
  const pending=dcPending(x);
  const points=(x.points&&x.points.length)?x.points:(pending?[]:String(x.summary).split(/(?<=[.。])\s+/).filter(s=>s.trim().length>4));
- const summaryHtml=pending?'<p class="sec-note">요약 준비 중</p>'
+ const summaryHtml=(pending?'<p class="sec-note">요약 준비 중</p>'
  :'<p class="sec-title" style="font-size:16px">요약</p><p class="sec-note" style="font-size:15px;color:var(--text)">'+esc(x.summary)+'</p>'
- +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>';
+ +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>')+imgsHtml;
  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(x.title)+'</p>'
  +'<p style="margin:6px 0 0"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식 데이터 마이닝</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'</p></div>'
  +'<div class="dc-tabs" role="tablist">'
- +(dcImgs.length?'<button type="button" class="on" data-dctab="imgs">그림 '+dcImgs.length+'</button>':"")
- +'<button type="button"'+(dcImgs.length?"":' class="on"')+' data-dctab="orig">원문</button>'
+ +'<button type="button" class="on" data-dctab="orig">원문</button>'
  +'<button type="button" data-dctab="sum">요약·핵심</button></div>'
- +'<div class="dc-body"><iframe class="dc-frame" data-dcpane="orig"'+(dcImgs.length?' hidden data-src="'+esc(dcMobileUrl(x.url))+'"':' src="'+esc(dcMobileUrl(x.url))+'"')+' title="디시 원문" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin"></iframe>'
- +imgsHtml
+ +'<div class="dc-body"><div class="dc-summary" data-dcpane="orig">'+bodyHtml+'</div>'
  +'<div class="dc-summary" data-dcpane="sum" hidden>'+summaryHtml+'</div></div>'
  +'<p class="small dc-foot" style="margin:0">원문이 안 보이면 <a href="'+esc(x.url)+'" target="_blank" rel="noopener">여기서 열어주세요 ›</a></p>';
  document.querySelectorAll("[data-dctab]").forEach(btn=>btn.addEventListener("click",()=>{
   document.querySelectorAll("[data-dctab]").forEach(b=>b.classList.toggle("on",b===btn));
-  document.querySelectorAll("[data-dcpane]").forEach(pane=>{pane.hidden=pane.dataset.dcpane!==btn.dataset.dctab;if(!pane.hidden&&pane.dataset.src&&!pane.getAttribute("src"))pane.src=pane.dataset.src});
+  document.querySelectorAll("[data-dcpane]").forEach(pane=>{pane.hidden=pane.dataset.dcpane!==btn.dataset.dctab});
  }));
  $("dcSheet").classList.add("on");document.body.style.overflow="hidden";
 }

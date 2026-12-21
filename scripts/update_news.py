@@ -71,16 +71,56 @@ def fetch_post_images(no):
     return imgs
 
 
+def fetch_post_body(no):
+    """원문 본문을 글/그림 블록 순서대로 뽑는다. iframe 지연 로딩 스피너를
+    피하려고 앱이 원문 화면 안에서 직접 렌더링한다."""
+    _, page = fetch(
+        f"https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no={no}",
+        ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+           "Chrome/120 Safari/537.36 mho-helper")
+    body = page.split('class="write_div"', 1)[-1]
+    body = body.split('id="img_numbering-tmpl"', 1)[0]
+    body = re.sub(r"<script.*?</script>|<style.*?</style>", "", body, flags=re.S|re.I)
+    # 그림 자리를 토큰으로 바꿔 순서 보존
+    imgs=[]
+    def img_repl(m):
+        u=htmlmod.unescape(m.group(1))
+        if any(x in u.lower() for x in DC_IMG_SKIP): return "\n"
+        if u not in imgs: imgs.append(u)
+        return f"\n\x00IMG{imgs.index(u)}\x00\n"
+    body = re.sub(r'<img[^>]+(?:data-original|src)="(https://[a-z0-9.-]*dcinside\.(?:co\.kr|com)/viewimage\.php[^"]+)"[^>]*>', img_repl, body, flags=re.I)
+    body = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</tr>|</h[1-6]>", "\n", body, flags=re.I)
+    body = re.sub(r"<[^>]+>", "", body)
+    text = htmlmod.unescape(body)
+    blocks=[]; total=0
+    for line in text.splitlines():
+        line=line.strip()
+        if not line: continue
+        m=re.fullmatch(r"\x00IMG(\d+)\x00", line)
+        if m:
+            blocks.append({"img": imgs[int(m.group(1))]})
+        else:
+            if total>12000: continue
+            total+=len(line)
+            if blocks and "t" in blocks[-1]: blocks[-1]["t"]+="\n"+line
+            else: blocks.append({"t": line})
+        if len(blocks)>=100: break
+    return blocks, imgs[:16]
+
+
 def enrich_images(posts, budget=18):
-    """그림 주소가 없는 글만 한 번에 budget건까지 채운다(실패하면 다음 점검 재시도)."""
+    """본문 블록이 없는 글만 한 번에 budget건까지 채운다(실패하면 다음 점검 재시도)."""
     filled = 0
     for x in posts:
         if filled >= budget:
             break
-        if x.get("images") or not x.get("no"):
+        if x.get("body") or not x.get("no"):
             continue
         try:
-            x["images"] = fetch_post_images(int(x["no"]))
+            blocks, imgs = fetch_post_body(int(x["no"]))
+            if blocks: x["body"] = blocks
+            if imgs: x["images"] = imgs
+            elif "images" not in x: x["images"] = []
             filled += 1
         except Exception:
             continue
