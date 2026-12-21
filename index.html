@@ -1841,6 +1841,34 @@ nav button.pressing{transform:scale(1.14)}
 nav{touch-action:none}
 nav.scrubbing #tabInk{transition:none}
 nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
+
+/* v.117 공지 작성 시트 키보드 가림·어둡게 덮임 수정:
+   글래스 투명도+블러 끔 조합에서 패널이 비쳐 뒤 화면·독이 겹쳐 보이고
+   입력 칸이 안 보이던 문제. 공지 시트만 어느 테마에서도 불투명하게 고정하고,
+   키보드가 열리면 visualViewport 보이는 영역 안에 패널을 붙인다. */
+:root{--vv-top:0px;--vv-height:100dvh}
+#gnSheet{z-index:120}
+#gnSheet .dim{background:rgba(0,0,0,.38)}
+#gnSheet .panel{z-index:2;opacity:1!important;background:var(--card)!important;
+ color:var(--text)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ box-shadow:0 -18px 44px rgba(0,0,0,.42)}
+body[data-theme="glass"] #gnSheet .panel,
+body.themed[data-palette="light"][data-theme="glass"] #gnSheet .panel{
+ background:var(--card)!important}
+#gnSheet input,#gnSheet textarea{background:var(--card2)!important;color:var(--text)!important;
+ border:1.5px solid color-mix(in srgb,var(--sep) 55%,var(--text) 45%)!important;
+ caret-color:var(--accent);opacity:1!important}
+body[data-theme="notebook"] #gnSheet input,body[data-theme="notebook"] #gnSheet textarea{
+ background:#fffdf6!important;color:#241a10!important;border-color:rgba(90,70,45,.55)!important}
+body[data-theme="contrast"] #gnSheet input,body[data-theme="contrast"] #gnSheet textarea{
+ background:#1c1c1c!important;color:#fff!important;border-color:#fff!important}
+#gnSheet input::placeholder,#gnSheet textarea::placeholder{color:var(--muted);opacity:.95}
+#gnSheet input:focus,#gnSheet textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+#gnSubmit{opacity:1}
+body.kb-open #gnSheet .panel{top:calc(var(--vv-top,0px) + 8px);bottom:auto;
+ max-height:calc(var(--vv-height,100dvh) - 16px);animation:none!important;
+ transform:none!important;border-radius:22px}
+body.sheet-open nav{visibility:hidden!important}
 </style>
 </head>
 <body>
@@ -1863,7 +1891,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.116</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.117</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2195,9 +2223,9 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.21.116"></script>
-<script src="app.js?v=2026.12.21.116"></script>
-<script src="runner.js?v=2026.12.21.116"></script>
+<script src="data.js?v=2026.12.21.117"></script>
+<script src="app.js?v=2026.12.21.117"></script>
+<script src="runner.js?v=2026.12.21.117"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2305,7 +2333,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.21.116", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.21.117", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2449,7 +2477,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.116";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.117";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4362,7 +4390,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.21.116').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.21.117').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4552,10 +4580,14 @@ lastY=y;tick=false})},{passive:true});})();
   statusEl.textContent="";
   try{nameEl.value=localStorage.getItem("mho-guild-notice-name")||""}catch(e){}
   countEl.textContent=inputEl.value.length+" / 120";
+  sheet.classList.remove("dragging");
+  var panel=sheet.querySelector(".panel");
+  if(panel){panel.scrollTop=0;panel.style.transform="";}
   sheet.classList.add("on");
   setTimeout(function(){inputEl.focus({preventScroll:true})},80);
  }
- function closeSheet(){sheet.classList.remove("on")}
+ function closeSheet(){sheet.classList.remove("on");
+  if(sheet.contains(document.activeElement))document.activeElement.blur();}
  bar.addEventListener("click",function(){refresh();openSheet();});
  document.getElementById("gnDim").addEventListener("click",closeSheet);
  document.getElementById("gnClose").addEventListener("click",closeSheet);
@@ -5065,6 +5097,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.21.117",d:"12월 21일",items:["공지 작성 화면이 키보드에 가려지고 어둡게 덮이던 것을 고쳤어요 — 공지 시트가 또렷하게 보이고 입력 칸과 올리기 버튼이 키보드 위에 떠요"]},
   {v:"2026.12.21.116",d:"12월 21일",items:["영역다툼 패턴이 6가지로 늘었어요 — 정면 돌진·기습·간식 쟁탈·낮잠 자리·추격·기술 선빵, 잡담도 간식 나눠 먹기·같이 낮잠·환경생물 구경·자랑 타임까지","영역다툼 때 캐릭터가 도와달라고 해요 — 적을 광클하면 때리면서 승률이 오르고, 8번이면 확정 승리예요","가끔 필살기가 나가요 — 몬스터마다 기술이 3종으로 늘었고, 세 번째 기술이 화면 전체 필살기예요 (캐릭터 연타 기술도 3종 중 랜덤)"]},
   {v:"2026.12.21.115",d:"12월 21일",items:["길드 QnA 답변·질문 쓰던 내용이 안 날아가요 — 슬라이드·탭 이동·목록 새로고침에도 초안이 임시저장돼요","입력 중에는 목록 갱신이 입력 칸을 덮지 않아요 — 등록에 성공하면 초안은 지워져요"]},
   {v:"2026.12.21.114",d:"12월 21일",items:["길드 QnA에서 이 폰에서 쓴 질문·답변에만 \u2018내 글\u2019 표시가 붙어요 — 남이 같은 이름으로 올린 글과 구분돼요","내 질문도 지울 수 있어요 — 내 질문 아래 지우기 버튼 (달린 답변도 같이 사라져요)"]},
@@ -5113,7 +5146,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.21.116",KEY="mho-release-seen";
+ var CUR="2026.12.21.117",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
@@ -5187,6 +5220,19 @@ lastY=y;tick=false})},{passive:true});})();
   /* QnA 탭처럼 시트 밖 입력도 키보드 위 보이는 영역으로 올린다.
      답변 폼이면 폼 전체(입력+올리기 버튼)가 보이게 폼 기준으로 맞춘다. */
   var target=(el.closest&&el.closest('.qna-ans-form'))||el;
+  var panel=el.closest&&el.closest('.sheet .panel');
+  if(panel){
+   /* 고정 시트 안 입력: 창 스크롤은 배경만 밀고 패널은 안 움직여서
+      키보드 보정값이 흔들린다. 패널 내부 스크롤로만 맞춘다. */
+   if(panel.closest('#gnSheet')){panel.scrollTop=panel.scrollHeight;return;}
+   var vv0=window.visualViewport;
+   var visB0=vv0?(vv0.offsetTop+vv0.height):window.innerHeight;
+   var visT0=vv0?vv0.offsetTop:0;
+   var r0=el.getBoundingClientRect();
+   if(r0.bottom>visB0-16)panel.scrollTop+=r0.bottom-(visB0-16);
+   else if(r0.top<visT0+16)panel.scrollTop+=r0.top-(visT0+16);
+   return;
+  }
   try{
    var vv=window.visualViewport;
    var visTop=vv?vv.offsetTop:0;
@@ -5203,7 +5249,11 @@ lastY=y;tick=false})},{passive:true});})();
  function applyKb(){
   var vv=window.visualViewport;
   var next=0;
-  if(vv)next=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));
+  if(vv){
+   document.documentElement.style.setProperty('--vv-top',Math.round(vv.offsetTop)+'px');
+   document.documentElement.style.setProperty('--vv-height',Math.round(vv.height)+'px');
+   next=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));
+  }
   if(next<60)next=0; /* 주소창 등 작은 변화는 키보드로 보지 않음 */
   if(Math.abs(next-kb)<4)return;
   kb=next;
