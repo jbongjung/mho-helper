@@ -502,7 +502,6 @@ function renderHero(){
  $("heroBreakSel").onchange=e=>{state.hero.brk=e.target.value;save()};
 }
 function renderVisage(){
- $("visageGuide").innerHTML=VISAGE_GUIDE.map(g=>'<div class="row-item"><div style="flex:1;font-size:14.5px">'+esc(g)+"</div></div>").join("");
  document.querySelector("#visageTable tbody").innerHTML=VISAGE_SETS.map(s=>
   "<tr><td>"+esc(s[0])+"</td><td>"+esc(s[1])+"</td><td>"+esc(s[2])+"</td></tr>").join("");
 }
