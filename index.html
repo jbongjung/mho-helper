@@ -1598,6 +1598,14 @@ header #navRunner.turf.charge{transition:right .5s cubic-bezier(.55,-.1,.7,1.2)}
 header #navRunner.turf.charge img{transform:rotate(-7deg) scale(1.1,.92)}
 header #navRunner.turf.hit img{transform:rotate(11deg) translateY(-7px)}
 body.bgm-open #turfRival{opacity:0!important}
+#turfRival.helpable{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#turfRival.stretch img{animation:stretchy 1.1s ease-in-out}
+.turf-prop{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);font-size:30px;line-height:1;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));animation:turfPropPop .45s cubic-bezier(.2,1.8,.3,1)}
+@keyframes turfPropPop{0%{transform:translateX(-50%) scale(.3) translateY(8px);opacity:0}100%{transform:translateX(-50%) scale(1) translateY(0);opacity:1}}
+#turfHelp{position:absolute;left:50%;bottom:108px;transform:translateX(-50%);z-index:6;width:min(248px,72%);padding:7px 12px 9px;border-radius:99px;background:rgba(20,14,10,.82);border:.5px solid rgba(255,255,255,.45);color:#fff;font-size:12.5px;font-weight:800;text-align:center;pointer-events:none;transition:opacity .3s ease}
+#turfHelp .th-bar{height:6px;margin-top:5px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+#turfHelp .th-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ffb347,#ff5a3c);transition:width .18s ease}
+@media(min-width:768px){#turfHelp{bottom:138px}.turf-prop{bottom:86px}}
 @media(min-width:768px){#turfRival{bottom:74px}}
 
 /* ===== v.79 분노 광역기: 캔버스 한 장 (렉 없이 화면 전체 폭발) ===== */
@@ -1855,7 +1863,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.115</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.116</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2187,9 +2195,9 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.21.115"></script>
-<script src="app.js?v=2026.12.21.115"></script>
-<script src="runner.js?v=2026.12.21.115"></script>
+<script src="data.js?v=2026.12.21.116"></script>
+<script src="app.js?v=2026.12.21.116"></script>
+<script src="runner.js?v=2026.12.21.116"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2297,7 +2305,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.21.115", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.21.116", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2441,7 +2449,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.115";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.116";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -3064,6 +3072,29 @@ lastY=y;tick=false})},{passive:true});})();
   deviljho:{fx:'dragon',skill:'용속성 브레스!',c:'#a8d94e',shape:'flame',lines:['배고프다… 다 먹어버려','공폭룡 등장!','분노하면 근육이 부풀어','다른 몹도 물어뜯어','늪에서 기다렸어']},
   light:{fx:'nostril',skill:'콧김 화염!',c:'#ff9a3d',shape:'flame',lines:['콧구멍에서 불 뿜어','고대수 숲 공터 좋아','돌진 조심해!','햇살 따뜻하지?','안쟈나프는 코가 포인트']}
  };
+ /* 몬스터별 기술 3종: 세 번째가 필살기. 같은 기술 연속 반복 방지 */
+ var MON_SKILLS={
+  zinogre:[{n:'뇌광충 방전!',fx:'thunder'},{n:'번개 꼬리 쓸기!',fx:'dive'},{n:'초대전 낙뢰!!',fx:'thunder'}],
+  ruga:[{n:'금빛 결정 파편!',fx:'crystal'},{n:'결정 기둥 솟구치기!',fx:'crystal'},{n:'황금 결정 대폭발!!',fx:'crystal'}],
+  ruga2:[{n:'보라 결정 폭주!',fx:'crystal2'},{n:'어둠 결정 기둥!',fx:'crystal2'},{n:'칠흑 결정 대폭발!!',fx:'crystal2'}],
+  teo:[{n:'슈퍼노바!',fx:'nova'},{n:'분진 폭발!',fx:'lava'},{n:'태양의 심판!!',fx:'nova'}],
+  volganos:[{n:'용암 분출!',fx:'lava'},{n:'용암 간헐천!',fx:'lava'},{n:'마그마 대분화!!',fx:'lava'}],
+  azure:[{n:'창공 급강하!',fx:'dive'},{n:'독 발톱 베기!',fx:'dive'},{n:'창천 화염 급강하!!',fx:'breath'}],
+  dodogama:[{n:'얼음 결정 뱉기!',fx:'icespit'},{n:'턱 굴리기 박치기!',fx:'quake'},{n:'거대 얼음 대포!!',fx:'icespit'}],
+  uragaan:[{n:'턱 찍기 지진!',fx:'quake'},{n:'수면 가스!',fx:'pollen'},{n:'대지 붕괴 턱찍기!!',fx:'quake'}],
+  nergi:[{n:'가시 파편 사격!',fx:'spikes'},{n:'멸진 급강하!',fx:'dive'},{n:'가시 대폭발!!',fx:'spikes'}],
+  kushala:[{n:'폭풍우 소환!',fx:'tornado'},{n:'바람 장막 베기!',fx:'dive'},{n:'대폭풍 토네이도!!',fx:'tornado'}],
+  rathalos:[{n:'화염 브레스!',fx:'breath'},{n:'독 발톱 급강하!',fx:'dive'},{n:'하늘의 왕 대폭염!!',fx:'breath'}],
+  village:[{n:'독 꽃가루!',fx:'pollen'},{n:'꽃가루 구름!',fx:'pollen'},{n:'만개 독꽃 폭풍!!',fx:'pollen'}],
+  deviljho:[{n:'용속성 브레스!',fx:'dragon'},{n:'공폭 물어뜯기!',fx:'dive'},{n:'용속성 대폭주!!',fx:'dragon'}],
+  light:[{n:'콧김 화염!',fx:'nostril'},{n:'돌진 박치기!',fx:'quake'},{n:'화염 콧김 대폭발!!',fx:'nostril'}]
+ };
+ var lastSkillByKey={};
+ function monSkill(key){var list=MON_SKILLS[key];if(!list||!list.length)return null;
+  var i=Math.floor(Math.random()*list.length);
+  if(list.length>1&&i===lastSkillByKey[key])i=(i+1+Math.floor(Math.random()*(list.length-1)))%list.length;
+  lastSkillByKey[key]=i;return list[i];}
+ function monUltimate(key){var list=MON_SKILLS[key];return list?list[list.length-1]:null;}
  var IDLE=['기지개 켜는 중…','하품~','꼬리 흔들흔들','오늘 날씨 좋네','사냥 가고 싶다','간식 없나?','졸려…','귀 쫑긋!'];
  /* 정보 대사: 도감 데이터(MONSTERS)에서 직접 생성 — 약점·부위·상태이상이 도감과 항상 일치 */
  var INFO=[];
@@ -3110,24 +3141,24 @@ lastY=y;tick=false})},{passive:true});})();
   document.body.classList.add('stage-shake');setTimeout(function(){document.body.classList.remove('stage-shake')},430);}
  var taps=0,tapTimer=0,rageTimer=0,turfActive=false,aoeAt=0;
  if(runner){runner.title='눌러봐';
-  runner.addEventListener('click',function(e){e.stopPropagation();if(turfActive)return;
+  runner.addEventListener('click',function(e){e.stopPropagation();if(turfActive){turfHelpTap(e.clientX,e.clientY);return;}
    taps++;clearTimeout(tapTimer);tapTimer=setTimeout(function(){taps=0},2200);
    runner.classList.remove('react');void runner.offsetWidth;runner.classList.add('react');runnerJump();
    mini.classList.remove('react');void mini.offsetWidth;mini.classList.add('react');
    var r=activeRunner().getBoundingClientRect(),x=r.left+r.width/2,y=r.top-8;
-   var pal=document.body.getAttribute('data-palette')||'',m=MON[pal];
+   var pal=document.body.getAttribute('data-palette')||'',m=MON[pal],sk=monSkill(pal);
    if(taps>=12&&Date.now()-aoeAt>20000){aoeAt=Date.now();taps=0;
     clearTimeout(rageTimer);runner.classList.remove('rage');mini.classList.remove('rage');
     runner.classList.remove('skill');void runner.offsetWidth;runner.classList.add('skill');
     mini.classList.remove('skill');void mini.offsetWidth;mini.classList.add('skill');
-    aoeFx(m);say(x,y,'광역기!! '+(m?m.skill:''),3400,runner);}
+    aoeFx(m);say(x,y,'광역기!! '+(sk?sk.n:(m?m.skill:'')),3400,runner);}
    else if(taps>=8){runner.classList.add('rage');mini.classList.add('rage');clearTimeout(rageTimer);
     rageTimer=setTimeout(function(){runner.classList.remove('rage');taps=0;
      var rr=activeRunner().getBoundingClientRect();say(rr.left+rr.width/2,rr.top-8,'후… 진정했다',2600,runner)},3200);
-    skillFx(x,y+20,m);sigFx(x,y+20,1,m,true);say(x,y,'분노 모드!! '+(m?m.skill:''),2600,runner);}
+    skillFx(x,y+20,m);sigFx(x,y+20,1,m,true,sk);say(x,y,'분노 모드!! '+(sk?sk.n:(m?m.skill:'')),2600,runner);}
    else if(taps===5){runner.classList.remove('skill');void runner.offsetWidth;runner.classList.add('skill');
     mini.classList.remove('skill');void mini.offsetWidth;mini.classList.add('skill');
-    skillFx(x,y+20,m);sigFx(x,y+20,1,m,false);say(x,y,m?m.skill:'기술 시전!',2600,runner);}
+    skillFx(x,y+20,m);sigFx(x,y+20,1,m,false,sk);say(x,y,sk?sk.n:(m?m.skill:'기술 시전!'),2600,runner);}
    else if(taps===3){burst(x,y+24,16,true);say(x,y,'놀랐잖아! 3연타!',2600,runner);}
    else{burst(x,y+24,10+taps*2,false);say(x,y,nextLine(),2600,runner);}});}
  if(mini)mini.addEventListener('click',function(e){e.stopPropagation();
@@ -3145,9 +3176,9 @@ lastY=y;tick=false})},{passive:true});})();
 
 
  /* --- 대표기술 임팩트: 종별 시그니처를 캔버스 한 장으로 (기술명만 외치지 않게) --- */
- function sigFx(x,y,dir,m,big){
+ function sigFx(x,y,dir,m,big,skill){
   if(motionOff()||document.hidden||document.body.classList.contains('sheet-open')||!m)return;
-  var W=window.innerWidth,H=window.innerHeight,c=m.c||'#ff7a2a',type=m.fx||'breath';
+  var W=window.innerWidth,H=window.innerHeight,c=m.c||'#ff7a2a',type=(skill&&skill.fx)||m.fx||'breath';
   var cv=document.createElement('canvas');cv.className='sigFx';cv.setAttribute('aria-hidden','true');
   var dpr=Math.min(window.devicePixelRatio||1,1.5);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
@@ -3157,7 +3188,7 @@ lastY=y;tick=false})},{passive:true});})();
   document.body.classList.remove('stage-shake');void header.offsetWidth;
   document.body.classList.add('stage-shake');
   setTimeout(function(){document.body.classList.remove('stage-shake')},430);
-  var D=dir||0,SC=big?1.45:1,t0=performance.now(),DUR=1500;
+  var D=dir||0,SC=(big?1.45:1)*((skill&&skill.ult)?1.35:1),t0=performance.now(),DUR=(skill&&skill.ult)?1900:1500;
   var gy=Math.min(H-70,y+64); /* 지면 높이 */
   var parts=[],bolts=[],rings=[],beams=[],orbs=[];
   function P(px,py,vx,vy,sz,life,col,shape,grav){parts.push({x:px,y:py,vx:vx,vy:vy,sz:sz,life:life,col:col,shape:shape,g:grav==null?.25:grav,rot:Math.random()*6.28,vr:(Math.random()-.5)*.4,born:performance.now()-t0});}
@@ -3319,10 +3350,10 @@ lastY=y;tick=false})},{passive:true});})();
   requestAnimationFrame(frame);
  }
  /* --- 분노 광역기: 캔버스 한 장으로 화면 전체 폭발 (DOM 파티클·body 흔들림 없음) --- */
- function aoeFx(m){
+ function aoeFx(m,originEl){
   if(motionOff()||document.hidden||document.body.classList.contains('sheet-open'))return;
   var c=(m&&m.c)||'#ff7a2a',shape=(m&&m.shape)||'flame';
-  var r=runner?runner.getBoundingClientRect():null;
+  var r=(originEl||runner)?(originEl||runner).getBoundingClientRect():null;
   var W=window.innerWidth,H=window.innerHeight;
   var ox=r?r.left+r.width/2:W/2,oy=r?r.top+r.height/2:H*.42;
   var cv=document.createElement('canvas');cv.id='aoeFx';cv.setAttribute('aria-hidden','true');
@@ -3410,10 +3441,37 @@ lastY=y;tick=false})},{passive:true});})();
    if(!turfActive)return;
    if(motionOff()||document.hidden||(document.body.classList.contains('bgm-open')||document.body.classList.contains('sheet-open'))){turfEnd();return}
    fn();},ms));}
- var rival=null;
- function turfEnd(){turfTimers.forEach(clearTimeout);turfTimers=[];turfActive=false;
+ var rival=null,turfPalKey='',turfFoeKey='',turfHelpCount=0,turfHelpOn=false,turfHelpEl=null,turfPropEl=null;
+ var lastTurfScenario='',lastChatScenario='';
+ function turfEnd(){turfTimers.forEach(clearTimeout);turfTimers=[];turfActive=false;turfHelpOn=false;turfHelpCount=0;
   if(rival){rival.remove();rival=null}
+  if(turfHelpEl){turfHelpEl.remove();turfHelpEl=null}
+  if(turfPropEl){turfPropEl.remove();turfPropEl=null}
   if(runner){runner.classList.remove('turf','charge','hit','stretch');runner.style.right='';}}
+ /* 유저 개입: 영역다툼 중 적·캐릭터·무대를 광클하면 적을 때리고 승률이 오른다 (8번이면 확정 승리) */
+ function turfHelpTap(x,y){
+  if(!turfActive||!turfHelpOn||!rival||motionOff())return;
+  turfHelpCount++;
+  var rp=turfPos(rival);
+  burst(rp.x,rp.y+30,12,true);
+  rival.classList.remove('hit');void rival.offsetWidth;rival.classList.add('hit');
+  setTimeout(function(){if(rival)rival.classList.remove('hit')},220);
+  if(turfHelpEl){
+   var lab=turfHelpEl.querySelector('.th-label'),fill=turfHelpEl.querySelector('.th-fill');
+   if(lab)lab.textContent=turfHelpCount>=8?'💥 유저 참전 완료! 이겼다!':'👆 적을 광클해서 도와줘! '+turfHelpCount+' / 8';
+   if(fill)fill.style.width=Math.min(100,turfHelpCount/8*100)+'%';
+  }
+  var hp=turfPos(runner);
+  if(turfHelpCount===3)say(hp.x,hp.y,'좋아, 밀어붙여! 💪',2200,runner);
+  else if(turfHelpCount===5)say(rp.x,rp.y,pick(TURF_COMMON.hurt),2200,rival);
+  else if(turfHelpCount===8){
+   say(hp.x,hp.y,'유저 참전! 합동 공격!! 💥',3000,runner);
+   var ult=monUltimate(turfPalKey);
+   sigFx(hp.x,hp.y+26,-1,MON[turfPalKey],true,ult?{n:ult.n,fx:ult.fx,ult:true}:null);
+   rival.classList.add('charge');rival.style.left='10px';
+   setTimeout(function(){if(rival)rival.classList.remove('charge')},560);
+  }
+ }
  function turfPos(el){var r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:Math.max(120,r.top-8)}}
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
  /* 몬스터별 성격 대사: 도발(t)·받아치기(r)·잡담(c) */
@@ -3438,7 +3496,12 @@ lastY=y;tick=false})},{passive:true});})();
   skill:['받아라! ','이게 내 진심이다! ','맛 좀 봐라! '],
   skillReply:['그 기술, 피했어!','아슬아슬했다!','나도 간다!'],
   win:['내 영역이다! 크르릉!','다음엔 더 강해져서 와!','오늘은 내 승리야!'],
-  lose:['다음엔 안 져…','흥, 오늘은 봐준다!','기억해둬, 복수할 거야!']
+  lose:['다음엔 안 져…','흥, 오늘은 봐준다!','기억해둬, 복수할 거야!'],
+  help:['도와줘! 적을 광클해줘! 👆','유저, 힘을 빌려줘! 광클! 👆','혼자선 버거워… 광클 부탁해! 👆'],
+  thanks:['도와줘서 고마워! 유저 덕분이야!','유저 참전 최고야!','광클 덕에 이겼어! 고마워!'],
+  sorry:['도와줬는데 미안해… 다음엔 이길게!','광클 고마웠어, 다음엔 꼭 이길게!'],
+  ult:['필살기 간다!!','이게 내 진짜 필살기다!!','전력 해방, 필살기!!'],
+  ultHit:['필살기를 맞고도 서 있다니…!','크윽, 필살기는 반칙이야!']
  };
  var CHAT_PAIRS=[
   ['요즘 사냥꾼들 많이 보여?','응, 숙제하러 매일 와'],
@@ -3463,7 +3526,7 @@ lastY=y;tick=false})},{passive:true});})();
   if(!pool.length||!PAL_RUNNER[pal])return;
   var foe=pool[Math.floor(Math.random()*pool.length)];
   var friendly=isFriendly(pal,foe);
-  turfActive=true;
+  turfActive=true;turfPalKey=pal;turfFoeKey=foe;turfHelpCount=0;turfHelpOn=false;
   var hr=header.getBoundingClientRect(),rr=runner.getBoundingClientRect();
   runner.style.right=Math.max(0,hr.right-rr.right)+'px';
   runner.classList.add('turf');void runner.offsetWidth;
@@ -3472,73 +3535,180 @@ lastY=y;tick=false})},{passive:true});})();
   var im=document.createElement('img');im.alt='';im.src=PAL_RUNNER[foe];rival.appendChild(im);
   header.appendChild(rival);void rival.offsetWidth;
   rival.style.left=friendly?'calc(50% - 96px)':'18px';rival.style.opacity='1';
+  rival.addEventListener('click',function(e){e.stopPropagation();turfHelpTap(e.clientX,e.clientY);});
   var cx=hr.left+hr.width/2,by=hr.bottom-112;
   function foeSay(txt,dur){var p=turfPos(rival);say(p.x,p.y,txt,dur||3000,rival)}
   function heroSay(txt,dur){var p=turfPos(runner);say(p.x,p.y,txt,dur||3000,runner)}
-  if(friendly){ /* --- 잡담 모드: 나란히 앉아 수다 --- */
-   say(cx,by,'💬 잡담 타임! '+MON_NAME[pal]+' & '+MON_NAME[foe],3200);
-   var pairs=shuffled(CHAT_PAIRS).slice(0,3);
-   turfLater(1300,function(){foeSay(pick(TURF_TALK[foe].c),2700)});
-   turfLater(2900,function(){heroSay(pick(TURF_TALK[pal].c),2700)});
-   pairs.forEach(function(pr,i){
-    turfLater(4500+i*3100,function(){foeSay(pr[0],2700)});
-    turfLater(6050+i*3100,function(){heroSay(pr[1],2700);
-     if(i===1){runner.classList.remove('stretch');void runner.offsetWidth;runner.classList.add('stretch');
-      var p=turfPos(runner);burst(p.x,p.y+16,10,false);}});
-   });
-   turfLater(14300,function(){foeSay('또 놀러 올게! 👋',2800);
-    rival.classList.add('flee');rival.style.left='-96px';rival.style.opacity='0';});
-   turfLater(15900,function(){heroSay('잘 가! 다음에 또 봐',2800);runnerJump();});
-   turfLater(17900,turfEnd);
-   return;
-  }
-  /* --- 영역다툼: 대화 주고받으며 사투 --- */
-  say(cx,by,'⚔ 영역다툼! '+MON_NAME[pal]+' vs '+MON_NAME[foe],3400);
-  turfLater(1300,function(){rival.classList.add('growl');
-   foeSay(pick(TURF_TALK[foe].t),2800);});
-  turfLater(3000,function(){rival.classList.remove('growl');
-   heroSay(pick(TURF_TALK[pal].r),2800);});
-  turfLater(4700,function(){foeSay('말로 안 되면 몸으로!',2400);});
+  function setPos(rivalLeft,runnerRight){if(rival)rival.style.left=rivalLeft;runner.style.right=runnerRight;}
+  function showProp(emoji){if(!emoji)return;
+   turfPropEl=document.createElement('span');turfPropEl.className='turf-prop';
+   turfPropEl.textContent=emoji;turfPropEl.setAttribute('aria-hidden','true');header.appendChild(turfPropEl);}
+  function pickScenario(list,last){var c=list.filter(function(x){return x.id!==last});
+   return c[Math.floor(Math.random()*c.length)]||list[0];}
   function clash(big){
    var h=header.getBoundingClientRect(),mx=h.left+h.width/2,my=h.bottom-62;
    burst(mx,my,big?26:18,true);
    skillFx(mx-16,my,MON[pal]);skillFx(mx+16,my,MON[foe]);
    rival.classList.add('hit');runner.classList.add('hit');
    setTimeout(function(){if(rival)rival.classList.remove('hit');runner.classList.remove('hit')},420);}
-  turfLater(6100,function(){ /* 1차 돌진 */
-   rival.classList.add('charge');runner.classList.add('charge');
-   rival.style.left='calc(50% - 68px)';runner.style.right='calc(50% - 68px)';});
-  turfLater(6650,function(){clash(false);
-   rival.classList.remove('charge');runner.classList.remove('charge');
-   rival.style.left='calc(50% - 118px)';runner.style.right='calc(50% - 118px)';
-   foeSay(pick(TURF_COMMON.hurt),2400);});
-  turfLater(8400,function(){heroSay('아직 멀었어!',2200);});
-  turfLater(9800,function(){ /* 기술 교환 + 한마디씩 */
-   heroSay(pick(TURF_COMMON.skill)+(MON[pal]?MON[pal].skill:'받아라!'),2600);
-   (function(){var hp=turfPos(runner);sigFx(hp.x,hp.y+26,-1,MON[pal],true);})();
-   turfLater(1500,function(){foeSay(pick(TURF_COMMON.skillReply),2200);});
-   turfLater(3000,function(){foeSay(pick(TURF_COMMON.skill)+(MON[foe]?MON[foe].skill:'흥!'),2600);
-    if(rival){var fp=turfPos(rival);sigFx(fp.x,fp.y+26,1,MON[foe],true);}});
-   turfLater(4500,function(){heroSay(pick(TURF_COMMON.skillReply),2200);});});
-  turfLater(16800,function(){ /* 2차 돌진 */
-   rival.classList.add('charge');runner.classList.add('charge');
-   rival.style.left='calc(50% - 68px)';runner.style.right='calc(50% - 68px)';});
-  turfLater(17350,function(){clash(true);
-   rival.classList.remove('charge');runner.classList.remove('charge');});
-  turfLater(18200,function(){
-   if(Math.random()<0.7){ /* 상대 도망 */
+  function chargeBoth(){rival.classList.add('charge');runner.classList.add('charge');
+   setPos('calc(50% - 68px)','calc(50% - 68px)');}
+  function retreat(){rival.classList.remove('charge');runner.classList.remove('charge');
+   setPos('calc(50% - 118px)','calc(50% - 118px)');}
+
+  if(friendly){ /* --- 잡담 모드: 패턴 5종 --- */
+   var chatScenarios=[
+    {id:'chat',title:'💬 잡담 타임!',prop:'',lines:null,bye:'또 놀러 올게! 👋',heroBye:'잘 가! 다음에 또 봐'},
+    {id:'food',title:'🍖 간식 나눠 먹기!',prop:'🍖',
+     lines:[['고기 구워왔어, 나눠 먹자','우와, 잘 먹을게!'],['버프 음식은 나눠야 맛있지','체력 회복 완료!'],['다음엔 내가 구워올게','약속이다!']],
+     bye:'배부르다, 또 먹자! 👋',heroBye:'다음 간식은 내 차례야'},
+    {id:'doze',title:'💤 같이 낮잠 타임',prop:'💤',
+     lines:[['햇살 따뜻해서 졸려…','나도 꾸벅꾸벅…'],['5분만 자자, 5분만','그 5분이 제일 달지'],['사냥꾼 오면 깨워줘','알람 담당은 나야']],
+     bye:'잘 잤다! 또 자자 👋',heroBye:'개운하다! 사냥 가자'},
+    {id:'critter',title:'🦋 환경생물 구경!',prop:'🦋',
+     lines:[['저 나비 봤어? 예쁘다','토끼도 뛰어가네'],['환경생물은 건드리지 말자','구경만 해도 힐링이야'],['반딧불이는 밤에 더 예뻐','밤에 또 보러 오자']],
+     bye:'구경 재밌었어! 👋',heroBye:'다음엔 밤에 보자'},
+    {id:'brag',title:'✨ 서로 자랑 타임!',prop:'✨',
+     lines:[['내 기술 봤어? 멋지지','오, 제법인데?'],['나도 새 기술 익혔어','다음에 보여줘!'],['우리 둘 다 강해졌네','길드원들이 좋아하겠다']],
+     bye:'자랑 끝! 또 봐 👋',heroBye:'다음엔 기술 대결하자'}
+   ];
+   var cs=pickScenario(chatScenarios,lastChatScenario);lastChatScenario=cs.id;
+   say(cx,by,cs.title+' '+MON_NAME[pal]+' & '+MON_NAME[foe],3200);
+   showProp(cs.prop);
+   var pairs=cs.lines||shuffled(CHAT_PAIRS).slice(0,3);
+   turfLater(1300,function(){foeSay(pick(TURF_TALK[foe].c),2700)});
+   turfLater(2900,function(){heroSay(pick(TURF_TALK[pal].c),2700);
+    if(cs.id==='food')setPos('calc(50% - 80px)','calc(50% - 80px)');});
+   pairs.forEach(function(pr,i){
+    turfLater(4500+i*3100,function(){foeSay(pr[0],2700);
+     if(cs.id==='doze'&&rival){rival.classList.remove('stretch');void rival.offsetWidth;rival.classList.add('stretch');}});
+    turfLater(6050+i*3100,function(){heroSay(pr[1],2700);
+     if(i===1){runner.classList.remove('stretch');void runner.offsetWidth;runner.classList.add('stretch');
+      var p=turfPos(runner);burst(p.x,p.y+16,10,false);}
+     if(cs.id==='critter'&&i===0){var rp=turfPos(rival);burst(rp.x,rp.y+20,12,false);}
+     if(cs.id==='brag'&&i===1){var hp2=turfPos(runner),sk2=monSkill(pal);
+      sigFx(hp2.x,hp2.y+26,1,MON[pal],false,sk2);}});
+   });
+   turfLater(14300,function(){foeSay(cs.bye,2800);
+    rival.classList.add('flee');rival.style.left='-96px';rival.style.opacity='0';});
+   turfLater(15900,function(){heroSay(cs.heroBye,2800);runnerJump();});
+   turfLater(17900,turfEnd);
+   return;
+  }
+
+  /* --- 영역다툼: 패턴 6종 + 유저 광클 개입 + 가끔 필살기 --- */
+  var scenarios=[
+   {id:'clash',title:'⚔ 영역다툼!',prop:'',open:'말로 안 되면 몸으로!',mid:'아직 멀었어!'},
+   {id:'ambush',title:'⚔ 기습이다!',prop:'💨',open:'기습이다! 받아라!',mid:'기습은 비겁해!'},
+   {id:'food',title:'🍖 간식 쟁탈전!',prop:'🍖',open:'그 고기는 내 거야!',mid:'간식은 못 양보해!'},
+   {id:'spot',title:'☀️ 낮잠 자리 쟁탈!',prop:'💤',open:'여긴 내 낮잠 자리야!',mid:'햇살 좋은 자리는 내 거!'},
+   {id:'chase',title:'💨 추격전!',prop:'',open:'잡히면 끝이야!',mid:'너무 빨라…!'},
+   {id:'skill',title:'✨ 기술 선빵 대결!',prop:'✨',open:'기술로 승부하자!',mid:'기술은 나도 있어!'}
+  ];
+  var sc=pickScenario(scenarios,lastTurfScenario);lastTurfScenario=sc.id;
+  var ultWho=(Math.random()<0.28)?(Math.random()<0.55?'hero':'foe'):null; /* 가끔 필살기 */
+  say(cx,by,sc.title+' '+MON_NAME[pal]+' vs '+MON_NAME[foe],3400);
+  showProp(sc.prop);
+  turfLater(1300,function(){rival.classList.add('growl');
+   foeSay(pick(TURF_TALK[foe].t),2800);});
+  turfLater(3000,function(){rival.classList.remove('growl');
+   heroSay(pick(TURF_TALK[pal].r),2800);});
+  turfLater(4400,function(){ /* 유저 개입 시작 */
+   turfHelpOn=true;if(rival)rival.classList.add('helpable');
+   turfHelpEl=document.createElement('div');turfHelpEl.id='turfHelp';turfHelpEl.setAttribute('aria-hidden','true');
+   turfHelpEl.innerHTML='<span class="th-label">👆 적을 광클해서 도와줘! 0 / 8</span><div class="th-bar"><div class="th-fill"></div></div>';
+   header.appendChild(turfHelpEl);
+   heroSay(pick(TURF_COMMON.help),3000);});
+  turfLater(5900,function(){foeSay(sc.open,2400);});
+  /* 1차 액션: 패턴마다 다르게 */
+  if(sc.id==='ambush'){
+   turfLater(7100,function(){rival.classList.add('charge');
+    rival.style.left='calc(50% - 68px)';runner.style.right='10px';});
+   turfLater(7650,function(){clash(false);rival.classList.remove('charge');
+    setPos('calc(50% - 118px)','calc(50% - 118px)');
+    heroSay(pick(TURF_COMMON.hurt),2400);});
+  }else if(sc.id==='chase'){
+   turfLater(7100,function(){rival.classList.add('charge');runner.classList.add('charge');
+    setPos('calc(50% - 40px)','14px');});
+   turfLater(8000,function(){setPos('calc(50% - 130px)','calc(50% - 60px)');
+    var p=turfPos(runner);burst(p.x,p.y+24,12,false);});
+   turfLater(8900,function(){chargeBoth();});
+   turfLater(9450,function(){clash(false);retreat();foeSay(pick(TURF_COMMON.hurt),2400);});
+  }else if(sc.id==='skill'){
+   turfLater(7100,function(){var fp=turfPos(rival),fsk=monSkill(foe);
+    foeSay(pick(TURF_COMMON.skill)+(fsk?fsk.n:'흥!'),2600);
+    sigFx(fp.x,fp.y+26,1,MON[foe],true,fsk);});
+   turfLater(8800,function(){var hp=turfPos(runner),hsk=monSkill(pal);
+    heroSay(pick(TURF_COMMON.skill)+(hsk?hsk.n:'받아라!'),2600);
+    sigFx(hp.x,hp.y+26,-1,MON[pal],true,hsk);});
+  }else{ /* clash·food·spot: 정면 돌진 (간식·자리는 소품 쪽으로) */
+   turfLater(7100,function(){chargeBoth();});
+   turfLater(7650,function(){clash(false);retreat();
+    foeSay(pick(TURF_COMMON.hurt),2400);});
+  }
+  turfLater(10800,function(){heroSay(sc.mid,2200);});
+  /* 기술 교환 또는 필살기 */
+  turfLater(12200,function(){
+   if(ultWho){ /* 필살기 패턴 */
+    var isHero=ultWho==='hero'||turfHelpCount>=4;
+    ultWho=isHero?'hero':'foe';
+    var key=isHero?pal:foe,ult=monUltimate(key);
+    var sayFn=isHero?heroSay:foeSay;
+    sayFn(pick(TURF_COMMON.ult),2600);
+    if(isHero){runner.classList.remove('stretch');void runner.offsetWidth;runner.classList.add('stretch');}
+    else if(rival){rival.classList.add('growl');}
+    turfLater(1600,function(){
+     if(rival)rival.classList.remove('growl');
+     var pos=isHero?turfPos(runner):turfPos(rival);
+     sayFn('💥 '+(ult?ult.n:'필살기!!'),3000);
+     aoeFx(MON[key],isHero?runner:rival);
+     sigFx(pos.x,pos.y+26,isHero?-1:1,MON[key],true,ult?{n:ult.n,fx:ult.fx,ult:true}:null);
+     var target=isHero?rival:runner;
+     if(target){target.classList.add('hit');
+      setTimeout(function(){if(target)target.classList.remove('hit')},700);}
+     if(isHero&&rival)rival.style.left='12px';
+     if(!isHero)runner.style.right='10px';
+    });
+    turfLater(3400,function(){(isHero?foeSay:heroSay)(pick(TURF_COMMON.ultHit),2600);});
+    return;
+   }
+   var hsk2=monSkill(pal);
+   heroSay(pick(TURF_COMMON.skill)+(hsk2?hsk2.n:'받아라!'),2600);
+   (function(){var hp=turfPos(runner);sigFx(hp.x,hp.y+26,-1,MON[pal],true,hsk2);})();
+   turfLater(1700,function(){foeSay(pick(TURF_COMMON.skillReply),2200);});
+   turfLater(3200,function(){var fsk2=monSkill(foe);
+    foeSay(pick(TURF_COMMON.skill)+(fsk2?fsk2.n:'흥!'),2600);
+    if(rival){var fp=turfPos(rival);sigFx(fp.x,fp.y+26,1,MON[foe],true,fsk2);}});
+   turfLater(4700,function(){heroSay(pick(TURF_COMMON.skillReply),2200);});
+  });
+  turfLater(19000,function(){ /* 마지막 돌진 */
+   if(sc.id==='chase'){rival.classList.add('charge');runner.classList.add('charge');
+    setPos('calc(50% - 60px)','calc(50% - 76px)');}
+   else chargeBoth();});
+  turfLater(19550,function(){clash(true);retreat();});
+  turfLater(20500,function(){
+   turfHelpOn=false;if(rival)rival.classList.remove('helpable');
+   if(turfHelpEl){turfHelpEl.style.opacity='0';
+    (function(el){setTimeout(function(){el.remove();if(turfHelpEl===el)turfHelpEl=null;},350);})(turfHelpEl);}
+   var winChance=0.7+Math.min(turfHelpCount,8)*0.04;
+   if(ultWho==='hero')winChance+=0.15;
+   if(ultWho==='foe')winChance-=0.15;
+   winChance=Math.max(0.35,Math.min(0.98,winChance));
+   if(turfHelpCount>=8)winChance=1; /* 광클 8번이면 확정 승리 */
+   if(Math.random()<winChance){ /* 상대 도망 */
     foeSay(pick(TURF_COMMON.lose),2900);
     rival.classList.add('flee');rival.style.left='-96px';rival.style.opacity='0';
-    turfLater(1700,function(){heroSay(pick(TURF_COMMON.win),3100);runnerJump();});
+    turfLater(1700,function(){
+     heroSay(turfHelpCount>0?pick(TURF_COMMON.thanks):pick(TURF_COMMON.win),3100);runnerJump();});
    }else{ /* 주인공이 밀려남 */
     runner.style.right='10px';runner.classList.add('hit');
     setTimeout(function(){runner.classList.remove('hit')},500);
     foeSay(pick(TURF_COMMON.win),2900);
     turfLater(1700,function(){if(!rival)return;
      rival.classList.add('flee');rival.style.left='-96px';rival.style.opacity='0';
-     heroSay(pick(TURF_COMMON.lose),3100);});
+     heroSay(turfHelpCount>0?pick(TURF_COMMON.sorry):pick(TURF_COMMON.lose),3100);});
    }});
-  turfLater(22800,turfEnd);
+  turfLater(25200,turfEnd);
  }
  /* 첫 등장은 업데이트 후 곧 볼 수 있게 50초 뒤, 이후 1.5~2.5분 간격 확률 */
  (function turfLoop(first){setTimeout(function(){
@@ -3695,6 +3865,7 @@ lastY=y;tick=false})},{passive:true});})();
  /* --- 배경 눌렀을 때 포효 --- */
  header.addEventListener('click',function(e){
   if(e.target.closest('button,a,details,select,input,textarea,#navRunner'))return;
+  if(turfActive){turfHelpTap(e.clientX,e.clientY);return;}
   document.body.classList.remove('hero-roar');void header.offsetWidth;
   document.body.classList.add('hero-roar');
   setTimeout(function(){document.body.classList.remove('hero-roar')},760);
@@ -4191,7 +4362,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.21.115').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.21.116').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4894,6 +5065,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.21.116",d:"12월 21일",items:["영역다툼 패턴이 6가지로 늘었어요 — 정면 돌진·기습·간식 쟁탈·낮잠 자리·추격·기술 선빵, 잡담도 간식 나눠 먹기·같이 낮잠·환경생물 구경·자랑 타임까지","영역다툼 때 캐릭터가 도와달라고 해요 — 적을 광클하면 때리면서 승률이 오르고, 8번이면 확정 승리예요","가끔 필살기가 나가요 — 몬스터마다 기술이 3종으로 늘었고, 세 번째 기술이 화면 전체 필살기예요 (캐릭터 연타 기술도 3종 중 랜덤)"]},
   {v:"2026.12.21.115",d:"12월 21일",items:["길드 QnA 답변·질문 쓰던 내용이 안 날아가요 — 슬라이드·탭 이동·목록 새로고침에도 초안이 임시저장돼요","입력 중에는 목록 갱신이 입력 칸을 덮지 않아요 — 등록에 성공하면 초안은 지워져요"]},
   {v:"2026.12.21.114",d:"12월 21일",items:["길드 QnA에서 이 폰에서 쓴 질문·답변에만 \u2018내 글\u2019 표시가 붙어요 — 남이 같은 이름으로 올린 글과 구분돼요","내 질문도 지울 수 있어요 — 내 질문 아래 지우기 버튼 (달린 답변도 같이 사라져요)"]},
   {v:"2026.12.21.113",d:"12월 21일",items:["길드 QnA 내 답변을 지울 수 있어요 — 내 답변 아래 지우기 버튼","QnA 답변 쓸 때 키보드가 대화와 입력창을 가리던 것을 고쳤어요"]},
@@ -4941,7 +5113,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.21.115",KEY="mho-release-seen";
+ var CUR="2026.12.21.116",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
