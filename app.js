@@ -509,27 +509,73 @@ function vgState(){
 }
 function vgCosts(){return vgState().pat==="43311"?[4,3,3,1,1]:[3,3,3,1,1]}
 function vgMon(name){return VISAGES.find(v=>v[0]===name)}
+let vgPickSlot=-1;
+function vgImg(name){return (typeof VISAGE_IMG!=="undefined")?VISAGE_IMG[name]:null}
+function vgImgTag(name){const src=vgImg(name);
+ return src?'<img src="'+src+'" alt="'+esc(name)+' 삽화" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=&quot;empty&quot;>🎨</span>\'">':'<span class="empty">🎨</span>'}
+const VG_ELDER=["크샬다오라","네르기간테","루가 에알다"];
+/* 기본 옵션 Lv.1 [상옵, 최상옵] — 영상 표 캡처 수치 */
+const VG_BASE={4:{"회심":[2.80,3.51],"오의":[2.89,3.62]},
+ 3:{"속성":[3.91,4.88],"오의":[2.67,3.34]},
+ 1:{"회심":[1.47,1.84],"속성":[2.49,3.11],"오의":[1.45,1.81]},
+ elder:{"속성":[4.27,4.27],"오의":[2.92,2.92]}};
+function vgTotals(filled,counts){
+ /* 각 삽화 기본 옵션 2줄을 한 스탯으로 몰빵했을 때의 최대 합계(스탯별 따로 계산) */
+ const stats=["속성","회심","오의"],base={};
+ stats.forEach(st=>{base[st]=[0,0];
+  filled.forEach(x=>{
+   const table=VG_ELDER.includes(x.slot.n)?VG_BASE.elder:VG_BASE[x.cost];
+   const v=table&&table[st];if(!v)return;
+   base[st][0]+=2*v[0];base[st][1]+=2*v[1];
+  })});
+ const setBonus={"속성":0,"회심":0,"오의":0};
+ Object.keys(counts).forEach(name=>{
+  const n=counts[name];
+  if(name==="강룡"){setBonus["속성"]+=n>=2?3:2;return}
+  if(n<2)return;
+  if(["작염","빙상","용뢰","수어","파룡"].includes(name))setBonus["속성"]+=5;
+  if(["무예","공명"].includes(name))setBonus["회심"]+=5;
+  if(["은혜","인도","수호"].includes(name))setBonus["오의"]+=5;
+ });
+ return stats.map(st=>({st,base:base[st],bonus:setBonus[st],
+  hi:base[st][1]+setBonus[st],lo:base[st][0]+setBonus[st]}));
+}
 function renderVgTest(){
  const vt=vgState(),costs=vgCosts();
  document.querySelectorAll("#vgPattern button").forEach(b=>b.classList.toggle("on",b.dataset.vgpat===vt.pat));
  $("vgCoreBonus").checked=!!vt.bonus;
  $("vgSlots").innerHTML=costs.map((c,i)=>{
   const slot=vt.slots[i]||{n:"",s:""},mon=vgMon(slot.n);
-  const mons=VISAGES.filter(v=>v[1]===c);
-  const setOpts=mon?mon[2]:[];
-  return '<div class="vg-slot"><div class="lab">'+(i===0?"코어":(i+1)+"번")+'<span>비용 '+c+'</span></div>'
-   +'<select data-vgmon="'+i+'" aria-label="'+(i===0?"코어":(i+1)+"번")+' 슬롯 몬스터"><option value="">몬스터 고르기</option>'
-   +mons.map(v=>'<option value="'+esc(v[0])+'"'+(v[0]===slot.n?" selected":"")+'>'+esc(v[0])+'</option>').join("")+'</select>'
-   +'<select data-vgset="'+i+'" aria-label="'+(i===0?"코어":(i+1)+"번")+' 슬롯 세트"'+(mon?"":" disabled")+'>'
-   +(mon?setOpts.map(x=>'<option value="'+esc(x)+'"'+(x===slot.s?" selected":"")+'>'+esc(x)+'</option>').join(""):'<option value="">세트</option>')
-   +'</select></div>';
+  let html='<button type="button" class="vg-slotcard'+(vgPickSlot===i?" on":"")+'" data-vgslot="'+i+'" aria-label="'+(i===0?"코어":(i+1)+"번")+' 슬롯 삽화 고르기">'
+   +(mon?vgImgTag(slot.n):'<span class="empty">＋</span>')
+   +'<span><b>'+(mon?esc(slot.n):"삽화 고르기")+'</b><span class="meta">'+(i===0?"코어":"슬롯 "+(i+1))+' · 비용 '+c+(mon?" · "+esc(VG_SET_FULL[slot.s]||slot.s):" · 눌러서 카드에서 골라요")+'</span></span>'
+   +'<span class="chev2">'+(vgPickSlot===i?"▴":"▾")+'</span></button>';
+  if(mon&&mon[2].length>1){
+   html+='<div class="vg-setchips" role="group" aria-label="세트 고르기">'
+    +mon[2].map(x=>'<button type="button" data-vgsetbtn="'+i+'" data-vgsetval="'+esc(x)+'" class="'+(x===slot.s?"on":"")+'">'+esc(VG_SET_FULL[x]||x)+'</button>').join("")
+    +'</div>';
+  }
+  if(vgPickSlot===i){
+   const mons=VISAGES.filter(v=>v[1]===c);
+   html+='<div class="vg-picker">'
+    +mons.map(v=>'<button type="button" class="vg-pick'+(v[0]===slot.n?" on":"")+'" data-vgpick="'+esc(v[0])+'" data-vgsloti="'+i+'">'
+      +vgImgTag(v[0])+esc(v[0])
+      +'<span class="sets">'+v[2].map(x=>esc(x)).join(" / ")+'</span></button>').join("")
+    +'<button type="button" class="vg-pick" data-vgpick="" data-vgsloti="'+i+'"><span class="empty" style="width:52px;height:52px;margin:0 auto 5px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--text) 7%,transparent)">✕</span>비우기</button>'
+    +'</div>';
+  }
+  return html;
  }).join("");
- document.querySelectorAll("[data-vgmon]").forEach(sel=>sel.onchange=()=>{
-  const i=+sel.dataset.vgmon,mon=vgMon(sel.value);
-  vt.slots[i]={n:sel.value,s:mon?mon[2][0]:""};save();renderVgTest();
+ document.querySelectorAll("[data-vgslot]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.vgslot;vgPickSlot=(vgPickSlot===i?-1:i);renderVgTest();
  });
- document.querySelectorAll("[data-vgset]").forEach(sel=>sel.onchange=()=>{
-  vt.slots[+sel.dataset.vgset].s=sel.value;save();renderVgTest();
+ document.querySelectorAll("[data-vgpick]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.vgsloti,mon=vgMon(b.dataset.vgpick);
+  vt.slots[i]={n:b.dataset.vgpick,s:mon?mon[2][0]:""};
+  vgPickSlot=-1;save();renderVgTest();
+ });
+ document.querySelectorAll("[data-vgsetbtn]").forEach(b=>b.onclick=()=>{
+  vt.slots[+b.dataset.vgsetbtn].s=b.dataset.vgsetval;save();renderVgTest();
  });
  // 결과 계산
  const filled=vt.slots.map((slot,i)=>({slot,cost:costs[i],mon:vgMon(slot.n)})).filter(x=>x.mon&&x.slot.s);
@@ -541,8 +587,16 @@ function renderVgTest(){
  const setInfo={};VISAGE_SETS.forEach(x=>{setInfo[x[0]]=x});
  let html="<b>비용 "+total+" / 12</b>"+(filled.length<5?' <span style="color:var(--muted)">· 빈 슬롯 '+(5-filled.length)+'개</span>':"")
   +(total>12?' <b class="hot">비용 초과!</b>':"");
+ if(filled.length){
+  const label={"속성":"속성 대미지","회심":"회심률","오의":"오의 충전"};
+  html+='<div class="vg-totals">'+vgTotals(filled,counts).map(t=>
+   '<div><span>'+label[t.st]+' 몰빵 최대</span><b>'+t.hi.toFixed(2)+'%</b>'
+   +'<span>상옵이면 '+t.lo.toFixed(2)+'%</span>'
+   +'<span>기본 '+t.base[1].toFixed(2)+'% + 세트 '+t.bonus+'%</span></div>').join("")+'</div>'
+   +'<span style="color:var(--muted)">기본 옵션 2줄을 전부 그 스탯으로 뽑았을 때 Lv.1 기준이에요. 세 스탯을 동시에 다 챙기진 못하고, 4세트 조건부 효과는 안 넣었어요.</span>';
+ }
  const names=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
- if(!names.length)html+="<br>몬스터를 고르면 세트 발동 여부가 여기 떠요.";
+ if(!names.length)html+="<br>삽화를 고르면 세트 발동과 합계 수치가 여기 떠요.";
  names.forEach(name=>{
   const n=counts[name],info=setInfo[VG_SET_FULL[name]]||[];
   html+="<br><b>"+esc(VG_SET_FULL[name]||name)+" "+n+"개</b>"
@@ -561,6 +615,10 @@ function renderVgTest(){
  if(core)html+='<br><span style="color:var(--muted)">코어: '+esc(core.slot.n)+' — 주요 효과는 코어 칸에서만 발동해요.</span>';
  $("vgResult").innerHTML=html;
 }
+function vgShowTab(name){
+ document.querySelectorAll("#vgTabs button").forEach(b=>b.classList.toggle("on",b.dataset.vgtab===name));
+ ["test","guide","dex"].forEach(k=>{const p=$("vg-panel-"+k);if(p)p.classList.toggle("on",k===name)});
+}
 function renderVgDex(){
  const q=($("vgDexSearch").value||"").trim();
  const setF=$("vgDexSet").value||"전체";
@@ -568,15 +626,16 @@ function renderVgDex(){
   &&(setF==="전체"||v[2].includes(setF))&&(!q||v[0].includes(q)));
  $("vgDexCount").textContent=list.length+"종 표시 중 · 전체 "+VISAGES.length+"종";
  $("vgDexList").innerHTML=list.length?list.map(v=>
-  '<button type="button" class="vg-dex-row" data-vgdex="'+esc(v[0])+'" aria-label="'+esc(v[0])+' 삽화를 세팅 테스트에 넣기">'
-  +'<b>'+esc(v[0])+'</b><span class="cost">비용 '+v[1]+'</span>'
+  '<button type="button" class="vg-dex-card" data-vgdex="'+esc(v[0])+'" aria-label="'+esc(v[0])+' 삽화를 세팅 테스트에 넣기">'
+  +vgImgTag(v[0])+esc(v[0])+'<span class="cost">비용 '+v[1]+'</span>'
   +'<span class="sets">'+v[2].map(x=>esc(VG_SET_FULL[x]||x)).join(" / ")+'</span></button>').join("")
   :'<p class="small">조건에 맞는 삽화가 없어요.</p>';
  document.querySelectorAll("[data-vgdex]").forEach(b=>b.onclick=()=>{
   const mon=vgMon(b.dataset.vgdex),vt=vgState(),costs=vgCosts();
   let idx=vt.slots.findIndex((slot,i)=>!slot.n&&costs[i]===mon[1]);
   if(idx<0)idx=costs.findIndex(c=>c===mon[1]);
-  if(idx<0){$("vgResult").innerHTML="<b>"+esc(mon[0])+"</b>은(는) 비용 "+mon[1]+"이라 지금 패턴("+costs.join("·")+")에 넣을 칸이 없어요. 패턴을 바꿔보세요.";return}
+  vgShowTab("test");
+  if(idx<0){renderVgTest();$("vgResult").innerHTML="<b>"+esc(mon[0])+"</b>은(는) 비용 "+mon[1]+"이라 지금 패턴("+costs.join("·")+")에 넣을 칸이 없어요. 패턴을 바꿔보세요.";return}
   vt.slots[idx]={n:mon[0],s:mon[2][0]};save();renderVgTest();
   $("vgSlots").scrollIntoView({behavior:"smooth",block:"center"});
  });
@@ -585,6 +644,7 @@ function renderVisage(){
  document.querySelector("#visageTable tbody").innerHTML=VISAGE_SETS.map(s=>
   "<tr><td>"+esc(s[0])+"</td><td>"+esc(s[1])+"</td><td>"+esc(s[2])+"</td></tr>").join("");
  if(!$("vgSlots"))return;
+ document.querySelectorAll("#vgTabs button").forEach(b=>b.onclick=()=>vgShowTab(b.dataset.vgtab));
  document.querySelectorAll("#vgPattern button").forEach(b=>b.onclick=()=>{
   const vt=vgState();vt.pat=b.dataset.vgpat;
   const costs=vgCosts(),core=vgMon(vt.slots[0].n);
