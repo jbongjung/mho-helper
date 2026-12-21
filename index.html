@@ -1722,6 +1722,8 @@ body.sheet-open .sheet .panel{max-height:min(86vh,calc(100dvh - 12px))}
 #gqText{display:block;font-size:13.5px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #gqMeta{display:block;font-size:11px;font-weight:600;opacity:.78;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #guildQnaBar .gq-go{flex:0 0 auto;font-size:15px;font-weight:900;opacity:.85}
+#guildQnaBar .gq-new{flex:0 0 auto;display:none;font-size:11.5px;font-weight:900;color:#fff;background:#e03131;border-radius:999px;padding:4px 8px}
+#guildQnaBar .gq-new.on{display:inline-block}
 body[data-theme="contrast"] #guildQnaBar{background:#000;border-color:#ff6a00}
 body[data-theme="notebook"] #guildQnaBar{background:color-mix(in srgb,#fff8ea 88%,transparent);color:#3a2c1c}
 @media(min-width:768px){#guildQnaBar{max-width:560px}}
@@ -1762,7 +1764,7 @@ header{min-height:480px}
 <header>
 <div id="heroBg" aria-hidden="true"></div>
 <button id="guildNotice" type="button" aria-label="길드 공지, 눌러서 공지 쓰기"><span class="gn-pin" aria-hidden="true">📌</span><span class="gn-main"><span id="gnText">공지 불러오는 중…</span><span id="gnMeta" style="display:block"></span></span><span class="gn-write">공지 쓰기</span></button>
-<button id="guildQnaBar" type="button" aria-label="길드 QnA, 눌러서 질문과 답변 보기"><span class="gq-badge">QnA</span><span class="gq-main"><span id="gqText">질문 불러오는 중…</span><span id="gqMeta"></span></span><span class="gq-go" aria-hidden="true">›</span></button>
+<button id="guildQnaBar" type="button" aria-label="길드 QnA, 눌러서 질문과 답변 보기"><span class="gq-badge">QnA</span><span class="gq-main"><span id="gqText">질문 불러오는 중…</span><span id="gqMeta"></span></span><span class="gq-new" id="gqNew"></span><span class="gq-go" aria-hidden="true">›</span></button>
 <div class="title-row"><h1>몬헌 DR</h1>
 <details class="bgm-details"><summary>BGM <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <span class="small" id="bgmState">정지</span><span class="chev">›</span></summary><div class="detail">
 <div class="bgm-mini"><div class="bgm-disc" aria-hidden="true"></div><div class="bgm-mini-main"><b id="bgmTitle">배경 BGM</b><div class="bgm-mini-sub"><span class="bgm-src" id="bgmDesc">공식 음원</span><span class="bgm-state" id="bgmPlayState">정지</span></div></div><button class="btn" id="bgmBtn" type="button">재생</button></div>
@@ -1778,7 +1780,7 @@ header{min-height:480px}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.97</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.98</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1995,18 +1997,19 @@ header{min-height:480px}
 <div id="appBox">
 <div id="appDownload">
 <b>안드로이드 앱</b>
-<p class="small" style="margin:4px 0 10px">새 소식 알림 · 모험단 파티 12·18시 · 토요일 격투장 20:15 (5분 전)</p>
+<p class="small" style="margin:4px 0 10px">새 소식·QnA 알림 · 모험단 파티 12·18시 · 토요일 격투장 20:15 (5분 전)</p>
 <a class="btn" id="apkDownload" href="./mho-app.b64.txt" style="display:inline-block;text-decoration:none">앱 다운로드</a>
 <p class="small" style="margin-top:12px"><b>아이폰</b> 사파리 공유 → 홈 화면에 추가</p><p class="small" style="margin-top:10px">설치 경고 시 세부정보 → 무시하고 설치</p>
 </div>
 <div id="appSettings" style="display:none">
 <b>알림·알람 설정</b> <span class="small" id="appVer"></span>
 <label class="switch-row">새 소식 팝업 알림<input type="checkbox" id="setNews"></label>
+<label class="switch-row">길드 QnA 새 질문·답변 알림<input type="checkbox" id="setQna"></label>
 <label class="switch-row">모험단 파티 알람 (매일 12·18시, 5분 전)<input type="checkbox" id="setCarnival"></label>
 <label class="switch-row">모험단 격투장 알람 (토 20:15, 5분 전)<input type="checkbox" id="setClash"></label>
 <p class="small" id="permStatus" style="margin:10px 0"></p>
 <p class="row"><button class="btn" id="permBtn">알람 울리게 허용하기</button><button class="btn ghost" id="testAlarmBtn">알람 테스트</button></p>
-<p class="small" style="margin-top:10px">새 소식 4시간마다 확인 · 한국 서버 기준</p>
+<p class="small" style="margin-top:10px">새 소식 4시간마다 · QnA 15분마다 확인 (절전 정책으로 늦을 수 있어요) · 한국 서버 기준</p>
 </div>
 </div>
 </div>
@@ -2105,9 +2108,9 @@ header{min-height:480px}
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.21.97"></script>
-<script src="app.js?v=2026.12.21.97"></script>
-<script src="runner.js?v=2026.12.21.97"></script>
+<script src="data.js?v=2026.12.21.98"></script>
+<script src="app.js?v=2026.12.21.98"></script>
+<script src="runner.js?v=2026.12.21.98"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2181,7 +2184,7 @@ header{min-height:480px}
   var box=document.getElementById('appSettings');
   box.style.display='block';
   document.getElementById('appVer').textContent='v'+MhoNative.getVersion();
-  var map={setNews:'news_push',setCarnival:'alarm_carnival',setClash:'alarm_clash'};
+  var map={setNews:'news_push',setQna:'qna_push',setCarnival:'alarm_carnival',setClash:'alarm_clash'};
   Object.keys(map).forEach(function(id){
     var el=document.getElementById(id);
     el.checked=MhoNative.getSetting(map[id]);
@@ -2215,7 +2218,7 @@ header{min-height:480px}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.21.97", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.21.98", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2359,7 +2362,7 @@ header{min-height:480px}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.97";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.98";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -3964,7 +3967,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.21.97').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.21.98').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4211,11 +4214,13 @@ lastY=y;tick=false})},{passive:true});})();
  var TG_PAGES=["mho-dr-guild-qna-12-21","mho-dr-guild-qna-backup-12-21"];
  var TG_API="https://api.telegra.ph/";
  var CACHE_KEY="mho-guild-qna-cache";
+ var SEEN_KEY="mho-qna-seen-ids",OWN_KEY="mho-qna-own-ids";
  var MAX_Q=40,MAX_A=30;
  var bar=document.getElementById("guildQnaBar"),gqText=document.getElementById("gqText"),gqMeta=document.getElementById("gqMeta");
  var sheet=document.getElementById("qnaSheet"),nameEl=document.getElementById("qnaName"),inputEl=document.getElementById("qnaInput");
  var countEl=document.getElementById("qnaCount"),askEl=document.getElementById("qnaAsk"),statusEl=document.getElementById("qnaStatus");
  var listEl=document.getElementById("qnaList");
+ var newEl=document.getElementById("gqNew");
  if(!bar||!sheet||!listEl)return;
  var items=[];
  function clean(v,max){return String(v==null?"":v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,"").trim().slice(0,max)}
@@ -4307,7 +4312,63 @@ lastY=y;tick=false})},{passive:true});})();
    listEl.appendChild(box);
   });
  }
- function render(){renderBar();renderList()}
+ function allEntryIds(){
+  var out=[];
+  items.forEach(function(q){out.push(q.id);q.answers.forEach(function(a){out.push(a.id)})});
+  return out;
+ }
+ function readIds(key){
+  try{var v=JSON.parse(localStorage.getItem(key)||"null");return Array.isArray(v)?v:null}catch(e){return null}
+ }
+ function ownIds(){return readIds(OWN_KEY)||[]}
+ function syncNative(){
+  try{
+   if(!window.MhoNative)return;
+   if(typeof MhoNative.setQnaName==="function")MhoNative.setQnaName(myName());
+   if(typeof MhoNative.markQnaSeen==="function")ownIds().forEach(function(id){MhoNative.markQnaSeen(id)});
+  }catch(e){}
+ }
+ function markOwn(id){
+  try{
+   var own=ownIds();if(own.indexOf(id)<0)own.push(id);
+   localStorage.setItem(OWN_KEY,JSON.stringify(own.slice(-200)));
+   var seen=readIds(SEEN_KEY)||[];if(seen.indexOf(id)<0)seen.push(id);
+   localStorage.setItem(SEEN_KEY,JSON.stringify(seen.slice(-400)));
+  }catch(e){}
+  syncNative();
+ }
+ function updateBadge(){
+  if(!newEl)return;
+  var seen=readIds(SEEN_KEY);
+  if(seen===null){
+   if(!items.length)return; /* 원격 로딩 전 빈 목록으로 기준선을 잡지 않는다 */
+   /* 첫 실행 기준선: 기존 글은 새 글로 세지 않는다 */
+   try{localStorage.setItem(SEEN_KEY,JSON.stringify(allEntryIds().slice(-400)))}catch(e){}
+   newEl.className="gq-new";newEl.textContent="";
+   try{if(navigator.clearAppBadge)navigator.clearAppBadge()}catch(e){}
+   return;
+  }
+  var own=ownIds(),me=myName(),count=0;
+  items.forEach(function(q){
+   if(seen.indexOf(q.id)<0&&own.indexOf(q.id)<0&&(!me||q.author!==me))count++;
+   q.answers.forEach(function(a){
+    if(seen.indexOf(a.id)<0&&own.indexOf(a.id)<0&&(!me||a.author!==me))count++;
+   });
+  });
+  if(count>0){
+   newEl.textContent="새 글 "+count;
+   newEl.className="gq-new on";
+   try{if(navigator.setAppBadge)navigator.setAppBadge(count)}catch(e){}
+  }else{
+   newEl.className="gq-new";newEl.textContent="";
+   try{if(navigator.clearAppBadge)navigator.clearAppBadge()}catch(e){}
+  }
+ }
+ function markAllSeen(){
+  try{localStorage.setItem(SEEN_KEY,JSON.stringify(allEntryIds().slice(-400)))}catch(e){}
+  updateBadge();
+ }
+ function render(){renderBar();renderList();updateBadge()}
  function readCache(){
   try{var c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");return c?validData(c.data):null}catch(e){return null}
  }
@@ -4368,6 +4429,7 @@ lastY=y;tick=false})},{passive:true});})();
  function saveName(n){
   if(!n)return;
   try{localStorage.setItem("mho-my-name",n);localStorage.setItem("mho-guild-notice-name",n)}catch(e){}
+  syncNative();
  }
  function cooldownLeft(){return 30000-(Date.now()-lastPostAt())}
  function publish(nextItems){
@@ -4384,6 +4446,7 @@ lastY=y;tick=false})},{passive:true});})();
   if(!nameEl.value)nameEl.value=myName();
   countEl.textContent=inputEl.value.length+" / 300";
   sheet.classList.add("on");
+  markAllSeen();
   refresh();
  }
  function closeSheet(){sheet.classList.remove("on")}
@@ -4401,7 +4464,7 @@ lastY=y;tick=false})},{passive:true});})();
   publish(mergeItems([q],items)).then(function(res){
    askEl.disabled=false;
    if(res.ok){
-    items=res.items;saveName(author);writeCache(Date.now());render();
+    items=res.items;saveName(author);markOwn(q.id);writeCache(Date.now());render();
     inputEl.value="";countEl.textContent="0 / 300";
     statusEl.textContent="질문 올라갔어!";
    }else statusEl.textContent="올리기에 실패했어. 연결 확인하고 다시 눌러줘.";
@@ -4421,12 +4484,13 @@ lastY=y;tick=false})},{passive:true});})();
   publish(next).then(function(res){
    submit.disabled=false;
    if(res.ok){
-    items=res.items;saveName(author);writeCache(Date.now());render();
+    items=res.items;saveName(author);markOwn(a.id);writeCache(Date.now());render();
     statusEl.textContent="답변 올라갔어!";
    }else statusEl.textContent="답변 올리기에 실패했어. 연결 확인하고 다시 눌러줘.";
   }).catch(function(){submit.disabled=false;statusEl.textContent="답변 올리기에 실패했어. 연결 확인하고 다시 눌러줘."});
  }
  var cached=readCache();if(cached)items=cached;
+ syncNative();
  render();
  refresh();
  setInterval(refresh,60*1000);
@@ -4440,6 +4504,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.21.98",d:"12월 21일",items:["길드 QnA 새 질문·답변 알림 — 안드로이드 앱 1.27에서 15분마다 확인해 알려줘요 (알림·알람 설정에서 켜고 끄기, 내 글은 제외)","아이폰은 앱을 열면 QnA 띠에 새 글 배지가 떠요 — 눌러서 확인하면 사라져요"]},
   {v:"2026.12.21.97",d:"12월 21일",items:["길드 QnA 추가 — 공지 띠 아래에서 최신 질문·답을 바로 보고, 눌러서 질문하고 답할 수 있어요","이름은 테마 패널에서 고른 내 이름을 그대로 써요"]},
   {v:"2026.12.21.96",d:"12월 21일",items:["개념글 원문 화면이 크게 열려요 — 얇은 띠처럼 눌리던 원문 높이를 화면 대부분으로 키웠어요"]},
   {v:"2026.12.21.95",d:"12월 21일",items:["개념글 원문이 디시 사이트 그대로 열리고 그림도 원문 안에서 보여요","요약 그림을 눌러도 다운로드되지 않아요"]},
@@ -4469,7 +4534,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.21.97",KEY="mho-release-seen";
+ var CUR="2026.12.21.98",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
