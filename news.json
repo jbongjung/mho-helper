@@ -1,15 +1,15 @@
 {
- "checked_at": "2026-12-21T09:41:51+09:00",
+ "checked_at": "2026-12-21T16:49:24+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
-   "bytes": 212901,
-   "hash": "f4478b5c9853686b"
+   "bytes": 213681,
+   "hash": "d3ba017ebfaad0d8"
   },
   "gamewith_latest": {
    "status": 200,
-   "bytes": 292396,
-   "hash": "26c7f49b2be162d0"
+   "bytes": 294513,
+   "hash": "3db2fbdfdd73742b"
   },
   "gamenavi_events": {
    "status": 200,
@@ -23,33 +23,33 @@
   },
   "gamewith_monsters": {
    "status": 200,
-   "bytes": 567294,
-   "hash": "58db194cafcc21a1"
+   "bytes": 567888,
+   "hash": "877b462fafcd11b1"
   },
   "gamewith_adventurers": {
    "status": 200,
-   "bytes": 252233,
-   "hash": "8cfedde99aa89c3b"
+   "bytes": 252827,
+   "hash": "62a58f905343a5e1"
   },
   "gamewith_best_builds": {
    "status": 200,
-   "bytes": 528550,
-   "hash": "f7dff1aeb24a1b76"
+   "bytes": 528584,
+   "hash": "6233f25550b2e9b4"
   },
   "gamewith_hero_build": {
    "status": 200,
-   "bytes": 268804,
-   "hash": "40c1ba6867b8ddbe"
+   "bytes": 269398,
+   "hash": "0b04b5ea7f364c9e"
   },
   "gamewith_gacha": {
    "status": 200,
-   "bytes": 185423,
-   "hash": "68a4fc471d21485c"
+   "bytes": 186017,
+   "hash": "e1ea7c4647feaadf"
   },
   "gamewith_visage": {
    "status": 200,
-   "bytes": 200162,
-   "hash": "795276719008f4eb"
+   "bytes": 200756,
+   "hash": "8a71dcf6a972ab9d"
   },
   "mho_planner": {
    "status": 200,
@@ -2003,7 +2003,16 @@
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [],
+ "changed_sources": [
+  "gamewith_events",
+  "gamewith_latest",
+  "gamewith_monsters",
+  "gamewith_adventurers",
+  "gamewith_best_builds",
+  "gamewith_hero_build",
+  "gamewith_gacha",
+  "gamewith_visage"
+ ],
  "dc_leaks": [
   {
    "no": 38720,
@@ -2456,5 +2465,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-21T09:41:51+09:00"
+ "last_attempt_at": "2026-12-21T16:49:24+09:00"
 }
