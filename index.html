@@ -2029,6 +2029,30 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 .vg-dex-card .cost{color:var(--accent);font-weight:900;font-size:11.5px;display:block}
 .vg-dex-card .sets{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
 @media(max-width:430px){.vg-setchips{margin-left:0}}
+
+/* ===== v2026.12.22.132 삽화 등급 색깔(금·보라·파랑) 통일·범례 =====
+   삽화 색은 몬스터별 색이 아니라 등급 구분: 모든 몬스터 삽화에
+   금색(전설)·보라색(영웅)·파란색(희귀) 세 등급이 다 있음.
+   카드 그림은 예시 등급이라, 모든 카드에 세 등급 점을 같이 표시함. */
+.vg-grade-legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.vg-grade{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+ font-size:13px;font-weight:900;border:1.5px solid}
+.vg-grade i{width:11px;height:11px;border-radius:50%;flex:none}
+.vg-grade.gold{color:#8a5a00;border-color:#d9a521;background:color-mix(in srgb,#f5c542 24%,transparent)}
+.vg-grade.gold i{background:linear-gradient(135deg,#ffe08a,#d9a521)}
+.vg-grade.purple{color:#6d3fc0;border-color:#9b6fe0;background:color-mix(in srgb,#9b6fe0 18%,transparent)}
+.vg-grade.purple i{background:linear-gradient(135deg,#c4a6f5,#7a4fd0)}
+.vg-grade.blue{color:#1d5fa8;border-color:#4a90d9;background:color-mix(in srgb,#4a90d9 16%,transparent)}
+.vg-grade.blue i{background:linear-gradient(135deg,#9fd0ff,#2f7fd0)}
+.vg-imgwrap{position:relative;display:inline-block;line-height:0}
+.vg-imgwrap .vg-dots{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+ display:flex;gap:3px;padding:3px 5px;border-radius:999px;background:rgba(20,14,8,.55);line-height:0}
+.vg-imgwrap .vg-dots i{width:8px;height:8px;border-radius:50%;display:block}
+.vg-imgwrap .vg-dots i:nth-child(1){background:linear-gradient(135deg,#ffe08a,#d9a521)}
+.vg-imgwrap .vg-dots i:nth-child(2){background:linear-gradient(135deg,#c4a6f5,#7a4fd0)}
+.vg-imgwrap .vg-dots i:nth-child(3){background:linear-gradient(135deg,#9fd0ff,#2f7fd0)}
+.vg-pick .vg-imgwrap,.vg-dex-card .vg-imgwrap{display:block;width:fit-content;margin:0 auto 5px}
+.vg-pick .vg-imgwrap img,.vg-dex-card .vg-imgwrap img{margin:0}
 </style>
 </head>
 <body>
@@ -2051,7 +2075,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.131</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.132</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2260,7 +2284,8 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <div class="seg" id="vgTabs"><button data-vgtab="test" class="on">세팅 테스트</button><button data-vgtab="guide">가이드</button><button data-vgtab="dex">삽화 도감</button></div>
 <div class="vg-panel on" id="vg-panel-test">
 <p class="sec-title">세팅 테스트 <span class="vg-kind paint">3·3·3·1·1</span></p>
-<p class="sec-note">슬롯을 누르면 삽화 카드가 떠요. 첫 칸이 <b>코어</b>예요. 같은 몬스터라도 개체마다 붙는 세트가 둘 중 하나라, 세트 칩도 같이 골라야 해요. 결과에 <b>속성·회심·오의를 얼마나 챙길 수 있는지</b>도 같이 떠요.</p>
+<p class="sec-note">슬롯을 누르면 삽화 카드가 떠요. 첫 칸이 <b>코어</b>예요. 같은 몬스터라도 개체마다 붙는 세트가 둘 중 하나라, 세트 칩도 같이 골라야 해요. 결과에 <b>속성·회심·오의를 얼마나 챙길 수 있는지</b>도 같이 떠요. 삽화 색깔은 몬스터별이 아니라 <b>등급</b>이라, 어느 몬스터든 금색·보라색·파란색 세 등급이 다 있어요.</p>
+<div class="vg-grade-legend" aria-label="삽화 등급 색깔 범례"><span class="vg-grade gold"><i></i>금색 · 전설</span><span class="vg-grade purple"><i></i>보라색 · 영웅</span><span class="vg-grade blue"><i></i>파란색 · 희귀</span></div>
 <div class="seg" id="vgPattern"><button data-vgpat="33311" class="on">3·3·3·1·1</button><button data-vgpat="43311">4·3·3·1·1</button></div>
 <div class="vg-tools">
 <button class="btn" type="button" id="vgPresetDealer">속성 딜러 예시</button>
@@ -2311,11 +2336,11 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <tr><td>서폿</td><td><b>버프에 먹는 속성 공격력·대미지%</b> · 생존이 필요하면 방어<span class="sub">오의 충전은 채색이 아니라 기본 옵션·세트에서 챙겨요</span></td></tr>
 </tbody></table>
 <table class="vg-table vg-num" style="margin-top:10px"><thead><tr><th>카드</th><th>공격력<br>최상 / 상</th><th>대미지<br>최상 / 상</th><th>속성 회심 피해<br>최상 / 상</th></tr></thead><tbody>
-<tr><td><span class="vg-badge">전설</span></td><td><b>51~60</b> / 36~48</td><td><b>2.87~3.38%</b> / 2.03~2.70%</td><td><b>4.30~5.06%</b> / 3.04~4.05%</td></tr>
-<tr><td>영웅</td><td><b>38~45</b> / 27~36</td><td><b>2.15~2.53%</b> / 1.52~2.03%</td><td><b>3.23~3.80%</b> / 2.28~3.04%</td></tr>
-<tr><td>희귀</td><td><b>26~30</b> / 18~24</td><td><b>1.43~1.69%</b> / 1.01~1.35%</td><td><b>2.15~2.53%</b> / 1.52~2.03%</td></tr>
+<tr><td><span class="vg-grade gold"><i></i>금색 · 전설</span></td><td><b>51~60</b> / 36~48</td><td><b>2.87~3.38%</b> / 2.03~2.70%</td><td><b>4.30~5.06%</b> / 3.04~4.05%</td></tr>
+<tr><td><span class="vg-grade purple"><i></i>보라색 · 영웅</span></td><td><b>38~45</b> / 27~36</td><td><b>2.15~2.53%</b> / 1.52~2.03%</td><td><b>3.23~3.80%</b> / 2.28~3.04%</td></tr>
+<tr><td><span class="vg-grade blue"><i></i>파란색 · 희귀</span></td><td><b>26~30</b> / 18~24</td><td><b>1.43~1.69%</b> / 1.01~1.35%</td><td><b>2.15~2.53%</b> / 1.52~2.03%</td></tr>
 </tbody></table>
-<p class="sec-note" style="margin-top:10px">공격력은 물리·불·물·번개·얼음·용 공통 범위예요. 채색 한 칸 등급은 최상옵(전설 롤) 1% · 상옵(영웅 롤) 10% · 나머지는 희귀 롤이에요. 딜러는 수치보다 <b>무기와 맞는 속성 공격력 칸 수</b>를 먼저 봐요.</p>
+<p class="sec-note" style="margin-top:10px">공격력은 물리·불·물·번개·얼음·용 공통 범위예요. 삽화 색깔은 몬스터별이 아니라 등급이에요 — 모든 몬스터에 금색(전설)·보라색(영웅)·파란색(희귀)이 다 있어요. 채색 한 칸 등급은 최상옵(전설 롤) 1% · 상옵(영웅 롤) 10% · 나머지는 희귀 롤이에요. 딜러는 수치보다 <b>무기와 맞는 속성 공격력 칸 수</b>를 먼저 봐요.</p>
 
 <p class="sec-title">4. 비용 12 조합</p>
 <table class="vg-table"><thead><tr><th>비용 조합</th><th>쓰임</th></tr></thead><tbody>
@@ -2339,7 +2364,8 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 </div>
 <div class="vg-panel" id="vg-panel-dex">
 <p class="sec-title">삽화 도감 <span class="vg-kind base">56종</span></p>
-<p class="sec-note">몬스터마다 삽화 1종, 비용과 붙을 수 있는 세트예요. 누르면 세팅 테스트의 빈 슬롯에 들어가요.</p>
+<p class="sec-note">몬스터마다 삽화 1종, 비용과 붙을 수 있는 세트예요. 누르면 세팅 테스트의 빈 슬롯에 들어가요.<br><b>색깔은 몬스터마다 다른 게 아니라 등급이에요</b> — 모든 몬스터 삽화에 <b>금색(전설) · 보라색(영웅) · 파란색(희귀)</b> 세 등급이 다 있어요. 카드 그림은 그중 한 등급 예시라 색이 제각각으로 보일 뿐이에요. 카드 아래 점 세 개가 세 등급 다 있다는 표시예요.</p>
+<div class="vg-grade-legend" aria-label="삽화 등급 색깔 범례"><span class="vg-grade gold"><i></i>금색 · 전설</span><span class="vg-grade purple"><i></i>보라색 · 영웅</span><span class="vg-grade blue"><i></i>파란색 · 희귀</span></div>
 <input type="text" id="vgDexSearch" placeholder="몬스터 이름 검색" aria-label="삽화 몬스터 이름 검색">
 <div class="filters" id="vgDexCost"></div>
 <select id="vgDexSet" aria-label="세트로 거르기" style="width:100%;min-height:46px;font-size:15px;margin-bottom:10px"></select>
@@ -2476,9 +2502,9 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.22.131"></script>
-<script src="app.js?v=2026.12.22.131"></script>
-<script src="runner.js?v=2026.12.22.131"></script>
+<script src="data.js?v=2026.12.22.132"></script>
+<script src="app.js?v=2026.12.22.132"></script>
+<script src="runner.js?v=2026.12.22.132"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2586,7 +2612,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.22.131", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.22.132", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2730,7 +2756,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.131";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.132";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4745,7 +4771,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.22.131').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.22.132').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5467,6 +5493,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.22.132",d:"12월 22일",items:["삽화 색깔 표시를 바로잡았어요 — 금색·보라색·파란색은 몬스터마다 다른 색이 아니라 등급(전설·영웅·희귀)이고, 모든 몬스터 삽화에 세 등급이 다 있어요. 도감·세팅 테스트에 등급 범례를 넣고 모든 카드에 세 등급 점을 표시했어요"]},
   {v:"2026.12.22.131",d:"12월 22일",items:["세팅 테스트에서 속성·회심·오의를 얼마나 챙길 수 있는지 합계가 떠요 — 기본 옵션 2줄을 한쪽으로 몰빵했을 때 최상옵·상옵 기준(Lv.1) + 세트 효과까지","삽화 고르기가 풀다운 글 목록에서 이미지 카드로 바뀌었어요 — 슬롯을 누르면 삽화 그림 카드가 떠서 눌러 골라요. 도감에도 삽화 이미지가 붙었어요","삽화 가이드를 세팅 테스트·가이드·삽화 도감 탭으로 나눠 아래로 길게 내려가지 않아요"]},
   {v:"2026.12.22.130",d:"12월 22일",items:["삽화 가이드에 삽화 도감 56종을 넣었어요 — 몬스터마다 비용과 붙을 수 있는 세트를 검색·비용·세트로 걸러 봐요","3·3·3·1·1 세팅 테스트를 넣었어요 — 슬롯마다 몬스터와 세트를 고르면 비용 합계와 발동하는 2·4세트 효과를 바로 보여줘요. 도감에서 삽화를 누르면 빈 슬롯에 들어가요"]},
   {v:"2026.12.22.129",d:"12월 22일",items:["화면이 지지직거리며 뒷화면과 앞화면이 겹쳐 보이던 것을 최적화했어요 — 글래스 이중 블러와 배경 재그리기를 줄여 스크롤이 부드러워져요"]},
@@ -5529,7 +5556,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.22.131",KEY="mho-release-seen";
+ var CUR="2026.12.22.132",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){

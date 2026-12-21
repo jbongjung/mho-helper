@@ -512,7 +512,8 @@ function vgMon(name){return VISAGES.find(v=>v[0]===name)}
 let vgPickSlot=-1;
 function vgImg(name){return (typeof VISAGE_IMG!=="undefined")?VISAGE_IMG[name]:null}
 function vgImgTag(name){const src=vgImg(name);
- return src?'<img src="'+src+'" alt="'+esc(name)+' 삽화" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=&quot;empty&quot;>🎨</span>\'">':'<span class="empty">🎨</span>'}
+ /* 색깔은 몬스터별이 아니라 등급(금 전설·보라 영웅·파랑 희귀) — 모든 몬스터에 세 등급 다 있음 */
+ return src?'<span class="vg-imgwrap" title="금색 전설 · 보라색 영웅 · 파란색 희귀 세 등급 다 있어요"><img src="'+src+'" alt="'+esc(name)+' 삽화 (금·보라·파랑 세 등급 다 있음)" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=\'<span class=&quot;empty&quot;>🎨</span>\'"><span class="vg-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>':'<span class="empty">🎨</span>'}
 const VG_ELDER=["크샬다오라","네르기간테","루가 에알다"];
 /* 기본 옵션 Lv.1 [상옵, 최상옵] — 영상 표 캡처 수치 */
 const VG_BASE={4:{"회심":[2.80,3.51],"오의":[2.89,3.62]},
