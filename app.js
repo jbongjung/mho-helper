@@ -501,9 +501,116 @@ function renderHero(){
  $("heroRole").onchange=e=>{state.hero.role=e.target.value;save()};
  $("heroBreakSel").onchange=e=>{state.hero.brk=e.target.value;save()};
 }
+const VG_SET_FULL={"작염":"삽화의 작염","빙상":"삽화의 빙상","용뢰":"삽화의 용뢰","수어":"삽화의 수어","파룡":"삽화의 파룡","맹력":"삽화의 맹력","무예":"삽화의 무예","공명":"삽화의 공명","은혜":"삽화의 은혜","인도":"삽화의 인도","수호":"삽화의 수호","강룡":"강룡의 폭풍 위엄"};
+let vgDexCostF="전체";
+function vgState(){
+ if(!state.vtest||!Array.isArray(state.vtest.slots))state.vtest={pat:"33311",bonus:true,slots:[{n:"크샬다오라",s:"강룡"},{n:"",s:""},{n:"",s:""},{n:"",s:""},{n:"",s:""}]};
+ return state.vtest;
+}
+function vgCosts(){return vgState().pat==="43311"?[4,3,3,1,1]:[3,3,3,1,1]}
+function vgMon(name){return VISAGES.find(v=>v[0]===name)}
+function renderVgTest(){
+ const vt=vgState(),costs=vgCosts();
+ document.querySelectorAll("#vgPattern button").forEach(b=>b.classList.toggle("on",b.dataset.vgpat===vt.pat));
+ $("vgCoreBonus").checked=!!vt.bonus;
+ $("vgSlots").innerHTML=costs.map((c,i)=>{
+  const slot=vt.slots[i]||{n:"",s:""},mon=vgMon(slot.n);
+  const mons=VISAGES.filter(v=>v[1]===c);
+  const setOpts=mon?mon[2]:[];
+  return '<div class="vg-slot"><div class="lab">'+(i===0?"코어":(i+1)+"번")+'<span>비용 '+c+'</span></div>'
+   +'<select data-vgmon="'+i+'" aria-label="'+(i===0?"코어":(i+1)+"번")+' 슬롯 몬스터"><option value="">몬스터 고르기</option>'
+   +mons.map(v=>'<option value="'+esc(v[0])+'"'+(v[0]===slot.n?" selected":"")+'>'+esc(v[0])+'</option>').join("")+'</select>'
+   +'<select data-vgset="'+i+'" aria-label="'+(i===0?"코어":(i+1)+"번")+' 슬롯 세트"'+(mon?"":" disabled")+'>'
+   +(mon?setOpts.map(x=>'<option value="'+esc(x)+'"'+(x===slot.s?" selected":"")+'>'+esc(x)+'</option>').join(""):'<option value="">세트</option>')
+   +'</select></div>';
+ }).join("");
+ document.querySelectorAll("[data-vgmon]").forEach(sel=>sel.onchange=()=>{
+  const i=+sel.dataset.vgmon,mon=vgMon(sel.value);
+  vt.slots[i]={n:sel.value,s:mon?mon[2][0]:""};save();renderVgTest();
+ });
+ document.querySelectorAll("[data-vgset]").forEach(sel=>sel.onchange=()=>{
+  vt.slots[+sel.dataset.vgset].s=sel.value;save();renderVgTest();
+ });
+ // 결과 계산
+ const filled=vt.slots.map((slot,i)=>({slot,cost:costs[i],mon:vgMon(slot.n)})).filter(x=>x.mon&&x.slot.s);
+ const total=filled.reduce((a,x)=>a+x.cost,0);
+ const counts={};
+ filled.forEach(x=>{counts[x.slot.s]=(counts[x.slot.s]||0)+1});
+ const core=filled.find(x=>vt.slots.indexOf(x.slot)===0);
+ if(vt.bonus&&core)counts[core.slot.s]=(counts[core.slot.s]||0)+1;
+ const setInfo={};VISAGE_SETS.forEach(x=>{setInfo[x[0]]=x});
+ let html="<b>비용 "+total+" / 12</b>"+(filled.length<5?' <span style="color:var(--muted)">· 빈 슬롯 '+(5-filled.length)+'개</span>':"")
+  +(total>12?' <b class="hot">비용 초과!</b>':"");
+ const names=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+ if(!names.length)html+="<br>몬스터를 고르면 세트 발동 여부가 여기 떠요.";
+ names.forEach(name=>{
+  const n=counts[name],info=setInfo[VG_SET_FULL[name]]||[];
+  html+="<br><b>"+esc(VG_SET_FULL[name]||name)+" "+n+"개</b>"
+   +(vt.bonus&&core&&core.slot.s===name?' <span style="color:var(--muted)">(코어 +1 포함)</span>':"");
+  if(name==="강룡"){
+   html+=n>=2?' — <b class="hot">2세트 발동</b>: '+esc(info[1]||"")+" · "+esc(info[2]||"")
+        :' — <b class="hot">1세트 발동</b>: 속성 대미지 +2% (S0)';
+  }else if(n>=4){
+   html+=' — <b class="hot">4세트 발동</b>: '+esc(info[1]||"")+" / "+esc(info[2]||"");
+  }else if(n>=2){
+   html+=' — <b class="hot">2세트 발동</b>: '+esc(info[1]||"")+' <span style="color:var(--muted)">· 4세트까지 '+(4-n)+'개 더</span>';
+  }else{
+   html+=' <span style="color:var(--muted)">· 2세트까지 1개 더</span>';
+  }
+ });
+ if(core)html+='<br><span style="color:var(--muted)">코어: '+esc(core.slot.n)+' — 주요 효과는 코어 칸에서만 발동해요.</span>';
+ $("vgResult").innerHTML=html;
+}
+function renderVgDex(){
+ const q=($("vgDexSearch").value||"").trim();
+ const setF=$("vgDexSet").value||"전체";
+ const list=VISAGES.filter(v=>(vgDexCostF==="전체"||v[1]===+vgDexCostF)
+  &&(setF==="전체"||v[2].includes(setF))&&(!q||v[0].includes(q)));
+ $("vgDexCount").textContent=list.length+"종 표시 중 · 전체 "+VISAGES.length+"종";
+ $("vgDexList").innerHTML=list.length?list.map(v=>
+  '<button type="button" class="vg-dex-row" data-vgdex="'+esc(v[0])+'" aria-label="'+esc(v[0])+' 삽화를 세팅 테스트에 넣기">'
+  +'<b>'+esc(v[0])+'</b><span class="cost">비용 '+v[1]+'</span>'
+  +'<span class="sets">'+v[2].map(x=>esc(VG_SET_FULL[x]||x)).join(" / ")+'</span></button>').join("")
+  :'<p class="small">조건에 맞는 삽화가 없어요.</p>';
+ document.querySelectorAll("[data-vgdex]").forEach(b=>b.onclick=()=>{
+  const mon=vgMon(b.dataset.vgdex),vt=vgState(),costs=vgCosts();
+  let idx=vt.slots.findIndex((slot,i)=>!slot.n&&costs[i]===mon[1]);
+  if(idx<0)idx=costs.findIndex(c=>c===mon[1]);
+  if(idx<0){$("vgResult").innerHTML="<b>"+esc(mon[0])+"</b>은(는) 비용 "+mon[1]+"이라 지금 패턴("+costs.join("·")+")에 넣을 칸이 없어요. 패턴을 바꿔보세요.";return}
+  vt.slots[idx]={n:mon[0],s:mon[2][0]};save();renderVgTest();
+  $("vgSlots").scrollIntoView({behavior:"smooth",block:"center"});
+ });
+}
 function renderVisage(){
  document.querySelector("#visageTable tbody").innerHTML=VISAGE_SETS.map(s=>
   "<tr><td>"+esc(s[0])+"</td><td>"+esc(s[1])+"</td><td>"+esc(s[2])+"</td></tr>").join("");
+ if(!$("vgSlots"))return;
+ document.querySelectorAll("#vgPattern button").forEach(b=>b.onclick=()=>{
+  const vt=vgState();vt.pat=b.dataset.vgpat;
+  const costs=vgCosts(),core=vgMon(vt.slots[0].n);
+  if(core&&core[1]!==costs[0])vt.slots[0]={n:"",s:""};
+  save();renderVgTest();
+ });
+ $("vgCoreBonus").onchange=e=>{vgState().bonus=e.target.checked;save();renderVgTest()};
+ $("vgClear").onclick=()=>{vgState().slots=[{n:"",s:""},{n:"",s:""},{n:"",s:""},{n:"",s:""},{n:"",s:""}];save();renderVgTest()};
+ $("vgPresetDealer").onclick=()=>{const vt=vgState();vt.pat="33311";
+  vt.slots=[{n:"크샬다오라",s:"강룡"},{n:"리오레이아",s:"작염"},{n:"융광종 리오레우스",s:"작염"},{n:"케스토돈",s:"작염"},{n:"바르노스",s:"작염"}];
+  save();renderVgTest()};
+ $("vgPresetSupport").onclick=()=>{const vt=vgState();vt.pat="33311";
+  vt.slots=[{n:"푸케푸케",s:"은혜"},{n:"융광종 푸케푸케",s:"은혜"},{n:"융광종 도스기르오스",s:"은혜"},{n:"랑고스타",s:"인도"},{n:"노이오스",s:"인도"}];
+  save();renderVgTest()};
+ $("vgDexCost").innerHTML=["전체","4","3","1"].map(c=>
+  '<button type="button" data-vgcost="'+c+'" class="'+(c===vgDexCostF?"on":"")+'">'+(c==="전체"?"전체":"비용 "+c)+'</button>').join("");
+ document.querySelectorAll("[data-vgcost]").forEach(b=>b.onclick=()=>{
+  vgDexCostF=b.dataset.vgcost;
+  document.querySelectorAll("[data-vgcost]").forEach(x=>x.classList.toggle("on",x===b));
+  renderVgDex();
+ });
+ const setSel=$("vgDexSet");
+ setSel.innerHTML='<option value="전체">세트 전체</option>'+Object.keys(VG_SET_FULL).map(k=>'<option value="'+esc(k)+'">'+esc(VG_SET_FULL[k])+'</option>').join("");
+ setSel.onchange=renderVgDex;
+ $("vgDexSearch").oninput=renderVgDex;
+ renderVgTest();renderVgDex();
 }
 $("sources").innerHTML="<p>세팅·티어 2026-12-17 · 과금표 2026-11-30 · 일부 가격 추정</p><ul>"
  +SOURCES.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+"</a>"+(s[2]?' <span class="chip">'+esc(s[2])+' 원문</span>':"")+(s[3]?'<div class="small">'+esc(s[3])+"</div>":"")+"</li>").join("")+"</ul>"+ "<p style=\"margin-top:10px\">무대 배경은 그림판·실제 사진·유화풍 3종이에요. 실제 사진은 아웃랜더스 지역(거목의 벌판·열사 평원·부패의 심연·찬란한 군도·용암 호수) 스크린샷이고, 유화풍은 그 사진을 붓터치·캔버스 질감으로 강하게 가공했어요. 원본 권리는 각 권리자에게 있어요.</p><ul>"
