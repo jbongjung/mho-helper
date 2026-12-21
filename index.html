@@ -1905,7 +1905,7 @@ body.sheet-open nav{visibility:hidden!important}
  -webkit-text-fill-color:#7a6a58!important;opacity:1!important}
 #gnCount{color:var(--muted)!important;opacity:1!important}
 
-/* ===== 삽화 가이드: 간단명료·가시성 (v2026.12.22.127) ===== */
+/* ===== 삽화 가이드: 간단명료·가시성 (v2026.12.22.128) ===== */
 #settings-visage .sec-title{font-size:16px;letter-spacing:0;text-transform:none;margin:26px 2px 10px}
 #settings-visage .sec-title:first-child{margin-top:6px}
 #settings-visage .sec-note{font-size:14px;line-height:1.55;margin:0 2px 12px}
@@ -1967,7 +1967,7 @@ body.sheet-open nav{visibility:hidden!important}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.127</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.128</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2365,9 +2365,9 @@ body.sheet-open nav{visibility:hidden!important}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.22.127"></script>
-<script src="app.js?v=2026.12.22.127"></script>
-<script src="runner.js?v=2026.12.22.127"></script>
+<script src="data.js?v=2026.12.22.128"></script>
+<script src="app.js?v=2026.12.22.128"></script>
+<script src="runner.js?v=2026.12.22.128"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2475,7 +2475,7 @@ body.sheet-open nav{visibility:hidden!important}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.22.127", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.22.128", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2619,7 +2619,7 @@ body.sheet-open nav{visibility:hidden!important}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.127";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.128";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4634,7 +4634,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.22.127').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.22.128').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4774,8 +4774,8 @@ lastY=y;tick=false})},{passive:true});})();
  function delay(ms){return new Promise(function(res){setTimeout(res,ms)})}
  function bestOf(list){var best=null;(list||[]).forEach(function(n){if(n&&(!best||n.ts>best.ts))best=n});return best}
  /* --- 새 저장소: 텔레그래프 페이지 --- */
- function tgFetchOnce(path){
-  return timedFetch(TG_API+"getPage/"+path+"?return_content=true&t="+Date.now(),{},12000)
+ function tgFetchOnce(path,ms){
+  return timedFetch(TG_API+"getPage/"+path+"?return_content=true&t="+Date.now(),{},ms||12000)
    .then(function(r){return r.ok?r.json():null})
    .then(function(j){
     if(!j||!j.ok||!j.result||!Array.isArray(j.result.content))return null;
@@ -4844,11 +4844,26 @@ lastY=y;tick=false})},{passive:true});})();
   submitEl.disabled=true;statusEl.textContent="올리는 중…";
   var payload={text:text,author:author,ts:Date.now()};
   /* 올리는 폰 시계가 느리면 새 공지 ts가 옛 공지보다 작아져 최신 판정에서 밀림.
-     올리기 전에 현재 공지를 읽어 ts를 그보다 크게 보장한다. */
-  fetchTelegraph().then(function(best){
+     캐시된 공지보다 크게 보장하고, 저장소 사전 읽기는 짧게 한 번만 시도한다.
+     (예전엔 재시도까지 최대 40초 가까이 매달려 '올리는 중'에서 멈춘 것처럼 보였음) */
+  var cached=readCache();
+  if(cached&&cached.ts>=payload.ts)payload.ts=Math.min(cached.ts+1,Date.now()+9*60*1000);
+  var quickRead=Promise.race([
+   Promise.all(TG_PAGES.map(function(p){return tgFetchOnce(p,3500)})).then(bestOf),
+   delay(4000).then(function(){return null})
+  ]);
+  quickRead.then(function(best){
    if(best&&best.ts>=payload.ts)payload.ts=Math.min(best.ts+1,Date.now()+9*60*1000);
-   var tgWrites=TG_PAGES.map(function(p){return tgPut(p,payload)});
-   return Promise.all(tgWrites).then(function(oks){return oks.some(Boolean);});
+   /* 본·백업 중 하나라도 성공하면 바로 완료 처리 (느린 쪽을 기다리지 않음) */
+   return new Promise(function(resolve){
+    var pending=TG_PAGES.length,done=false;
+    TG_PAGES.forEach(function(p){tgPut(p,payload).then(function(ok){
+     if(done)return;
+     if(ok){done=true;resolve(true);return}
+     if(--pending<=0){done=true;resolve(false)}
+    })});
+    setTimeout(function(){if(!done){done=true;resolve(false)}},17000);
+   });
   }).then(function(ok){
    submitEl.disabled=false;
    if(ok){
@@ -5341,6 +5356,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.22.128",d:"12월 22일",items:["공지 올리기가 '올리는 중'에서 오래 멈추던 것을 고쳤어요 — 저장소가 느려도 바로 올라가요"]},
   {v:"2026.12.22.127",d:"12월 22일",items:["삽화 기본 옵션 표를 영상 표 캡처 수치로 정확히 맞췄어요 — Lv.1 기준 상옵(3단계)·최상옵(4단계), 고룡 포함"]},
   {v:"2026.12.22.126",d:"12월 22일",items:["삽화 기본 옵션 표를 전설 Lv.1 기준으로 바꿨어요 — 얻자마자 최상옵·상옵인지 바로 봐요 (Lv.10이면 약 2배)"]},
   {v:"2026.12.22.125",d:"12월 22일",items:["삽화 기본 옵션 표를 옵션마다 한 행씩 나눴어요 — 비용 · 옵션 · 최상옵 · 상옵 열로 한눈에 봐요"]},
@@ -5399,7 +5415,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.22.127",KEY="mho-release-seen";
+ var CUR="2026.12.22.128",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
