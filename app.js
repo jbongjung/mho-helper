@@ -654,12 +654,26 @@ function renderVisage(){
  });
  $("vgCoreBonus").onchange=e=>{vgState().bonus=e.target.checked;save();renderVgTest()};
  $("vgClear").onclick=()=>{vgState().slots=[{n:"",s:""},{n:"",s:""},{n:"",s:""},{n:"",s:""},{n:"",s:""}];save();renderVgTest()};
- $("vgPresetDealer").onclick=()=>{const vt=vgState();vt.pat="33311";
-  vt.slots=[{n:"크샬다오라",s:"강룡"},{n:"리오레이아",s:"작염"},{n:"융광종 리오레우스",s:"작염"},{n:"케스토돈",s:"작염"},{n:"바르노스",s:"작염"}];
-  save();renderVgTest()};
- $("vgPresetSupport").onclick=()=>{const vt=vgState();vt.pat="33311";
-  vt.slots=[{n:"푸케푸케",s:"은혜"},{n:"융광종 푸케푸케",s:"은혜"},{n:"융광종 도스기르오스",s:"은혜"},{n:"랑고스타",s:"인도"},{n:"노이오스",s:"인도"}];
-  save();renderVgTest()};
+ /* 속성별·서포터 종류별 세팅 (3·3·3·1·1, 코어+백련의 증표로 4세트) */
+ const VG_PRESETS={
+  fire:[["크샬다오라","강룡"],["리오레이아","작염"],["융광종 리오레우스","작염"],["케스토돈","작염"],["바르노스","작염"]],
+  water:[["크샬다오라","강룡"],["융광종 볼보로스","수어"],["치치야크","수어"],["아프케로스","수어"],["가쟈우","수어"]],
+  thunder:[["크샬다오라","강룡"],["융광종 토비카가치","용뢰"],["융광종 치치야크","용뢰"],["랑고스타","용뢰"],["기르오스","용뢰"]],
+  ice:[["크샬다오라","강룡"],["융광종 레이기에나","빙상"],["융광종 라도발킨","빙상"],["켈비","빙상"],["라피노스","빙상"]],
+  dragon:[["크샬다오라","강룡"],["오도가론","파룡"],["도스쟈그라스","파룡"],["칸타로스","파룡"],["바르노스","파룡"]],
+  physical:[["크샬다오라","강룡"],["융광종 안쟈나프","맹력"],["쿠루루야크","맹력"],["케스토돈","맹력"],["가스토돈","맹력"]],
+  buff:[["푸케푸케","은혜"],["융광종 푸케푸케","은혜"],["융광종 도스기르오스","은혜"],["랑고스타","인도"],["노이오스","인도"]],
+  suppress:[["리오레우스","인도"],["융광종 리오레우스","인도"],["융광종 파오우르무","인도"],["라피노스","은혜"],["샤무오스","은혜"]],
+  heal:[["푸케푸케","수호"],["융광종 디아블로스","수호"],["융광종 쥬라토도스","수호"],["랑고스타","인도"],["노이오스","인도"]],
+  debuff:[["안쟈나프","무예"],["리오레우스","무예"],["오도가론","무예"],["랑고스타","인도"],["노이오스","인도"]],
+  sub:[["라도발킨","공명"],["도스쟈그라스","공명"],["융광종 디아블로스 아종","공명"],["랑고스타","인도"],["노이오스","인도"]]};
+ document.querySelectorAll("[data-vgpreset]").forEach(b=>b.onclick=()=>{
+  const preset=VG_PRESETS[b.dataset.vgpreset];if(!preset)return;
+  const vt=vgState();vt.pat="33311";vt.bonus=true;vgPickSlot=-1;
+  vt.slots=preset.map(x=>({n:x[0],s:x[1]}));
+  save();renderVgTest();
+  $("vgSlots").scrollIntoView({behavior:"smooth",block:"center"});
+ });
  $("vgDexCost").innerHTML=["전체","4","3","1"].map(c=>
   '<button type="button" data-vgcost="'+c+'" class="'+(c===vgDexCostF?"on":"")+'">'+(c==="전체"?"전체":"비용 "+c)+'</button>').join("");
  document.querySelectorAll("[data-vgcost]").forEach(b=>b.onclick=()=>{
