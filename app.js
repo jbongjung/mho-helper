@@ -777,12 +777,9 @@ function dcImgOk(u){return /^https:\/\/[a-z0-9.-]*dcinside\.(co\.kr|com)\//i.tes
 function openDc(list,i){
  const x=(list||DC_POSTS)[i];if(!x)return;
  const dcImgs=(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,16);
- const imgFig=(u,n)=>'<figure><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(u)+'" alt="원문 그림 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>그림 '+(n+1)+' · 누르면 크게 보기</figcaption></figure>';
+ const imgFig=(u,n)=>'<figure><img src="'+esc(u)+'" alt="원문 그림 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer"><figcaption>그림 '+(n+1)+'</figcaption></figure>';
  const imgsHtml=dcImgs.length?'<div class="dc-imgs">'+dcImgs.map(imgFig).join("")+'</div>':"";
- const bodyBlocks=(Array.isArray(x.body)?x.body:[]).filter(b=>b&&(b.t||dcImgOk(b.img)));
- let imgN=0;
- const bodyHtml=bodyBlocks.length?'<div class="dc-body-render">'+bodyBlocks.map(b=>b.img?imgFig(b.img,imgN++):'<p>'+esc(b.t).replace(/\n/g,"<br>")+'</p>').join("")+'</div>'
-  :'<iframe class="dc-frame" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin"></iframe>';
+ const bodyHtml='<iframe class="dc-frame" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  const pending=dcPending(x);
  const points=(x.points&&x.points.length)?x.points:(pending?[]:String(x.summary).split(/(?<=[.。])\s+/).filter(s=>s.trim().length>4));
  const summaryHtml=(pending?'<p class="sec-note">요약 준비 중</p>'
