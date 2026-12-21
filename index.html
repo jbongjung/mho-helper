@@ -1731,18 +1731,17 @@ header{min-height:480px}
 @media(max-width:430px){header{min-height:474px}}
 .fc-slot0{top:240px}.fc-slot1{top:258px}.fc-slot2{top:240px}
 @media(min-width:768px){.fc-slot0{top:266px}.fc-slot1{top:288px}.fc-slot2{top:266px}}
-#qnaSheet .panel{max-height:min(92dvh,calc(100dvh - var(--kb-inset,0px) - 12px))}
-#qnaSheet .qna-field{margin-top:12px}
-#qnaSheet label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
-#qnaSheet input,#qnaSheet textarea{width:100%;box-sizing:border-box;border:1px solid var(--sep);
+#sub-dc-qna .qna-field{margin-top:12px}
+#sub-dc-qna label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
+#sub-dc-qna input,#sub-dc-qna textarea{width:100%;box-sizing:border-box;border:1px solid var(--sep);
  border-radius:13px;background:var(--card2);color:var(--text);padding:12px 13px;font-size:15px;
  font-family:inherit;resize:none}
-#qnaSheet textarea{min-height:72px;line-height:1.45}
+#sub-dc-qna textarea{min-height:72px;line-height:1.45}
 #qnaCount{font-size:12px;color:var(--muted);text-align:right;margin-top:5px}
 #qnaAsk{width:100%;min-height:50px;margin-top:12px;border-radius:15px;font-size:15.5px}
 #qnaAsk:disabled,.qna-ans-submit:disabled{opacity:.55}
 #qnaStatus{font-size:13px;font-weight:700;margin-top:10px;min-height:18px}
-#qnaSheet .qna-note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+#sub-dc-qna .qna-note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:8px}
 .qna-list-title{font-size:15px;font-weight:900;margin:20px 0 4px}
 .qna-item{border-top:1px solid var(--sep);padding:14px 2px 12px}
 .qna-q{font-size:15px;font-weight:800;line-height:1.45;word-break:break-word;white-space:pre-wrap}
@@ -1767,17 +1766,13 @@ header{min-height:480px}
 .qna-unanswered{display:inline-block;margin-left:7px;padding:2px 8px;border-radius:999px;background:#e03131;color:#fff;font-size:11px;font-weight:900;vertical-align:2px}
 /* v.100 QnA 시트·입력창 불투명: 글래스 시트 투명도+블러 끔(sheet-open) 조합에서
    패널이 비쳐 뒤 화면과 겹쳐 보이던 문제. 입력 칸은 어느 테마에서도 또렷하게. */
-#qnaSheet .panel{background:color-mix(in srgb,var(--card) 98%,#000 2%)!important;
- backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-body[data-theme="notebook"] #qnaSheet .panel{background:#f7eed8!important}
-body[data-theme="contrast"] #qnaSheet .panel{background:#000!important}
-#qnaSheet input,#qnaSheet textarea{background:color-mix(in srgb,var(--card2) 94%,#000 6%)!important;
+#sub-dc-qna input,#sub-dc-qna textarea{background:color-mix(in srgb,var(--card2) 94%,#000 6%)!important;
  color:var(--text)!important;border:1.5px solid color-mix(in srgb,var(--sep) 55%,var(--text) 45%)!important;
  caret-color:var(--accent);opacity:1!important}
-body[data-theme="notebook"] #qnaSheet input,body[data-theme="notebook"] #qnaSheet textarea{background:#fffdf6!important;color:#241a10!important;border-color:rgba(90,70,45,.55)!important}
-body[data-theme="contrast"] #qnaSheet input,body[data-theme="contrast"] #qnaSheet textarea{background:#1c1c1c!important;color:#fff!important;border-color:#fff!important}
-#qnaSheet input::placeholder,#qnaSheet textarea::placeholder{color:var(--muted);opacity:.95}
-#qnaSheet input:focus,#qnaSheet textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+body[data-theme="notebook"] #sub-dc-qna input,body[data-theme="notebook"] #sub-dc-qna textarea{background:#fffdf6!important;color:#241a10!important;border-color:rgba(90,70,45,.55)!important}
+body[data-theme="contrast"] #sub-dc-qna input,body[data-theme="contrast"] #sub-dc-qna textarea{background:#1c1c1c!important;color:#fff!important;border-color:#fff!important}
+#sub-dc-qna input::placeholder,#sub-dc-qna textarea::placeholder{color:var(--muted);opacity:.95}
+#sub-dc-qna input:focus,#sub-dc-qna textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .qna-ans-form{background:color-mix(in srgb,var(--card) 96%,#000 4%);border:1px solid var(--sep);
  border-radius:15px;padding:10px;margin-top:10px}
 .qna-ans{background:color-mix(in srgb,var(--card2) 92%,#000 8%)}
@@ -1791,18 +1786,7 @@ body.kb-open .sheet .panel{border-radius:22px 22px 0 0}
 @media(prefers-reduced-motion:reduce){.sheet .panel{transition:none}}
 
 
-/* v.102 QnA는 시트 겹침 대신 전체 화면 팝업: 패널이 화면을 다 덮고 불투명해
-   뒤 화면 글자와 섞이지 않음. 키보드가 올라오면 아래 여백으로 입력창을 띄움. */
-#qnaSheet{z-index:120}
-#qnaSheet .dim{display:none}
-#qnaSheet .panel{left:0;right:0;top:0;bottom:0;max-width:none;max-height:none;height:100dvh;
- border-radius:0;margin:0;padding:calc(14px + env(safe-area-inset-top)) 20px calc(28px + var(--kb-inset,0px));
- overflow-y:auto;background:var(--card)!important;opacity:1!important;
- backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-body[data-theme="notebook"] #qnaSheet .panel{background:#f7eed8!important}
-body[data-theme="contrast"] #qnaSheet .panel{background:#000!important}
-#qnaSheet .grab{display:none}
-#qnaSheet .sheet-x{top:calc(12px + env(safe-area-inset-top))}
+/* v.112 QnA는 개념글 하위 탭 안에 직접 표시 (팝업 제거) */
 
 /* v.104 iOS식 제스처: 탭 스와이프 따라오기·시트 끌어 닫기·가장자리 뒤로가기 */
 body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -1864,7 +1848,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.111</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.112</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -1944,8 +1928,20 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <p class="sec-title">길드 QnA</p>
 <p class="sec-note">길드원끼리 질문하고 답해요 · 새 질문·답변 알림은 알람 설정에서</p>
 <div class="group flush">
-<p class="small">궁금한 걸 올리면 길드원이 답해줘요. 최신 질문·답은 상단 공지 아래에도 보여요.</p>
-<button class="btn" id="dcQnaOpen" type="button" style="width:100%;min-height:50px;margin-top:12px">💬 길드 QnA 열기</button>
+<div class="qna-field"><label for="qnaName">이름</label>
+<input id="qnaName" type="text" maxlength="12" placeholder="예: 재봉" autocomplete="off"></div>
+<div class="qna-field"><label for="qnaInput">질문</label>
+<textarea id="qnaInput" maxlength="300" placeholder="예: 유미아 돌파 재료 어디서 모아요?"></textarea>
+<div id="qnaCount">0 / 300</div></div>
+<button class="btn" id="qnaAsk" type="button">질문 올리기</button>
+<p id="qnaStatus" role="status"></p>
+<p class="qna-note">누구나 질문하고 답할 수 있어요. 최신 질문부터 5개씩 보여요.</p>
+<p class="qna-list-title">질문 목록</p>
+<div class="qna-tools"><input id="qnaSearch" type="search" placeholder="질문·답변·이름 검색" autocomplete="off" aria-label="QnA 검색">
+<div class="qna-filters" role="group" aria-label="QnA 필터"><button type="button" data-qna-filter="all" class="on">전체</button><button type="button" data-qna-filter="open">답변 없음</button><button type="button" data-qna-filter="done">답변 있음</button></div>
+<p class="qna-count-line" id="qnaListCount"></p></div>
+<div id="qnaList"></div>
+<div class="dc-pager" id="qnaPager"></div>
 </div>
 </div>
 </section>
@@ -2137,27 +2133,6 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 </div>
 
 
-<div class="sheet" id="qnaSheet" role="dialog" aria-modal="true" aria-label="길드 QnA">
-<div class="dim" id="qnaDim"></div>
-<div class="panel"><button class="sheet-x" id="qnaClose" aria-label="닫기">✕</button><div class="grab"></div>
-<b style="font-size:18px">💬 길드 QnA</b>
-<div class="qna-field"><label for="qnaName">이름</label>
-<input id="qnaName" type="text" maxlength="12" placeholder="예: 재봉" autocomplete="off"></div>
-<div class="qna-field"><label for="qnaInput">질문</label>
-<textarea id="qnaInput" maxlength="300" placeholder="예: 유미아 돌파 재료 어디서 모아요?"></textarea>
-<div id="qnaCount">0 / 300</div></div>
-<button class="btn" id="qnaAsk" type="button">질문 올리기</button>
-<p id="qnaStatus" role="status"></p>
-<p class="qna-note">누구나 질문하고 답할 수 있어요. 최신 질문부터 5개씩 보여요.</p>
-<p class="qna-list-title">질문 목록</p>
-<div class="qna-tools"><input id="qnaSearch" type="search" placeholder="질문·답변·이름 검색" autocomplete="off" aria-label="QnA 검색">
-<div class="qna-filters" role="group" aria-label="QnA 필터"><button type="button" data-qna-filter="all" class="on">전체</button><button type="button" data-qna-filter="open">답변 없음</button><button type="button" data-qna-filter="done">답변 있음</button></div>
-<p class="qna-count-line" id="qnaListCount"></p></div>
-<div id="qnaList"></div>
-<div class="dc-pager" id="qnaPager"></div>
-</div>
-</div>
-
 <div class="sheet" id="palSheet" role="dialog" aria-modal="true">
 <div class="dim" id="palDim"></div>
 <div class="panel"><button class="sheet-x" id="palClose" aria-label="닫기">✕</button><div class="grab"></div>
@@ -2205,9 +2180,9 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.21.111"></script>
-<script src="app.js?v=2026.12.21.111"></script>
-<script src="runner.js?v=2026.12.21.111"></script>
+<script src="data.js?v=2026.12.21.112"></script>
+<script src="app.js?v=2026.12.21.112"></script>
+<script src="runner.js?v=2026.12.21.112"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2315,7 +2290,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.21.111", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.21.112", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2459,7 +2434,7 @@ nav button.scrub{opacity:1;font-weight:800;transform:scale(1.1)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.111";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.112";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4209,7 +4184,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.21.111').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.21.112').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4459,13 +4434,13 @@ lastY=y;tick=false})},{passive:true});})();
  var SEEN_KEY="mho-qna-seen-ids",OWN_KEY="mho-qna-own-ids";
  var MAX_Q=40,MAX_A=30;
  var bar=document.getElementById("guildQnaBar"),gqText=document.getElementById("gqText"),gqMeta=document.getElementById("gqMeta");
- var sheet=document.getElementById("qnaSheet"),nameEl=document.getElementById("qnaName"),inputEl=document.getElementById("qnaInput");
+ var nameEl=document.getElementById("qnaName"),inputEl=document.getElementById("qnaInput");
  var countEl=document.getElementById("qnaCount"),askEl=document.getElementById("qnaAsk"),statusEl=document.getElementById("qnaStatus");
  var listEl=document.getElementById("qnaList");
  var searchEl=document.getElementById("qnaSearch"),pagerEl=document.getElementById("qnaPager"),listCountEl=document.getElementById("qnaListCount");
  var PAGE_SIZE=5,qnaPage=0,qnaFilter="all",qnaQuery="";
  var newEl=document.getElementById("gqNew");
- if(!bar||!sheet||!listEl)return;
+ if(!bar||!listEl)return;
  var items=[];
  function clean(v,max){return String(v==null?"":v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,"").trim().slice(0,max)}
  function cleanLine(v,max){return clean(v,max).replace(/\s+/g," ")}
@@ -4719,15 +4694,22 @@ lastY=y;tick=false})},{passive:true});})();
     .then(function(oks){return {ok:oks.some(Boolean),items:merged}});
   });
  }
- function openSheet(){
+ function openQnaTab(){
   statusEl.textContent="";
   if(!nameEl.value)nameEl.value=myName();
   countEl.textContent=inputEl.value.length+" / 300";
-  sheet.classList.add("on");
+  var navBtn=document.querySelector('nav button[data-tab="dc"]');
+  if(navBtn&&!navBtn.classList.contains("on"))navBtn.click();
+  var segBtn=document.querySelector('.seg[data-seg="dc"] button[data-sub="qna"]');
+  if(segBtn&&!segBtn.classList.contains("on"))segBtn.click();
   markAllSeen();
   refresh();
+  setTimeout(function(){
+   var t=document.getElementById("sub-dc-qna");if(!t)return;
+   var y=t.getBoundingClientRect().top+window.scrollY-12;
+   window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+  },90);
  }
- function closeSheet(){sheet.classList.remove("on")}
  if(searchEl)searchEl.addEventListener("input",function(){qnaQuery=searchEl.value.trim().toLowerCase();qnaPage=0;renderList()});
  document.querySelectorAll("[data-qna-filter]").forEach(function(b){
   b.addEventListener("click",function(){
@@ -4736,10 +4718,7 @@ lastY=y;tick=false})},{passive:true});})();
    renderList();
   });
  });
- bar.addEventListener("click",openSheet);
- var dcQnaBtn=document.getElementById("dcQnaOpen");if(dcQnaBtn)dcQnaBtn.addEventListener("click",openSheet);
- document.getElementById("qnaDim").addEventListener("click",closeSheet);
- document.getElementById("qnaClose").addEventListener("click",closeSheet);
+ bar.addEventListener("click",openQnaTab);
  inputEl.addEventListener("input",function(){countEl.textContent=inputEl.value.length+" / 300"});
  askEl.addEventListener("click",function(){
   var text=clean(inputEl.value,300),author=cleanLine(nameEl.value,12);
@@ -4794,6 +4773,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.21.112",d:"12월 21일",items:["길드 QnA를 개념글 탭 안에 직접 넣었어요 — 공지 아래 QnA를 누르면 그 탭으로 가요","탭을 오갈 때 보던 위치를 기억해요 — 최상단으로 튀지 않아요"]},
   {v:"2026.12.21.111",d:"12월 21일",items:["빠른 메뉴를 누르면 해당 숙제·이벤트 위치로 화면이 내려가요"]},
   {v:"2026.12.21.110",d:"12월 21일",items:["세팅 빠른 메뉴에서 테마 고르기를 뺐어요 — 테마는 상단 팔레트 버튼으로 골라요"]},
   {v:"2026.12.21.109",d:"12월 21일",items:["빠른 메뉴 중복 정리 — 쿠폰 보기는 이벤트 빠른 메뉴에만 있어요"]},
@@ -4837,7 +4817,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.21.111",KEY="mho-release-seen";
+ var CUR="2026.12.21.112",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
@@ -4977,7 +4957,7 @@ lastY=y;tick=false})},{passive:true});})();
   dc:{title:'개념글 빠른 기능',items:[
     ['🌌','시즌정보',function(){go('dc');sub('dc','season');scrollToId('sub-dc-season');}],
     ['📖','정보공략',function(){go('dc');sub('dc','guide');scrollToId('sub-dc-guide');}],
-    ['💬','길드 QnA 열기',function(){var b=document.getElementById('guildQnaBar');if(b)b.click();}]]},
+    ['💬','길드 QnA',function(){var b=document.getElementById('guildQnaBar');if(b)b.click();}]]},
   spend:{title:'과금 빠른 기능',items:[
     ['🧮','천장 계산',function(){go('spend');sub('spend','calc');scrollToId('sub-spend-calc');}],
     ['📊','팩 효율 순위',function(){go('spend');sub('spend','packs');scrollToId('sub-spend-packs');}],

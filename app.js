@@ -14,11 +14,13 @@ function dailyKey(){const d=kstNow();if(d.getUTCHours()<5)d.setUTCDate(d.getUTCD
 function weeklyKey(){const d=kstNow();if(d.getUTCHours()<5)d.setUTCDate(d.getUTCDate()-1);const dow=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-dow);return d.toISOString().slice(0,10)}
 function resetLeftText(){const d=kstNow();const next=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),5,0,0));if(d>=next)next.setUTCDate(next.getUTCDate()+1);const ms=next-d;const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);return h+"시간 "+m+"분"}
 
-// 탭
+// 탭 (탭마다 보던 스크롤 위치 기억·복원, 빠른 메뉴 위치 이동이 우선)
+const tabScroll={};let curTab=(document.querySelector("nav button.on")||{}).dataset?.tab||"today";
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ tabScroll[curTab]=window.scrollY;curTab=b.dataset.tab;
  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="tab-"+b.dataset.tab));
- window.scrollTo({top:0,behavior:"instant"})});
+ window.scrollTo({top:tabScroll[curTab]||0,behavior:"instant"})});
 function showSettings(which){
  document.querySelectorAll("#settingsSeg button").forEach(x=>x.classList.toggle("on",x.dataset.settings===which));
  document.querySelectorAll(".settings-panel").forEach(p=>p.classList.toggle("on",p.id==="settings-"+which));
