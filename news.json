@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21T16:49:24+09:00",
+ "checked_at": "2026-12-21T20:50:03+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -8,8 +8,8 @@
   },
   "gamewith_latest": {
    "status": 200,
-   "bytes": 294513,
-   "hash": "3db2fbdfdd73742b"
+   "bytes": 425204,
+   "hash": "ba450f83284e366f"
   },
   "gamenavi_events": {
    "status": 200,
@@ -17,9 +17,9 @@
    "hash": "03fc40f98bc320e9"
   },
   "game8_dailies": {
-   "status": 202,
-   "bytes": 0,
-   "hash": "e3b0c44298fc1c14"
+   "status": 200,
+   "bytes": 235587,
+   "hash": "3f9f9f1faf0de8ab"
   },
   "gamewith_monsters": {
    "status": 200,
@@ -58,7 +58,7 @@
   },
   "dc_recommend": {
    "status": 200,
-   "new_candidates": 0,
+   "new_candidates": 1,
    "pages": 3,
    "total": 30,
    "leak_new": 0,
@@ -89,7 +89,7 @@
     "전반 이벤트: ‘족쇄를 짊어진 외딴섬의 꽃’(12/25~01/07, 루타코인 750개 등), 진오우거 솔로 서약 사냥(12/25 12:00~01/07), ‘사냥으로의 초대’(특별 모집권 10장), 활활 화로 SSR 동반자 베로다 무료 획득(12/25~01/22)을 챙기세요.",
     "보너스·상시: 화롯불이 전하는 행운 12/30~01/22, 사냥 풍년 01/15~01/22(하루 3회 보상 2배), 검을 든 자의 시련·잔불을 다스리는 기교는 01/22까지예요. 융광종 토벌·현상금 챌린지·격투 대회는 매주 월요일 갱신돼요.",
     "복귀·환급: 12/23부터 14일 이상 미접속 복귀 혜택이 상시 운영돼요. 시즌0 지배자 무기 제니는 전액, 레어도 12~14 무기는 합계 상한 100만 제니까지 환급되고, 시즌1 한정 레어도 15~17 장비는 시즌 종료 후 14로 돌아가요.",
-    "후반 예고: 비틀라나(빙속성 랜스·크샬다오라 테마) 모집은 01/22~02/18, 테오 테스카토르 ‘모든 것을 태우는 불길’은 01/29~02/14 예정이에요. 종료 시각은 발표마다 갈리는 항목이 있어 게임 내 일정을 확인하세요."
+    "후반 예고: 비트라나(빙속성 랜스·크샬다오라 테마) 모집은 01/22~02/18, 테오 테스카토르 ‘모든 것을 태우는 불길’은 01/29~02/14 예정이에요. 종료 시각은 발표마다 갈리는 항목이 있어 게임 내 일정을 확인하세요."
    ],
    "timeline": [
     [
@@ -149,7 +149,7 @@
     [
      "티저 캘린더 밖 · 시즌 후반 예고",
      [
-      "01/22~02/18 비틀라나 특별 모집 ‘서리바람의 맹세’ — 빙속성 랜스 SSR.",
+      "01/22~02/18 비트라나 특별 모집 ‘서리바람의 맹세’ — 빙속성 랜스 SSR.",
       "01/29~02/14 테오 테스카토르 이벤트 ‘모든 것을 태우는 불길’ — 세부 내용과 시각은 후속 발표 확인."
      ]
     ]
@@ -261,7 +261,7 @@
     ],
     [
      "https://www.4gamer.net/games/667/G066758/20261218058/SS/005.png",
-     "비틀라나 · 빙속성 랜스 (2027-01-22~02-18 모집)"
+     "비트라나 · 빙속성 랜스 (2027-01-22~02-18 모집)"
     ],
     [
      "https://www.4gamer.net/games/667/G066758/20261218058/SS/009.png",
@@ -396,7 +396,7 @@
     [
      "11. 시즌 후반 예고",
      [
-      "빙속성 랜스 모험가 비틀라나 특별 모집 ‘서리바람의 맹세’는 2027-01-22부터 예정이에요. 종료일은 발표마다 02-18과 02-19로 갈리니 게임 내 일정을 확인하세요.",
+      "빙속성 랜스 모험가 비트라나 특별 모집 ‘서리바람의 맹세’는 2027-01-22부터 예정이에요. 종료일은 발표마다 02-18과 02-19로 갈리니 게임 내 일정을 확인하세요.",
       "테오 테스카토르 이벤트 ‘모든 것을 태우는 불길’은 2027-01-29~02-14 예정이에요. 세부 내용과 시각은 후속 발표를 기다려 주세요.",
       "일정과 내용은 변동될 수 있어요. 최신 정보는 게임 내에서 확인하세요. 고유명칭 중 공식 한국어 표기가 확인되지 않은 것은 영어 원문을 함께 적었어요."
      ]
@@ -441,7 +441,7 @@
     [
      10,
      "https://www.4gamer.net/games/667/G066758/20261218058/SS/005.png",
-     "비틀라나 · 빙속성 랜스 (2027-01-22~02-18 모집)"
+     "비트라나 · 빙속성 랜스 (2027-01-22~02-18 모집)"
     ],
     [
      10,
@@ -597,15 +597,15 @@
   },
   {
    "kind": "모집",
-   "title": "비틀라나 기간 한정 모집 (시즌1)",
+   "title": "비트라나 기간 한정 모집 (시즌1)",
    "ends": "2027-02-18T23:59:00+09:00",
    "detail": "공식 발표: 2027-01-22~02-18 모집(종료 시각 미발표). 빙속성 특화 극격 타입 랜스, 크샬다오라 모티브 장비.",
-   "reward": "비틀라나",
+   "reward": "비트라나",
    "src": "https://prtimes.com/main/html/rd/p/000000163.000120153.html",
    "ended": false,
    "srcLang": "일본어",
    "koSummary": [
-    "일본어 공식 발표 번역: 2027-01-22부터 02-18까지 비틀라나 모집이 열려요(종료 시각 미발표).",
+    "일본어 공식 발표 번역: 2027-01-22부터 02-18까지 비트라나 모집이 열려요(종료 시각 미발표).",
     "빙속성 특화 극격 타입 랜스, 크샬다오라 모티브 장비예요."
    ]
   },
@@ -777,6 +777,97 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 39242,
+   "title": "삽화 맹력 / 작염 비교",
+   "date": "2026-12-21",
+   "recommend": "9",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=39242",
+   "category": "정보",
+   "summary": "삽화 4세트 맹력 vs 작염 실측 비교 글. 결론은 맹력이 그 정도까지 강하지 않다는 쪽이에요. 제작 무기 영상에선 맹력이 살짝 비빌 수 있어 보여도, 지배자 무기 옵션이 끼면 무조건 밀린다는 평가예요. 미도리와 주인공 차지액스, 세팅 사이트 DPS(지배자 회심 24%/속뎀 20% vs 물리 50%)까지 비교했고, 시행 횟수가 많지 않으니 참고용으로 보세요. 삽화는 공정 비교를 위해 1코 메인 기준이에요.",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2e9a3f490c0ff105f5fa00d76a64940e8a4649\">\n선요약\n나중에 뭐라도 나오면 모를까 맹력 절대 그 정도 아님\n영상은 제작무기라 맹력이 살짝 비빌 수도 있는거 같은데 지배자 옵션 끼면 무조건 밀리는 듯\n많은 시행을 돌린건 아니라 참고만 해줬으면 함\n* 삽화는 공?정을 위해 1코 메인으로 함 *\n맹력에 박은 붓 좀 환불해주십쇼...\n미도리 스펙"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371be71ebdd5d25c595a65ee3feb68e1585f2f34ce6fdd274e398dfcc8b7dd2d9e26b1"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371be71ebe82d25b595a66ba6feb6f684ac91528d3b543db1373931dee940db2fcffd6"
+    },
+    {
+     "t": "데미지 비교 영상\n모험가 스펙"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb41eb1dbd15a595a64ed6aeb9dc6e36a05bb61fc8ed7f0364eb22e37e56ec33963"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb41eead7d151595a66bf3aeb451316a4565b292ee14f279d0cfc2ace83a276928b"
+    },
+    {
+     "t": "데미지 비교 영상\n세팅 사이트 DPS 비교\n미도리"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb61eee86da5f595a61bf38eb9e3b8cc8fd3b425419938e7df248d288d22beea844"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb11ebbd5d309595a61ed36eb4cb81ee94e3393c904d89aab7fbab76e053d095fb1"
+    },
+    {
+     "t": "* 지배자 회심 24%/속뎀 20% vs 물리 50%"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d3848b41ebedbd10c595a66ed3feb01b662cc9079a34b13be2cca1d4582443acc824bb7"
+    },
+    {
+     "t": "모험가 차지액스"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb11ebfd18609595a64e86febfd7ee315bfdfe7b2a5d012859b0f621764cc3bcf26"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb11eb181865e595a66bc36eb7f6ef356f6a95c7acd8e67d3ab7a9a9f890b739eb1"
+    },
+    {
+     "t": "<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371be71ebdd5d25c595a65ee3feb68e1585f2f34ce6fdd274e398dfcc8b7dd2d9e26b1",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371be71ebe82d25b595a66ba6feb6f684ac91528d3b543db1373931dee940db2fcffd6",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb41eb1dbd15a595a64ed6aeb9dc6e36a05bb61fc8ed7f0364eb22e37e56ec33963",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb41eead7d151595a66bf3aeb451316a4565b292ee14f279d0cfc2ace83a276928b",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb61eee86da5f595a61bf38eb9e3b8cc8fd3b425419938e7df248d288d22beea844",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb11ebbd5d309595a61ed36eb4cb81ee94e3393c904d89aab7fbab76e053d095fb1",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d3848b41ebedbd10c595a66ed3feb01b662cc9079a34b13be2cca1d4582443acc824bb7",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb11ebfd18609595a64e86febfd7ee315bfdfe7b2a5d012859b0f621764cc3bcf26",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37274a4ce375194a523c1337f5d269abe38e17a61d371eb11eb181865e595a66bc36eb7f6ef356f6a95c7acd8e67d3ab7a9a9f890b739eb1"
+   ],
+   "points": [
+    "맹력 4세트는 지배자 무기 옵션이 붙으면 작염에 밀린다는 실측 결론",
+    "미도리·주인공 차지액스 데미지 영상과 세팅 사이트 DPS 비교 포함",
+    "시행 횟수가 적어 참고용, 삽화는 1코 메인 기준"
+   ]
+  },
+  {
+   "no": 39217,
+   "title": "익스 융흑디 점프 섬광 격추 타이밍",
+   "date": "2026-12-21",
+   "recommend": "5",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=39217",
+   "category": "정보",
+   "summary": "익스트림 융광종 디아블로스 아종 점프를 섬광으로 격추하는 타이밍 팁. 날개를 위로 펴고 몸을 다운(내려찍기) 하는 순간에 섬광을 눌러야 맞는다는 글이라, 점프 시작이 아니라 날개 펴고 몸이 내려오는 그 순간을 노리세요.",
+   "points": [
+    "날개를 위로 펴고 몸을 다운하는 순간 섬광 사용",
+    "점프 시작 타이밍에 누르면 빗나갈 수 있어요"
+   ],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2e9a3a4c0c0f402b5f3c00113ec349282de8dc\">\n날개 위로 피고 몸 다운 하는 순간 눌러줘야 맞는다.\n- dc official App\n<script"
+    }
+   ],
+   "images": []
+  },
+  {
    "no": 38857,
    "title": "익스 버스 잘 타는법",
    "date": "2026-12-20",
@@ -830,10 +921,10 @@
    "no": 38533,
    "title": "몬스터헌터 아웃랜더스 육성 계산기",
    "date": "2026-12-19",
-   "recommend": "13",
+   "recommend": "14",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38533",
    "category": "공략",
-   "summary": "커뮤니티 육성 계산기 소개 글. 모험가·동반자(유미아·비틀라나 등 신캐 포함)를 담아 부족한 제니·필요 에너지·예상 기간을 합산하고, 스크린샷으로 재료 보유량을 읽어 채우며, 의뢰 사냥 보상 2배 이벤트와 제니 수급 콘텐츠까지 반영해요. 계산기 링크는 원문에 있어요.",
+   "summary": "커뮤니티 육성 계산기 소개 글. 모험가·동반자(유미아·비트라나 등 신캐 포함)를 담아 부족한 제니·필요 에너지·예상 기간을 합산하고, 스크린샷으로 재료 보유량을 읽어 채우며, 의뢰 사냥 보상 2배 이벤트와 제니 수급 콘텐츠까지 반영해요. 계산기 링크는 원문에 있어요.",
    "images": [],
    "body": [
     {
@@ -1843,176 +1934,10 @@
      "t": "써보면서 느끼는건데 이 새키 교란형의 탈을 쓴 전기톱임\n반박시 님들 말이 다 맞음\n<script"
     }
    ]
-  },
-  {
-   "no": 29959,
-   "title": "숙제체크리스트 다크모드로 보지용 저장맛",
-   "date": "2026-12-03",
-   "recommend": "8",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=29959",
-   "category": "정보",
-   "summary": "숙제 체크리스트 다크모드 저장용 이미지 글. 일일·주간 숙제 확인용.",
-   "images": [
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e35254a4d881e5c0eb29a64d9b513e02c9b673db3d62342ff5549cb2699c98a9250228322bdcb40"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863b2e913e420c0f6ff86029e643cf032259514f58\">"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e35254a4d881e5c0eb29a64d9b513e02c9b673db3d62342ff5549cb2699c98a9250228322bdcb40"
-    },
-    {
-     "t": "<script"
-    }
-   ]
-  },
-  {
-   "no": 29233,
-   "title": "융광삽화 보고 이후 신캐들 예상하는 법....jpg",
-   "date": "2026-12-02",
-   "recommend": "5",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=29233",
-   "category": "정보",
-   "summary": "융광 삽화 효과로 신캐 컨셉을 예측하는 법. 삽화 효과는 해당 몬스터 컨셉 캐릭터용으로 설계돼 있어, 새 융광 삽화가 풀리면 신캐 속성·운용을 어느 정도 예측 가능(커뮤니티 추측).",
-   "images": [
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9e9dbff4520aa0e68e1a81aff29bdd9ee845145dcf89d44445aae5a3f2e5033096e68930a625fdb4d9a4d0575e529e1dda142d8af25e4dbc8b4e92255396145f87808d59eb",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9f96b848997cb8a9a0d56f3485447a50921c7b87ccac4a28547ef3d746798ac23c16752da46ac9eadce5f8cb6b00dcdae1570b9b7a1f57d2aac54258f2c360",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f979cb97bd18e062833b638b4413155547bd32b3c81a257f010138d67968146e48ea45e74f003199456574c0076a02b74c1ddb373cfaa2c6155d9015698bd3e93fe8849000ed531e4289c",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9191bd552d09330311276687ce8f24cf91d42780c3949bd17f3c098781d2bc84209f6120d3f277a02c95b6472a78ac35f2894aada3d69f4575f757332ddc4e7a644416afadef5de394ba",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9194bd3cc4cbf6b0f7eaa7c9918bfbeca001acbd325341ca836e0a948e434a391fa1afca3e065624c2643fd9e95e5037049b2021c4f6fad9279197c077e4c2ec8903c5104f297b70b853",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f959cbe3bed05742fd7b417c2983f6fb72280071c9d9aba833e83265acf8368416f2f2efd2111b9e989370a80a238cd774a12e44bf6165e325c142cad5d74d4cabd97191d1308da438574",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f929cbaf9cbeea8ffd46880897301ec0efc8ce556f404802061bbbb9a32f6fca3f8cd63fa5f7973dbfa2bcd3aa624ecd058865364d940663780e1e538b86d9dbbde3c8a1469facf9b29b1",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9e91b5a6e1fd62f2363d829c60d907ebe731a28ce8e668af880b765da35b29ec6ccf9658c84bc4d4a0d52b29a2fec22fbd71346b1aece83adbcb417e7fad17caed0d5acb923d4acd2fc4",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9197b4bcf1db7fff59cdab676f1266985907b489f67739dd40db3122fef04bc02ce8a8ce68f57075bdde6d2af6bcd515eacb4bb3c976abcc9068ba5d3c8f1b640b0e42853d3ed16ddf15",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9e92bb625b21b15c95f2f4ff08aeb5aff5ca4161f611e013b1921f43d72428030bfaa7848d5099079447a2d41e98eed3b81dafd095d72e4f1871b09541bdecaaf9a8d1cb285b32d14c40",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f919cbe9c2e844f255189bbf86ed3d0793a97ea578eb678a8842e131d83cab30d7bd1456de7021a1f0faa31f753f3390719c122dabf36983330484de91df3ef7d247e64d1afa54f602038",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9594bc7d22d57e13cf88b9fc5492a569b7e97e302f5ac5e8169468c30ee18327abaeaab94953d0dc08f5ca86edf5c7a86992ab69bae75b8bbdc94716ae7fba4db0befbe1073b7bc6c6e2b0",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9397b4cc13c4065e4eb6884e25f7e315668ed21fe9fb36e1342bfc73a8bab02c4048dd78c4b771c7aebaf2b89f76ebd238905debccfd1ead7738ceca8462f00ef207927108e9f291c67e23",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f979dbe417d611ca3510e24da38b5dedd5f44493397821bf3f2e3477457af65be42d0b02b09db0cdc4a269a5737dc7c1254e24ef1f62383976b3242da80fb1154e5b2dda929d9bac51b5a19",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9395bbc8a75d852e418daf6bf2394bcc8c081f8e72c354969c1dbaadde83a79ec51cdea15e616cd726e50601ab2fcb7e38d129d4407fd454ed55ab4be8e93630152b7dda8f339d835dfd42",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f959dbdbe7f64609d1a30af5bfe806e1add27d38bdb0a370cdc651d7832290c0863ea4b14866a7b16b962c7a562adc091344362e5742002847149bd338dfccb2943c5c682e60cda2508cccb"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863b2e9a38480c0f01f047273224c575ac90933661\">\n1. 융광몹의 삽화효과는 해당 몹의 컨셉을 가진 캐릭터를 위한 옵션으로 설정돼있음\n2. 따라서 화산이 열리고 신몹들 융광삽화가 풀리면 신캐 컨셉을 어느정도는 예측 가능\n반대로 화산에 나오는 몹이 아니라면 그 몹 컨셉 캐릭 출시는 아직 더 기다려야할 가능성이 높다는 뜻이기도 함\n3. 지금 캐릭터가 없는 융광삽화가 쥬라통 뿐인데 이놈 효과로는 예측이 어려움\n+ 캐릭 컨셉에 맞는 융광삽화는 전부 해당 캐릭 속댐증 효과를 갖는데, 쥬라통 효과는 그냥 서폿용이라 어쩌면 쥬라통 캐릭 자체가 그냥 안나올 수도 있음\n1. 라야"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9e9dbff4520aa0e68e1a81aff29bdd9ee845145dcf89d44445aae5a3f2e5033096e68930a625fdb4d9a4d0575e529e1dda142d8af25e4dbc8b4e92255396145f87808d59eb"
-    },
-    {
-     "t": "알돚거 쿠루루컨셉 캐릭 랴야는 쌍검충이라 연격 화속댐 버프\n2. 류노스케"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9f96b848997cb8a9a0d56f3485447a50921c7b87ccac4a28547ef3d746798ac23c16752da46ac9eadce5f8cb6b00dcdae1570b9b7a1f57d2aac54258f2c360"
-    },
-    {
-     "t": "먹방충은 고기먹으면(1스킬 먹방으로도 발동함) 화속댐증\n처맞으면 도스쟈그라스가 구토하는 것처럼 효과가 풀림\n3. 매들린"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f979cb97bd18e062833b638b4413155547bd32b3c81a257f010138d67968146e48ea45e74f003199456574c0076a02b74c1ddb373cfaa2c6155d9015698bd3e93fe8849000ed531e4289c"
-    },
-    {
-     "t": "병을 거의 초당 한 병씩 쓰는 병중독자인 매들린은 병소비후 수속댐증\n4. 헤이즈"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9191bd552d09330311276687ce8f24cf91d42780c3949bd17f3c098781d2bc84209f6120d3f277a02c95b6472a78ac35f2894aada3d69f4575f757332ddc4e7a644416afadef5de394ba"
-    },
-    {
-     "t": "기르오스녀는 쌍검충이라 라야랑 마찬가지로 연격 뇌속댐증\n5. 브릭스"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9194bd3cc4cbf6b0f7eaa7c9918bfbeca001acbd325341ca836e0a948e434a391fa1afca3e065624c2643fd9e95e5037049b2021c4f6fad9279197c077e4c2ec8903c5104f297b70b853"
-    },
-    {
-     "t": "브황 = 현기증 공식인증마크\n다른 캐릭들과 마찬가지로 번속댐증임\n6. 쥬라통"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f959cbe3bed05742fd7b417c2983f6fb72280071c9d9aba833e83265acf8368416f2f2efd2111b9e989370a80a238cd774a12e44bf6165e325c142cad5d74d4cabd97191d1308da438574"
-    },
-    {
-     "t": "이놈이 아직 컨셉캐릭 배정이 없는 유일한(아종제외) 예시인 쥬라통\n위에서 본 것처럼 컨셉캐릭 매칭되는 삽화들은 전부 해당속성 대미지 증가 효과인데 이놈은 그런게 없음\n쥬라통 신캐 자체가 없고 화산몹에 대응되는 신캐로 바로 넘어갈 가능성이 있을듯\n7. 폴리오"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f929cbaf9cbeea8ffd46880897301ec0efc8ce556f404802061bbbb9a32f6fca3f8cd63fa5f7973dbfa2bcd3aa624ecd058865364d940663780e1e538b86d9dbbde3c8a1469facf9b29b1"
-    },
-    {
-     "t": "다들 관심이 없어서 모르겠지만 라야남친 폴리오는 무기가 볼보무기\n그리고 3스꾹으로 직접 모으거나 예기스택을 모아서 차지효과를 받는 평평평32피니시 모으기딜러임ㅋㅋㅋ\n그래서 모으기 수속댐증 효과\n8. 엔쇼우"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9e91b5a6e1fd62f2363d829c60d907ebe731a28ce8e668af880b765da35b29ec6ccf9658c84bc4d4a0d52b29a2fec22fbd71346b1aece83adbcb417e7fad17caed0d5acb923d4acd2fc4"
-    },
-    {
-     "t": "샤이갤주님이 안쟈가 뜬금없이 모으기 용속성댐증 삽화를 받은 이유임\n9. 로드"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9197b4bcf1db7fff59cdab676f1266985907b489f67739dd40db3122fef04bc02ce8a8ce68f57075bdde6d2af6bcd515eacb4bb3c976abcc9068ba5d3c8f1b640b0e42853d3ed16ddf15"
-    },
-    {
-     "t": "라도발킨 컨셉 캐릭인 갤주(진)은 역시 모으기 빙속댐증\n10. 루카"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9e92bb625b21b15c95f2f4ff08aeb5aff5ca4161f611e013b1921f43d72428030bfaa7848d5099079447a2d41e98eed3b81dafd095d72e4f1871b09541bdecaaf9a8d1cb285b32d14c40"
-    },
-    {
-     "t": "관통번속댐 예아\n11. 페페"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f919cbe9c2e844f255189bbf86ed3d0793a97ea578eb678a8842e131d83cab30d7bd1456de7021a1f0faa31f753f3390719c122dabf36983330484de91df3ef7d247e64d1afa54f602038"
-    },
-    {
-     "t": "체공 딜?러인 파오우녀는 체공 수속댐증\n12.  스티리아"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9594bc7d22d57e13cf88b9fc5492a569b7e97e302f5ac5e8169468c30ee18327abaeaab94953d0dc08f5ca86edf5c7a86992ab69bae75b8bbdc94716ae7fba4db0befbe1073b7bc6c6e2b0"
-    },
-    {
-     "t": "체?공 딜러인 스타리칸스도 체공얼속댐\n13. 미도리"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9397b4cc13c4065e4eb6884e25f7e315668ed21fe9fb36e1342bfc73a8bab02c4048dd78c4b771c7aebaf2b89f76ebd238905debccfd1ead7738ceca8462f00ef207927108e9f291c67e23"
-    },
-    {
-     "t": "레이아녀는 태도니까 열파 화속댐증\n14. 프레야"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f979dbe417d611ca3510e24da38b5dedd5f44493397821bf3f2e3477457af65be42d0b02b09db0cdc4a269a5737dc7c1254e24ef1f62383976b3242da80fb1154e5b2dda929d9bac51b5a19"
-    },
-    {
-     "t": "레우스녀는 대검이니 모으기 화속댐증\n15. 케레스"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9395bbc8a75d852e418daf6bf2394bcc8c081f8e72c354969c1dbaadde83a79ec51cdea15e616cd726e50601ab2fcb7e38d129d4407fd454ed55ab4be8e93630152b7dda8f339d835dfd42"
-    },
-    {
-     "t": "쌍검충은 그냥 연격으로 통일했나봄\n케레스도 연격 용속댐증\n16. 아케니아"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f959dbdbe7f64609d1a30af5bfe806e1add27d38bdb0a370cdc651d7832290c0863ea4b14866a7b16b962c7a562adc091344362e5742002847149bd338dfccb2943c5c682e60cda2508cccb"
-    },
-    {
-     "t": "아케니아 형님은 가드중에 평타치면 슈아공격이 나가는데 이걸 굳센용맹으로 씹으면 추가타가 나감\n마찬가지로 굳센용맹 용속댐증\n17. 짬처리용 아종들"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce496228f6ac7997d83ef0408b81c6a687f9e90bec6e44e62c45c7c52b6a4f82edd937691d5c423f8b5d15d12194911f6be06580865a385a9f436f81b299a709735dfa9a107189759b1112bebe015d5b5ace60771b158a84715dbf9a9"
-    },
-    {
-     "t": "여기엔 없지만 융광흑디아 삽화도 이놈 삽화랑 효과 똑같음\n아종캐릭은 내지 않겠다 + 쓸데없는건 그냥 효과 대충 짬처리하겠다 상남자스탠스 ㅅㅌㅊ\n<script"
-    }
-   ]
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [
-  "gamewith_events",
-  "gamewith_latest",
-  "gamewith_monsters",
-  "gamewith_adventurers",
-  "gamewith_best_builds",
-  "gamewith_hero_build",
-  "gamewith_gacha",
-  "gamewith_visage"
- ],
+ "changed_sources": [],
  "dc_leaks": [
   {
    "no": 38720,
@@ -2023,7 +1948,7 @@
    "category": "일반",
    "unofficial": true,
    "spoiler": false,
-   "summary": "MHO Hub에 유미아·비틀라나 스킬·모션 정보가 올라왔다는 글(비공식). 유미아는 연속 카운터 컨셉으로, 도끼 모드 가드 카운터 공격 중 1스 스텝 후 다시 연계하고 검·도끼 병이 따로이며 오의로 모드를 바꾸며 병을 채우는 구조로 보인다는 해석이에요. 궁극기 시 아군 전체 속성 피해 증가 패시브도 언급됐지만, 스텝 회피 판정 등 세부 수치는 미확인이라 공식 발표와 다를 수 있어요.",
+   "summary": "MHO Hub에 유미아·비트라나 스킬·모션 정보가 올라왔다는 글(비공식). 유미아는 연속 카운터 컨셉으로, 도끼 모드 가드 카운터 공격 중 1스 스텝 후 다시 연계하고 검·도끼 병이 따로이며 오의로 모드를 바꾸며 병을 채우는 구조로 보인다는 해석이에요. 궁극기 시 아군 전체 속성 피해 증가 패시브도 언급됐지만, 스텝 회피 판정 등 세부 수치는 미확인이라 공식 발표와 다를 수 있어요.",
    "points": [
     "유미아: 도끼 모드 가드 카운터 갈갈이 중 스텝 연계, 검 모드 초고출력",
     "검·도끼 병이 따로 있고 오의로 모드 변환하며 병 충전",
@@ -2046,7 +1971,7 @@
    "category": "일반",
    "unofficial": true,
    "spoiler": false,
-   "summary": "신캐 모션 정보를 보고 쓴 커뮤니티 평가 글(비공식 정보 기반). 유미아는 3스 중 스텝에 회피 판정이 있는지가 성능을 가르고, 없으면 말뚝딜이라 쓰기 어렵다는 의견이에요. 비틀라나는 공중 회피 1회 제한과 체공 중 슈퍼아머 부재로 리스크가 크다는 평가라, 실제 출시 사양과 다를 수 있어요.",
+   "summary": "신캐 모션 정보를 보고 쓴 커뮤니티 평가 글(비공식 정보 기반). 유미아는 3스 중 스텝에 회피 판정이 있는지가 성능을 가르고, 없으면 말뚝딜이라 쓰기 어렵다는 의견이에요. 비트라나는 공중 회피 1회 제한과 체공 중 슈퍼아머 부재로 리스크가 크다는 평가라, 실제 출시 사양과 다를 수 있어요.",
    "images": [],
    "body": [
     {
@@ -2159,10 +2084,10 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37552",
    "category": "일반",
    "unofficial": true,
-   "summary": "Reddit 데이터마이닝 해석본(비공식). 12/24 시즌 업데이트와 신규 SSR 유미아(용속성 차지액스), 1/22 비틀라나(빙속성 랜스), 장비 강화 15~17, 신규 지역 Molten Lake, Apex Mad King, Season Journey가 핵심이에요. 공식 발표 전이라 일정·이름이 바뀔 수 있어요.",
+   "summary": "Reddit 데이터마이닝 해석본(비공식). 12/24 시즌 업데이트와 신규 SSR 유미아(용속성 차지액스), 1/22 비트라나(빙속성 랜스), 장비 강화 15~17, 신규 지역 Molten Lake, Apex Mad King, Season Journey가 핵심이에요. 공식 발표 전이라 일정·이름이 바뀔 수 있어요.",
    "points": [
     "12/24 시즌 업데이트 시작, 신규 SSR 어썰트 유미아(Yumia·용속성 차지액스·네르기간테 테마) 출시",
-    "1/22 신규 SSR 어썰트 비틀라나(Vitlana·빙속성 랜스·크샬다오라 테마), 궁극기 후 파티 빙속성 피해 버프",
+    "1/22 신규 SSR 어썰트 비트라나(Vitlana·빙속성 랜스·크샬다오라 테마), 궁극기 후 파티 빙속성 피해 버프",
     "장비 강화 단계 15~17 추가, 시즌 진행 방식이 Season Journey로 변경",
     "신규 지역 Molten Lake와 신규 몬스터 다수, 신규 Apex 챌린지 Mad King 등장",
     "비공식 데이터마이닝이라 일정·이름·수치는 공식 발표와 다를 수 있어요"
@@ -2242,11 +2167,11 @@
    "category": "소식",
    "unofficial": false,
    "spoiler": false,
-   "summary": "공식 발표 정리 글. 12/25 시즌1 개막·용암 호수, 유미아 모집 12/25~1/22, 진오우거 12/25~1/7, 변모한 루가 에알다 1/1~2/19, 비틀라나 1/22~2/18, 테오 1/29~2/14까지 전반·후반 일정을 한 번에 정리했어요. 이 내용을 시즌1 소개 핵심 정리에 반영했어요.",
+   "summary": "공식 발표 정리 글. 12/25 시즌1 개막·용암 호수, 유미아 모집 12/25~1/22, 진오우거 12/25~1/7, 변모한 루가 에알다 1/1~2/19, 비트라나 1/22~2/18, 테오 1/29~2/14까지 전반·후반 일정을 한 번에 정리했어요. 이 내용을 시즌1 소개 핵심 정리에 반영했어요.",
    "points": [
     "12/25 시즌1 개막, 새 지역 용암 호수 개방",
     "유미아(용속성 차지액스·네르기간테 테마) 모집 2026-12-25~2027-01-22",
-    "비틀라나(빙속성 랜스·크샬다오라 테마) 모집 2027-01-22~02-18",
+    "비트라나(빙속성 랜스·크샬다오라 테마) 모집 2027-01-22~02-18",
     "진오우거 특별 사냥 12/25~1/7, 지배자 챌린지 루가 에알다 1/1~2/19, 테오 테스카토르 1/29~2/14",
     "공식 발표 기준이라 데이터마이닝 글의 12/24 시작설은 12/25로 확정됐어요"
    ],
@@ -2465,5 +2390,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-21T16:49:24+09:00"
+ "last_attempt_at": "2026-12-21T20:50:03+09:00"
 }

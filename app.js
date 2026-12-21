@@ -122,7 +122,7 @@ function timelineHTML(e){if(!e.timeline||!e.timeline.length)return "";
  const dayOf=(m,d)=>Date.UTC(m>=11?2026:2027,m-1,d);
  const nowK=new Date(Date.now()+9*3600000),today=Date.UTC(nowK.getUTCFullYear(),nowK.getUTCMonth(),nowK.getUTCDate());
  const gal=e.gallery||[];
- const photoFor=s=>{const map=[["용암 호수",21],["메인 스토리",19],["유미아",23],["루가 에알다",20],["진오우거",24],["베로다",25],["비틀라나",26],["테오",27]];
+ const photoFor=s=>{const map=[["용암 호수",21],["메인 스토리",19],["유미아",23],["루가 에알다",20],["진오우거",24],["베로다",25],["비트라나",26],["테오",27]];
   for(const [k,i] of map){if(s.includes(k)&&gal[i]&&String(gal[i][0]).startsWith("http"))return gal[i][0]}return ""};
  const colors=["#e8b93e","#e4572e","#d7263d","#2fa8a0","#7c6bd9","#4a90d9"];
  let rowIdx=0;
@@ -171,7 +171,7 @@ function eventBg(e){const hit=(typeof EVENT_BG!=="undefined"?EVENT_BG:[]).find(x
 
 // 전체 이벤트 간트 + 팝업 상세 (중복 카드 제거)
 let EVENT_ROWS=[];
-const START_HINTS=[["프레야","2026-11-27T05:00:00+09:00"],["검을 든 자","2026-11-27T05:00:00+09:00"],["잔불","2026-11-27T05:00:00+09:00"],["유미아","2026-12-25T05:00:00+09:00"],["진오우거","2026-12-25T12:00:00+09:00"],["족쇄","2026-12-25T05:00:00+09:00"],["베로다","2026-12-25T05:00:00+09:00"],["사냥으로의 초대","2026-12-25T05:00:00+09:00"],["아케니아","2026-12-25T05:00:00+09:00"],["연말연시","2026-12-25T05:00:00+09:00"],["루가 에알다","2027-01-01T05:00:00+09:00"],["비틀라나","2027-01-22T12:00:00+09:00"],["테오","2027-01-29T05:00:00+09:00"],["푸른 번개","2027-02-19T05:00:00+09:00"]];
+const START_HINTS=[["프레야","2026-11-27T05:00:00+09:00"],["검을 든 자","2026-11-27T05:00:00+09:00"],["잔불","2026-11-27T05:00:00+09:00"],["유미아","2026-12-25T05:00:00+09:00"],["진오우거","2026-12-25T12:00:00+09:00"],["족쇄","2026-12-25T05:00:00+09:00"],["베로다","2026-12-25T05:00:00+09:00"],["사냥으로의 초대","2026-12-25T05:00:00+09:00"],["아케니아","2026-12-25T05:00:00+09:00"],["연말연시","2026-12-25T05:00:00+09:00"],["루가 에알다","2027-01-01T05:00:00+09:00"],["비트라나","2027-01-22T12:00:00+09:00"],["테오","2027-01-29T05:00:00+09:00"],["푸른 번개","2027-02-19T05:00:00+09:00"]];
 function eventStart(e){if(e.starts)return e.starts;const h=START_HINTS.find(x=>e.title.includes(x[0]));return h?h[1]:null}
 function dedupeEvents(live){
  const rows=[];
@@ -221,7 +221,7 @@ function allEventsGanttHTML(live,intro){
  const nowK=new Date(Date.now()+9*3600000),today=Date.UTC(nowK.getUTCFullYear(),nowK.getUTCMonth(),nowK.getUTCDate());
  const open=Date.UTC(2026,11,25);
  const gal=(intro&&intro.gallery)||[];
- const photoFor=e=>{const map=[["용암 호수",21],["유미아",23],["루가 에알다",20],["진오우거",24],["베로다",25],["비틀라나",26],["테오",27],["프레야",22]];
+ const photoFor=e=>{const map=[["용암 호수",21],["유미아",23],["루가 에알다",20],["진오우거",24],["베로다",25],["비트라나",26],["테오",27],["프레야",22]];
   for(const [k,i] of map){if(e.title.includes(k)&&gal[i]&&String(gal[i][0]).startsWith("http"))return gal[i][0]}
   const bg=eventBg(e);return bg?bg[0]:""};
  const kindColor={"모집":"#e4572e","이벤트":"#d7263d","공지":"#e8b93e","업데이트":"#7c6bd9"};
