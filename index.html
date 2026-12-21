@@ -1926,7 +1926,7 @@ body.sheet-open nav{visibility:hidden!important}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.121</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.122</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2079,7 +2079,7 @@ body.sheet-open nav{visibility:hidden!important}
 </section>
 
 <section class="tab" id="tab-settings">
-<div class="seg" id="settingsSeg"><button data-settings="hero" class="on">주인공</button><button data-settings="chars">모험가</button></div>
+<div class="seg" id="settingsSeg"><button data-settings="hero" class="on">주인공</button><button data-settings="chars">모험가</button><button data-settings="visage">삽화 가이드</button></div>
 <div class="settings-panel on" id="settings-hero">
 <div class="seg" data-seg="hero">
 <button data-sub="tier" class="on">티어·돌파</button><button data-sub="builds">무기×속성 세팅</button>
@@ -2114,19 +2114,18 @@ body.sheet-open nav{visibility:hidden!important}
 </div>
 </div>
 <div class="settings-panel" id="settings-chars">
-<div class="seg" data-seg="chars">
-<button data-sub="list" class="on">모험가</button><button data-sub="visage">삽화 가이드</button>
-</div>
-<div class="sub on" id="sub-chars-list">
+<div id="sub-chars-list">
 <p class="sec-title">모험가 육성 · 장비 · 삽화</p>
 <p class="sec-note">GameWith · 2026-12-12</p>
 <input type="text" id="charSearch" placeholder="이름·무기·속성·역할 검색">
 <div class="filters" id="charFilters"></div>
 <div class="group" id="charList"></div>
 </div>
-<div class="sub" id="sub-chars-visage">
+</div>
+<div class="settings-panel" id="settings-visage">
+<div id="sub-settings-visage">
 <p class="sec-title">삽화 세팅 한눈에</p>
-<p class="sec-note">비용 합계 12 · 코어 주요 효과는 코어 칸에서만 발동 · 백련의 증표 랭크가 오르면 코어가 세트 2개로 쳐져요</p>
+<p class="sec-note">주인공·모험가 공통 · 비용 합계 12 · 코어 주요 효과는 코어 칸에서만 발동 · 백련의 증표 랭크가 오르면 코어가 세트 2개로 쳐져요</p>
 <div class="group flush"><div style="overflow-x:auto"><table>
 <tr><th>역할</th><th>추천 구성</th><th>코어</th><th>채색 최고옵</th></tr>
 <tr><td><b>속성 딜러</b></td><td>크샬 코어(강룡 2) + 속성 4세트<br>불 작염 · 물 수어 · 번개 용뢰 · 얼음 빙상 · 용 파룡</td><td>크샬다오라<br>속성 +10%, 파괴 부위 +18% (S0)</td><td>속성 공격력 &gt; 물리 공격력 &gt; 대미지% &gt;&gt; 속성 회심</td></tr>
@@ -2288,9 +2287,9 @@ body.sheet-open nav{visibility:hidden!important}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.22.121"></script>
-<script src="app.js?v=2026.12.22.121"></script>
-<script src="runner.js?v=2026.12.22.121"></script>
+<script src="data.js?v=2026.12.22.122"></script>
+<script src="app.js?v=2026.12.22.122"></script>
+<script src="runner.js?v=2026.12.22.122"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2398,7 +2397,7 @@ body.sheet-open nav{visibility:hidden!important}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.22.121", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.22.122", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2542,7 +2541,7 @@ body.sheet-open nav{visibility:hidden!important}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.121";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.122";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4556,7 +4555,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.22.121').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.22.122').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5263,6 +5262,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.22.122",d:"12월 22일",items:["세팅 탭을 주인공 · 모험가 · 삽화 가이드로 나눴어요 — 삽화는 주인공도 쓰는 거라 모험가 안에 숨기지 않고 따로 뺐어요"]},
   {v:"2026.12.22.121",d:"12월 22일",items:["세팅 탭 삽화 가이드에 딜러·서폿 세팅 표를 넣었어요 — 역할별 추천 구성·코어·채색 최고옵, 비용 12 조합, 채색 재설정까지 한눈에 봐요","삽화 세트 효과표 수치를 바로잡고 무예·공명 세트를 추가했어요"]},
   {v:"2026.12.21.120",d:"12월 21일",items:["몬스터 기술 이펙트를 전부 각자 스타일로 바꿨어요 — 진오우거 노란 번개·아종 푸른 화염·푸케푸케 독 꽃가루처럼 기술마다 색과 움직임이 달라요 (그냥 파란 공통 이펙트 제거)"]},
   {v:"2026.12.21.118",d:"12월 21일",items:["공지 작성 칸이 안 보이고 쓴 글이 안 보이던 것을 고쳤어요 — 입력 칸이 밝게 또렷이 보이고 쓴 글이 그대로 보여요"]},
@@ -5315,7 +5315,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.22.121",KEY="mho-release-seen";
+ var CUR="2026.12.22.122",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
@@ -5497,7 +5497,10 @@ lastY=y;tick=false})},{passive:true});})();
        sub('hero','builds');scrollToId('sub-hero-builds');}],
     ['🔍','모험가 검색',function(){go('settings');
        var b=document.querySelector('#settingsSeg button[data-settings="chars"]');if(b)b.click();
-       sub('chars','list');focusEl('charSearch');}]]},
+       focusEl('charSearch');}],
+    ['🎨','삽화 가이드',function(){go('settings');
+       var b=document.querySelector('#settingsSeg button[data-settings="visage"]');if(b)b.click();
+       scrollToId('sub-settings-visage');}]]},
   monsters:{title:'도감 빠른 기능',items:[
     ['🔍','몬스터 검색',function(){go('monsters');focusEl('monSearch');}],
     ['🐉','대형 몬스터',function(){go('monsters');

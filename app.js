@@ -27,7 +27,7 @@ function showSettings(which){
 }
 document.querySelectorAll("#settingsSeg button").forEach(b=>b.addEventListener("click",()=>showSettings(b.dataset.settings)));
 function goTab(name){
- if(name==="hero"||name==="chars"){document.querySelector('nav button[data-tab="settings"]').click();showSettings(name);return}
+ if(name==="hero"||name==="chars"||name==="visage"){document.querySelector('nav button[data-tab="settings"]').click();showSettings(name);return}
  document.querySelector('nav button[data-tab="'+name+'"]').click()}
 function goEvent(i){
  goTab("events");
