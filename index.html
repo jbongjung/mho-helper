@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>몬헌 DR</title>
 <meta name="description" content="몬스터헌터 아웃랜더스 숙제, 이벤트, 개념글 공략, 과금, 주인공·모험가 세팅, 몬스터 도감. 기록은 각자 브라우저에 저장됩니다.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -1687,7 +1687,7 @@ body.themed[data-palette="light"][data-theme="glass"].sheet-open .sheet .panel{
  background:color-mix(in srgb,var(--card) 94%,transparent)}
 body[data-theme="glass"].sheet-open nav{
  background-color:color-mix(in srgb,var(--card) 94%,transparent)}
-body.sheet-open .sheet .panel{max-height:min(86vh,calc(100dvh - 12px))}
+body.sheet-open .sheet .panel{max-height:min(86vh,calc(100dvh - var(--kb-inset,0px) - 12px))}
 
 /* ===== v.90 BGM 음반 = 진짜 LP: 검은 비닐 홈·트랙 띠·가운데 라벨·스핀들 홀·반사광 ===== */
 .bgm-disc{
@@ -1731,7 +1731,7 @@ header{min-height:480px}
 @media(max-width:430px){header{min-height:474px}}
 .fc-slot0{top:240px}.fc-slot1{top:258px}.fc-slot2{top:240px}
 @media(min-width:768px){.fc-slot0{top:266px}.fc-slot1{top:288px}.fc-slot2{top:266px}}
-#qnaSheet .panel{max-height:min(92dvh,calc(100dvh - 12px))}
+#qnaSheet .panel{max-height:min(92dvh,calc(100dvh - var(--kb-inset,0px) - 12px))}
 #qnaSheet .qna-field{margin-top:12px}
 #qnaSheet label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
 #qnaSheet input,#qnaSheet textarea{width:100%;box-sizing:border-box;border:1px solid var(--sep);
@@ -1782,6 +1782,14 @@ body[data-theme="contrast"] #qnaSheet input,body[data-theme="contrast"] #qnaShee
  border-radius:15px;padding:10px;margin-top:10px}
 .qna-ans{background:color-mix(in srgb,var(--card2) 92%,#000 8%)}
 
+/* v.101 키보드 가림 수정: visualViewport로 키보드 높이를 재서 시트를 그만큼 올림.
+   안드로이드 WebView는 키보드가 뷰포트를 줄이지 않고 위에 겹쳐서, 시트 bottom 고정으로는
+   답변 입력창이 키보드 뒤에 붙어 있었음. */
+:root{--kb-inset:0px}
+.sheet .panel{bottom:var(--kb-inset,0px);transition:bottom .18s ease}
+body.kb-open .sheet .panel{border-radius:22px 22px 0 0}
+@media(prefers-reduced-motion:reduce){.sheet .panel{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1804,7 +1812,7 @@ body[data-theme="contrast"] #qnaSheet input,body[data-theme="contrast"] #qnaShee
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.100</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.101</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2136,9 +2144,9 @@ body[data-theme="contrast"] #qnaSheet input,body[data-theme="contrast"] #qnaShee
 <button data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 17 7l2-2-1 5L8 20l-3-1Z"/><path d="m14 6 4 4"/></svg>세팅</button>
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
-<script src="data.js?v=2026.12.21.100"></script>
-<script src="app.js?v=2026.12.21.100"></script>
-<script src="runner.js?v=2026.12.21.100"></script>
+<script src="data.js?v=2026.12.21.101"></script>
+<script src="app.js?v=2026.12.21.101"></script>
+<script src="runner.js?v=2026.12.21.101"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2246,7 +2254,7 @@ body[data-theme="contrast"] #qnaSheet input,body[data-theme="contrast"] #qnaShee
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.21.100", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.21.101", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2390,7 +2398,7 @@ body[data-theme="contrast"] #qnaSheet input,body[data-theme="contrast"] #qnaShee
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.100";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.101";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -3995,7 +4003,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.21.100').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.21.101').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -4369,7 +4377,7 @@ lastY=y;tick=false})},{passive:true});})();
    toggle.addEventListener("click",function(){
     var open=form.style.display!=="none";
     form.style.display=open?"none":"block";
-    if(!open)setTimeout(function(){ta.focus({preventScroll:true});form.scrollIntoView({block:"center",behavior:"smooth"})},80);
+    if(!open){setTimeout(function(){ta.focus({preventScroll:true})},80);[350,700].forEach(function(ms){setTimeout(function(){ta.scrollIntoView({block:"center",behavior:"auto"})},ms)})}
    });
    submit.addEventListener("click",function(){postAnswer(q,ta,submit)});
    box.appendChild(toggle);box.appendChild(form);
@@ -4579,6 +4587,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.21.101",d:"12월 21일",items:["길드 QnA 답변 쓸 때 키보드가 입력창을 가리던 것을 고쳤어요 — 시트가 키보드 위로 올라와요"]},
   {v:"2026.12.21.100",d:"12월 21일",items:["길드 QnA 답변 입력창이 투명하게 비치던 것을 고쳤어요 — 시트와 입력 칸이 또렷하게 보여요","QnA 새 질문·답변 알림을 앱 1.28에서 5분마다 확인하고 팝업으로 알려줘요 (앱 업데이트 필요)"]},
   {v:"2026.12.21.99",d:"12월 21일",items:["길드 QnA 질문 목록을 5개씩 페이지로 나눴어요 — 쌓여도 보기 편해요","답변 없는 질문에 빨간 표시가 붙고, 전체/답변 없음/답변 있음 필터와 검색으로 찾을 수 있어요"]},
   {v:"2026.12.21.98",d:"12월 21일",items:["길드 QnA 새 질문·답변 알림 — 안드로이드 앱 1.27에서 15분마다 확인해 알려줘요 (알림·알람 설정에서 켜고 끄기, 내 글은 제외)","아이폰은 앱을 열면 QnA 띠에 새 글 배지가 떠요 — 눌러서 확인하면 사라져요"]},
@@ -4611,7 +4620,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.21.100",KEY="mho-release-seen";
+ var CUR="2026.12.21.101",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
@@ -4676,7 +4685,36 @@ lastY=y;tick=false})},{passive:true});})();
  document.addEventListener('focusin',function(e){if(isField(e.target)){typing=true;sync();}});
  document.addEventListener('focusout',function(){
   setTimeout(function(){typing=isField(document.activeElement);sync();},0);});
- sync();
+ /* v.101 키보드 높이 추적: visualViewport가 줄어든 만큼 시트를 올리고,
+    포커스된 입력 칸을 키보드 위 보이는 영역 가운데로 스크롤한다. */
+ var kb=0,scrollTimer=0;
+ function scrollField(){
+  var el=document.activeElement;
+  if(!isField(el)||!el.closest||!el.closest('.sheet.on'))return;
+  try{el.scrollIntoView({block:'center',behavior:'auto'})}catch(e){}
+ }
+ function applyKb(){
+  var vv=window.visualViewport;
+  var next=0;
+  if(vv)next=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));
+  if(next<60)next=0; /* 주소창 등 작은 변화는 키보드로 보지 않음 */
+  if(Math.abs(next-kb)<4)return;
+  kb=next;
+  document.documentElement.style.setProperty('--kb-inset',kb+'px');
+  document.body.classList.toggle('kb-open',kb>0);
+  if(kb>0){clearTimeout(scrollTimer);scrollTimer=setTimeout(scrollField,60);
+   setTimeout(scrollField,320);}
+ }
+ if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',applyKb);
+  window.visualViewport.addEventListener('scroll',applyKb);
+ }
+ window.addEventListener('resize',applyKb);
+ document.addEventListener('focusin',function(e){
+  if(!isField(e.target))return;
+  [120,350,650].forEach(function(ms){setTimeout(function(){applyKb();scrollField();},ms)});
+ });
+ sync();applyKb();
 })();
 </script>
 </body>
