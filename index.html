@@ -478,6 +478,29 @@ body.motion-off #stageFx{display:none}
 @keyframes rageShake{from{transform:translateX(-2px) rotate(-3deg) scale(1.08)}to{transform:translateX(2px) rotate(3deg) scale(1.12)}}
 #navRunner.skill img{animation:skillCast .7s cubic-bezier(.2,1.6,.3,1)}
 @keyframes skillCast{0%{transform:none}35%{transform:translateY(-18px) scale(1.18,.88)}60%{transform:translateY(2px) scale(.92,1.14)}100%{transform:none}}
+/* 기술별 움직임: 회전·급강하·구르기·돌진·솟구치기 등 */
+#navRunner.mv-spin img,#miniRunner.mv-spin img,#turfRival.mv-spin img{animation:mvSpin .75s cubic-bezier(.2,1.4,.3,1)}
+@keyframes mvSpin{0%{transform:none}45%{transform:rotate(-360deg) translateY(-14px) scale(1.12)}100%{transform:rotate(-720deg)}}
+#navRunner.mv-dive img,#miniRunner.mv-dive img,#turfRival.mv-dive img{animation:mvDive .8s cubic-bezier(.3,1.5,.3,1)}
+@keyframes mvDive{0%{transform:none}30%{transform:translate(10px,-34px) rotate(24deg) scale(1.05)}62%{transform:translate(-16px,6px) rotate(-18deg) scale(1.18,.85)}100%{transform:none}}
+#navRunner.mv-roll img,#miniRunner.mv-roll img,#turfRival.mv-roll img{animation:mvRoll .85s cubic-bezier(.3,1.2,.3,1)}
+@keyframes mvRoll{0%{transform:none}40%{transform:translateX(-22px) rotate(-300deg)}75%{transform:translateX(14px) rotate(-620deg) scale(1.1,.9)}100%{transform:rotate(-720deg)}}
+#navRunner.mv-charge img,#miniRunner.mv-charge img,#turfRival.mv-charge img{animation:mvCharge .75s cubic-bezier(.2,1.5,.3,1)}
+@keyframes mvCharge{0%{transform:none}25%{transform:translateX(12px) scale(.92,1.1)}55%{transform:translateX(-30px) rotate(-8deg) scale(1.2,.88)}100%{transform:none}}
+#navRunner.mv-leap img,#miniRunner.mv-leap img,#turfRival.mv-leap img{animation:mvLeap .8s cubic-bezier(.2,1.6,.3,1)}
+@keyframes mvLeap{0%{transform:none}35%{transform:translateY(-38px) scale(.94,1.16)}65%{transform:translateY(4px) scale(1.22,.8)}100%{transform:none}}
+#navRunner.mv-rear img,#miniRunner.mv-rear img,#turfRival.mv-rear img{animation:mvRear .85s cubic-bezier(.2,1.4,.3,1)}
+@keyframes mvRear{0%{transform:none}35%{transform:translateY(-16px) rotate(-16deg) scale(1.14)}65%{transform:translateY(3px) rotate(7deg) scale(1.2,.86)}100%{transform:none}}
+#navRunner.mv-crouch img,#miniRunner.mv-crouch img,#turfRival.mv-crouch img{animation:mvCrouch .8s cubic-bezier(.2,1.5,.3,1)}
+@keyframes mvCrouch{0%{transform:none}30%{transform:translateY(8px) scale(1.24,.76)}60%{transform:translateY(-14px) scale(.9,1.18)}100%{transform:none}}
+#navRunner.mv-shake img,#miniRunner.mv-shake img,#turfRival.mv-shake img{animation:mvShake .7s ease-in-out}
+@keyframes mvShake{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-9deg)}45%{transform:translateX(7px) rotate(9deg) scale(1.12)}70%{transform:translateX(-5px) rotate(-6deg)}}
+#navRunner.mv-hover img,#miniRunner.mv-hover img,#turfRival.mv-hover img{animation:mvHover .9s ease-in-out}
+@keyframes mvHover{0%{transform:none}35%{transform:translateY(-30px) rotate(-6deg) scale(1.1)}65%{transform:translateY(-22px) rotate(6deg)}100%{transform:none}}
+#navRunner.mv-rage2 img,#miniRunner.mv-rage2 img,#turfRival.mv-rage2 img{filter:drop-shadow(0 0 12px #c44dff) saturate(1.8);animation:rageShake .16s ease-in-out 5 alternate}
+@media(prefers-reduced-motion:reduce){#navRunner[class*="mv-"] img,#miniRunner[class*="mv-"] img,#turfRival[class*="mv-"] img{animation:none}}
+body.motion-off #navRunner[class*="mv-"] img,body.motion-off #miniRunner[class*="mv-"] img,body.motion-off #turfRival[class*="mv-"] img{animation:none}
+
 #navRunner.stretch img{animation:stretchy 1.1s ease-in-out}
 @keyframes stretchy{0%,100%{transform:none}40%{transform:scale(1.12,.82) translateY(3px)}70%{transform:scale(.94,1.14) translateY(-4px)}}
 .fx-p{position:fixed;pointer-events:none;z-index:301;animation:burst .75s ease-out forwards}
@@ -1903,7 +1926,7 @@ body.sheet-open nav{visibility:hidden!important}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.118</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.21.119</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2235,9 +2258,9 @@ body.sheet-open nav{visibility:hidden!important}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.21.118"></script>
-<script src="app.js?v=2026.12.21.118"></script>
-<script src="runner.js?v=2026.12.21.118"></script>
+<script src="data.js?v=2026.12.21.119"></script>
+<script src="app.js?v=2026.12.21.119"></script>
+<script src="runner.js?v=2026.12.21.119"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2345,7 +2368,7 @@ body.sheet-open nav{visibility:hidden!important}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.21.118", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.21.119", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2489,7 +2512,7 @@ body.sheet-open nav{visibility:hidden!important}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.118";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.21.119";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -3097,37 +3120,37 @@ lastY=y;tick=false})},{passive:true});})();
  var COMMON=['크르릉!','사냥 준비 완료!','오늘도 한 판!','소재는 챙겼어?','꼬리부터 노려!','수레는 싫어…','회복약 챙겼지?','날카로움 확인!','섬광탄 준비!','함정 깔 타이밍!','부위 파괴 노려봐!','피로하면 고기 먹어!','핫드링크 챙겨!','쿨드링크도!','연마는 기본!','슬링어 탄 주워!','환경생물 귀엽지?','발자국 따라가자!','영역 다툼 구경!','포획이냐 수렵이냐!','귀환옥 아껴!','버프 음식 먹었어?','수면 가면 폭탄!','마비면 다굴!','독이면 해독제!','기절 조심!','포효에 굴러!','뒤에서 치지 마!','길드 퀘스트 가자!','오늘 운 좋은데?'];
  var TIPS=['팁: 일일 숙제 13개, 리셋은 05:00이야','팁: 시즌1은 12/25 05:00 개막!','팁: 점검은 12/23 04:00~11:00이야','팁: 유미아·아르카야 모집은 1/22 11:59까지','팁: 쿠폰은 이벤트 탭에서 복사해','팁: 천장 계산은 과금 탭에 있어','팁: SSR 확률 0.6%, 90회 확정, 첫 픽업 120회','팁: 루타코인 150개가 1회야','팁: 보급 담당 상점 확인은 필수 숙제야','팁: 모험단 파티는 11:55·17:55 알람','팁: 토요일 격투장은 20:10 알람','팁: 약점 별점은 도감에서 봐','팁: 환경생물 32종은 핀 지도가 있어','팁: 물고기는 출현 위치만 정리돼 있어','팁: 세팅 탭에서 무기×속성 조합 봐','팁: 시즌0 종료 전에 환급 챙겨','팁: 공지 띠 눌러서 길드 공지 올려봐','팁: 테마 바꾸면 BGM이랑 아이콘도 바뀌어','팁: 간트차트 줄 누르면 상세 팝업 떠','팁: 개념글은 앱 안에서 원문 봐'];
  var MON={
-  zinogre:{fx:'thunder',skill:'뇌광충 방전!',c:'#4db2ff',shape:'bolt',lines:['등에 뇌광충이 모였다!','번개 맞으면 마비야!','초대전 상태 돌입!','꼬리 회전 조심해!','울음소리가 천둥 같지?']},
+  zinogre:{fx:'bugs',skill:'뇌광충 방전!',c:'#ffd83d',shape:'bolt',lines:['등에 뇌광충이 모였다!','번개 맞으면 마비야!','초대전 상태 돌입!','꼬리 회전 조심해!','울음소리가 천둥 같지?']},
   ruga:{fx:'crystal',skill:'금빛 결정 파편!',c:'#d8a84e',shape:'shard',lines:['금빛 결정이 반짝여','시즌1의 얼굴이야','결정 고원을 지켜','빛나면 눈부셔!','새 시즌 준비됐어?']},
   ruga2:{fx:'crystal2',skill:'보라 결정 폭주!',c:'#d84ae0',shape:'shard',lines:['변모했다… 보라빛으로','밤의 결정이 울려','장발이 흩날려','어둠이 깊어진다','조심해, 진심이야']},
   teo:{fx:'nova',skill:'슈퍼노바!',c:'#ff7a2a',shape:'flame',lines:['염국의 왕비 등장','분진 폭발 조심!','사막의 태양은 나야','화염 오라 뜨겁지?','왕의 위엄을 봐라']},
   volganos:{fx:'lava',skill:'용암 분출!',c:'#ff5a1f',shape:'flame',lines:['몸이 용암으로 덮였어','식은 껍질은 단단해','용암호에서 왔어','불씨 튀는 거 봐','뜨거우니 떨어져!']},
-  azure:{fx:'dive',skill:'창공 급강하!',c:'#38b6e8',shape:'wind',lines:['하늘의 왕자, 아종이야','독 발톱 조심해','모래 평야 상공 순찰 중','화염 브레스 간다!','꼬리 공중 회전!']},
-  dodogama:{fx:'icespit',skill:'얼음 결정 뱉기!',c:'#5aa9e6',shape:'ice',lines:['파란 몸통 귀엽지?','턱에 얼음 모으는 중','용결정 맛있어','굴러다니는 게 특기','설귀수 아니야!']},
+  azure:{fx:'azuredive',skill:'창공 급강하!',c:'#4aa8ff',shape:'wind',lines:['하늘의 왕자, 아종이야','독 발톱 조심해','모래 평야 상공 순찰 중','화염 브레스 간다!','꼬리 공중 회전!']},
+  dodogama:{fx:'icespit',skill:'얼음 결정 뱉기!',c:'#7fe3ff',shape:'ice',lines:['파란 몸통 귀엽지?','턱에 얼음 모으는 중','용결정 맛있어','굴러다니는 게 특기','설귀수 아니야!']},
   uragaan:{fx:'quake',skill:'턱 찍기 지진!',c:'#e8a13a',shape:'rock',lines:['턱이 제일 단단해','굴러가면 못 막아','수면 가스 조심!','광석 협곡의 주인','진동으로 넘어뜨려!']},
   nergi:{fx:'spikes',skill:'가시 파편 사격!',c:'#e0322a',shape:'shard',lines:['가시가 자라난다','멸진룡의 포효!','재생력이 장난 아니야','급강하 찍기 간다','고룡도 사냥해']},
   kushala:{fx:'tornado',skill:'폭풍우 소환!',c:'#2fa8a0',shape:'wind',lines:['바람의 장막을 둘렀어','강철 껍질 단단하지','독에 약한 건 비밀이야','육산호 위를 날아','폭풍이 몰아친다']},
   rathalos:{fx:'breath',skill:'화염 브레스!',c:'#e2483d',shape:'flame',lines:['하늘의 왕이야','독 발톱 급강하!','고대수 숲 둥지 지켜','꼬리 자르면 소재 줘','리오레이아는 짝꿍']},
   village:{fx:'pollen',skill:'독 꽃가루!',c:'#7fb069',shape:'leaf',lines:['캠프에서 쉬어가','꽃밭이 예쁘지?','독 꽃가루 조심해','등불 켜둘게','푸케푸케 귀엽지?']},
-  deviljho:{fx:'dragon',skill:'용속성 브레스!',c:'#a8d94e',shape:'flame',lines:['배고프다… 다 먹어버려','공폭룡 등장!','분노하면 근육이 부풀어','다른 몹도 물어뜯어','늪에서 기다렸어']},
+  deviljho:{fx:'dragon',skill:'용속성 브레스!',c:'#c44dff',shape:'flame',lines:['배고프다… 다 먹어버려','공폭룡 등장!','분노하면 근육이 부풀어','다른 몹도 물어뜯어','늪에서 기다렸어']},
   light:{fx:'nostril',skill:'콧김 화염!',c:'#ff9a3d',shape:'flame',lines:['콧구멍에서 불 뿜어','고대수 숲 공터 좋아','돌진 조심해!','햇살 따뜻하지?','안쟈나프는 코가 포인트']}
  };
  /* 몬스터별 기술 3종: 세 번째가 필살기. 같은 기술 연속 반복 방지 */
  var MON_SKILLS={
-  zinogre:[{n:'뇌광충 방전!',fx:'thunder'},{n:'번개 꼬리 쓸기!',fx:'dive'},{n:'초대전 낙뢰!!',fx:'thunder'}],
-  ruga:[{n:'금빛 결정 파편!',fx:'crystal'},{n:'결정 기둥 솟구치기!',fx:'crystal'},{n:'황금 결정 대폭발!!',fx:'crystal'}],
-  ruga2:[{n:'보라 결정 폭주!',fx:'crystal2'},{n:'어둠 결정 기둥!',fx:'crystal2'},{n:'칠흑 결정 대폭발!!',fx:'crystal2'}],
-  teo:[{n:'슈퍼노바!',fx:'nova'},{n:'분진 폭발!',fx:'lava'},{n:'태양의 심판!!',fx:'nova'}],
-  volganos:[{n:'용암 분출!',fx:'lava'},{n:'용암 간헐천!',fx:'lava'},{n:'마그마 대분화!!',fx:'lava'}],
-  azure:[{n:'창공 급강하!',fx:'dive'},{n:'독 발톱 베기!',fx:'dive'},{n:'창천 화염 급강하!!',fx:'breath'}],
-  dodogama:[{n:'얼음 결정 뱉기!',fx:'icespit'},{n:'턱 굴리기 박치기!',fx:'quake'},{n:'거대 얼음 대포!!',fx:'icespit'}],
-  uragaan:[{n:'턱 찍기 지진!',fx:'quake'},{n:'수면 가스!',fx:'pollen'},{n:'대지 붕괴 턱찍기!!',fx:'quake'}],
-  nergi:[{n:'가시 파편 사격!',fx:'spikes'},{n:'멸진 급강하!',fx:'dive'},{n:'가시 대폭발!!',fx:'spikes'}],
-  kushala:[{n:'폭풍우 소환!',fx:'tornado'},{n:'바람 장막 베기!',fx:'dive'},{n:'대폭풍 토네이도!!',fx:'tornado'}],
-  rathalos:[{n:'화염 브레스!',fx:'breath'},{n:'독 발톱 급강하!',fx:'dive'},{n:'하늘의 왕 대폭염!!',fx:'breath'}],
-  village:[{n:'독 꽃가루!',fx:'pollen'},{n:'꽃가루 구름!',fx:'pollen'},{n:'만개 독꽃 폭풍!!',fx:'pollen'}],
-  deviljho:[{n:'용속성 브레스!',fx:'dragon'},{n:'공폭 물어뜯기!',fx:'dive'},{n:'용속성 대폭주!!',fx:'dragon'}],
-  light:[{n:'콧김 화염!',fx:'nostril'},{n:'돌진 박치기!',fx:'quake'},{n:'화염 콧김 대폭발!!',fx:'nostril'}]
+  zinogre:[{n:'뇌광충 방전!',fx:'bugs',mv:'crouch'},{n:'번개 꼬리 쓸기!',fx:'tailbolt',mv:'spin'},{n:'초대전 낙뢰!!',fx:'thunderfall',mv:'rear'}],
+  ruga:[{n:'금빛 결정 파편!',fx:'goldshard',mv:'shake'},{n:'결정 기둥 솟구치기!',fx:'goldpillar',mv:'leap'},{n:'황금 결정 대폭발!!',fx:'goldboom',mv:'rear'}],
+  ruga2:[{n:'보라 결정 폭주!',fx:'darkshard',mv:'shake'},{n:'장발 휘두르기!',fx:'hairwhip',mv:'spin'},{n:'칠흑 결정 대폭발!!',fx:'darkboom',mv:'rear'}],
+  teo:[{n:'슈퍼노바!',fx:'nova',mv:'hover'},{n:'분진 폭발!',fx:'dust',mv:'shake'},{n:'태양의 심판!!',fx:'sunjudge',mv:'hover'}],
+  volganos:[{n:'용암 분출!',fx:'lavaerupt',mv:'crouch'},{n:'용암 간헐천!',fx:'geyser',mv:'shake'},{n:'마그마 대분화!!',fx:'magmaboom',mv:'leap'}],
+  azure:[{n:'창공 급강하!',fx:'azuredive',mv:'dive'},{n:'독 발톱 베기!',fx:'poisonclaw',mv:'dive'},{n:'창천 청염 급강하!!',fx:'azureflame',mv:'dive'}],
+  dodogama:[{n:'얼음 결정 뱉기!',fx:'icespit',mv:'crouch'},{n:'턱 굴리기 박치기!',fx:'rollbite',mv:'roll'},{n:'거대 얼음 대포!!',fx:'icecannon',mv:'rear'}],
+  uragaan:[{n:'턱 찍기 지진!',fx:'quake',mv:'leap'},{n:'수면 가스!',fx:'sleepgas',mv:'crouch'},{n:'대지 붕괴 턱찍기!!',fx:'earthboom',mv:'leap'}],
+  nergi:[{n:'가시 파편 사격!',fx:'spikes',mv:'shake'},{n:'멸진 급강하!',fx:'nergidive',mv:'dive'},{n:'가시 대폭발!!',fx:'spikeboom',mv:'rear'}],
+  kushala:[{n:'폭풍우 소환!',fx:'tornado',mv:'hover'},{n:'바람 장막 베기!',fx:'windblade',mv:'spin'},{n:'대폭풍 토네이도!!',fx:'stormboom',mv:'hover'}],
+  rathalos:[{n:'화염 브레스!',fx:'breath',mv:'rear'},{n:'독 발톱 급강하!',fx:'rathdive',mv:'dive'},{n:'하늘의 왕 대폭염!!',fx:'fireboom',mv:'hover'}],
+  village:[{n:'독 꽃가루!',fx:'pollen',mv:'shake'},{n:'혀 채찍!',fx:'tongue',mv:'leap'},{n:'만개 독꽃 폭풍!!',fx:'poisonstorm',mv:'spin'}],
+  deviljho:[{n:'용속성 브레스!',fx:'dragon',mv:'rear'},{n:'공폭 물어뜯기!',fx:'bite',mv:'charge'},{n:'용속성 대폭주!!',fx:'dragonboom',mv:'rage2'}],
+  light:[{n:'콧김 화염!',fx:'nostril',mv:'crouch'},{n:'돌진 박치기!',fx:'chargefx',mv:'charge'},{n:'화염 콧김 대폭발!!',fx:'nostrilboom',mv:'rear'}]
  };
  var lastSkillByKey={};
  function monSkill(key){var list=MON_SKILLS[key];if(!list||!list.length)return null;
@@ -3195,10 +3218,10 @@ lastY=y;tick=false})},{passive:true});})();
    else if(taps>=8){runner.classList.add('rage');mini.classList.add('rage');clearTimeout(rageTimer);
     rageTimer=setTimeout(function(){runner.classList.remove('rage');taps=0;
      var rr=activeRunner().getBoundingClientRect();say(rr.left+rr.width/2,rr.top-8,'후… 진정했다',2600,runner)},3200);
-    skillFx(x,y+20,m);sigFx(x,y+20,1,m,true,sk);say(x,y,'분노 모드!! '+(sk?sk.n:(m?m.skill:'')),2600,runner);}
+    skillFx(x,y+20,m);sigFx(x,y+20,1,m,true,sk,runner);say(x,y,'분노 모드!! '+(sk?sk.n:(m?m.skill:'')),2600,runner);}
    else if(taps===5){runner.classList.remove('skill');void runner.offsetWidth;runner.classList.add('skill');
     mini.classList.remove('skill');void mini.offsetWidth;mini.classList.add('skill');
-    skillFx(x,y+20,m);sigFx(x,y+20,1,m,false,sk);say(x,y,sk?sk.n:(m?m.skill:'기술 시전!'),2600,runner);}
+    skillFx(x,y+20,m);sigFx(x,y+20,1,m,false,sk,runner);say(x,y,sk?sk.n:(m?m.skill:'기술 시전!'),2600,runner);}
    else if(taps===3){burst(x,y+24,16,true);say(x,y,'놀랐잖아! 3연타!',2600,runner);}
    else{burst(x,y+24,10+taps*2,false);say(x,y,nextLine(),2600,runner);}});}
  if(mini)mini.addEventListener('click',function(e){e.stopPropagation();
@@ -3216,7 +3239,15 @@ lastY=y;tick=false})},{passive:true});})();
 
 
  /* --- 대표기술 임팩트: 종별 시그니처를 캔버스 한 장으로 (기술명만 외치지 않게) --- */
- function sigFx(x,y,dir,m,big,skill){
+ function castMove(el,skill){if(!el||!skill||!skill.mv||motionOff())return;
+  var cls='mv-'+skill.mv;
+  [el,runner,mini].forEach(function(t){if(!t)return;
+   t.classList.remove('mv-spin','mv-dive','mv-roll','mv-charge','mv-leap','mv-rear','mv-crouch','mv-shake','mv-hover','mv-rage2');});
+  void el.offsetWidth;el.classList.add(cls);
+  if(el===runner&&mini){void mini.offsetWidth;mini.classList.add(cls);}
+  setTimeout(function(){el.classList.remove(cls);if(mini)mini.classList.remove(cls);},950);}
+ function sigFx(x,y,dir,m,big,skill,el){
+  castMove(el||runner,skill);
   if(motionOff()||document.hidden||document.body.classList.contains('sheet-open')||!m)return;
   var W=window.innerWidth,H=window.innerHeight,c=m.c||'#ff7a2a',type=(skill&&skill.fx)||m.fx||'breath';
   var cv=document.createElement('canvas');cv.className='sigFx';cv.setAttribute('aria-hidden','true');
@@ -3239,10 +3270,103 @@ lastY=y;tick=false})},{passive:true});})();
   var emitters=[];
   function every(ms,until,fn){emitters.push({ms:ms,until:until,fn:fn,next:0});}
   /* 종별 연출 세팅 */
-  if(type==='thunder'){ /* 번개 기둥 + 뇌광충 */
+  /* 기술별 전용 연출: 색·모양·궤적이 기술마다 다름 (공통 파란 베기 없음) */
+  var STY={
+   bugs:{c:'#ffd83d',c2:'#fff3a0',shape:'bolt',mode:'swarm'},
+   tailbolt:{c:'#ffd83d',c2:'#ff9a1f',shape:'bolt',mode:'arc'},
+   thunderfall:{c:'#ffe94d',c2:'#ffffff',shape:'bolt',mode:'fall'},
+   goldshard:{c:'#ffd977',c2:'#fff6d8',shape:'shard',mode:'shardburst'},
+   goldpillar:{c:'#ffcf5e',c2:'#ffffff',shape:'shard',mode:'pillar'},
+   goldboom:{c:'#ffb52e',c2:'#fff6d8',shape:'shard',mode:'boom'},
+   darkshard:{c:'#c44dff',c2:'#ff8aff',shape:'shard',mode:'shardburst'},
+   hairwhip:{c:'#a64dff',c2:'#e08aff',shape:'wind',mode:'arc'},
+   darkboom:{c:'#8a2be2',c2:'#e08aff',shape:'shard',mode:'boom'},
+   dust:{c:'#ff9a3d',c2:'#ffd23d',shape:'flame',mode:'gas'},
+   sunjudge:{c:'#ff7a2a',c2:'#ffd23d',shape:'flame',mode:'fall'},
+   lavaerupt:{c:'#ff5a1f',c2:'#ffd23d',shape:'flame',mode:'erupt'},
+   geyser:{c:'#ff7a2a',c2:'#ffe066',shape:'flame',mode:'erupt'},
+   magmaboom:{c:'#e63c14',c2:'#ffd23d',shape:'flame',mode:'boom'},
+   azuredive:{c:'#4aa8ff',c2:'#bfe9ff',shape:'flame',mode:'divefx'},
+   poisonclaw:{c:'#b6e34d',c2:'#7fb069',shape:'leaf',mode:'arc'},
+   azureflame:{c:'#38b6ff',c2:'#ffffff',shape:'flame',mode:'breathfx'},
+   rollbite:{c:'#7fe3ff',c2:'#dff4ff',shape:'ice',mode:'rollfx'},
+   icecannon:{c:'#aee2ff',c2:'#ffffff',shape:'ice',mode:'fall'},
+   sleepgas:{c:'#a8b8ff',c2:'#e3e8ff',shape:'dot',mode:'gas'},
+   earthboom:{c:'#c98d4b',c2:'#ffd9a0',shape:'rock',mode:'boom'},
+   nergidive:{c:'#e0322a',c2:'#2b2b33',shape:'shard',mode:'divefx'},
+   spikeboom:{c:'#ff4a3d',c2:'#2b2b33',shape:'shard',mode:'boom'},
+   windblade:{c:'#2fd8c8',c2:'#c8fff6',shape:'wind',mode:'arc'},
+   stormboom:{c:'#2fa8a0',c2:'#c8fff6',shape:'wind',mode:'boom'},
+   rathdive:{c:'#ff7a2a',c2:'#b6e34d',shape:'flame',mode:'divefx'},
+   fireboom:{c:'#ff5a1f',c2:'#ffd23d',shape:'flame',mode:'boom'},
+   tongue:{c:'#ff7ab8',c2:'#ffc2dd',shape:'leaf',mode:'arc'},
+   poisonstorm:{c:'#7fb069',c2:'#c9a7eb',shape:'leaf',mode:'gas'},
+   bite:{c:'#ff4a3d',c2:'#ffffff',shape:'shard',mode:'arc'},
+   dragonboom:{c:'#c44dff',c2:'#ff5a4e',shape:'flame',mode:'boom'},
+   chargefx:{c:'#ff9a3d',c2:'#d8c9a8',shape:'rock',mode:'rollfx'},
+   nostrilboom:{c:'#ff7a2a',c2:'#ffd23d',shape:'flame',mode:'boom'}
+  };
+  if(STY[type]){
+   var st=STY[type],DD=D||1;
+   if(st.mode==='swarm'){ /* 뇌광충 떼가 모였다 방전 */
+    every(26,760,function(){var a=Math.random()*6.28,rr=90+Math.random()*70;
+     P(x+Math.cos(a)*rr,y-20+Math.sin(a)*rr*.6,-Math.cos(a)*4.5,-Math.sin(a)*3,6,620,Math.random()<.4?st.c2:st.c,'bolt',0);});
+    setTimeout(function(){for(var i=0;i<5;i++)bolt(x+(Math.random()-.5)*220*SC,Math.max(0,y-300),gy,st.c,4);
+     burst(x,y-20,80*SC,12,8,900,st.c,'bolt');rings.push({x:x,y:y-20,born:performance.now()-t0,w:7});},700);
+   }else if(st.mode==='arc'){ /* 꼬리·발톱·혀·장발·턱이 크게 휘두름 */
+    for(var i2=0;i2<4;i2++)(function(k){setTimeout(function(){
+     beams.push({kind:'slash',x:x-DD*30,y:y-110+k*42,dir:DD,len:320*SC,col:st.c,born:performance.now()-t0,life:560});
+     burst(x+DD*180,y-50+k*34,16,7,8,650,k%2?st.c2:st.c,st.shape);},k*120);})(i2);
+   }else if(st.mode==='fall'){ /* 하늘에서 떨어지는 낙뢰·태양·얼음 */
+    for(var i3=0;i3<7;i3++)(function(k){setTimeout(function(){
+     var bx=x+(Math.random()-.5)*320*SC;
+     if(st.shape==='bolt')bolt(bx,Math.max(0,y-340),gy,st.c,6);
+     else orbs.push({kind:'proj',x:bx,y:Math.max(30,y-300),tx:bx,ty:gy,col:st.c,born:performance.now()-t0,life:480,shape:st.shape});
+     burst(bx,gy,26,9,9,800,st.c,st.shape);rings.push({x:bx,y:gy,born:performance.now()-t0,w:5});},k*130);})(i3);
+   }else if(st.mode==='shardburst'){
+    burst(x,y-20,110*SC,13,11,1050,st.c,'shard');
+    every(40,620,function(){P(x+(Math.random()-.5)*160,y-90,(Math.random()-.5)*3,3+Math.random()*4,7,800,st.c2,'shard',.18);});
+    rings.push({x:x,y:y-20,born:0,w:7});
+   }else if(st.mode==='pillar'){
+    for(var i4=0;i4<9;i4++){var gx=x+(i4-4)*42*SC+(Math.random()-.5)*22;
+     orbs.push({kind:'spike',x:gx,y:gy,h:(90+Math.random()*130)*SC,w:17+Math.random()*15,col:st.c,born:i4*75,life:1250});}
+    burst(x,gy,60,10,9,900,st.c2,'shard');
+   }else if(st.mode==='boom'){ /* 필살기급 대폭발: 색은 기술 고유색 */
+    orbs.push({kind:'sun',x:x+DD*60,y:y-40,r:10,max:150*SC,col:st.c,born:0,life:1500});
+    setTimeout(function(){burst(x+DD*60,y-40,180*SC,16,13,1150,st.c,st.shape);
+     burst(x+DD*60,y-40,70*SC,10,9,950,st.c2,st.shape);
+     rings.push({x:x+DD*60,y:y-40,born:performance.now()-t0,w:11});
+     rings.push({x:x+DD*60,y:y-40,born:performance.now()-t0+180,w:7});},620);
+    every(36,620,function(){var a=Math.random()*6.28;
+     P(x+DD*60+Math.cos(a)*86,y-40+Math.sin(a)*86,-Math.cos(a)*3.4,-Math.sin(a)*3.4,7,520,st.c,st.shape,0);});
+   }else if(st.mode==='gas'){ /* 분진·수면·독 구름이 퍼짐 */
+    every(30,980,function(){P(x+DD*(20+Math.random()*60),y-30+(Math.random()-.5)*40,
+     DD*(2.5+Math.random()*4),(Math.random()-.5)*2.4-0.6,11+Math.random()*13,1250,
+     Math.random()<.45?st.c2:st.c,st.shape,-.04);});
+    burst(x+DD*70,y-30,44,6,10,1000,st.c,st.shape);
+   }else if(st.mode==='erupt'){
+    for(var i5=0;i5<6;i5++)(function(k){setTimeout(function(){
+     var gx2=x+(k-2.5)*62*SC+(Math.random()-.5)*26;
+     for(var j=0;j<42;j++)P(gx2,gy,(Math.random()-.5)*4.5,-10-Math.random()*10*SC,6+Math.random()*10,1000,Math.random()<.35?st.c2:st.c,'flame',.34);
+     rings.push({x:gx2,y:gy,born:performance.now()-t0,w:5});},k*120);})(i5);
+   }else if(st.mode==='divefx'){ /* 대각선 급강하 궤적 + 착탄 */
+    for(var i6=0;i6<6;i6++)(function(k){setTimeout(function(){
+     beams.push({kind:'slash',x:x-DD*120+k*18,y:y-170+k*26,dir:DD,len:300*SC,col:st.c,born:performance.now()-t0,life:540});
+     P(x-DD*60+k*30,y-120+k*24,DD*9,6,10,620,st.c,st.shape,.05);},k*90);})(i6);
+    setTimeout(function(){burst(x+DD*170,gy-16,84,12,10,950,st.c,st.shape);
+     rings.push({x:x+DD*170,y:gy-10,born:performance.now()-t0,w:8});},560);
+   }else if(st.mode==='breathfx'){
+    beams.push({kind:'beam',x:x,y:y-16,dir:DD,len:360*SC,col:st.c,core:st.c2,born:0,life:1000});
+    every(20,860,function(){P(x+DD*(40+Math.random()*280*SC),y-16+(Math.random()-.5)*50,DD*(3+Math.random()*6),(Math.random()-.5)*3-1,9+Math.random()*11,680,Math.random()<.35?st.c2:st.c,'flame',-.08);});
+   }else if(st.mode==='rollfx'){ /* 굴러가며 먼지·파편 */
+    every(34,820,function(){P(x-DD*(10+Math.random()*40),gy-8,DD*(4+Math.random()*5),-1-Math.random()*3,8+Math.random()*9,820,Math.random()<.4?st.c2:st.c,st.shape,.22);});
+    rings.push({x:x,y:gy,born:0,w:8},{x:x+DD*90,y:gy,born:260,w:6},{x:x+DD*180,y:gy,born:520,w:5});
+    setTimeout(function(){burst(x+DD*210,gy-18,64,11,10,900,st.c,st.shape);},620);
+   }
+  }else if(type==='thunder'){
    for(var i=0;i<6;i++)(function(k){every(1,1,function(){});setTimeout(function(){
-     var bx=x+(Math.random()-.5)*300*SC;bolt(bx,Math.max(0,y-330),gy,'#bfe3ff',5);
-     burst(bx,gy,16,7,7,600,'#4db2ff','bolt');rings.push({x:bx,y:gy,born:performance.now()-t0,w:4});},k*110);})(i);
+     var bx=x+(Math.random()-.5)*300*SC;bolt(bx,Math.max(0,y-330),gy,'#ffe94d',5);
+     burst(bx,gy,16,7,7,600,'#ffd83d','bolt');rings.push({x:bx,y:gy,born:performance.now()-t0,w:4});},k*110);})(i);
    every(40,700,function(){P(x+(Math.random()-.5)*90,y+(Math.random()-.5)*70,(Math.random()-.5)*3,-1-Math.random()*2,5,700,'#ffe066','dot',-.02);});
   }else if(type==='crystal'||type==='crystal2'){ /* 결정 폭발 */
    var cc=type==='crystal'?'#ffd977':'#e08aff';
@@ -3262,8 +3386,8 @@ lastY=y;tick=false})},{passive:true});})();
      rings.push({x:gx2,y:gy,born:performance.now()-t0,w:5});},k*130);})(i3);
   }else if(type==='dive'){ /* 급강하 바람 칼날 */
    for(var i4=0;i4<5;i4++)(function(k){setTimeout(function(){
-     beams.push({kind:'slash',x:x-D*40,y:y-90+k*36,dir:D||1,len:300*SC,col:'#7fd8ff',born:performance.now()-t0,life:520});
-     burst(x+(D||1)*160,y-40+k*30,12,6,7,600,'#38b6e8','wind');},k*100);})(i4);
+     beams.push({kind:'slash',x:x-D*40,y:y-90+k*36,dir:D||1,len:300*SC,col:c,born:performance.now()-t0,life:520});
+     burst(x+(D||1)*160,y-40+k*30,12,6,7,600,c,'wind');},k*100);})(i4);
   }else if(type==='icespit'){ /* 얼음 결정 뱉기: 포물선 발사 후 산산조각 */
    var tx=x+(D||1)*240*SC;
    orbs.push({kind:'proj',x:x,y:y-10,tx:tx,ty:gy-10,col:'#aee2ff',born:0,life:620,shape:'ice'});
@@ -3507,7 +3631,7 @@ lastY=y;tick=false})},{passive:true});})();
   else if(turfHelpCount===8){
    say(hp.x,hp.y,'유저 참전! 합동 공격!! 💥',3000,runner);
    var ult=monUltimate(turfPalKey);
-   sigFx(hp.x,hp.y+26,-1,MON[turfPalKey],true,ult?{n:ult.n,fx:ult.fx,ult:true}:null);
+   sigFx(hp.x,hp.y+26,-1,MON[turfPalKey],true,ult?{n:ult.n,fx:ult.fx,mv:ult.mv,ult:true}:null,runner);
    rival.classList.add('charge');rival.style.left='10px';
    setTimeout(function(){if(rival)rival.classList.remove('charge')},560);
   }
@@ -3627,7 +3751,7 @@ lastY=y;tick=false})},{passive:true});})();
       var p=turfPos(runner);burst(p.x,p.y+16,10,false);}
      if(cs.id==='critter'&&i===0){var rp=turfPos(rival);burst(rp.x,rp.y+20,12,false);}
      if(cs.id==='brag'&&i===1){var hp2=turfPos(runner),sk2=monSkill(pal);
-      sigFx(hp2.x,hp2.y+26,1,MON[pal],false,sk2);}});
+      sigFx(hp2.x,hp2.y+26,1,MON[pal],false,sk2,runner);}});
    });
    turfLater(14300,function(){foeSay(cs.bye,2800);
     rival.classList.add('flee');rival.style.left='-96px';rival.style.opacity='0';});
@@ -3677,10 +3801,10 @@ lastY=y;tick=false})},{passive:true});})();
   }else if(sc.id==='skill'){
    turfLater(7100,function(){var fp=turfPos(rival),fsk=monSkill(foe);
     foeSay(pick(TURF_COMMON.skill)+(fsk?fsk.n:'흥!'),2600);
-    sigFx(fp.x,fp.y+26,1,MON[foe],true,fsk);});
+    sigFx(fp.x,fp.y+26,1,MON[foe],true,fsk,rival);});
    turfLater(8800,function(){var hp=turfPos(runner),hsk=monSkill(pal);
     heroSay(pick(TURF_COMMON.skill)+(hsk?hsk.n:'받아라!'),2600);
-    sigFx(hp.x,hp.y+26,-1,MON[pal],true,hsk);});
+    sigFx(hp.x,hp.y+26,-1,MON[pal],true,hsk,runner);});
   }else{ /* clash·food·spot: 정면 돌진 (간식·자리는 소품 쪽으로) */
    turfLater(7100,function(){chargeBoth();});
    turfLater(7650,function(){clash(false);retreat();
@@ -3702,7 +3826,7 @@ lastY=y;tick=false})},{passive:true});})();
      var pos=isHero?turfPos(runner):turfPos(rival);
      sayFn('💥 '+(ult?ult.n:'필살기!!'),3000);
      aoeFx(MON[key],isHero?runner:rival);
-     sigFx(pos.x,pos.y+26,isHero?-1:1,MON[key],true,ult?{n:ult.n,fx:ult.fx,ult:true}:null);
+     sigFx(pos.x,pos.y+26,isHero?-1:1,MON[key],true,ult?{n:ult.n,fx:ult.fx,mv:ult.mv,ult:true}:null,isHero?runner:rival);
      var target=isHero?rival:runner;
      if(target){target.classList.add('hit');
       setTimeout(function(){if(target)target.classList.remove('hit')},700);}
@@ -3714,11 +3838,11 @@ lastY=y;tick=false})},{passive:true});})();
    }
    var hsk2=monSkill(pal);
    heroSay(pick(TURF_COMMON.skill)+(hsk2?hsk2.n:'받아라!'),2600);
-   (function(){var hp=turfPos(runner);sigFx(hp.x,hp.y+26,-1,MON[pal],true,hsk2);})();
+   (function(){var hp=turfPos(runner);sigFx(hp.x,hp.y+26,-1,MON[pal],true,hsk2,runner);})();
    turfLater(1700,function(){foeSay(pick(TURF_COMMON.skillReply),2200);});
    turfLater(3200,function(){var fsk2=monSkill(foe);
     foeSay(pick(TURF_COMMON.skill)+(fsk2?fsk2.n:'흥!'),2600);
-    if(rival){var fp=turfPos(rival);sigFx(fp.x,fp.y+26,1,MON[foe],true,fsk2);}});
+    if(rival){var fp=turfPos(rival);sigFx(fp.x,fp.y+26,1,MON[foe],true,fsk2,rival);}});
    turfLater(4700,function(){heroSay(pick(TURF_COMMON.skillReply),2200);});
   });
   turfLater(19000,function(){ /* 마지막 돌진 */
@@ -4402,7 +4526,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.21.118').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.21.119').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5109,6 +5233,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.21.119",d:"12월 21일",items:["몬스터 기술 이펙트를 전부 각자 스타일로 바꿨어요 — 진오우거 노란 번개·아종 푸른 화염·푸케푸케 독 꽃가루처럼 기술마다 색과 움직임이 달라요 (그냥 파란 공통 이펙트 제거)"]},
   {v:"2026.12.21.118",d:"12월 21일",items:["공지 작성 칸이 안 보이고 쓴 글이 안 보이던 것을 고쳤어요 — 입력 칸이 밝게 또렷이 보이고 쓴 글이 그대로 보여요"]},
   {v:"2026.12.21.117",d:"12월 21일",items:["공지 작성 화면이 키보드에 가려지고 어둡게 덮이던 것을 고쳤어요 — 공지 시트가 또렷하게 보이고 입력 칸과 올리기 버튼이 키보드 위에 떠요"]},
   {v:"2026.12.21.116",d:"12월 21일",items:["영역다툼 패턴이 6가지로 늘었어요 — 정면 돌진·기습·간식 쟁탈·낮잠 자리·추격·기술 선빵, 잡담도 간식 나눠 먹기·같이 낮잠·환경생물 구경·자랑 타임까지","영역다툼 때 캐릭터가 도와달라고 해요 — 적을 광클하면 때리면서 승률이 오르고, 8번이면 확정 승리예요","가끔 필살기가 나가요 — 몬스터마다 기술이 3종으로 늘었고, 세 번째 기술이 화면 전체 필살기예요 (캐릭터 연타 기술도 3종 중 랜덤)"]},
@@ -5159,7 +5284,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.21.118",KEY="mho-release-seen";
+ var CUR="2026.12.21.119",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
