@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T04:24:34+09:00",
+ "checked_at": "2026-12-22T11:50:52+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -58,7 +58,7 @@
   },
   "dc_recommend": {
    "status": 200,
-   "new_candidates": 1,
+   "new_candidates": 0,
    "pages": 3,
    "total": 30,
    "leak_new": 0,
@@ -1929,9 +1929,7 @@
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [
-  "game8_dailies"
- ],
+ "changed_sources": [],
  "dc_leaks": [
   {
    "no": 38720,
@@ -2384,5 +2382,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-22T04:24:34+09:00"
+ "last_attempt_at": "2026-12-22T11:50:52+09:00"
 }
