@@ -1905,6 +1905,25 @@ body.sheet-open nav{visibility:hidden!important}
  -webkit-text-fill-color:#7a6a58!important;opacity:1!important}
 #gnCount{color:var(--muted)!important;opacity:1!important}
 
+
+/* ===== v2026.12.22.134 동반자 상세 ===== */
+#settings-buddy .sec-title{font-size:16px;letter-spacing:0;text-transform:none;margin:26px 2px 10px}
+#settings-buddy .sec-title:first-child{margin-top:6px}
+#settings-buddy .sec-note{font-size:14px;line-height:1.55;margin:0 2px 12px}
+#settings-buddy .vg-table{table-layout:fixed}
+#settings-buddy .vg-table th,#settings-buddy .vg-table td{overflow-wrap:anywhere;word-break:keep-all;white-space:normal}
+#settings-buddy .vg-table td:first-child{white-space:normal;width:24%}
+.bd-tier{display:inline-block;min-width:30px;text-align:center;padding:2px 7px;border-radius:8px;font-size:12px;font-weight:900;background:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--text)}
+.bd-type{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:900;vertical-align:1px;background:color-mix(in srgb,#2fa8a0 26%,transparent);color:var(--text)}
+.bd-card{border:1px solid var(--sep);border-radius:16px;padding:13px 14px;margin:0 0 10px;background:color-mix(in srgb,var(--text) 3%,transparent)}
+.bd-card h4{margin:0 0 6px;font-size:16px;line-height:1.35}
+.bd-card p{margin:5px 0;font-size:14.5px;line-height:1.55}
+.bd-card .lab{font-weight:900;color:var(--accent);margin-right:5px}
+.bd-filter{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.bd-filter button{flex:1 1 22%;min-height:44px;border-radius:12px;border:1px solid var(--sep);background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--text);font-weight:900;font-size:14px}
+.bd-filter button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bd-hidden{display:none!important}
+
 /* ===== 삽화 가이드: 간단명료·가시성 (v2026.12.22.128) ===== */
 #settings-visage .sec-title{font-size:16px;letter-spacing:0;text-transform:none;margin:26px 2px 10px}
 #settings-visage .sec-title:first-child{margin-top:6px}
@@ -2084,7 +2103,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.133</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.134</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2237,7 +2256,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 </section>
 
 <section class="tab" id="tab-settings">
-<div class="seg" id="settingsSeg"><button data-settings="hero" class="on">주인공</button><button data-settings="chars">모험가</button><button data-settings="visage">삽화 가이드</button></div>
+<div class="seg" id="settingsSeg"><button data-settings="hero" class="on">주인공</button><button data-settings="chars">모험가</button><button data-settings="visage">삽화 가이드</button><button data-settings="buddy">동반자</button></div>
 <div class="settings-panel on" id="settings-hero">
 <div class="seg" data-seg="hero">
 <button data-sub="tier" class="on">티어·돌파</button><button data-sub="builds">무기×속성 세팅</button>
@@ -2395,6 +2414,90 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <p class="small" style="margin-top:10px">출처: <a href="https://youtu.be/R1Kd_nZa4FE" target="_blank" rel="noopener">사용자가 준 영상</a> · <a href="https://mhobuilds.com/visages/" target="_blank" rel="noopener">기본 옵션 수치·고룡 고정 옵션</a> · <a href="https://mhfg.quest/gallery/check/" target="_blank" rel="noopener">채색 수치 범위</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/ko/articles/visage-guide" target="_blank" rel="noopener">GameWith 삽화 가이드·삽화 목록 56종</a> · <a href="https://gall.dcinside.com/mgallery/board/view?id=mhmobile&amp;no=15104" target="_blank" rel="noopener">디시 추천 옵션</a> (2026-12-22 확인). 기본 옵션 Lv.1 수치는 사용자가 준 영상 표 캡처 그대로예요. 삽화 이미지는 GameWith 삽화 목록 이미지예요.</p>
 </div>
 </div>
+
+<div class="settings-panel" id="settings-buddy">
+<div id="sub-settings-buddy">
+<p class="sec-title">동반자, 이것만 기억</p>
+<p class="sec-note">티어는 공식이 아니라 공략 사이트 평가예요(GameWith 2026-12-04 · kazena 2026-12-03 교차 확인). <b>티어보다 내 모험가와 타입·속성·발동 조건이 맞는지가 먼저</b>예요. 모험가 한 명에 <b>같은 포지션 동반자 하나</b>만 달 수 있고, 한 파티에 같은 동반자는 두 번 못 넣어요.</p>
+<div class="vg-summary">
+<div><b>돌격형</b><span>아이루 · 직접 딜</span></div>
+<div><b>교란형</b><span>루타코 · 빈틈 만들기</span></div>
+<div><b>지원형</b><span>메들리 · 회복·버프</span></div>
+</div>
+
+<p class="sec-title">주인공 캐릭한테는 뭐가 좋아?</p>
+<p class="sec-note">주인공은 무기마다 오의 타입이 달라서, 쓰는 무기에 맞는 동반자를 골라야 해요. 아래는 GameWith 추천 모험가에 주인공 무기가 적힌 것만 모았어요.</p>
+<table class="vg-table"><thead><tr><th>주인공 무기</th><th>추천 동반자</th></tr></thead><tbody>
+<tr><td><b>헤비보우건</b></td><td><span class="bd-tier">SS</span> <b>코지로</b>(돌격·불) 열파 맞히면 불 피해 +30%<span class="sub"><span class="bd-tier">SS</span> <b>네가르</b>(교란·용) 연격 + 받는 피해 디버프 · <span class="bd-tier">S</span> 슈미르(돌격·번개) 관통 +25% · <span class="bd-tier">S</span> 에이비(교란·SR) 마비 오의</span></td></tr>
+<tr><td><b>태도</b></td><td><span class="bd-tier">SS</span> <b>코지로</b>(돌격·불) 기인 투구 깨기 뒤 불 +30%<span class="sub"><span class="bd-tier">S</span> 타이쇼(돌격·용) 회피·간파 뒤 용 +21% · <span class="bd-tier">S</span> 제르타(교란·불) 수면 오의</span></td></tr>
+<tr><td><b>쌍검 · 차지액스</b></td><td><span class="bd-tier">SS</span> <b>네가르</b>(교란·용) 연격으로 용 +15%, 오의로 받는 피해 +15% 디버프</td></tr>
+<tr><td><b>활</b></td><td><span class="bd-tier">SS</span> <b>이스타브</b>(지원·얼음) 체공 스킬 피해 +8%<span class="sub"><span class="bd-tier">S</span> 슈미르(돌격·번개) 관통 피해 +25%</span></td></tr>
+<tr><td><b>대검</b></td><td><span class="bd-tier">S</span> <b>타이쇼</b>(돌격·용) 회피·굳센 용맹 뒤 용 +21%<span class="sub"><span class="bd-tier">S</span> 제르타(교란·불) 수면 첫 타 2배와 궁합</span></td></tr>
+<tr><td><b>해머</b></td><td><span class="bd-tier">S</span> <b>델샹</b>(교란·물) 도발 인형으로 빈틈<span class="sub"><span class="bd-tier">S</span> 에이비(교란·SR) 마비 오의로 모으기 시간 벌기</span></td></tr>
+<tr><td><b>랜스 등 나머지</b></td><td>전용 추천이 따로 없어요. 타입이 맞는 SSR이 없으면 아래 <b>SSR 없을 때 SR</b>부터 쓰세요.</td></tr>
+</tbody></table>
+
+<p class="sec-title">티어표 한눈에</p>
+<div class="bd-filter" id="bdFilter" role="group" aria-label="동반자 타입 거르기">
+<button type="button" data-bdtype="all" class="on">전체</button>
+<button type="button" data-bdtype="돌격">돌격형</button>
+<button type="button" data-bdtype="교란">교란형</button>
+<button type="button" data-bdtype="지원">지원형</button>
+</div>
+<table class="vg-table" id="bdTierTable"><thead><tr><th>티어</th><th>동반자 · 타입 · 핵심 효과</th></tr></thead><tbody>
+<tr data-bdrow="돌격 교란 지원"><td><span class="bd-tier">SS</span></td><td><b>코지로</b> 돌격 · <b>네가르</b> 교란 · <b>나일</b> 지원 · <b>스쿠가</b> 지원 · <b>이스타브</b> 지원<span class="sub">이스타브는 kazena에서 S로 한 단계 낮게 봐요. 나머지 SS 4종은 두 출처 일치</span></td></tr>
+<tr data-bdrow="돌격 교란"><td><span class="bd-tier">S</span></td><td><b>타이쇼·슈미르·크롤라</b> 돌격 · <b>델샹·제르타</b> 교란 · <b>에이비</b> 교란 SR</td></tr>
+<tr data-bdrow="교란 지원"><td><span class="bd-tier">A</span></td><td><b>호난자·닷지</b> 교란 SR · <b>페이존·퓨이·토리</b> 지원 SR</td></tr>
+<tr data-bdrow="돌격 교란 지원"><td><span class="bd-tier">B</span></td><td>릭스·키톤·사니앙 돌격 · 일루존 교란 · 케이피·쿠쟈·그라스·프로디·호호우·토라노스케·길 지원<span class="sub">초반·상황용. SR/R 구분은 아래 상세 참고</span></td></tr>
+<tr data-bdrow="돌격 교란"><td><span class="bd-tier">C</span></td><td>토치·페기·카치·보론·레안·킨·나이브 돌격 · 폼폼·오사르·루루·얏키·토카·루탕 교란<span class="sub">R 동반자는 파티 피해 +0.6% 수준이라 SR 얻으면 바로 교체</span></td></tr>
+<tr data-bdrow="돌격"><td><span class="bd-tier">미평가</span></td><td><b>베로다</b> 돌격 SSR · 시즌1 신규<span class="sub">12/25~1/22 활활 화로 무료 영입. 차지액스 병 소모 때 용 피해 보조로 알려졌지만 티어 평가는 아직 없어요</span></td></tr>
+</tbody></table>
+
+<p class="sec-title">동반자별 상세 — 효과 · 짝 · 입수처</p>
+<p class="sec-note">SSR 효과 수치는 <b>0돌파 기준</b>이에요. 모험가 강화 수치는 동반자 목록 기준 최대 표기(속성 공격 +350 등)라 레벨·돌파에 따라 달라져요.</p>
+<div id="bdCards">
+<div class="bd-card" data-bdtype="돌격"><h4><span class="bd-tier">SS</span> 코지로 <span class="bd-type">돌격형 아이루</span> 불 SSR</h4><p><span class="lab">효과</span>장착 모험가가 열파를 맞히면 불 피해 <b>+30%(10초)</b>, 파티 피해 +2%. 모험가 강화 속성 공격 +350 · 회심률 +9%</p><p><span class="lab">짝</span>미도리 최적 · 주인공 태도/헤비보우건</p><p><span class="lab">입수</span>활활 화로 무료 보상·교환</p></div>
+<div class="bd-card" data-bdtype="교란"><h4><span class="bd-tier">SS</span> 네가르 <span class="bd-type">교란형 루타코</span> 용 SSR</h4><p><span class="lab">효과</span>연격이 맞으면 용 피해 <b>+15%(10초)</b>, 파티 피해 +2%. 오의로 몬스터 받는 피해 <b>+15%</b> 디버프. 강화 속성 공격 +350 · 회심률 +9%</p><p><span class="lab">짝</span>케레스 최적 · 주인공 쌍검/차지액스/헤비보우건</p><p><span class="lab">입수</span>일반 모집 · 활활 화로 교환 · 첫 구매 선택 · 특별 교환</p></div>
+<div class="bd-card" data-bdtype="지원"><h4><span class="bd-tier">SS</span> 나일 <span class="bd-type">지원형 메들리</span> 용 SSR</h4><p><span class="lab">효과</span>아군에게 실드를 주면 용 피해 <b>+30%(10초)</b>, 파티 피해 +2%. 오의로 파티 회심률 상승. 강화 속성 공격 +350 · 용 보너스 +15%</p><p><span class="lab">짝</span>아케니아 최적</p><p><span class="lab">입수</span>일반 모집 · 활활 화로 교환 · 첫 구매 선택 · 특별 교환</p></div>
+<div class="bd-card" data-bdtype="지원"><h4><span class="bd-tier">SS</span> 스쿠가 <span class="bd-type">지원형 메들리</span> 번개 SSR</h4><p><span class="lab">효과</span>피하기 발동 시 번개 피해 <b>+15%(10초)</b>, 파티 피해 +2%. 스킬 회복·버프, 오의로 파티 전체 공격에 <b>마비 속성</b> 부여. 강화 속성 공격 +350 · 번개 보너스 +15%</p><p><span class="lab">짝</span>헤이즈</p><p><span class="lab">입수</span>모험단 상점</p></div>
+<div class="bd-card" data-bdtype="지원"><h4><span class="bd-tier">SS/S</span> 이스타브 <span class="bd-type">지원형 메들리</span> 얼음 SSR</h4><p><span class="lab">효과</span>활 최대 모으기 등 조건에서 얼음 피해 증가. 오의로 범위 안 모험가 <b>체공 스킬 피해 +8%(10초)</b>. 강화 속성 공격 +350 · 얼음 보너스 +15%</p><p><span class="lab">짝</span>스티리아 · 주인공 활</p><p><span class="lab">입수</span>활활 화로 보상·교환 (기간 확인 필요)</p></div>
+<div class="bd-card" data-bdtype="돌격"><h4><span class="bd-tier">S</span> 타이쇼 <span class="bd-type">돌격형 아이루</span> 용 SSR</h4><p><span class="lab">효과</span>회피하거나 굳센 용맹 발동 시 용 피해 <b>+21%(10초)</b>, 파티 피해 +2%. 강화 속성 공격 +350 · 용 보너스 +15%</p><p><span class="lab">짝</span>엔쇼우 최적 · 주인공 대검/태도</p><p><span class="lab">입수</span>일반 모집 · 활활 화로 교환 · 첫 구매 선택 · 특별 교환</p></div>
+<div class="bd-card" data-bdtype="돌격"><h4><span class="bd-tier">S</span> 슈미르 <span class="bd-type">돌격형 아이루</span> 번개 SSR</h4><p><span class="lab">효과</span>관통 피해를 주면 번개 피해 <b>+25%</b>, 파티 피해 +2%. 강화 속성 공격 +350 · 번개 보너스 +15%</p><p><span class="lab">짝</span>루카 최적 · 주인공 활/헤비보우건</p><p><span class="lab">입수</span>일반 모집 · 활활 화로 교환 · 특별 교환</p></div>
+<div class="bd-card" data-bdtype="돌격"><h4><span class="bd-tier">S</span> 크롤라 <span class="bd-type">돌격형 아이루</span> 얼음 SSR</h4><p><span class="lab">효과</span>모으기 공격이 맞으면 얼음 피해 <b>+15%(10초)</b>, 파티 피해 +2%. 강화 속성 공격 +350 · 얼음 보너스 +15%</p><p><span class="lab">짝</span>로드 최적 · 모으기 무기</p><p><span class="lab">입수</span>일반 모집 · 활활 화로 교환 · 특별 교환</p></div>
+<div class="bd-card" data-bdtype="교란"><h4><span class="bd-tier">S</span> 델샹 <span class="bd-type">교란형 루타코</span> 물 SSR</h4><p><span class="lab">효과</span>공중에 있는 동안 물 피해 <b>+21%</b>, 파티 피해 +2%. 오의 풍선 인형 도발→폭발 움찔. 강화 속성 공격 +350 · 물 보너스 +15%</p><p><span class="lab">짝</span>페페 최적 · 주인공 해머</p><p><span class="lab">입수</span>일반 모집 · 활활 화로 교환 · 특별 교환</p></div>
+<div class="bd-card" data-bdtype="교란"><h4><span class="bd-tier">S</span> 제르타 <span class="bd-type">교란형 루타코</span> 불 SSR</h4><p><span class="lab">효과</span>발도 공격을 맞히면 불 피해 증가. 오의로 몬스터 <b>수면</b> — 첫 타 2배라 대검과 궁합. 강화 속성 공격 +350 · 불 보너스 +15%</p><p><span class="lab">짝</span>프레야 최적 · 주인공 태도/대검</p><p><span class="lab">입수</span>잔불을 다스리는 기교 · 활활 화로 교환</p></div>
+<div class="bd-card" data-bdtype="교란"><h4><span class="bd-tier">S</span> 에이비 <span class="bd-type">교란형 루타코</span> SR</h4><p><span class="lab">효과</span>오의 자동 포대로 몬스터 <b>마비</b>. 제압된 몬스터에게 파티 피해 +2%. SR인데 S급이라 SSR 없을 때 교란형 최우선</p><p><span class="lab">짝</span>주인공 헤비보우건/해머 · 제압 편성</p></div>
+<div class="bd-card" data-bdtype="지원"><h4><span class="bd-tier">A</span> 페이존 <span class="bd-type">지원형 메들리</span> SR</h4><p><span class="lab">효과</span>파티 속성 피해 +1.8%. 오의·지원 효과 대미지 버프 우수. SSR 없을 때 지원형 1순위 후보</p></div>
+<div class="bd-card" data-bdtype="지원"><h4><span class="bd-tier">A</span> 퓨이 <span class="bd-type">지원형 메들리</span> SR</h4><p><span class="lab">효과</span>파티 회심률 +0.6%, 회복. 어느 파티에나 무난</p></div>
+<div class="bd-card" data-bdtype="지원"><h4><span class="bd-tier">A</span> 토리 <span class="bd-type">지원형 메들리</span> SR</h4><p><span class="lab">효과</span>파티 받는 피해 -3.5%, 피해 감소·상태이상 해제. 자주 쓰러질 때·고난도용</p></div>
+<div class="bd-card" data-bdtype="교란"><h4><span class="bd-tier">A</span> 호난자 <span class="bd-type">교란형 루타코</span> SR</h4><p><span class="lab">효과</span>마비·덫 보조, 아군이 제압하면 제압 시간 +5%. 페페·라야와 궁합</p></div>
+<div class="bd-card" data-bdtype="교란"><h4><span class="bd-tier">A</span> 닷지 <span class="bd-type">교란형 루타코</span> SR</h4><p><span class="lab">효과</span>행동 방해·독, 파티 스태미나 회복 속도 +1.8%. 쌍검·활처럼 스태미나 쓰는 무기용</p></div>
+<div class="bd-card" data-bdtype="돌격"><h4><span class="bd-tier">미평가</span> 베로다 <span class="bd-type">돌격형</span> SSR · 시즌1</h4><p><span class="lab">효과</span>아군이 주는 피해 보조, 동행 모험가가 차지액스 병을 소모할 때 용 피해 보조로 알려짐(시즌1 발표 기준)</p><p><span class="lab">입수</span>12/25~1/22 활활 화로 레벨 올려 무료 영입</p><p><span class="lab">주의</span>출시 전이라 티어·정확한 수치는 미평가예요. 나오면 갱신해요</p></div>
+</div>
+
+<p class="sec-title">SSR 없을 때 SR부터</p>
+<table class="vg-table"><thead><tr><th>타입</th><th>먼저 쓸 SR</th></tr></thead><tbody>
+<tr><td><b>돌격형</b></td><td><b>릭스</b> — 초반 획득, 파티 속성 피해 +1.8%<span class="sub">키톤 회심률 +0.6% · 사니앙 부위 파괴 +2%</span></td></tr>
+<tr><td><b>교란형</b></td><td><b>에이비</b> — 마비 오의, 제압 피해 +2%<span class="sub">호난자 제압 시간 +5% · 닷지 스태미나 회복 +1.8%</span></td></tr>
+<tr><td><b>지원형</b></td><td><b>페이존</b> 속성 피해 +1.8% · <b>퓨이</b> 회심률 +0.6%·회복 · <b>토리</b> 받는 피해 -3.5%</td></tr>
+</tbody></table>
+
+<p class="sec-title">한계돌파하면 뭐가 올라?</p>
+<p class="sec-note">동반자도 레벨·한계돌파가 따로 있어요. 레벨을 올리면 <b>모험가 강화</b>(장착한 모험가에게 주는 보너스)와 동반자 자체 능력치가 같이 오르고, 한계돌파하면 <b>레벨 상한 +10, 모험가 강화 추가·강화, 오의 강화</b>가 돼요. 어떤 강화가 붙는지는 동반자마다 달라요. 예: 델샹은 1돌파에서 물 보너스 2.5% 추가, 2돌파에서 5.0%로 상승.</p>
+<table class="vg-table"><thead><tr><th>돌파</th><th>레벨 상한 · 재료 · 조건</th></tr></thead><tbody>
+<tr><td><b>기본</b></td><td>Lv.20까지 · 베리+제니로 레벨업</td></tr>
+<tr><td><b>1돌파</b></td><td>Lv.30 · 별미 푸드 ×3 · 9,000 제니 · Ecological Rank 2</td></tr>
+<tr><td><b>2돌파</b></td><td>Lv.40 · 별미 푸드 ×6 · 18,000 제니 · Ecological Rank 3</td></tr>
+<tr><td><b>3돌파</b></td><td>Lv.50 · 진미 푸드 ×6 · 54,000 제니 · Ecological Rank 4</td></tr>
+<tr><td><b>4돌파</b></td><td>Lv.60 · 진미 푸드 ×9 · 81,000 제니 · Ecological Rank 5</td></tr>
+<tr><td><b>5돌파</b></td><td>Lv.70 · 천상 푸드 ×6 · 162,000 제니 · Ecological Rank 7</td></tr>
+<tr><td><b>6돌파</b></td><td>아직 확인 안 됨</td></tr>
+</tbody></table>
+<p class="sec-note" style="margin-top:10px">중복으로 얻은 동반자는 특훈 아이템이 돼요. 코어 패시브는 Train으로 따로 강화해요. 저레어(SR/R)는 한계돌파하기 쉬워서, SSR이 없으면 SR을 먼저 키워도 손해가 적어요.</p>
+
+<p class="small" style="margin-top:10px">출처: <a href="https://gamewith.ai/monster-hunter-outlanders/ko/articles/buddy-tier-list" target="_blank" rel="noopener">GameWith 동반자 티어표</a> · <a href="https://kazena.co.kr/monster-hunter-outlanders/companions" target="_blank" rel="noopener">kazena 동반자 티어</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/ko/buddies" target="_blank" rel="noopener">GameWith 동반자 목록</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/ko/articles/buddy-level-up-guide" target="_blank" rel="noopener">GameWith 동반자 레벨업·한계돌파</a> (2026-12-22 확인). 베로다는 시즌1 발표 기준 미평가예요.</p>
+</div>
+</div>
 </section>
 
 <section class="tab" id="tab-monsters">
@@ -2522,9 +2625,9 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.22.133"></script>
-<script src="app.js?v=2026.12.22.133"></script>
-<script src="runner.js?v=2026.12.22.133"></script>
+<script src="data.js?v=2026.12.22.134"></script>
+<script src="app.js?v=2026.12.22.134"></script>
+<script src="runner.js?v=2026.12.22.134"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2632,7 +2735,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.22.133", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.22.134", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2776,7 +2879,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.133";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.134";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4791,7 +4894,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.22.133').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.22.134').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5509,10 +5612,30 @@ lastY=y;tick=false})},{passive:true});})();
  window.addEventListener("online",refresh);
 })();
 </script>
+
+<script>
+/* ===== v2026.12.22.134 동반자 타입 거르기 ===== */
+(function(){
+ var box=document.getElementById('bdFilter'); if(!box)return;
+ box.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-bdtype]'); if(!b)return;
+  var t=b.getAttribute('data-bdtype');
+  box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('#bdCards .bd-card').forEach(function(c){
+   c.classList.toggle('bd-hidden', t!=='all' && c.getAttribute('data-bdtype')!==t);
+  });
+  document.querySelectorAll('#bdTierTable tbody tr').forEach(function(r){
+   var types=(r.getAttribute('data-bdrow')||'').split(' ');
+   r.classList.toggle('bd-hidden', t!=='all' && types.indexOf(t)<0);
+  });
+ });
+})();
+</script>
 <script>
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.22.134",d:"12월 22일",items:["세팅 탭에 동반자 하위 탭을 넣었어요 — SS/S/A 티어표, 돌격·교란·지원 타입 거르기, 동반자별 효과·짝 모험가·입수처 상세","주인공 무기별로 어떤 동반자가 좋은지 따로 정리했어요 — 헤비보우건 코지로·네가르, 태도 코지로·타이쇼처럼요","한계돌파하면 레벨 상한·모험가 강화·오의가 어떻게 오르는지, 재료와 조건 표도 넣었어요. 시즌1 베로다는 미평가로 분리했어요"]},
   {v:"2026.12.22.133",d:"12월 22일",items:["세팅 테스트 세팅을 속성별·서포터 종류별로 나눴어요 — 딜러는 불 작염·물 수어·번개 용뢰·얼음 빙상·용 파룡·물리 맹력, 서포터는 버프 은혜·제압 인도·힐·실드 수호·디버프 무예·비조작 공명 세팅을 눌러 바로 넣어 봐요"]},
   {v:"2026.12.22.132",d:"12월 22일",items:["삽화 색깔 표시를 바로잡았어요 — 금색·보라색·파란색은 몬스터마다 다른 색이 아니라 등급(전설·영웅·희귀)이고, 모든 몬스터 삽화에 세 등급이 다 있어요. 도감·세팅 테스트에 등급 범례를 넣고 모든 카드에 세 등급 점을 표시했어요"]},
   {v:"2026.12.22.131",d:"12월 22일",items:["세팅 테스트에서 속성·회심·오의를 얼마나 챙길 수 있는지 합계가 떠요 — 기본 옵션 2줄을 한쪽으로 몰빵했을 때 최상옵·상옵 기준(Lv.1) + 세트 효과까지","삽화 고르기가 풀다운 글 목록에서 이미지 카드로 바뀌었어요 — 슬롯을 누르면 삽화 그림 카드가 떠서 눌러 골라요. 도감에도 삽화 이미지가 붙었어요","삽화 가이드를 세팅 테스트·가이드·삽화 도감 탭으로 나눠 아래로 길게 내려가지 않아요"]},
@@ -5577,7 +5700,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.22.133",KEY="mho-release-seen";
+ var CUR="2026.12.22.134",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
@@ -5762,7 +5885,10 @@ lastY=y;tick=false})},{passive:true});})();
        focusEl('charSearch');}],
     ['🎨','삽화 가이드',function(){go('settings');
        var b=document.querySelector('#settingsSeg button[data-settings="visage"]');if(b)b.click();
-       scrollToId('sub-settings-visage');}]]},
+       scrollToId('sub-settings-visage');}],
+    ['🐾','동반자 티어',function(){go('settings');
+       var b=document.querySelector('#settingsSeg button[data-settings="buddy"]');if(b)b.click();
+       scrollToId('sub-settings-buddy');}]]},
   monsters:{title:'도감 빠른 기능',items:[
     ['🔍','몬스터 검색',function(){go('monsters');focusEl('monSearch');}],
     ['🐉','대형 몬스터',function(){go('monsters');
