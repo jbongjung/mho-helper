@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T21:56:32+09:00",
+ "checked_at": "2026-12-23T05:00:06+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -1497,7 +1497,7 @@
    "no": 36855,
    "title": "교란형 모험가에 대해 알아보자.arabozi",
    "date": "2026-12-15",
-   "recommend": "9",
+   "recommend": "10",
    "summary": "교란형(프레야·라야·페페·브릭스·케레스 등) 역할과 캐릭터별 세팅·운용. 프레야는 불속성 대미지%만큼 오의 다운 시간이 늘어 속성% 확보가 핵심.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36855",
    "category": "정보",
@@ -1929,9 +1929,7 @@
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [
-  "game8_dailies"
- ],
+ "changed_sources": [],
  "dc_leaks": [
   {
    "no": 38720,
@@ -2384,5 +2382,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-22T21:56:32+09:00"
+ "last_attempt_at": "2026-12-23T05:00:06+09:00"
 }
