@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T20:52:01+09:00",
+ "checked_at": "2026-12-22T21:56:32+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -17,9 +17,9 @@
    "hash": "03fc40f98bc320e9"
   },
   "game8_dailies": {
-   "status": 200,
-   "bytes": 235716,
-   "hash": "baf8b487950c4e6a"
+   "status": 202,
+   "bytes": 0,
+   "hash": "e3b0c44298fc1c14"
   },
   "gamewith_monsters": {
    "status": 200,
@@ -2384,5 +2384,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-22T20:52:01+09:00"
+ "last_attempt_at": "2026-12-22T21:56:32+09:00"
 }
