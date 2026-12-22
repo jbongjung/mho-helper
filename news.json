@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T11:50:52+09:00",
+ "checked_at": "2026-12-22T20:52:01+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -17,9 +17,9 @@
    "hash": "03fc40f98bc320e9"
   },
   "game8_dailies": {
-   "status": 202,
-   "bytes": 0,
-   "hash": "e3b0c44298fc1c14"
+   "status": 200,
+   "bytes": 235716,
+   "hash": "baf8b487950c4e6a"
   },
   "gamewith_monsters": {
    "status": 200,
@@ -780,7 +780,7 @@
    "no": 39242,
    "title": "삽화 맹력 / 작염 비교",
    "date": "2026-12-21",
-   "recommend": "16",
+   "recommend": "17",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=39242",
    "category": "정보",
    "summary": "삽화 4세트 맹력 vs 작염 실측 비교 글. 결론은 맹력이 그 정도까지 강하지 않다는 쪽이에요. 제작 무기 영상에선 맹력이 살짝 비빌 수 있어 보여도, 지배자 무기 옵션이 끼면 무조건 밀린다는 평가예요. 미도리와 주인공 차지액스, 세팅 사이트 DPS(지배자 회심 24%/속뎀 20% vs 물리 50%)까지 비교했고, 시행 횟수가 많지 않으니 참고용으로 보세요. 삽화는 공정 비교를 위해 1코 메인 기준이에요.",
@@ -1929,7 +1929,9 @@
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [],
+ "changed_sources": [
+  "game8_dailies"
+ ],
  "dc_leaks": [
   {
    "no": 38720,
@@ -2382,5 +2384,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-22T11:50:52+09:00"
+ "last_attempt_at": "2026-12-22T20:52:01+09:00"
 }
