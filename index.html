@@ -2091,6 +2091,22 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 .vg-pick .vg-imgwrap,.vg-dex-card .vg-imgwrap{display:block;width:fit-content;margin:0 auto 5px}
 .vg-pick .vg-imgwrap img,.vg-dex-card .vg-imgwrap img{margin:0}
 
+/* ===== v2026.12.22.138 삽화 금색 배경 실제 적용·상세 팝업 =====
+   원본 이미지 서버가 CORS를 안 줘서 캔버스 변환이 막히던 것을 프록시 경유로 풀고,
+   변환 전/실패 시에도 가장자리 양피지가 금색으로 보이게 오버레이를 겹친다. */
+.vg-imgwrap{overflow:hidden;flex:none}
+.vg-imgwrap::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;
+ background:linear-gradient(145deg,#f2cd6b,#d9a521 60%,#b8860b);mix-blend-mode:hue;opacity:.9;
+ -webkit-mask-image:radial-gradient(ellipse 64% 64% at 50% 50%,transparent 52%,#000 80%);
+ mask-image:radial-gradient(ellipse 64% 64% at 50% 50%,transparent 52%,#000 80%)}
+.vg-detail-head{display:flex;gap:14px;align-items:center;margin:4px 0 6px}
+.vg-detail-head .vg-imgwrap img{width:104px;height:104px;object-fit:cover}
+.vg-detail-head h2{margin:0 0 6px;font-size:22px;line-height:1.25}
+.vg-detail-head .chip{margin:0 4px 4px 0}
+.vg-detail-sec{font-size:15px;font-weight:900;margin:16px 0 8px}
+.vg-detail-note{font-size:13.5px;color:var(--muted);line-height:1.55;margin:8px 2px 0}
+.vg-detail-add{width:100%;min-height:50px;margin-top:16px;font-size:16px;font-weight:900}
+
 /* ===== v2026.12.22.133 세팅 테스트 속성별·서포터 종류별 세팅 ===== */
 .vg-preset-group{margin:0 0 10px}
 .vg-preset-group .lab{font-size:13px;font-weight:900;color:var(--muted);margin:0 2px 6px}
@@ -2121,7 +2137,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.137</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.138</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2418,7 +2434,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 </div>
 <div class="vg-panel" id="vg-panel-dex">
 <p class="sec-title">삽화 도감 <span class="vg-kind base">56종</span></p>
-<p class="sec-note">몬스터마다 삽화 1종, 비용과 붙을 수 있는 세트예요. 누르면 세팅 테스트의 빈 슬롯에 들어가요. 카드 뒷배경은 <b>전설(금색)</b>으로 통일했어요.</p>
+<p class="sec-note">몬스터마다 삽화 1종, 비용과 붙을 수 있는 세트예요. 카드를 누르면 <b>상세 효과</b>가 떠요. 카드 뒷배경은 <b>전설(금색)</b>으로 통일했어요.</p>
 <input type="text" id="vgDexSearch" placeholder="몬스터 이름 검색" aria-label="삽화 몬스터 이름 검색">
 <div class="filters" id="vgDexCost"></div>
 <select id="vgDexSet" aria-label="세트로 거르기" style="width:100%;min-height:46px;font-size:15px;margin-bottom:10px"></select>
@@ -2700,9 +2716,9 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.22.137"></script>
-<script src="app.js?v=2026.12.22.137"></script>
-<script src="runner.js?v=2026.12.22.137"></script>
+<script src="data.js?v=2026.12.22.138"></script>
+<script src="app.js?v=2026.12.22.138"></script>
+<script src="runner.js?v=2026.12.22.138"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2810,7 +2826,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.22.137", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.22.138", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2954,7 +2970,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.137";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.138";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4969,7 +4985,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.22.137').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.22.138').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5728,8 +5744,9 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.22.138",d:"12월 22일",items:["삽화 카드 뒷배경이 실제로 전설(금색)으로 바뀌어요 — 보라·파랑 배경이 그대로 남던 것을 고쳤어요","삽화 도감에서 카드를 누르면 상세 효과가 떠요 — 붙을 수 있는 세트의 2·4세트 효과, 기본 옵션 수치, 채색 전설 수치까지 보고 세팅 테스트에 넣을 수 있어요"]},
   {v:"2026.12.22.137",d:"12월 22일",items:["동반자 티어표를 전체 기준 랭킹으로 바꿨어요 — 타입 탭을 눌러도 SS가 안 바뀌던 거르기 버튼을 빼고, SS부터 미평가까지 이름 칩으로 한눈에 봐요"]},
-  {v:"2026.12.22.137",d:"12월 22일",items:["삽화 카드 뒷배경을 전설(금색)으로 통일했어요 — 어차피 모든 삽화에 희귀·영웅·전설이 다 있으니 전설만 보여줘요. 보라·파랑 점과 범례는 뺐어요"]},
+  {v:"2026.12.22.136",d:"12월 22일",items:["삽화 카드 뒷배경을 전설(금색)으로 통일했어요 — 어차피 모든 삽화에 희귀·영웅·전설이 다 있으니 전설만 보여줘요. 보라·파랑 점과 범례는 뺐어요"]},
   {v:"2026.12.22.135",d:"12월 22일",items:["동반자 특훈 설명을 바로잡았어요 — 푸드 표는 레벨업·레벨 상한이고, 중복으로 얻는 특훈은 두 번 더 얻으면 지원 효과가 최대예요 (SR 파티 댐증 1.8%→3%→4%)","동반자를 티어·추천 / 동반자 도감 / 특훈·레벨업 탭으로 나눴어요 — 아래로 길게 내려가지 않아요","동반자 도감 41종에 사진을 넣었어요 — 이름 검색과 돌격·교란·지원 거르기도 돼요"]},
   {v:"2026.12.22.134",d:"12월 22일",items:["세팅 탭에 동반자 하위 탭을 넣었어요 — SS/S/A 티어표, 돌격·교란·지원 타입 거르기, 동반자별 효과·짝 모험가·입수처 상세","주인공 무기별로 어떤 동반자가 좋은지 따로 정리했어요 — 헤비보우건 코지로·네가르, 태도 코지로·타이쇼처럼요","한계돌파하면 레벨 상한·모험가 강화·오의가 어떻게 오르는지, 재료와 조건 표도 넣었어요. 시즌1 베로다는 미평가로 분리했어요"]},
   {v:"2026.12.22.133",d:"12월 22일",items:["세팅 테스트 세팅을 속성별·서포터 종류별로 나눴어요 — 딜러는 불 작염·물 수어·번개 용뢰·얼음 빙상·용 파룡·물리 맹력, 서포터는 버프 은혜·제압 인도·힐·실드 수호·디버프 무예·비조작 공명 세팅을 눌러 바로 넣어 봐요"]},
@@ -5796,7 +5813,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.22.137",KEY="mho-release-seen";
+ var CUR="2026.12.22.138",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){

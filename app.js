@@ -512,12 +512,20 @@ function vgMon(name){return VISAGES.find(v=>v[0]===name)}
 let vgPickSlot=-1;
 function vgImg(name){return (typeof VISAGE_IMG!=="undefined")?VISAGE_IMG[name]:null}
 /* 모든 삽화는 희귀·영웅·전설이 다 있으니, 카드 뒷배경은 전설(금색)으로만 통일한다.
-   원본 그림이 보라·파랑 배경이면 밝은 배경 픽셀만 금색으로 바꿔 표시하고,
-   바꾸지 못하면 원본을 그대로 둔다(금색 테두리는 CSS로 항상 적용). */
+   원본(img.gamewith.jp)은 CORS 헤더가 없어 캔버스 픽셀 변환이 막힌다.
+   그래서 CORS를 주는 이미지 프록시(images.weserv.nl)를 거쳐 불러오고,
+   밝은 보라·파랑 양피지 픽셀만 금색으로 바꿔 표시한다.
+   프록시가 죽으면 원본으로 되돌리고, CSS 금색 오버레이가 가장자리를 금색으로 보인다. */
 const VG_GOLD_CACHE={};
+function vgProxy(src){return "https://images.weserv.nl/?url=ssl:"+src.replace(/^https?:\/\//,"")+"&w=192&output=jpg&q=88"}
+function vgImgErr(img){
+ if(img.dataset.fb){if(img.parentNode)img.parentNode.outerHTML='<span class="empty">🎨</span>';return}
+ img.dataset.fb="1";img.removeAttribute("crossorigin");
+ img.src=img.getAttribute("data-vgsrc");
+}
 function vgGoldify(img){
  const src=img.getAttribute("data-vgsrc");if(!src||img.dataset.gold)return;img.dataset.gold="1";
- if(VG_GOLD_CACHE[src]){img.src=VG_GOLD_CACHE[src];return}
+ if(VG_GOLD_CACHE[src]){img.removeAttribute("crossorigin");img.src=VG_GOLD_CACHE[src];return}
  const probe=new Image();probe.crossOrigin="anonymous";probe.referrerPolicy="no-referrer";
  probe.onload=function(){
   try{
@@ -525,7 +533,9 @@ function vgGoldify(img){
    const cv=document.createElement("canvas");cv.width=w;cv.height=h;
    const cx=cv.getContext("2d");cx.drawImage(probe,0,0);
    const im=cx.getImageData(0,0,w,h),d=im.data;let changed=0;
-   for(let i=0;i<d.length;i+=4){
+   for(let p=0;p<w*h;p++){
+    const i=p*4,x=p%w,y=(p/w)|0;
+    const edge=Math.min(x,y,w-1-x,h-1-y)<Math.min(w,h)*0.20;
     const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255;
     const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;
     if(mx===mn)continue;
@@ -534,22 +544,23 @@ function vgGoldify(img){
     if(mx===r)hue=((g-b)/(mx-mn))%6;else if(mx===g)hue=(b-r)/(mx-mn)+2;else hue=(r-g)/(mx-mn)+4;
     hue*=60;if(hue<0)hue+=360;
     /* 밝은 보라·파랑 배경(양피지)만 금색으로: 어두운 몬스터 색은 건드리지 않음 */
-    if(hue>=190&&hue<=335&&l>=0.5&&s>=0.1){
-     const nh=43/360,ns=Math.min(0.72,Math.max(0.38,s)),nl=l;
+    if(hue>=190&&hue<=335&&s>=0.08&&(l>=0.46||edge)){
+     const nh=43/360,ns=Math.min(0.76,Math.max(0.46,s+0.12)),nl=l;
      const c=(1-Math.abs(2*nl-1))*ns,x=c*(1-Math.abs((nh*6)%2-1)),m=nl-c/2;
      d[i]=Math.round((c+m)*255);d[i+1]=Math.round((x+m)*255);d[i+2]=Math.round(m*255);changed++;
     }
    }
-   if(!changed){VG_GOLD_CACHE[src]=src;return}
+   if(!changed){VG_GOLD_CACHE[src]=vgProxy(src);return}
    cx.putImageData(im,0,0);
-   const out=cv.toDataURL("image/png");VG_GOLD_CACHE[src]=out;img.src=out;
-  }catch(e){/* CORS 등으로 못 바꾸면 원본 유지 */}
+   const out=cv.toDataURL("image/jpeg",0.88);VG_GOLD_CACHE[src]=out;
+   img.removeAttribute("crossorigin");img.src=out;
+  }catch(e){/* 변환 실패 시 프록시 원본+CSS 오버레이 유지 */}
  };
- probe.onerror=function(){/* 원본 유지 */};
- probe.src=src;
+ probe.onerror=function(){/* 프록시 실패 시 img onerror가 원본으로 되돌림 */};
+ probe.src=vgProxy(src);
 }
 function vgImgTag(name){const src=vgImg(name);
- return src?'<span class="vg-imgwrap" title="전설(금색) 기준"><img src="'+src+'" data-vgsrc="'+src+'" alt="'+esc(name)+' 전설 삽화" loading="lazy" referrerpolicy="no-referrer" onload="vgGoldify(this)" onerror="this.parentNode.outerHTML=\'<span class=&quot;empty&quot;>🎨</span>\'"></span>':'<span class="empty">🎨</span>'}
+ return src?'<span class="vg-imgwrap" title="전설(금색) 기준"><img src="'+vgProxy(src)+'" data-vgsrc="'+src+'" crossorigin="anonymous" alt="'+esc(name)+' 전설 삽화" loading="lazy" referrerpolicy="no-referrer" onload="vgGoldify(this)" onerror="vgImgErr(this)"></span>':'<span class="empty">🎨</span>'}
 const VG_ELDER=["크샬다오라","네르기간테","루가 에알다"];
 /* 기본 옵션 Lv.1 [상옵, 최상옵] — 영상 표 캡처 수치 */
 const VG_BASE={4:{"회심":[2.80,3.51],"오의":[2.89,3.62]},
@@ -656,6 +667,54 @@ function vgShowTab(name){
  document.querySelectorAll("#vgTabs button").forEach(b=>b.classList.toggle("on",b.dataset.vgtab===name));
  ["test","guide","dex"].forEach(k=>{const p=$("vg-panel-"+k);if(p)p.classList.toggle("on",k===name)});
 }
+function vgAddToTest(mon){
+ const vt=vgState(),costs=vgCosts();
+ let idx=vt.slots.findIndex((slot,i)=>!slot.n&&costs[i]===mon[1]);
+ if(idx<0)idx=costs.findIndex(c=>c===mon[1]);
+ closeMonster();vgShowTab("test");
+ if(idx<0){renderVgTest();$("vgResult").innerHTML="<b>"+esc(mon[0])+"</b>은(는) 비용 "+mon[1]+"이라 지금 패턴("+costs.join("·")+")에 넣을 칸이 없어요. 패턴을 바꿔보세요.";return}
+ vt.slots[idx]={n:mon[0],s:mon[2][0]};save();renderVgTest();
+ $("vgSlots").scrollIntoView({behavior:"smooth",block:"center"});
+}
+/* 삽화 상세 팝업: 세트 2·4효과, 기본 옵션, 채색 전설 수치 */
+function openVgDetail(name){
+ const mon=vgMon(name);if(!mon)return;
+ const elder=VG_ELDER.includes(mon[0]);
+ const setInfo={};VISAGE_SETS.forEach(x=>{setInfo[x[0]]=x});
+ const label={"속성":"속성 대미지","회심":"회심률","오의":"오의 충전 효율"};
+ const base=elder?VG_BASE.elder:VG_BASE[mon[1]];
+ let html='<div class="vg-detail-head">'+vgImgTag(mon[0])
+  +'<div><h2>'+esc(mon[0])+'</h2>'
+  +'<span class="chip">비용 '+mon[1]+'</span><span class="chip">전설(금색) 기준</span>'
+  +(elder?'<span class="chip">고룡 · 고정 수치</span>':"")
+  +'</div></div>';
+ html+='<p class="vg-detail-sec">붙을 수 있는 세트</p>'
+  +'<p class="vg-detail-note" style="margin:0 2px 8px">개체마다 아래 중 <b>하나</b>가 붙어요. 같은 몬스터라도 세트가 다를 수 있어요.</p>'
+  +'<table class="vg-table"><thead><tr><th>세트</th><th>2세트</th><th>4세트</th></tr></thead><tbody>'
+  +mon[2].map(k=>{const info=setInfo[VG_SET_FULL[k]]||[];
+    return '<tr><td><b>'+esc(VG_SET_FULL[k]||k)+'</b></td><td>'+esc(info[1]||"")+'</td><td>'+esc(info[2]||"")+'</td></tr>'}).join("")
+  +'</tbody></table>';
+ if(mon[2].includes("강룡"))html+='<p class="vg-detail-note">강룡은 코어 칸에 넣고 백련의 증표가 있으면 1개로도 2세트가 발동해요. 코어 주요 효과(속성 +10%)는 코어 칸에서만 발동해요.</p>';
+ html+='<p class="vg-detail-sec">기본 옵션 <span class="vg-kind base">획득 때 고정 · 2줄</span></p>'
+  +'<table class="vg-table vg-num"><thead><tr><th>옵션</th><th>상옵</th><th>최상옵</th></tr></thead><tbody>'
+  +Object.keys(base).map(k=>'<tr><td><b>'+label[k]+'</b></td><td>'
+    +(elder?"—":base[k][0].toFixed(2)+"%")+'</td><td><b>'+base[k][1].toFixed(2)+'%</b></td></tr>').join("")
+  +'</tbody></table>'
+  +'<p class="vg-detail-note">Lv.1 기준 한 줄 수치예요. 2줄이 붙고 채색으로 못 바꿔요.'
+  +(elder?' 고룡은 등급 굴림 없이 고정 수치만 나오고, 조합은 속성+속성 · 속성+오의 · 오의+오의예요.'
+        :' 안 붙는 옵션: '+(mon[1]===4?"4비용은 속성 대미지":mon[1]===3?"3비용은 회심률":"1비용은 전부 붙어요")+'예요.')
+  +'</p>';
+ html+='<p class="vg-detail-sec">채색 옵션 <span class="vg-kind paint">5칸 · 재설정 가능 · 전설</span></p>'
+  +'<table class="vg-table vg-num"><thead><tr><th>공격력<br>최상 / 상</th><th>대미지<br>최상 / 상</th><th>속성 회심 피해<br>최상 / 상</th></tr></thead><tbody>'
+  +'<tr><td><b>51~60</b> / 36~48</td><td><b>2.87~3.38%</b> / 2.03~2.70%</td><td><b>4.30~5.06%</b> / 3.04~4.05%</td></tr>'
+  +'</tbody></table>'
+  +'<p class="vg-detail-note">채색에는 물리·속성 공격력, 대미지%, 속성 회심 피해, 방어만 붙어요. 회심률·오의 충전은 채색에 없어요.</p>';
+ html+='<button type="button" class="btn vg-detail-add" id="vgDetailAdd">세팅 테스트에 넣기</button>';
+ $("monDetail").innerHTML=html;
+ $("vgDetailAdd").onclick=()=>vgAddToTest(mon);
+ $("monSheet").classList.add("on");
+ document.body.style.overflow="hidden";
+}
 function renderVgDex(){
  const q=($("vgDexSearch").value||"").trim();
  const setF=$("vgDexSet").value||"전체";
@@ -663,19 +722,11 @@ function renderVgDex(){
   &&(setF==="전체"||v[2].includes(setF))&&(!q||v[0].includes(q)));
  $("vgDexCount").textContent=list.length+"종 표시 중 · 전체 "+VISAGES.length+"종";
  $("vgDexList").innerHTML=list.length?list.map(v=>
-  '<button type="button" class="vg-dex-card" data-vgdex="'+esc(v[0])+'" aria-label="'+esc(v[0])+' 삽화를 세팅 테스트에 넣기">'
+  '<button type="button" class="vg-dex-card" data-vgdex="'+esc(v[0])+'" aria-label="'+esc(v[0])+' 삽화 상세 효과 보기">'
   +vgImgTag(v[0])+esc(v[0])+'<span class="cost">비용 '+v[1]+'</span>'
   +'<span class="sets">'+v[2].map(x=>esc(VG_SET_FULL[x]||x)).join(" / ")+'</span></button>').join("")
   :'<p class="small">조건에 맞는 삽화가 없어요.</p>';
- document.querySelectorAll("[data-vgdex]").forEach(b=>b.onclick=()=>{
-  const mon=vgMon(b.dataset.vgdex),vt=vgState(),costs=vgCosts();
-  let idx=vt.slots.findIndex((slot,i)=>!slot.n&&costs[i]===mon[1]);
-  if(idx<0)idx=costs.findIndex(c=>c===mon[1]);
-  vgShowTab("test");
-  if(idx<0){renderVgTest();$("vgResult").innerHTML="<b>"+esc(mon[0])+"</b>은(는) 비용 "+mon[1]+"이라 지금 패턴("+costs.join("·")+")에 넣을 칸이 없어요. 패턴을 바꿔보세요.";return}
-  vt.slots[idx]={n:mon[0],s:mon[2][0]};save();renderVgTest();
-  $("vgSlots").scrollIntoView({behavior:"smooth",block:"center"});
- });
+ document.querySelectorAll("[data-vgdex]").forEach(b=>b.onclick=()=>openVgDetail(b.dataset.vgdex));
 }
 function renderVisage(){
  document.querySelector("#visageTable tbody").innerHTML=VISAGE_SETS.map(s=>
