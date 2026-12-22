@@ -1923,7 +1923,21 @@ body.sheet-open nav{visibility:hidden!important}
 .bd-filter button{flex:1 1 22%;min-height:44px;border-radius:12px;border:1px solid var(--sep);background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--text);font-weight:900;font-size:14px}
 .bd-filter button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .bd-hidden{display:none!important}
-/* v2026.12.22.136 동반자 도감 탭·사진 */
+/* v2026.12.22.137 동반자 전체 티어 랭킹 */
+.bd-rank{border:1px solid var(--sep);border-radius:16px;overflow:hidden;margin:0 0 4px}
+.bd-rank-row{display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--sep)}
+.bd-rank-row:last-child{border-bottom:none}
+.bd-rank-row:nth-child(even){background:color-mix(in srgb,var(--text) 4%,transparent)}
+.bd-rank-badge{flex:0 0 54px;align-self:flex-start;text-align:center;padding:9px 2px;border-radius:12px;font-size:17px;font-weight:900;line-height:1.1;background:color-mix(in srgb,var(--text) 12%,transparent);color:var(--text)}
+.bd-rank-badge.ss{background:#e9bc45;color:#382a00}
+.bd-rank-badge.s{background:#a8d8ea;color:#0d3242}
+.bd-rank-badge.a{background:#b9e4c5;color:#173d22}
+.bd-rank-badge.none{font-size:13px;background:transparent;border:1px dashed var(--sep);color:var(--muted)}
+.bd-rank-names{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.bd-chip{display:inline-flex;gap:5px;align-items:baseline;padding:7px 10px;border:1px solid var(--sep);border-radius:999px;background:color-mix(in srgb,var(--card) 55%,transparent);font-size:15px;font-weight:850;line-height:1.2}
+.bd-chip small{font-size:11px;color:var(--muted);font-weight:800}
+.bd-rank-note{flex-basis:100%;font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+/* v2026.12.22.137 동반자 도감 탭·사진 */
 .bd-panel{display:none}.bd-panel.on{display:block}
 #bdTabs{margin:2px 0 14px}
 .bd-dex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 8px}
@@ -2062,7 +2076,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 .vg-dex-card .sets{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
 @media(max-width:430px){.vg-setchips{margin-left:0}}
 
-/* ===== v2026.12.22.136 삽화 카드 뒷배경 전설(금색) 통일 =====
+/* ===== v2026.12.22.137 삽화 카드 뒷배경 전설(금색) 통일 =====
    모든 삽화에 희귀·영웅·전설이 다 있으니 전설만 보여준다.
    보라·파랑 점과 범례는 제거하고, 카드 그림 배경·테두리를 금색으로 맞춘다. */
 .vg-grade{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
@@ -2107,7 +2121,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.136</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌 0 12/25 04:59 종료</span><span aria-hidden="true">·</span><span>v2026.12.22.137</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2439,21 +2453,16 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <tr><td><b>랜스 등 나머지</b></td><td>전용 추천이 따로 없어요. 타입이 맞는 SSR이 없으면 아래 <b>SSR 없을 때 SR</b>부터 쓰세요.</td></tr>
 </tbody></table>
 
-<p class="sec-title">티어표 한눈에</p>
-<div class="bd-filter" id="bdFilter" role="group" aria-label="동반자 타입 거르기">
-<button type="button" data-bdtype="all" class="on">전체</button>
-<button type="button" data-bdtype="돌격">돌격형</button>
-<button type="button" data-bdtype="교란">교란형</button>
-<button type="button" data-bdtype="지원">지원형</button>
+<p class="sec-title">전체 티어 랭킹</p>
+<p class="sec-note">타입으로 나누지 않고 전체 기준으로 한눈에 봐요. 이름 옆 작은 글자가 돌격·교란·지원 타입이에요.</p>
+<div class="bd-rank">
+<div class="bd-rank-row"><span class="bd-rank-badge ss">SS</span><div class="bd-rank-names"><span class="bd-chip">코지로<small>돌격</small></span><span class="bd-chip">네가르<small>교란</small></span><span class="bd-chip">나일<small>지원</small></span><span class="bd-chip">스쿠가<small>지원</small></span><span class="bd-chip">이스타브<small>지원</small></span><span class="bd-rank-note">이스타브는 kazena에서 S로 한 단계 낮게 봐요. 나머지 SS 4종은 두 출처 일치</span></div></div>
+<div class="bd-rank-row"><span class="bd-rank-badge s">S</span><div class="bd-rank-names"><span class="bd-chip">타이쇼<small>돌격</small></span><span class="bd-chip">슈미르<small>돌격</small></span><span class="bd-chip">크롤라<small>돌격</small></span><span class="bd-chip">델샹<small>교란</small></span><span class="bd-chip">제르타<small>교란</small></span><span class="bd-chip">에이비<small>교란 · SR</small></span></div></div>
+<div class="bd-rank-row"><span class="bd-rank-badge a">A</span><div class="bd-rank-names"><span class="bd-chip">호난자<small>교란 · SR</small></span><span class="bd-chip">닷지<small>교란 · SR</small></span><span class="bd-chip">페이존<small>지원 · SR</small></span><span class="bd-chip">퓨이<small>지원 · SR</small></span><span class="bd-chip">토리<small>지원 · SR</small></span></div></div>
+<div class="bd-rank-row"><span class="bd-rank-badge ">B</span><div class="bd-rank-names"><span class="bd-chip">릭스<small>돌격</small></span><span class="bd-chip">키톤<small>돌격</small></span><span class="bd-chip">사니앙<small>돌격</small></span><span class="bd-chip">일루존<small>교란</small></span><span class="bd-chip">케이피<small>지원</small></span><span class="bd-chip">쿠쟈<small>지원</small></span><span class="bd-chip">그라스<small>지원</small></span><span class="bd-chip">프로디<small>지원</small></span><span class="bd-chip">호호우<small>지원</small></span><span class="bd-chip">토라노스케<small>지원</small></span><span class="bd-chip">길<small>지원</small></span><span class="bd-rank-note">초반·상황용. SR/R 구분은 동반자 도감 참고</span></div></div>
+<div class="bd-rank-row"><span class="bd-rank-badge ">C</span><div class="bd-rank-names"><span class="bd-chip">토치<small>돌격</small></span><span class="bd-chip">페기<small>돌격</small></span><span class="bd-chip">카치<small>돌격</small></span><span class="bd-chip">보론<small>돌격</small></span><span class="bd-chip">레안<small>돌격</small></span><span class="bd-chip">킨<small>돌격</small></span><span class="bd-chip">나이브<small>돌격</small></span><span class="bd-chip">폼폼<small>교란</small></span><span class="bd-chip">오사르<small>교란</small></span><span class="bd-chip">루루<small>교란</small></span><span class="bd-chip">얏키<small>교란</small></span><span class="bd-chip">토카<small>교란</small></span><span class="bd-chip">루탕<small>교란</small></span><span class="bd-rank-note">R 동반자는 파티 피해 +0.6% 수준이라 SR 얻으면 바로 교체</span></div></div>
+<div class="bd-rank-row"><span class="bd-rank-badge none">미평가</span><div class="bd-rank-names"><span class="bd-chip">베로다<small>돌격 · SSR</small></span><span class="bd-rank-note">시즌1 신규 · 12/25~1/22 활활 화로 무료 영입. 차지액스 병 소모 때 용 피해 보조로 알려졌지만 티어 평가는 아직 없어요</span></div></div>
 </div>
-<table class="vg-table" id="bdTierTable"><thead><tr><th>티어</th><th>동반자 · 타입 · 핵심 효과</th></tr></thead><tbody>
-<tr data-bdrow="돌격 교란 지원"><td><span class="bd-tier">SS</span></td><td><b>코지로</b> 돌격 · <b>네가르</b> 교란 · <b>나일</b> 지원 · <b>스쿠가</b> 지원 · <b>이스타브</b> 지원<span class="sub">이스타브는 kazena에서 S로 한 단계 낮게 봐요. 나머지 SS 4종은 두 출처 일치</span></td></tr>
-<tr data-bdrow="돌격 교란"><td><span class="bd-tier">S</span></td><td><b>타이쇼·슈미르·크롤라</b> 돌격 · <b>델샹·제르타</b> 교란 · <b>에이비</b> 교란 SR</td></tr>
-<tr data-bdrow="교란 지원"><td><span class="bd-tier">A</span></td><td><b>호난자·닷지</b> 교란 SR · <b>페이존·퓨이·토리</b> 지원 SR</td></tr>
-<tr data-bdrow="돌격 교란 지원"><td><span class="bd-tier">B</span></td><td>릭스·키톤·사니앙 돌격 · 일루존 교란 · 케이피·쿠쟈·그라스·프로디·호호우·토라노스케·길 지원<span class="sub">초반·상황용. SR/R 구분은 아래 상세 참고</span></td></tr>
-<tr data-bdrow="돌격 교란"><td><span class="bd-tier">C</span></td><td>토치·페기·카치·보론·레안·킨·나이브 돌격 · 폼폼·오사르·루루·얏키·토카·루탕 교란<span class="sub">R 동반자는 파티 피해 +0.6% 수준이라 SR 얻으면 바로 교체</span></td></tr>
-<tr data-bdrow="돌격"><td><span class="bd-tier">미평가</span></td><td><b>베로다</b> 돌격 SSR · 시즌1 신규<span class="sub">12/25~1/22 활활 화로 무료 영입. 차지액스 병 소모 때 용 피해 보조로 알려졌지만 티어 평가는 아직 없어요</span></td></tr>
-</tbody></table>
 
 <p class="sec-title">SSR 없을 때 SR부터</p>
 <table class="vg-table"><thead><tr><th>타입</th><th>먼저 쓸 SR</th></tr></thead><tbody>
@@ -2691,9 +2700,9 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.22.136"></script>
-<script src="app.js?v=2026.12.22.136"></script>
-<script src="runner.js?v=2026.12.22.136"></script>
+<script src="data.js?v=2026.12.22.137"></script>
+<script src="app.js?v=2026.12.22.137"></script>
+<script src="runner.js?v=2026.12.22.137"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2801,7 +2810,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.22.136", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.22.137", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2945,7 +2954,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.136";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.22.137";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4960,7 +4969,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.22.136').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.22.137').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5680,7 +5689,7 @@ lastY=y;tick=false})},{passive:true});})();
 </script>
 
 <script>
-/* ===== v2026.12.22.136 동반자 탭·도감 거르기 ===== */
+/* ===== v2026.12.22.137 동반자 탭·도감 거르기 ===== */
 (function(){
  var tabs=document.getElementById('bdTabs');
  if(tabs)tabs.addEventListener('click',function(e){
@@ -5690,16 +5699,6 @@ lastY=y;tick=false})},{passive:true});})();
   ['tier','dex','train'].forEach(function(k){
    var p=document.getElementById('bd-panel-'+k);
    if(p)p.classList.toggle('on',k===t);
-  });
- });
- var box=document.getElementById('bdFilter');
- if(box)box.addEventListener('click',function(e){
-  var b=e.target.closest('button[data-bdtype]'); if(!b)return;
-  var t=b.getAttribute('data-bdtype');
-  box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
-  document.querySelectorAll('#bdTierTable tbody tr').forEach(function(r){
-   var types=(r.getAttribute('data-bdrow')||'').split(' ');
-   r.classList.toggle('bd-hidden', t!=='all' && types.indexOf(t)<0);
   });
  });
  var dexType='all';
@@ -5729,7 +5728,8 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
-  {v:"2026.12.22.136",d:"12월 22일",items:["삽화 카드 뒷배경을 전설(금색)으로 통일했어요 — 어차피 모든 삽화에 희귀·영웅·전설이 다 있으니 전설만 보여줘요. 보라·파랑 점과 범례는 뺐어요"]},
+  {v:"2026.12.22.137",d:"12월 22일",items:["동반자 티어표를 전체 기준 랭킹으로 바꿨어요 — 타입 탭을 눌러도 SS가 안 바뀌던 거르기 버튼을 빼고, SS부터 미평가까지 이름 칩으로 한눈에 봐요"]},
+  {v:"2026.12.22.137",d:"12월 22일",items:["삽화 카드 뒷배경을 전설(금색)으로 통일했어요 — 어차피 모든 삽화에 희귀·영웅·전설이 다 있으니 전설만 보여줘요. 보라·파랑 점과 범례는 뺐어요"]},
   {v:"2026.12.22.135",d:"12월 22일",items:["동반자 특훈 설명을 바로잡았어요 — 푸드 표는 레벨업·레벨 상한이고, 중복으로 얻는 특훈은 두 번 더 얻으면 지원 효과가 최대예요 (SR 파티 댐증 1.8%→3%→4%)","동반자를 티어·추천 / 동반자 도감 / 특훈·레벨업 탭으로 나눴어요 — 아래로 길게 내려가지 않아요","동반자 도감 41종에 사진을 넣었어요 — 이름 검색과 돌격·교란·지원 거르기도 돼요"]},
   {v:"2026.12.22.134",d:"12월 22일",items:["세팅 탭에 동반자 하위 탭을 넣었어요 — SS/S/A 티어표, 돌격·교란·지원 타입 거르기, 동반자별 효과·짝 모험가·입수처 상세","주인공 무기별로 어떤 동반자가 좋은지 따로 정리했어요 — 헤비보우건 코지로·네가르, 태도 코지로·타이쇼처럼요","한계돌파하면 레벨 상한·모험가 강화·오의가 어떻게 오르는지, 재료와 조건 표도 넣었어요. 시즌1 베로다는 미평가로 분리했어요"]},
   {v:"2026.12.22.133",d:"12월 22일",items:["세팅 테스트 세팅을 속성별·서포터 종류별로 나눴어요 — 딜러는 불 작염·물 수어·번개 용뢰·얼음 빙상·용 파룡·물리 맹력, 서포터는 버프 은혜·제압 인도·힐·실드 수호·디버프 무예·비조작 공명 세팅을 눌러 바로 넣어 봐요"]},
@@ -5796,7 +5796,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.22.136",KEY="mho-release-seen";
+ var CUR="2026.12.22.137",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
