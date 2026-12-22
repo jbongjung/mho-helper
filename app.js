@@ -511,9 +511,45 @@ function vgCosts(){return vgState().pat==="43311"?[4,3,3,1,1]:[3,3,3,1,1]}
 function vgMon(name){return VISAGES.find(v=>v[0]===name)}
 let vgPickSlot=-1;
 function vgImg(name){return (typeof VISAGE_IMG!=="undefined")?VISAGE_IMG[name]:null}
+/* 모든 삽화는 희귀·영웅·전설이 다 있으니, 카드 뒷배경은 전설(금색)으로만 통일한다.
+   원본 그림이 보라·파랑 배경이면 밝은 배경 픽셀만 금색으로 바꿔 표시하고,
+   바꾸지 못하면 원본을 그대로 둔다(금색 테두리는 CSS로 항상 적용). */
+const VG_GOLD_CACHE={};
+function vgGoldify(img){
+ const src=img.getAttribute("data-vgsrc");if(!src||img.dataset.gold)return;img.dataset.gold="1";
+ if(VG_GOLD_CACHE[src]){img.src=VG_GOLD_CACHE[src];return}
+ const probe=new Image();probe.crossOrigin="anonymous";probe.referrerPolicy="no-referrer";
+ probe.onload=function(){
+  try{
+   const w=probe.naturalWidth,h=probe.naturalHeight;if(!w||!h)return;
+   const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+   const cx=cv.getContext("2d");cx.drawImage(probe,0,0);
+   const im=cx.getImageData(0,0,w,h),d=im.data;let changed=0;
+   for(let i=0;i<d.length;i+=4){
+    const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255;
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;
+    if(mx===mn)continue;
+    const s=l>0.5?(mx-mn)/(2-mx-mn):(mx-mn)/(mx+mn);
+    let hue;
+    if(mx===r)hue=((g-b)/(mx-mn))%6;else if(mx===g)hue=(b-r)/(mx-mn)+2;else hue=(r-g)/(mx-mn)+4;
+    hue*=60;if(hue<0)hue+=360;
+    /* 밝은 보라·파랑 배경(양피지)만 금색으로: 어두운 몬스터 색은 건드리지 않음 */
+    if(hue>=190&&hue<=335&&l>=0.5&&s>=0.1){
+     const nh=43/360,ns=Math.min(0.72,Math.max(0.38,s)),nl=l;
+     const c=(1-Math.abs(2*nl-1))*ns,x=c*(1-Math.abs((nh*6)%2-1)),m=nl-c/2;
+     d[i]=Math.round((c+m)*255);d[i+1]=Math.round((x+m)*255);d[i+2]=Math.round(m*255);changed++;
+    }
+   }
+   if(!changed){VG_GOLD_CACHE[src]=src;return}
+   cx.putImageData(im,0,0);
+   const out=cv.toDataURL("image/png");VG_GOLD_CACHE[src]=out;img.src=out;
+  }catch(e){/* CORS 등으로 못 바꾸면 원본 유지 */}
+ };
+ probe.onerror=function(){/* 원본 유지 */};
+ probe.src=src;
+}
 function vgImgTag(name){const src=vgImg(name);
- /* 색깔은 몬스터별이 아니라 등급(금 전설·보라 영웅·파랑 희귀) — 모든 몬스터에 세 등급 다 있음 */
- return src?'<span class="vg-imgwrap" title="금색 전설 · 보라색 영웅 · 파란색 희귀 세 등급 다 있어요"><img src="'+src+'" alt="'+esc(name)+' 삽화 (금·보라·파랑 세 등급 다 있음)" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=\'<span class=&quot;empty&quot;>🎨</span>\'"><span class="vg-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>':'<span class="empty">🎨</span>'}
+ return src?'<span class="vg-imgwrap" title="전설(금색) 기준"><img src="'+src+'" data-vgsrc="'+src+'" alt="'+esc(name)+' 전설 삽화" loading="lazy" referrerpolicy="no-referrer" onload="vgGoldify(this)" onerror="this.parentNode.outerHTML=\'<span class=&quot;empty&quot;>🎨</span>\'"></span>':'<span class="empty">🎨</span>'}
 const VG_ELDER=["크샬다오라","네르기간테","루가 에알다"];
 /* 기본 옵션 Lv.1 [상옵, 최상옵] — 영상 표 캡처 수치 */
 const VG_BASE={4:{"회심":[2.80,3.51],"오의":[2.89,3.62]},
