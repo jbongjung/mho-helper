@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T10:42:20+09:00",
+ "checked_at": "2026-12-23T21:38:46+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -8,18 +8,18 @@
   },
   "gamewith_latest": {
    "status": 200,
-   "bytes": 425204,
-   "hash": "ba450f83284e366f"
+   "bytes": 426995,
+   "hash": "9e33b280ec85f547"
   },
   "gamenavi_events": {
    "status": 200,
-   "bytes": 156662,
-   "hash": "03fc40f98bc320e9"
+   "bytes": 161916,
+   "hash": "1a7bfb0b013798b9"
   },
   "game8_dailies": {
-   "status": 200,
-   "bytes": 235934,
-   "hash": "2a072fe6ebc125a6"
+   "status": 202,
+   "bytes": 0,
+   "hash": "e3b0c44298fc1c14"
   },
   "gamewith_monsters": {
    "status": 200,
@@ -62,7 +62,7 @@
    "pages": 3,
    "total": 30,
    "leak_new": 0,
-   "leak_total": 14,
+   "leak_total": 18,
    "leak_errors": []
   }
  },
@@ -780,7 +780,7 @@
    "no": 40445,
    "title": "추가로 올라온 S1시즌 공지 해석본",
    "date": "2026-12-23",
-   "recommend": "9",
+   "recommend": "13",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40445",
    "category": "정보",
    "summary": "12/23 저녁 추가로 올라온 공식 S1 공지 해석본이에요. 레어도 12~14 무기 제니 반환 규칙이 바뀌어, 제작에 쓴 휘광의 결정과 미사용 휘광의 결정 모두 1개당 2만 제니로 상한 없이 반환돼요(기존 무기당 12만/27만/47만·합계 상한 100만 규칙 대체). 고룡 삽화는 최초 채색에 쓴 재화만 일부 반환되고 리롤(셔플)·레벨업은 대상이 아니에요. 스티리아 크림슨 모드는 연출만 바뀌었고 글리산도 +22.5%는 표기 오류로 실적용이 아니었다고 정리됐어요.",
@@ -793,20 +793,87 @@
     "스티리아 연출만 변경, 글리산도 +22.5%는 표기 오류로 실적용 아님",
     "프레야 잔여 버그 추가 수정"
    ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 공식 공지 해석본 (2026-12-23 확인)"
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 공식 공지 해석본 (2026-12-23 확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279c3f4e0c0cf3297f863f392807966501db\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0c846e3790419554a4ce202dde978355fb9254aa26cddbdcfc100a8076c4cd11602a37f"
+    },
+    {
+     "t": "나다 씹쌔들아.\n1) 이전에 12~14레어 무기 만든 거 제니 반환해준다던 규칙 바꼈다. 자세한 건 아래 참고해라.\n- 12~14레어 무기 제작에 들어간 '휘광의 결정' 1개 당 2만 제니로 우편을 통해 반환\n- 미사용 '휘광의 결정' 1개 당 2만 제니로 흑인래퍼를 통해 반환\n- 반환에 따로 상한은 없다. 뉴비들 배려해서 적당히 제한한 거였는데 이미 휘광 몇 백개씩 파밍한 똥몬창 새끼들 문의가 존나 많더라. 씨발놈들.\n그니까 지배자 티켓 아직 남은 거 있으면 빨리 털어라 ㅇㅇ\n아, 근데 반환 시기는 즉시 지급은 아니고 내 좆대로니까 참고하삼"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0c846ee6834f1552b27724f9f0ada9b079dada0126c03183d62539e567ec9e8ce8c0fa5"
+    },
+    {
+     "t": "2) 지배자 코인으로 구매할 수 있는 고룡 삽화 육성에 들어간 재화도 일부 반환해준다.\n니들이 자꾸 헷갈려하니까 분명히 말하는데 딴 거 다 아니고 '채색'에 들어간 것만 돌려준다.\n니들이 생각하는 '리터칭'이랑 '삽화 레벨 업'은 반환 대상 아니니까 오해해서 좆빠지게 리롤 쳐놓고 우리한테 징징거리지 말아라(ㅎㅎㅎㅎ 이미 리롤 친 새끼들은 수고염)\n3) 니네 지배자 상점에서 시즌 코인으로 구매하던 보라색 덧입기 있제??? 그거 한 세트는 이제 현상금 챌린지 코인 구매로 바뀐다.\n4) 루가 에알다 무기 덧입기 정가 못 친 뉴비들은 S1때 시즌 코인 파밍 많이 해둬라 ㅇㅇ. S1 끝날 무렵에 다시 풀린다."
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0c846b38f303028e5dd9aec9a0b42181ef414ab7c62899f01062bfd949243d3d765df3a"
+    },
+    {
+     "t": "5) 스티리아 빨갱이 모드 그냥 연출만 살짝 바뀐 거고 똑같다 ㅂㅅ들아. 그리고 글리산도 버그도 단순 표기 오류지 실적용 아니었음 수구.\n6) 남아있던 뿌레야 버그 또 수정했다. 이 정도 해줬으면 ㄹㅇ 뽑아야겠지???\n--------------\n그 아래는 정말 잡스러운 것들이라 해석 안함 ㅅㄱ\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0c846e3790419554a4ce202dde978355fb9254aa26cddbdcfc100a8076c4cd11602a37f",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0c846ee6834f1552b27724f9f0ada9b079dada0126c03183d62539e567ec9e8ce8c0fa5",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0c846b38f303028e5dd9aec9a0b42181ef414ab7c62899f01062bfd949243d3d765df3a"
+   ]
   },
   {
-   "no": 40261,
-   "title": "너네 내가 필드삽화 비밀 알려줌",
+   "no": 40087,
+   "title": "캐릭터 픽업 연출 다시 보는 법",
    "date": "2026-12-23",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40261",
-   "category": "일반",
-   "summary": "필드 삽화 진행도(예: 도스쟈그라스 3/3) 옆 ‘삽화그리기’ 버튼이 가끔 버그로 안 보일 수 있다는 제보 글. 버튼 자리가 빈칸으로 보여도 그 빈칸을 누르면 삽화 그리기가 열린다고 해요. 증거 캡처는 없는 개인 제보라, 버튼이 안 보일 때만 참고하세요.",
+   "recommend": "1",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40087",
+   "category": "정보",
+   "summary": "캐릭터 픽업 연출을 다시 보는 방법을 캡처로 안내한 정보 글. 본문이 이미지 중심이라 세부 경로는 원문 캡처를 확인하세요.",
    "points": [
-    "삽화 진행도 옆 ‘삽화그리기’가 안 보이는 표시 버그 제보",
-    "빈칸으로 보이는 그 자리를 누르면 열리는 경우가 있다고 함",
-    "캡처 증거 없는 제보라 미검증"
+    "픽업 연출 재시청 방법 캡처 안내",
+    "세부 경로는 원문 이미지 확인"
+   ],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2798334c0c0c1546539d49c3e7c5ae80e6c7\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15e02c5a909194c03fc66008859bfb12b7cbe3016d6ed0fd3eb13687868b17b05292"
+    },
+    {
+     "t": "1. 모험가 메뉴에 들어간다\n2. 좌측 하단에 인연 버튼을 누른다."
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15e02c07c3c7c0c03fc760008598ab1eb8cb31860857a0486ace73932df4a8586f21"
+    },
+    {
+     "t": "3. 인연 페이지에서 선물 버튼 위에 새로 생긴 재생 버튼을 누른다."
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15ee775031c4e00b73fc5425d6a46837ea73049a61cba0697101119af353e5d97419"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15ee775461c0e10b73fa0028d6a73c61b773c680db1b297612b1d27fe589315a50f0"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15ee7750329be20b73fb5625d6ff3e33e773a52e1d1de83c2edb9eb565f4c13cfb70"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15ee77573597b30b73fd0629d6fe6838b773b07a6801eca2888b82b32590fb4d00af"
+    },
+    {
+     "t": "4. 어흐 단장 눈나 뿌빠이....\n아랜 픽업 연출 잘 만드는 편이라고 생각하는데 이렇게 뽑아두면 언제든지 연출 볼 수 있게 해주는거 좋은듯 ㅇㅇ\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15e02c5a909194c03fc66008859bfb12b7cbe3016d6ed0fd3eb13687868b17b05292",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15e02c07c3c7c0c03fc760008598ab1eb8cb31860857a0486ace73932df4a8586f21",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15ee775031c4e00b73fc5425d6a46837ea73049a61cba0697101119af353e5d97419",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15ee775461c0e10b73fa0028d6a73c61b773c680db1b297612b1d27fe589315a50f0",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15ee7750329be20b73fb5625d6ff3e33e773a52e1d1de83c2edb9eb565f4c13cfb70",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15ee77573597b30b73fd0629d6fe6838b773b07a6801eca2888b82b32590fb4d00af"
    ]
   },
   {
@@ -821,19 +888,24 @@
     "인연 페이지 캐릭터 터치 시 일어나는 연출 추가",
     "일어난 상태에서 줌인·회전 감상 가능",
     "선물 캐릭터 교체는 원래 있던 기능으로 정정됨"
-   ]
-  },
-  {
-   "no": 40087,
-   "title": "캐릭터 픽업 연출 다시 보는 법",
-   "date": "2026-12-23",
-   "recommend": "1",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40087",
-   "category": "정보",
-   "summary": "캐릭터 픽업 연출을 다시 보는 방법을 캡처로 안내한 정보 글. 본문이 이미지 중심이라 세부 경로는 원문 캡처를 확인하세요.",
-   "points": [
-    "픽업 연출 재시청 방법 캡처 안내",
-    "세부 경로는 원문 이미지 확인"
+   ],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279a3b4e0c0caa841d711a3b4969b9fb48b0\">\n오늘자로 이것저것 추가된 게 많긴한데 아랜에서 가장 중요한 기능이 오늘 추가됐다....\n그게 뭐냐면 바로\n인연 페이지에서 터치하면 캐릭터가 이제 일어남 ㅋㅋㅋㅋ\n그리고 여기서 끝이 아니다!!!!!"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eebbca63e3cf8475d7be7012382d3df2cdb6c58c50db26be0ff118d14b30a5"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eeb5cf34e3cf81208bbe291361283d3af4e4825894b0b00414dfb8127614a3"
+    },
+    {
+     "t": "캐릭터가 일어난 상태에서는 줌인 및 회전 기능도 생겨서 좀 더 가까이서 캐릭터 감상이 가능 ㅇㅇ....\n어흐 맘마통 ㅋㅋㅋㅋ 어흐 된장통 쒸빨 ㅋㅋㅋㅋㅋ\n그리고 이제 캐릭터창 계속 들락날락 안 거려도 인연 페이지에서 선물 줄 캐릭터 교체 바로 가능. 사실 이게 핵심임. (틀린 정보. 이건 원래 있었대.)\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eebbca63e3cf8475d7be7012382d3df2cdb6c58c50db26be0ff118d14b30a5",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eeb5cf34e3cf81208bbe291361283d3af4e4825894b0b00414dfb8127614a3"
    ]
   },
   {
@@ -848,6 +920,48 @@
     "잡은 뒤 미니맵 아이콘→조사 노트→추적 순으로 다음 개체 자동 추적",
     "필드에 더 없다는 알람까지 반복",
     "친구 소환으로 같은 몹 5마리 모아 파밍하는 번외 팁"
+   ],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2798334f0c0c4fe013358362681629278775\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb16b397f6e2bac86f61a98d724520d5f6a3e2364d4199b9b818f8759c505e20b54166"
+    },
+    {
+     "t": "1. 삽화작을 위해 어떤 몹을 연속 사냥할지 고른 다음 일단 찾아가서 잡는다."
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb16b397fde6bbcf6f61af8977457a88aeace2f0d241e0c3ae4315d719922d715202c2"
+    },
+    {
+     "t": "2. 잡았으면 미니맵을 열고 잡은 몹 아이콘을 클릭한다.\n3. 우측 하단에 조사 노트 아이콘을 클릭한다."
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb16b09dc3ab809a1d7d34dfdac3197e3224fcd64757fec2f178094992501f70abcd3a"
+    },
+    {
+     "t": "4. 열린 몬스터 도감 페이지 우측 하단에 추적 아이콘을 클릭한다."
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb16b09d93abd1cb1d7d378fdac3402e3d2cfcfff84da1b4ea1f118eca470e653edd2a"
+    },
+    {
+     "t": "5. 다른 지역에 젠 되어있는 몹이 자동으로 추척되니 근처까지 이동한다."
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15e617198ec9fb19227344aef97e553634ec404c70e535b286a4dad9bf056a0071d1"
+    },
+    {
+     "t": "6. 또 줘패서 수렵한다\n7. 해당 몹이 더 이상 필드에 없다는 알람이 뜰때까지 위 방법을 반복한다\n# 번외 : 친구로 몹 소환할때 일단 우다다다 다섯 마리 같은 몹으로 소환해놓고 이 방식으로 파밍하면 편함\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb16b397f6e2bac86f61a98d724520d5f6a3e2364d4199b9b818f8759c505e20b54166",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb16b397fde6bbcf6f61af8977457a88aeace2f0d241e0c3ae4315d719922d715202c2",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb16b09dc3ab809a1d7d34dfdac3197e3224fcd64757fec2f178094992501f70abcd3a",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb16b09d93abd1cb1d7d378fdac3402e3d2cfcfff84da1b4ea1f118eca470e653edd2a",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15e617198ec9fb19227344aef97e553634ec404c70e535b286a4dad9bf056a0071d1"
    ]
   },
   {
@@ -1243,7 +1357,7 @@
    "no": 36680,
    "title": "시즌0 대검 정보/공략 최종판",
    "date": "2026-12-15",
-   "recommend": "15",
+   "recommend": "16",
    "summary": "대검 속성별 세팅(삽화·동반자·채색 포함). 지배자 무기는 불/얼음/번개 권장, 융광종 상대 시 삽화 채색 속성공격력이 중요하다는 정리.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36680",
    "category": "정보",
@@ -1823,7 +1937,7 @@
    "no": 35641,
    "title": "주인공대검 엄빙의시련10 클리어 공략 영상",
    "date": "2026-12-12",
-   "recommend": "14",
+   "recommend": "15",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35641",
    "summary": "주인공 대검 엄빙의 시련 10층(융광흑디아) 클리어 영상. 150층과 같은 공략에 체력·제한시간만 많고, 삽화 채색에 얼음 속성공격력을 최대한 붙이는 게 핵심.",
    "category": "공략",
@@ -1846,7 +1960,7 @@
    "no": 35510,
    "title": "주인공대검 시련원정 150층 클리어 공략 영상",
    "date": "2026-12-12",
-   "recommend": "11",
+   "recommend": "12",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35510",
    "summary": "주인공 대검 시련 원정 150층 융광흑디아 공략. 빙속 지배자 풀각성+교란 2명 이상, 삽화 채색 얼음 속성공 유무가 딜컷을 가름. 융광 활성화는 고개 흔드는 모션에 섬광 격추, 실패 시 음폭탄.",
    "category": "공략",
@@ -1950,115 +2064,14 @@
      "t": "<script"
     }
    ]
-  },
-  {
-   "no": 33598,
-   "title": "정신병 컨텐츠 네르기간테 TA 공략",
-   "date": "2026-12-08",
-   "recommend": "8",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=33598",
-   "category": "공략",
-   "summary": "네르기간테 TA(1주차 710점 기준) 공략. 4프레야(또는 3프레야+미도리), 꼬리 타겟 낙석→수면×3→오의 연계 루트. 낙석 데미지 편차가 커서 리트 반복이 전제.",
-   "images": [
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce49c228f4d8470b093dbd47bfd13211a9947fd263a190cb6cf6dcffb3bc082ce7d7130e4dc8fd26b",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce49c228f4d8470b093dbd47bff1226139f4eff21ffea32971dec2e01613219d270fba42dba1ce7b5",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce49c228f4d8470b093dbd47bf914221b9f4afc2260e8a128946e6d906e3d7402ac21b0ab85c31f29",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce49c228f4d8470b093dbd47bfd1122139f46fa28e6a187988abff9e751483c4bb546ec0e91f42df8"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a249d32430c0f5ecc84441f0bbf5c09a2214f51\">"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce49c228f4d8470b093dbd47bfd13211a9947fd263a190cb6cf6dcffb3bc082ce7d7130e4dc8fd26b"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce49c228f4d8470b093dbd47bff1226139f4eff21ffea32971dec2e01613219d270fba42dba1ce7b5"
-    },
-    {
-     "t": "한섭 2위, 일섭 4위 주차해놓고 쓰는 넬기 TA 공략\n크샬보다 더 정신병 컨텐츠인 가장 큰 이유\n운\n낙석이 최소 0.5칸 ~ 1.5칸 까지 데미지 편차가 있음\n일섭은 낙석 데미지 최소 1칸 안되면 시작 안함\n무한리트 정신병 컨텐츠 ON"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce49c228f4d8470b093dbd47bf914221b9f4afc2260e8a128946e6d906e3d7402ac21b0ab85c31f29"
-    },
-    {
-     "t": "스펙은 풀돌 프레야\n한섭은 4돌임(파티 멤버는 2,2,4,5)\n장비는 융광 배수 발도 셋"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce49c228f4d8470b093dbd47bfd1122139f46fa28e6a187988abff9e751483c4bb546ec0e91f42df8"
-    },
-    {
-     "t": "삽화에서 오의 충전 5퍼 챙김\n한섭은 풀돌 오의충전 없어서 10퍼 챙김\n4프레야가 지금 다 점령해서 인권 얘기 나오는 중이고\n3프레야 1미도리도 가능한데 4프레야보다 조금 약함\n기본적인 공략 루트\n타겟은 꼬리 잡고\n낙석 - 수면 - 수면 - 수면 - 오의*2(같이) - 오의 - 오의 - 연계기 - 수면 - 오의\n3수면 동안 꼬짤을 해야 오의가 충전이 됨\n미도리 하나 있다면 오의같이 안쓰고 혼자 쓰는걸로 가면 됨\n* 파티 구성 오의 충전에 따라 다른데 3번째 수면 전에 오의가 충전되면 순서 조절해서 바로 쓰는게 좋음(받피증)\n* 3번째 오의 쓰는 사람은 그때 기상포효 무적이라 오의 다운 안들어감\n포효 보고 쓰거나 아예 포효 전에 타이밍 잡아야함(어려우니 안전하게 포효 보고 쓰는걸 추천)\n시간 차이가 발생하는 가장 큰 이유는\n첫번째 낙석 이지만\n두번째는 수면과 오의 타이밍임\n타겟을 꼬리로 잡기때문에\n칼타이밍에 수면과 오의가 안들어가면 넬기가 고개 돌리면서 꼬리가 멀어지면서 딜로스 발생함\n*수면 타이밍은 넬기가 누워있다가 일어나면서 오른발이 바닥에 닿을때 누르면 거의 맞음\n한섭 같은경우 2돌 프레야 4명이면 3분 초중반 충분히 가능할것 같으니 도전 해봐도 될듯\n위 공략이 가장 큰 틀이니 파티 구성에 따라 조금씩 바꿔도 됨\n칭호 욕심나는 사람은\n무한리트 정신병 컨텐츠 츄라이\n------------\n710점 1주차 기준 공략이므로\n2주차 공략은 다를수 있음\n<script"
-    }
-   ]
-  },
-  {
-   "no": 33889,
-   "title": "익스 융흑디아 공략",
-   "date": "2026-12-08",
-   "recommend": "7",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=33889",
-   "category": "정보",
-   "summary": "익스트림 융광흑디아 시간대별 패턴 정리. 남은 시간 기준 융광 점프 3회 모두 섬광 캐치 필수, 스티리아·교란헤보 조합별 예상 클리어 시간 제시.",
-   "images": [],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a249033420c0f7de463892f62139418e6127aa4\">\n익스 융흑디아는 클리어 요구 딜이 맞으면 아래 패턴을 보임.\n1. 남은시간 6분 30초~7분\n첫 융광 점프. 이때 교란헤보가 섬광으로 끊어주거나\n실패했을 시 음폭탄으로 꺼내준 후 딜해야 함.\n2. 남은 시간 5분~5분 30초\n첫 융광 해제 시간. 이때까지 융광 해제를 못 시켰으면 딜이 부족한 거임.\n3. 남은 시간 4분~4분 30초\n두 번째 융광 점프. 음폭탄이 없기 때문에 필수로 섬광 캐치를 해줘야함.\n4. 남은 시간 2분~2분 30초\n두 번째 융광해제. 이때 뿔 2개가 다 부숴져야 함.\n5. 남은 시간 1분~1분 30초\n세 번째 융광 점프. 음폭탄이 안 먹히기 때문에 섬광 캐치 필수.\n6. 남은 시간 30초 ~ 1분\n마지막 융광해제. 이때 빡딜을 넣어줘야 한다.\n7. 남은 시간 0초 ~ 30초\n이때쯤 보통 클리어 됨.\n* 파티 구성\n- 1스티(1.8, 2돌 이상), 2교란헤보, 1 해머\n: 클리어 딜 최소 요구 수준. 섬광 캐치를 다 성공하고 해머가 기절을 3번이상 걸어줘서 딜 타임을 만들어 줘야 함\n@ 예상 클리어 시간 0초 ~ 30초\n- 2스티(1.8, 2돌이상), 2교란헤보\n: 위에 적은 시간대 패턴에 가장 정확히 맞음. 섬광 캐치를 다 성공해줘야하며 헤보들은 철갑으로 기절, 동반자로 수면이나 마비를 챙겨줘야함\n@ 예상 클리어 시간 30초 ~ 1분\n- 3스티(1.8 이상 둘), 1 교란헤보\n: 교란헤보가 하나라 섬광은 융광 점프를 예상하며 아껴놔야 함. 교란헤보가 굉장히 바쁨. 교란헤보 숙련도에 따라 클각이 보임.\n@ 예상 클리어 시간 30초 ~ 1분 30초\n- 4스티 (1.8 이상 둘)\n: 섬광이 없기 때문에 땅파는 패턴을 많이 보게 되지만 딜이 충분해서 가장 빠르게 깰 수 있는 조합.\n@ 예상 클리어 시간 1분 ~ 1분 30초\n* 협동딜은 스티 딜사이클 특성상 편차가 크기에 위 시간대 패턴을 참조하는게 좋음.\n- dc official App\n<script"
-    }
-   ]
-  },
-  {
-   "no": 32493,
-   "title": "시련 원정 150층 해머 클리어 공략",
-   "date": "2026-12-06",
-   "recommend": "10",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=32493",
-   "category": "공략",
-   "summary": "시련 원정 150층 해머 클리어 공략. 브릭스에게 수면대검 필수, 내려치기+부위파괴로 오의를 빨리 채워 패턴을 끊으며 머리 집중.",
-   "images": [
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e35204a1639e0f3972390b875e2daaeeadb80ea7a8b2e08e0d7ecbd2a9573803aa7f58ac29f749c",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e35204a1639e0f3972390b875e2daaeead385e9dbfd308a3f1e3b1538eb02a0583653cf1ee72515",
-    "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e35204a1639e0f3972390b875e2daaeeadb87ec5a111fb398bc7cb857e36d1e2b5f32f7e2668973"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a259c32480c0f4ee172ca7384f12c1166a4bc\">\n선1줄요약 : 눕히고재우고떨구고기절시키고감전시키고눈뽕하면서 내려찍기로 머리 터뜨리기\n스펙"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e35204a1639e0f3972390b875e2daaeeadb80ea7a8b2e08e0d7ecbd2a9573803aa7f58ac29f749c"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e35204a1639e0f3972390b875e2daaeead385e9dbfd308a3f1e3b1538eb02a0583653cf1ee72515"
-    },
-    {
-     "t": "해머 속성별로 갈아치우다가 재료딸려서 각성못시킴\n조합"
-    },
-    {
-     "img": "https://dcimg4.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e35204a1639e0f3972390b875e2daaeeadb87ec5a111fb398bc7cb857e36d1e2b5f32f7e2668973"
-    },
-    {
-     "t": "스티리아 픽뚫당해서 못뽑음\n반드시 브황에게 수면대검을 들려줘라 시간내에 두번정도 재워줌\n내려치기+부위파괴로 오의를 빨리 채운 뒤에 흑디아가 다른 패턴 못쓰게 끊어주면서 딜하는게 핵심\n최대금관인 이새끼 잡는데 성공하면 시련의 길 9층 10층 쪼꼬미들은 그냥 패죽일 수 있다\n절대 해머를 포기하지 말아다오..\n<script"
-    }
-   ]
-  },
-  {
-   "no": 32542,
-   "title": "익스 36퀀커 달성으로 써보는 팁",
-   "date": "2026-12-06",
-   "recommend": "5",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=32542",
-   "category": "정보",
-   "summary": "익스트림 36퀀커 팁 모음. 융광 치치·오도가론·디아블로스·리오레우스·레이기에나·라도발킨·리오레이아 아종·디아블로스 아종별 추천 조합과 섬광 내성 관리, 솔플 가능 여부 정리.",
-   "images": [],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a259d3f490c0f66555a7147544a9020bdc226\">\n융치치 전까진 쉬우니 융치치부터 쓰겠음\n융치치 (솔플 가능)\n: 익스하면 첨 만나는 떡벽. 융광되면 섬광 릭트쇼를 보여준다.\n대가리를 최대한 깨서 섬광을 못 쓰게 해야되는데.\n부파치가 존나 높아서 진짜 안 깨짐\n남은 시간 2분정도 일 때 대가리 다 뽀개야 클각이 보이는 미친 피돼지다.\n팁은 첨 조우하는 곳이 넝쿨꽃 같은 곳인데\n이쪽에서 동반자나 모험가 오의 제압을 받으면 함정에 걸린 것처럼 허우적 댄다. 이걸 잘 이용하면 딜각이 잘 나옴.\n그리고 안쪽 조금 들어가면 낙석이 있는데\n딜이 정말 조금 모자라다면 낙석 후 시작하는 것도 추천\n추천 조합은 케레스 + 교란헤보 + 교란해머 추천\n잘 키운 케레스가 있다면 솔플도 가능하다.\n융광종 오도가론 (솔플 가능)\n: 체력은 많지 않은데 융광 특유의 초살패턴이랑 딜, 열상 때문에 골치아픈놈이다. 다만 딜하기 전에 어느정도 모션을 보여줘서 저회하기는 편함. 빙속을 맞춰가면 무난히 클리어 할 수 있음.\n추천 조합은 스티리아 + 빙속 교란 쥔공\n잘 키운 스티리아가 있다면 솔플도 가능하다.\n융광종 디아블로스 (솔플 가능)\n: 융광오도와 마찬가지로 체력이 그렇게 많지 않고\n융광 시 점프 후 땅파고 들어가는 걸 섬광으로 캐치 가능해서\n딜 할 수 있는 기회가 많다.\n메즈 컨 잘하는 교란 쥔공이 많다면 하루종일 허우적 대는 걸 볼 수 있음\n추천 조합은 스티리아 + 빙속 교란 헤보\n잘 키운 스티리아가 있다면 솔플도 가능하다.\n융광종 리오레우스\n: 급이 다른 미친놈. 하루종일 하늘에서 개지랄해대서 근딜은 딜할 기회가 거의 없다. 교란헤보 주인공으로 레우스를 하루종일 바닥에 쳐박아야되며 섬광 내성 컨까지 해줘야 클리어 할 수 있다. 융광 시 제압을 못하면 하늘에서 메테오를 2연발 씩 쏴대는데 타겟이 되면 무조건 수레다.\n섬광을 돌아가며 쓰고 첫 융광 전에 섬광 내성을 만든 후 융광 전에 섬광 내성을 풀어준 후 떨궈야 함.\n참고로 동반자 수면이랑 협동 공격 첫 타도 레우스를 격추 시킬 수 있으니 섬광이랑 번갈아가며 쓰는게 좋다.\n추천 조합은 루카+교란헤보 3명\n잘 키운 루카로도 메즈가 부족해서 솔플이 가능할지 모르겠다.\n융광종 레이기에나 (솔플 가능)\n: 융치치급 피 돼지에 융광 시 공중에서 개지랄하는 패턴은 레우스와 비슷하다. 그리고 응 얼음되면 그만이야 패턴 저지가 불가능해서 시간을 오래 잡아 먹는 놈.\n팁은 융광 얼음은 못 부수니 원 밖으로 도망가거나 원에 얼음이 다 찰 때 쯤 터지는 타이밍이니 저회로 피해주고\n레우스와 마찬가지로 섬광 내성 관리를 잘해야 한다.\n맵에 잘 보면 그물함정과 낙석이 있는데 활용해도 좋다.\n추천 조합은 미도리or프레야 2인 + 교란헤보 2명\n잘 키운 미도리나 프레야가 있다면 솔플도 가능하다.\n융광종 라도발킨 (솔플가능)\n: 이새끼는 왜 이 라인업에 있는지도 모르겠다. 개쉬움\n그냥 관통 용헤보 4명이면 쉽게 깬다.\n잘 키운 케레스가 있다면 넉넉히 솔플도 가능하다.\n추천 조합은 케레스 + 3용속 쥔공(헤보 추천)\n융광 시 바닥에 가시를 까는디 그쪽으로 돌진을 유도하면 다운 시킬 수 있다.\n융광종 리오레이아 아종 (솔플 가능)\n: 레우스가 하늘에서 개지랄하면 얘는 지상에서 개지랄한다.\n땅 바닥에 범위가 있는 독 보석 장판을 깔며 브레스로 이걸 터트리는 패턴을 반복하는 미친놈이다.\n팁은 꼬리를 자르면 독보석패턴을 못 하기 때문에 난이도가 쉬워진다. 초반 3~4분안이 꼬리를 잘라야 클리어 각이 보인다. 맵에 그물 함정이 있으니 사용하면 좋다.\n추천 조합은 케레스 + 아케니아 + 2쥔공.\n잘 키운 케레스가 있다면 솔플도 가능하다.\n(솔플이 부파치가 낮아서 오히려 쉽다)\n디아블로스 아종 (솔플 가능)\n: 4인기준 체력이 420만이나 되는 피 돼지에 디아 아종 특유의 급발진 패턴 때문에 순식간에 3 수레가 뜨는 미친놈.\n싸우는 곳 맵도 좁아서 구석에 몰리면 패턴 피하기도 힘들다.\n그리고 육질도 개단단해서 딜이 원체 박히질 않는다.\n딜 부족으로 못 깨는 경우가 많기 때문에 주인공보다는 고돌파 픽업캐를 데려가는 것이 좋다.\n주인공이 많다면 수면 낙석을 필수로 해줘야 클각이 보인다.\n잘 키운 고돌파 캐릭이 있다면 솔플도 가능하다. (미도리, 프레야)\n융광종 디아블로스 아종\n: 기본 디아블로스 아종과 마찬가지로 이쪽도 체력이 굉장히 많다. 육질도 단단해서 진짜 벽 때리는 기분이 든다. 낙석도 없어서 순수 파티의 딜로만 잡아야 하는 것도 어려운 이유\n팁은 융광 디아라서 융광 시 점프한 후 땅에 파고드는데 이때 섬광으로 격추 시킬 수 있다.\n그리고 뿔을 2개 다 부수면 돌진 후 꼬리 돌리며 융광석 뿌리는 패턴을 없앨 수 있다.\n뿔 2개 부파 시 머리 육질도 연해지니 헤보나 활은 잘 안 맞는 날개 말고 대가리만 락온하자.\n추천 조합은 고돌파 스티리아 + 빙속교란헤보\n잘 키운 스티리아로 솔플 시도 해봤는데 딜 각이 안 나와서 성공은 못 해봄\n모두들 할 거 없으면 익스트림 컨텐츠를 즐겨보는게 어떨까?\n츄라이 츄라이\n- dc official App\n<script"
-    }
-   ]
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [],
+ "changed_sources": [
+  "gamewith_latest",
+  "gamenavi_events",
+  "game8_dailies"
+ ],
  "dc_leaks": [
   {
    "no": 40414,
@@ -2074,7 +2087,21 @@
     "유미아 공식 소개 공개 (12/23)",
     "용속성 차지액스 SSR, 모집 12/25~01/22 11:59"
    ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 소식 (2026-12-23 확인)"
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 소식 (2026-12-23 확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279c3a4f0c0c0e137f580277ddc9d68f269b\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+    },
+    {
+     "t": "- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+   ]
   },
   {
    "no": 39988,
@@ -2093,7 +2120,28 @@
     "폭풍의 지배자 4세트: 속성 대미지 +20%, 가드 성공 시 얼음속성 대미지 +10%(90초)",
     "인게임 캡처 기준 수치예요. 세팅 추천 반영은 실측 뒤에 해요"
    ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 인게임 캡처 (2026-12-23 확인)"
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 인게임 캡처 (2026-12-23 확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2e9133430c0c7dcc6cfea248d2b30f69e397\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf766eac67e15a9ef95ebe479ca5ff5322ec425d8eabc541b02af272a33b3a9700c809c"
+    },
+    {
+     "t": "기존 4셋은 오의써야해서 별로였는데\n이건 케레스나 신캐나 다 잘쓰겠네"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf767edc62940f9ee95ebe37cc25ff51c62c341937d0a1b11fb6ca41e1cf4413f1ee0cb"
+    },
+    {
+     "t": "+얼음속성\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf766eac67e15a9ef95ebe479ca5ff5322ec425d8eabc541b02af272a33b3a9700c809c",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf767edc62940f9ee95ebe37cc25ff51c62c341937d0a1b11fb6ca41e1cf4413f1ee0cb"
+   ]
   },
   {
    "no": 40039,
@@ -2112,7 +2160,33 @@
     "내열 이너웨어: 제작 기술 해금, 장비 시 작열 환경 영향 무효화",
     "공식 공지의 ‘새 발명 노드 추가’와 일치해요"
    ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 인게임 캡처 (2026-12-23 확인)"
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 인게임 캡처 (2026-12-23 확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279838420c0cac819fee2397c2a30c5e4b42\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf762bfc62310afbb95ebe67dc55facecc4e1de6dcbd56ef08627c2aac3835042428a40"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf762bfc62312ffe595ebe77ec25facf21a1bf688942141115dee7114d3e74c4367dfca"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf762bfc62315fcea95ebe379975ff5bddb21f6fbce6b2f29409ebf8549ad2e5dab2632"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf762bfc62314acbc95ebe578c15ff632afe69784493c2c26960e1a37846e7ad343f9b8"
+    },
+    {
+     "t": "아ㅋㅋ 신맵 글라이딩 업글 안 하면 타버리나 설마\n슬링어 빙결탄은 재밌겠다\n- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf762bfc62310afbb95ebe67dc55facecc4e1de6dcbd56ef08627c2aac3835042428a40",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf762bfc62312ffe595ebe77ec25facf21a1bf688942141115dee7114d3e74c4367dfca",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf762bfc62315fcea95ebe379975ff5bddb21f6fbce6b2f29409ebf8549ad2e5dab2632",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf762bfc62314acbc95ebe578c15ff632afe69784493c2c26960e1a37846e7ad343f9b8"
+   ]
   },
   {
    "no": 40009,
@@ -2129,7 +2203,13 @@
     "글리산도 +22.5%는 표기 오류, 실적용 아님",
     "기존 너프 주장은 정정됨 (40445 참고)"
    ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 추가 공지 해석본 40445 (2026-12-23 확인)"
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 추가 공지 해석본 40445 (2026-12-23 확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d27983b420c0cec8e85f4041a3f8f904630b2\">\n- 글리산도 끼기만하면 속성뎀 22.5% 올라가던거 패치내역 언급도없이 삭제함\n- 확산 범위 증가라는데 패치 전이랑 차이 없음\n- 3스킬 대시 중, 적 적중 전에만 궁으로 캔슬 가능. 뭐 3스킬 공격하면서 궁 버프 킨다던가 공중사격 후 폼잡는거 후딜 캔슬 이딴거 없음\n- 앙코르 1스킬 저회 시 지연 공명이 원래 공명 화살 박힌 갯수에 따라 3스킬 착지 이후 순차적으로 터지던걸 걍 한번엔 터지도록 바뀜.\n원래도 착지 후에 이상한 인사 자세 나와야 지연공명 터지던건데, 이거 인사자세 중에 쳐맞으면 지연공명 안터지는 개병신쓰레기 돌파였음. 첫번째 지연공명 터진 이후에 쳐맞아도 알아서 6발째까지 터짐.\n스킬 3연발 맞자마자 지연공명 터지는걸로 바꾼 게 아니라서 그냥 여전히 쓰레기다. 원래도 첫번째 지연공명 터지면 이후에 쳐맞아서 날아가던 말던 알아서 터지던거라 한번에 터지던 순차적으로 터지던 걍 똑같음.\n결론\n가챠겜에서 캐릭터 다 팔아먹고\n너프\n<script"
+    }
+   ],
+   "images": []
   },
   {
    "no": 38720,
@@ -2582,5 +2662,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-23T10:42:20+09:00"
+ "last_attempt_at": "2026-12-23T21:38:46+09:00"
 }
