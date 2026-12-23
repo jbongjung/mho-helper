@@ -2074,6 +2074,58 @@
  ],
  "dc_leaks": [
   {
+   "no": 40533,
+   "title": "S1 유출 서폿전용 코어삽화옵들...jpg",
+   "date": "2026-12-23",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40533",
+   "category": "일반",
+   "unofficial": true,
+   "spoiler": false,
+   "summary": "S1 서폿 전용 코어 삽화 옵션 유출 캡처 글(비공식). 융창화·우라간킨·이블죠·융광 볼가노스 코어 옵션이 정리돼 있어요. 공식 발표와 다를 수 있어 시즌 개막 뒤 인게임 도감으로 확인하세요.",
+   "points": [
+    "융창화: 아군 대미지 +6.5%, 대신 착용자는 받는 대미지 +33%",
+    "우라간킨: 착용자가 용속성 상태이상 면역이면 아군 전체도 면역",
+    "이블죠: 착용자가 융광 오염(래디언트 파티클 오염)에 면역이면 아군도 면역",
+    "융광 볼가노스: 아군이 착용자의 화속성 저항을 공유",
+    "비공식 유출 캡처 기준이라 공식 사양과 다를 수 있어요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 유출 캡처 (2026-12-24 확인, 비공식)",
+   "body": [
+    {
+     "t": "S1 서폿 전용 코어 삽화 옵션 유출 캡처. 융창화 아군 대미지 +6.5%/받는 대미지 +33%, 우라간킨·이블죠 면역 공유, 융광 볼가노스 화속성 저항 공유. 비공식 정보예요."
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf562b4c62248afbc95ebe27e965fac42cea8aacaa7b0272324f391732f0a5c724ad7e9",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf562b4c62210f3e495ebe42e925fadf799fa76d527cd30405f2a218a9fa7646794af13"
+   ]
+  },
+  {
+   "no": 40520,
+   "title": "S1 신규삽화 클뜯사이트 몬스터페이지 아래 나옴",
+   "date": "2026-12-23",
+   "recommend": "",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40520",
+   "category": "일반",
+   "unofficial": true,
+   "spoiler": false,
+   "summary": "데이터마이닝 사이트(mhobuilds) 몬스터 페이지 아래에 S1 신규 삽화가 올라왔다는 글(비공식). 루가 에알다 삽화가 알파·베타 두 가지 있고 테오 테스카토르 삽화도 보인다고 해요. 수치는 아직 검증 전이라 공식 발표와 다를 수 있어요.",
+   "points": [
+    "mhobuilds 몬스터 페이지 하단에 S1 신규 삽화 데이터 등장",
+    "루가 에알다 삽화 알파·베타 2종 언급",
+    "테오 테스카토르 삽화도 있으나 사양은 미검증",
+    "비공식 데이터마이닝이라 시즌 개막 뒤 인게임 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 + mhobuilds (2026-12-24 확인, 비공식)",
+   "body": [
+    {
+     "t": "mhobuilds.com 몬스터 페이지 아래 S1 신규 삽화가 나옴. 루가 삽화 알파·베타 두 가지, 테오 삽화도 있음. 비공식 데이터마이닝 정보예요."
+    }
+   ],
+   "images": []
+  },
+  {
    "no": 40414,
    "title": "모험가 소개 - 유미아",
    "date": "2026-12-23",
