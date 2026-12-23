@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T05:00:22+09:00",
+ "checked_at": "2026-12-23T10:42:20+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -17,9 +17,9 @@
    "hash": "03fc40f98bc320e9"
   },
   "game8_dailies": {
-   "status": 202,
-   "bytes": 0,
-   "hash": "e3b0c44298fc1c14"
+   "status": 200,
+   "bytes": 235934,
+   "hash": "2a072fe6ebc125a6"
   },
   "gamewith_monsters": {
    "status": 200,
@@ -789,8 +789,62 @@
     "속성 % 보너스는 표기값에 이미 반영된 게 아니라 전투 계산에서 따로 적용되는 것으로 보임",
     "프레야 심화 1단계 공격력 +10은 물리·속성 표기값 양쪽에 각각 붙는 예외로 언급됨"
    ],
-   "images": [],
-   "body": []
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339d4a9b48012ae80389b2e69d58fd20f4f37433a7cd6220c83bde2773a9b919",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339d48ca49012aeb568ab2bf87f044016ac68e90df02674b98b0963e820d2d5f",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339d4f9a49012ae80c8cb2bc66f9e535d4aeb912c6e8c2f17fe7b2a19760e7f0",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339d4dcd47012aec5789b2bfd3ff3def69fa0ce2afefaa6a2f096592cdc9d6d3",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339e1b9f45012ae856dbb2e67216c6f01260550eeaba2eb66d5e2445853e6c38",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339e1a9811012aee0788b2e67b208066bf6327c0ccb87f2cff15aecb28d01b20",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339e18c614012aee0cdbb2bcbadd895cf284e555634450e0104e80cde38c6bb6"
+   ],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2e9e3c420c0ddd73bc9c3eb909c2bbf98f\">\n념글에 있길래 써봄\n퍼센트랑 깡속성은 아예 별개임\n궁금해서 찾아본적 있어서 써봄"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339d4a9b48012ae80389b2e69d58fd20f4f37433a7cd6220c83bde2773a9b919"
+    },
+    {
+     "t": "깡속1232"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339d48ca49012aeb568ab2bf87f044016ac68e90df02674b98b0963e820d2d5f"
+    },
+    {
+     "t": "무기 520"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339d4f9a49012ae80c8cb2bc66f9e535d4aeb912c6e8c2f17fe7b2a19760e7f0"
+    },
+    {
+     "t": "삽화깡속 92"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339d4dcd47012aec5789b2bfd3ff3def69fa0ce2afefaa6a2f096592cdc9d6d3"
+    },
+    {
+     "t": "동반자 350"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339e1b9f45012ae856dbb2e67216c6f01260550eeaba2eb66d5e2445853e6c38"
+    },
+    {
+     "t": "캐릭 렙으로 100"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339e1a9811012aee0788b2e67b208066bf6327c0ccb87f2cff15aecb28d01b20"
+    },
+    {
+     "t": "백련의 증표 120\n여기에 7얼음으로 50\n다 더하면 깡속 1232가 나옴\n다른캐릭도 이거더하면 깡수치 나오더라고\n근데 프레야는 물리, 속성이 딱 10씩 더들어감"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce696228f8cfff03fb68c2b27a03393f7d35326d0798705cc339e18c614012aee0cdbb2bcbadd895cf284e555634450e0104e80cde38c6bb6"
+    },
+    {
+     "t": "심화1 공격력 10이 깡물리 깡속성에 상시적용 되는거 같음\n<script"
+    }
+   ]
   },
   {
    "no": 39242,
@@ -1513,7 +1567,7 @@
    "no": 36855,
    "title": "교란형 모험가에 대해 알아보자.arabozi",
    "date": "2026-12-15",
-   "recommend": "9",
+   "recommend": "10",
    "summary": "교란형(프레야·라야·페페·브릭스·케레스 등) 역할과 캐릭터별 세팅·운용. 프레야는 불속성 대미지%만큼 오의 다운 시간이 늘어 속성% 확보가 핵심.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36855",
    "category": "정보",
@@ -1930,7 +1984,9 @@
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [],
+ "changed_sources": [
+  "game8_dailies"
+ ],
  "dc_leaks": [
   {
    "no": 38720,
@@ -2383,5 +2439,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-23T05:00:22+09:00"
+ "last_attempt_at": "2026-12-23T10:42:20+09:00"
 }
