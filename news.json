@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-23T21:38:46+09:00",
+ "checked_at": "2026-12-24T04:41:58+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -58,11 +58,11 @@
   },
   "dc_recommend": {
    "status": 200,
-   "new_candidates": 0,
+   "new_candidates": 6,
    "pages": 3,
    "total": 30,
    "leak_new": 0,
-   "leak_total": 18,
+   "leak_total": 20,
    "leak_errors": []
   }
  },
@@ -777,10 +777,33 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 40663,
+   "title": "주인공 모험가로 루가 에알다 노데미지 업적 클리어 하기",
+   "date": "2026-12-24",
+   "recommend": "5",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40663",
+   "category": "공략",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279e3d480c08409d807d68edb9cf1402b9f3\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37224a21eb3de77b6d0bbd361dfef52940369d48ee1d96f5ed625c2c0533532fa8b1befee9aa94c09ebe03fe0d20ca6d51413853b7c90103"
+    },
+    {
+     "t": "프레야로 해보려 했는데 명함이기도 하고 메인으로는 잘 안해봐서 중간에 하도 쳐맞다 보니까\n걍 주인공 모험가로 트라이 해봤는데\n이 방법이 제일 무난하고 쉽더라\n1단계 - 헤보로 극딜\n헤보로 피 1칸~2칸정도(넉넉하게 2.5칸 까진 가능함)깎고\n철갑유탄 8발 발사->기관용탄 발사로 페이즈 스킵 킬하기\n헤보 저스트 가드는 쓰면 안되고 온리 저회만 해야함\n나는 지배자헤보+4전설이라서 1칸에서 한거고 좀 더 넉넉하게 딜 해놓고 하면 될듯?\n2단계 - 돌격 오의\n혹여나 위에서 킬 못냈을 경우\n어차피 체력 걸레짝일확률이 높아서\n기둥하나 아껴놓은거 올라가있을때 쓰고\n내려올때 돌격오의 박으면 됨\n죽이고 나서 화상 상태이상은 뜨는데 어차피 데미지는 안 들어온 판정임\n내 업적도 이걸로 깸\n다른방법으론 프레야 동반자 있으면 교란헤보 들고가서\n피 1칸~2칸 깎아내고\n철갑스턴->수면 순으로 하는 것도 있음\n거꾸로 해도 되고\n이쪽이 더 페이즈 스킵하기 쉬울지도?\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37224a21eb3de77b6d0bbd361dfef52940369d48ee1d96f5ed625c2c0533532fa8b1befee9aa94c09ebe03fe0d20ca6d51413853b7c90103"
+   ]
+  },
+  {
    "no": 40445,
    "title": "추가로 올라온 S1시즌 공지 해석본",
    "date": "2026-12-23",
-   "recommend": "13",
+   "recommend": "20",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40445",
    "category": "정보",
    "summary": "12/23 저녁 추가로 올라온 공식 S1 공지 해석본이에요. 레어도 12~14 무기 제니 반환 규칙이 바뀌어, 제작에 쓴 휘광의 결정과 미사용 휘광의 결정 모두 1개당 2만 제니로 상한 없이 반환돼요(기존 무기당 12만/27만/47만·합계 상한 100만 규칙 대체). 고룡 삽화는 최초 채색에 쓴 재화만 일부 반환되고 리롤(셔플)·레벨업은 대상이 아니에요. 스티리아 크림슨 모드는 연출만 바뀌었고 글리산도 +22.5%는 표기 오류로 실적용이 아니었다고 정리됐어요.",
@@ -821,6 +844,61 @@
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0c846e3790419554a4ce202dde978355fb9254aa26cddbdcfc100a8076c4cd11602a37f",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0c846ee6834f1552b27724f9f0ada9b079dada0126c03183d62539e567ec9e8ce8c0fa5",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0c846b38f303028e5dd9aec9a0b42181ef414ab7c62899f01062bfd949243d3d765df3a"
+   ]
+  },
+  {
+   "no": 40205,
+   "title": "잠깐만!!! 너네 이건 알고 지금 아랜하냐??",
+   "date": "2026-12-23",
+   "recommend": "7",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40205",
+   "category": "정보",
+   "summary": "12/23 패치 뒤 인연 페이지에서 캐릭터를 터치하면 일어나는 연출이 추가됐고, 일어난 상태에서는 줌인·회전으로 가까이서 감상할 수 있다는 정보 글. 선물 줄 캐릭터 교체가 인연 페이지에서 바로 되는 건 원래 있던 기능이라고 글 안에서 정정됐어요.",
+   "points": [
+    "인연 페이지 캐릭터 터치 시 일어나는 연출 추가",
+    "일어난 상태에서 줌인·회전 감상 가능",
+    "선물 캐릭터 교체는 원래 있던 기능으로 정정됨"
+   ],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279a3b4e0c0caa841d711a3b4969b9fb48b0\">\n오늘자로 이것저것 추가된 게 많긴한데 아랜에서 가장 중요한 기능이 오늘 추가됐다....\n그게 뭐냐면 바로\n인연 페이지에서 터치하면 캐릭터가 이제 일어남 ㅋㅋㅋㅋ\n그리고 여기서 끝이 아니다!!!!!"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eebbca63e3cf8475d7be7012382d3df2cdb6c58c50db26be0ff118d14b30a5"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eeb5cf34e3cf81208bbe291361283d3af4e4825894b0b00414dfb8127614a3"
+    },
+    {
+     "t": "캐릭터가 일어난 상태에서는 줌인 및 회전 기능도 생겨서 좀 더 가까이서 캐릭터 감상이 가능 ㅇㅇ....\n어흐 맘마통 ㅋㅋㅋㅋ 어흐 된장통 쒸빨 ㅋㅋㅋㅋㅋ\n그리고 이제 캐릭터창 계속 들락날락 안 거려도 인연 페이지에서 선물 줄 캐릭터 교체 바로 가능. 사실 이게 핵심임. (틀린 정보. 이건 원래 있었대.)\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eebbca63e3cf8475d7be7012382d3df2cdb6c58c50db26be0ff118d14b30a5",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eeb5cf34e3cf81208bbe291361283d3af4e4825894b0b00414dfb8127614a3"
+   ]
+  },
+  {
+   "no": 40391,
+   "title": "개인정보 비공개 쳐!풀!라!고!",
+   "date": "2026-12-23",
+   "recommend": "5",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40391",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279b324a0c08c4a6c42f03c2a97b78538835\">\n업뎃 이후 개좆같게도 비공개가 디폴트로 되어있음\n익스 파티라던가 서로 편하려면 비공개 푸셈\n공지로라도 올려다오"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf533bac67b46f2ec95ebe67e905ff65e48e938f3dd73a7a220d8f37fecff0884ea909d"
+    },
+    {
+     "t": "<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf533bac67b46f2ec95ebe67e905ff65e48e938f3dd73a7a220d8f37fecff0884ea909d"
    ]
   },
   {
@@ -874,38 +952,6 @@
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15ee775461c0e10b73fa0028d6a73c61b773c680db1b297612b1d27fe589315a50f0",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15ee7750329be20b73fb5625d6ff3e33e773a52e1d1de83c2edb9eb565f4c13cfb70",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb15ee77573597b30b73fd0629d6fe6838b773b07a6801eca2888b82b32590fb4d00af"
-   ]
-  },
-  {
-   "no": 40205,
-   "title": "잠깐만!!! 너네 이건 알고 지금 아랜하냐??",
-   "date": "2026-12-23",
-   "recommend": "",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40205",
-   "category": "정보",
-   "summary": "12/23 패치 뒤 인연 페이지에서 캐릭터를 터치하면 일어나는 연출이 추가됐고, 일어난 상태에서는 줌인·회전으로 가까이서 감상할 수 있다는 정보 글. 선물 줄 캐릭터 교체가 인연 페이지에서 바로 되는 건 원래 있던 기능이라고 글 안에서 정정됐어요.",
-   "points": [
-    "인연 페이지 캐릭터 터치 시 일어나는 연출 추가",
-    "일어난 상태에서 줌인·회전 감상 가능",
-    "선물 캐릭터 교체는 원래 있던 기능으로 정정됨"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279a3b4e0c0caa841d711a3b4969b9fb48b0\">\n오늘자로 이것저것 추가된 게 많긴한데 아랜에서 가장 중요한 기능이 오늘 추가됐다....\n그게 뭐냐면 바로\n인연 페이지에서 터치하면 캐릭터가 이제 일어남 ㅋㅋㅋㅋ\n그리고 여기서 끝이 아니다!!!!!"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eebbca63e3cf8475d7be7012382d3df2cdb6c58c50db26be0ff118d14b30a5"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eeb5cf34e3cf81208bbe291361283d3af4e4825894b0b00414dfb8127614a3"
-    },
-    {
-     "t": "캐릭터가 일어난 상태에서는 줌인 및 회전 기능도 생겨서 좀 더 가까이서 캐릭터 감상이 가능 ㅇㅇ....\n어흐 맘마통 ㅋㅋㅋㅋ 어흐 된장통 쒸빨 ㅋㅋㅋㅋㅋ\n그리고 이제 캐릭터창 계속 들락날락 안 거려도 인연 페이지에서 선물 줄 캐릭터 교체 바로 가능. 사실 이게 핵심임. (틀린 정보. 이건 원래 있었대.)\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eebbca63e3cf8475d7be7012382d3df2cdb6c58c50db26be0ff118d14b30a5",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984723bf3977b0cb1ee759eeb5cf34e3cf81208bbe291361283d3af4e4825894b0b00414dfb8127614a3"
    ]
   },
   {
@@ -2026,53 +2072,41 @@
      "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2398324e0c0f5520458ae64ef251887d1ceac9\">\n일단 폰꾸져서 잔렉에 그래픽곱창난거 이해좀\n중간에 카톡와서 화면상단 약1분간 모자이크함\n죄송\n타이쇼1돌 / 제작무기 14강 / 뇌7융앵 / 브황풀돌,프레야명함,스탈린명함 / 삽화 크회회\n오픈부터 지금까지 주인공대검만으로 올라옴\n아마 대붕이들 대부분이 불합리한 대검의 특성때문에 비룡종 3대장 못깨고있을거라 생각함\n워낙 좃병신무기라 클리어에 들어가는 노력과 시간과 피로도가 타무기에 비해 높은편임\n나도 열받아서 시련원정 며칠 유기때려놨다가오늘 다시 시작함\n다른것도 깰때마다 영상올려볼게\n!TIP!\n교란형 2명 이상 파티 (브황 필수)\n패턴이 안나오게끔 싹다 틀어막아야됨\n융광광폭화 패턴에 브황 섬광으로 격추하고 태클로 기절까지 이어서 대가리 존1나때려 광폭화 바로 해제시켜야됨\n경직끝날때까지 해제 못시키면 바로 하늘의왕자 패턴 나오는데 게임중 총합 2번씀.\n단 한번이라도 나오는순간 좃망한거니 미련없이 리트하샘\n섬광격추 > 기절 > 광폭화해제 >교란오의 > 섬광격추 이런식의 개빡빡한 사이클로 경직을줘서 최대한 날아다니는 패턴을 스킵하고 프리딜각을 봐야 섬광내성 끝난 뒤에 같은사이클을 반복할수 있는 상황이 만들어짐\n웬만하면 가능한 부위파괴치를 신경쓰면서 기상참을 노리샘\n이상으로 마침\n대붕이들 화이팅하자고\n- dc official App\n<script"
     }
    ]
-  },
-  {
-   "no": 34544,
-   "title": "주인공대검 화염의시련10 클리어 공략 영상",
-   "date": "2026-12-09",
-   "recommend": "16",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=34544",
-   "summary": "주인공 대검 화염의 시련 10층(융광 레이기에나) 공략. 얼음땡은 대검 한 사이클로 못 깨니 체력 약 70%·10% 타이밍에 섬광으로 스킵, 대경직 때 록온 돌려 날개 파괴.",
-   "category": "공략",
-   "images": [],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a239d3f4f0c0fcf0f34d3e9521d2eeafdd5008d\">\n오늘은 대붕이들을 위해 시련10층 융광기에나 들고왔다\n전에 레우스한건 그래픽도 좃구리고 렉도걸려서 이번엔 여자친구 폰뺐어서 찍어옴 낄낄\n타이쇼1돌 / 불지배자14강풀각인 / 불속7융앵 / 삽화 루가메인 불속4 무예2 / 브릭스풀돌,프레야스탈린명함\n기에나 이새끼는 좀 알아둬야 할 수렵구조가 있음.\n지배자 풀각성 무기를 추천함.\n반드시 교란형 2명이상 파티를 꾸려서 가샘\n융광종 레이기에나의 DPS체크패턴(일명 얼음땡) 에 대검은 시간상 딱 한사이클만 딜을 할수있음.\n문제는 이 한사이클에 얼음이 절대 깨지지 않는다는거.\n세팅마다 다를수도 있는데 일단 내 경험상 가지고있는 가장 강한 세팅으로도 기스도 안남.\n때문에 얼음땡을 브황섬광으로 몽땅 스킵해야함.\n그리고 이새끼는 날개가 융광약점부위라서 때리기 상당히 어렵겠지만,\n우리는 얼음을 깨부실수 없기 때문에 록온을 빡쎄게 돌려서 최소 한번이라도 날개를 박살내고 대경직을 봐야함.\n결론은 눈물의 똥꼬쇼를 해야된다는거임\n대검으로 하겠다면 아주 좃같은 경험이 될거야\n영상에 나오는 록온 바꾸는 플레이를 집중적으로 봐주샘\n---------------------------------\n!TIP!\n1. 체공 패턴을 교란오의로 싹다 스킵하자\n괜히 날아다니는걸 밑에서 때려보겠다고 휘적이지 말고 날아올랐다 싶으면 바로 격추해주자\n섬광내성 중에는 프레야 제압같은 다른오의 쓰샘\n2. 서있을땐 대가리를 때리다가 대경직때 록온을 빠르게 돌려서 날개를 때리자\n광폭화해제는 반드시 기상참으로 한다\n3. 얼음땡은 기에나의 체력이 약 70% 일때와 약 10% 일때 딱 2번만 씀\n이 타이밍에 익숙해지면 얼음땡을 하기 직전에 섬광하나를 남겨놓는 플레이가 가능해질거임\n반드시 스킵하자\n‐----------------------------------\n이상으로 마침\n추가할거 있으면 그때그때 수정해봄\n재화가 모잘라서 빙속성지배자 만드는대로 150층 융광흑디아도 준비해볼게\n궁금한건 댓글로 물어봐\n화이팅하자\n*가독성패치 완\n- dc official App\n<script"
-    }
-   ]
-  },
-  {
-   "no": 34182,
-   "title": "[정보] 삽화 메인 옵션 정리",
-   "date": "2026-12-09",
-   "recommend": "11",
-   "summary": "삽화 메인 옵션 종류 정리글. 옵션 선별 전 참고.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=34182",
-   "category": "정보",
-   "images": [
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e352f4aacec65b87f66f8f45c79e738fdd47c38a5aa48b96fa633a51102dc7dd82b9560a923969e"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a239933490c0f7cd0660a8be121228fbead5f0d\">"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e352f4aacec65b87f66f8f45c79e738fdd47c38a5aa48b96fa633a51102dc7dd82b9560a923969e"
-    },
-    {
-     "t": "<script"
-    }
-   ]
   }
  ],
  "dc_note": "개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [
-  "gamewith_latest",
-  "gamenavi_events",
-  "game8_dailies"
- ],
+ "changed_sources": [],
  "dc_leaks": [
+  {
+   "no": 40414,
+   "title": "모험가 소개 - 유미아",
+   "date": "2026-12-23",
+   "recommend": "8",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40414",
+   "category": "소식",
+   "unofficial": false,
+   "spoiler": false,
+   "summary": "공식 모험가 소개 유미아 글이 올라왔어요. 유미아는 용속성 차지액스 SSR로 12/25 05:00~2027-01-22 11:59 특별 모집 ‘무언의 문’에서 등장해요. 소개 이미지·세부 내용은 원문에서 확인하세요.",
+   "points": [
+    "유미아 공식 소개 공개 (12/23)",
+    "용속성 차지액스 SSR, 모집 12/25~01/22 11:59"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 소식 (2026-12-23 확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279c3a4f0c0c0e137f580277ddc9d68f269b\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+    },
+    {
+     "t": "- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+   ]
+  },
   {
    "no": 40533,
    "title": "S1 유출 서폿전용 코어삽화옵들...jpg",
@@ -2105,7 +2139,7 @@
    "no": 40520,
    "title": "S1 신규삽화 클뜯사이트 몬스터페이지 아래 나옴",
    "date": "2026-12-23",
-   "recommend": "",
+   "recommend": "0",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40520",
    "category": "일반",
    "unofficial": true,
@@ -2124,36 +2158,6 @@
     }
    ],
    "images": []
-  },
-  {
-   "no": 40414,
-   "title": "모험가 소개 - 유미아",
-   "date": "2026-12-23",
-   "recommend": "8",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40414",
-   "category": "소식",
-   "unofficial": false,
-   "spoiler": false,
-   "summary": "공식 모험가 소개 유미아 글이 올라왔어요. 유미아는 용속성 차지액스 SSR로 12/25 05:00~2027-01-22 11:59 특별 모집 ‘무언의 문’에서 등장해요. 소개 이미지·세부 내용은 원문에서 확인하세요.",
-   "points": [
-    "유미아 공식 소개 공개 (12/23)",
-    "용속성 차지액스 SSR, 모집 12/25~01/22 11:59"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 소식 (2026-12-23 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279c3a4f0c0c0e137f580277ddc9d68f269b\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-    },
-    {
-     "t": "- dc official App\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-   ]
   },
   {
    "no": 39988,
@@ -2714,5 +2718,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-23T21:38:46+09:00"
+ "last_attempt_at": "2026-12-24T04:41:58+09:00"
 }
