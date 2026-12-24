@@ -166,9 +166,12 @@ def check_sources(prev_status):
 def collect_dc(existing):
     by_no = {}
     for x in existing or []:
-        if x.get("category") in ("정보", "공략", "소식") and x.get("no") and not is_adult_title(x.get("title")):
+        if x.get("no") and not is_adult_title(x.get("title")):  # 큐레이션된 기존 글은 말머리와 무관하게 유지
             by_no[int(x["no"])] = dict(x)
     new_count, errors = 0, []
+    # 넓힌 수집 범위가 옛 글 placeholder를 한꺼번에 쏟아내지 않게,
+    # 기존 큐레이션의 최신 날짜 이후 글만 신규 후보로 넣는다.
+    latest_date = max((x.get("date") or "" for x in by_no.values()), default="")
     for page_no in range(1, 11):
         url = ("https://gall.dcinside.com/mgallery/board/lists/"
                f"?id=mhmobile&exception_mode=recommend&page={page_no}")
@@ -201,7 +204,7 @@ def collect_dc(existing):
                 by_no[no].update({"title": title, "date": date or by_no[no].get("date", ""),
                                   "recommend": recommend or by_no[no].get("recommend", ""),
                                   "category": category})
-            elif category in ("정보", "공략") or any(k in title for k in DC_KEYWORDS):
+            elif date >= latest_date and (category in ("정보", "공략") or any(k in title for k in DC_KEYWORDS)):
                 by_no[no] = {
                     "no": no, "title": title, "date": date, "recommend": recommend,
                     "url": f"https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no={no}",
@@ -241,12 +244,13 @@ def is_leak_title(title):
             and any(k in title for k in LEAK_SEASON_WITH))
 
 
-def collect_dc_leaks(existing):
+def collect_dc_leaks(existing, exclude_nos=()):
     by_no = {}
     for x in existing or []:
         if x.get("no") and int(x["no"]) not in DC_EXCLUDE and not is_adult_title(x.get("title")):
             by_no[int(x["no"])] = dict(x)
     new_count, errors = 0, []
+    latest_date = max((x.get("date") or "" for x in by_no.values()), default="")
     for page_no in range(1, 16):
         url = ("https://gall.dcinside.com/mgallery/board/lists/"
                f"?id=mhmobile&page={page_no}")
@@ -262,7 +266,7 @@ def collect_dc_leaks(existing):
                 continue
             title = htmlmod.unescape(re.sub("<[^>]+>", "", t.group(1))).strip()
             no = int(m.group(1))
-            if no in DC_EXCLUDE or not is_leak_title(title):
+            if no in DC_EXCLUDE or no in exclude_nos or not is_leak_title(title):
                 continue
             subj = re.search(r'class="gall_subject"[^>]*>(.*?)</td>', row, re.S)
             category = ""
@@ -278,7 +282,7 @@ def collect_dc_leaks(existing):
                                   "recommend": recommend or by_no[no].get("recommend", ""),
                                   "category": category or by_no[no].get("category", ""),
                                   "unofficial": True, "spoiler": "스포" in title})
-            else:
+            elif date >= latest_date:
                 by_no[no] = {
                     "no": no, "title": title, "date": date, "recommend": recommend,
                     "url": f"https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no={no}",
@@ -304,7 +308,7 @@ def main():
         news["dc_posts"] = posts
     elif news.get("dc_posts"):
         posts = news["dc_posts"]
-    leaks, leak_new, leak_errors = collect_dc_leaks(news.get("dc_leaks"))
+    leaks, leak_new, leak_errors = collect_dc_leaks(news.get("dc_leaks"), {int(x["no"]) for x in posts if x.get("no")})
     if leaks and len(leaks) >= min(len(news.get("dc_leaks") or []), 3):
         news["dc_leaks"] = leaks
     elif news.get("dc_leaks"):
