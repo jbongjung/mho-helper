@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-24T16:50:26+09:00",
+ "checked_at": "2026-12-24T20:55:00+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -61,7 +61,7 @@
    "new_candidates": 5,
    "pages": 10,
    "leak_pages": 15,
-   "total": 40,
+   "total": 44,
    "leak_new": 1,
    "leak_total": 26,
    "leak_errors": []
@@ -778,6 +778,42 @@
  ],
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
+  {
+   "category": "정보",
+   "date": "2026-12-24",
+   "no": 40990,
+   "recommend": "0",
+   "summary": "새 용속·빙속 삽화 카드가 연금(분해)되지 않고 계속 쌓인다는 버그 제보 글. 같은 유저가 18:51 글(40923)에서도 세팅 미장착·잠금 해제 상태의 새 1코스트 삽화가 연금 안 된다고 했어요. 단일 유저 제보라 공식 확인 전이니, 시즌1 개막 뒤에도 안 되면 버그로 보고 연금하려 애쓰지 마세요.",
+   "title": "티미 시벌놈들아 버그좀 잡아라",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40990"
+  },
+  {
+   "category": "정보",
+   "date": "2026-12-24",
+   "no": 40985,
+   "recommend": "1",
+   "summary": "이번 패치로 낚시 모션 스킵이 생겼어요. 낚은 뒤 화면을 터치하면 스킵되고, 글쓴이 측정으로 3.74초에서 2.9초로 약 29% 빨라졌다고 해요.",
+   "title": "낚시 모션 스킵 유무차이",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40985"
+  },
+  {
+   "category": "정보",
+   "date": "2026-12-24",
+   "no": 40983,
+   "recommend": "3",
+   "summary": "넬기도치 사냥대회 경품 발송 완료와 다음 대회 예고 글. 다음 대회는 개인전으로 열고 당첨 방식도 바꿀 예정이며, 1등 경품은 네이버 공식 라운지 시즌1 오픈 출석 이벤트 1등 기프트 박스(공식 굿즈 세트) 예정이라고 해요. 즉 네이버 라운지에서 시즌1 출석 이벤트가 진행 중이니 라운지도 챙기세요. 세부 일정은 확정되면 갤 공지로 알린다고 했어요.",
+   "title": "넬기도치 대회 경품 발송 완료 및 다음 이벤트 예고",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40983"
+  },
+  {
+   "category": "정보",
+   "date": "2026-12-24",
+   "no": 40967,
+   "recommend": "1",
+   "summary": "브황 선글라스 숨기기 확인 글. 맨얼굴이 보이는 투구로는 선글라스를 숨길 수 없고, 얼굴 전체를 가리는 통짜 투구 덧입기만 가능하다고 해요.",
+   "title": "야 브황 선글라스 숨기는법 알아옴",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40967"
+  },
   {
    "no": 40830,
    "title": "플레훈장 따는 사람들 이거 알아둬",
@@ -2998,5 +3034,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-24T16:50:26+09:00"
+ "last_attempt_at": "2026-12-24T20:55:00+09:00"
 }
