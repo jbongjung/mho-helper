@@ -4,10 +4,10 @@
 - 이벤트/모집/업데이트, 도감, 모험가·주인공 세팅, 과금 소스의 접근 가능 여부와
   내용 해시를 기록해, 소스가 바뀌면 changed_sources로 표시한다.
   (본문 반영은 Muse 4시간 점검이 담당하는 이중 구조)
-- 디시 개념글은 정보·공략 카테고리만, 최근 3페이지에서 수집해
+- 디시 개념글은 정보·공략·소식 카테고리, 최근 10페이지에서 수집해
   기존 글의 추천수·날짜를 갱신하고 날짜순으로 정렬한다. 요약은 보존한다.
 - 데이터 마이닝(신캐·시즌 업데이트 등 비공식 정보) 글은 개념글이 아니어도
-  일반 목록 최근 5페이지에서 제목 키워드로 수집해 dc_leaks에 따로 모은다.
+  일반 목록 최근 15페이지에서 제목 키워드로 수집해 dc_leaks에 따로 모은다.
 - 종료된 이벤트는 삭제하지 않고 ended 플래그를 달아 화면에서 접어 숨긴다.
 스크래핑이 막힌 소스는 우회하지 않고 상태만 기록한다."""
 import json, urllib.request, datetime, pathlib, re, html as htmlmod, hashlib
@@ -30,7 +30,22 @@ DC_EXCLUDE = {28151, 37502, 37500, 37775, 37747, 38769, 38850, 39650}  # 37502·
 DC_KEYWORDS = ["공략", "정리", "가이드", "정보", "티어", "세팅", "빌드", "알아보자",
                "팁", "과금", "삽화", "장비", "무기", "시즌", "이벤트", "쿠폰",
                "숙제", "돌파", "깨달음", "교복", "모험가", "주인공", "풀돌", "업적", "후딜", "쓰는 법",
-               "타는법", "계산기", "풀육성", "재화", "버스"]
+               "타는법", "계산기", "풀육성", "재화", "버스", "동반자", "약점", "육질", "속성",
+               "회심", "오의", "딜량", "DPS", "dps", "노데미지", "노뎀", "솔플", "파티", "길드",
+               "격투장", "시련", "등반", "스킵", "파밍", "드랍", "드롭", "보상", "교환", "상점",
+               "팩", "효율", "천장", "모집", "뽑기", "픽업", "신규", "업데이트", "패치", "점검",
+               "버그", "오류", "해결", "설정", "최적화", "프레임", "그래픽", "컨트롤", "조작",
+               "콤보", "스킬", "모션", "판정", "무적", "회피", "가드", "카운터", "약점표",
+               "지도", "위치", "채집", "낚시", "환경생물", "몬스터", "고룡", "지배자", "레어",
+               "강화", "업글", "제작", "소재", "재료", "레벨", "성장", "특훈", "한계돌파",
+               "순위", "랭킹", "추천", "비교", "분석", "실험", "검증", "수치", "공식", "공지",
+               "일정", "종료", "시작", "방법", "하는법", "하는 법", "꿀팁", "주의", "필독"]
+# 너무 야한 팬 일러/성인성 글은 정보성이어도 제외한다(일반 팬아트는 허용).
+DC_ADULT_KEYWORDS = ["야짤", "야한", "후방주의", "후방 주의", "19금", "성인", "누드", "벗은",
+                     "노출", "가슴", "엉덩이", "수위", "꼴림", "음란", "에로", "R18", "r18",
+                     "NSFW", "nsfw", "팬일러 야", "일러 야"]
+def is_adult_title(title):
+    return any(k in (title or "") for k in DC_ADULT_KEYWORDS)
 
 
 def fetch(url, ua="mho-helper-freshness-check"):
@@ -108,7 +123,7 @@ def fetch_post_body(no):
     return blocks, imgs[:16]
 
 
-def enrich_images(posts, budget=18):
+def enrich_images(posts, budget=24):
     """본문 블록이 없는 글만 한 번에 budget건까지 채운다(실패하면 다음 점검 재시도)."""
     filled = 0
     for x in posts:
@@ -151,10 +166,10 @@ def check_sources(prev_status):
 def collect_dc(existing):
     by_no = {}
     for x in existing or []:
-        if x.get("category") in ("정보", "공략") and x.get("no"):
+        if x.get("category") in ("정보", "공략", "소식") and x.get("no") and not is_adult_title(x.get("title")):
             by_no[int(x["no"])] = dict(x)
     new_count, errors = 0, []
-    for page_no in (1, 2, 3):
+    for page_no in range(1, 11):
         url = ("https://gall.dcinside.com/mgallery/board/lists/"
                f"?id=mhmobile&exception_mode=recommend&page={page_no}")
         try:
@@ -172,11 +187,11 @@ def collect_dc(existing):
             if subj:
                 category = re.sub(r'[^가-힣]', '',
                                   htmlmod.unescape(re.sub("<[^>]+>", "", subj.group(1))))
-            if category not in ("정보", "공략"):
+            if category not in ("정보", "공략", "소식"):
                 continue
             title = htmlmod.unescape(re.sub("<[^>]+>", "", t.group(1))).strip()
             no = int(m.group(1))
-            if no in DC_EXCLUDE:
+            if no in DC_EXCLUDE or is_adult_title(title):
                 continue
             d = re.search(r'class="gall_date"[^>]*title="([^"]*)"', row)
             rec = re.search(r'class="gall_recommend">([^<]*)', row)
@@ -186,7 +201,7 @@ def collect_dc(existing):
                 by_no[no].update({"title": title, "date": date or by_no[no].get("date", ""),
                                   "recommend": recommend or by_no[no].get("recommend", ""),
                                   "category": category})
-            elif any(k in title for k in DC_KEYWORDS):
+            elif category in ("정보", "공략") or any(k in title for k in DC_KEYWORDS):
                 by_no[no] = {
                     "no": no, "title": title, "date": date, "recommend": recommend,
                     "url": f"https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no={no}",
@@ -196,28 +211,31 @@ def collect_dc(existing):
                 new_count += 1
     posts = sorted(by_no.values(),
                    key=lambda x: (x.get("date") or "", int(x["recommend"]) if str(x.get("recommend", "")).isdigit() else 0),
-                   reverse=True)[:30]
+                   reverse=True)[:80]
     return posts, new_count, errors
 
 
 LEAK_SEASON = ["S1", "S2", "시즌1", "시즌 1", "시즌2", "시즌 2"]
-LEAK_SEASON_WITH = ["정보", "업데이트", "신규", "캐릭터", "모험가", "일정"]
+LEAK_SEASON_WITH = ["정보", "업데이트", "신규", "캐릭터", "모험가", "일정", "무기", "삽화", "동반자", "몬스터", "이벤트", "패치", "밸런스", "변경", "추가", "공개", "준비", "정리", "공략", "세팅", "티어", "보상", "쿠폰"]
 
 
 def is_leak_title(title):
     # 잡담 글까지 긁지 않게 정보성 제목만: 마이닝 자체, 유출/스포+대상,
     # 신캐+구체 정보, 시즌+정보성 단어 조합
+    if is_adult_title(title):
+        return False
     if any(k in title for k in ("없음", "만보면", "안뽑고")):
         return False
-    if "마이닝" in title or "미래시" in title:
+    if any(k in title for k in ("마이닝", "미래시", "데이터마이닝", "패치노트", "밸런스 패치")):
         return True
     if any(k in title for k in ("유출", "스포")) and any(
-            k in title for k in ("신캐", "시즌", "S1", "S2", "신몹", "레딧", "신규", "캐릭", "몹")):
+            k in title for k in ("신캐", "시즌", "S1", "S2", "신몹", "레딧", "신규", "캐릭", "몹", "무기", "삽화", "동반자", "이벤트", "스킨", "맵", "지역")):
         return True
     if "신캐" in title and any(k in title for k in (
             "스킨", "모습", "속성", "장비", "정보", "공개", "출시", "모티브")):
         return True
-    if any(k in title for k in ("신규 SSR", "신규 모험가", "신규 캐릭터")):
+    if any(k in title for k in ("신규 SSR", "신규 모험가", "신규 캐릭터", "신규 몬스터", "신규 무기",
+                                  "신규 삽화", "신규 동반자", "신규 이벤트", "신규 스킨", "신규 맵")):
         return True
     return (any(k in title for k in LEAK_SEASON)
             and any(k in title for k in LEAK_SEASON_WITH))
@@ -226,10 +244,10 @@ def is_leak_title(title):
 def collect_dc_leaks(existing):
     by_no = {}
     for x in existing or []:
-        if x.get("no") and int(x["no"]) not in DC_EXCLUDE:
+        if x.get("no") and int(x["no"]) not in DC_EXCLUDE and not is_adult_title(x.get("title")):
             by_no[int(x["no"])] = dict(x)
     new_count, errors = 0, []
-    for page_no in (1, 2, 3, 4, 5):
+    for page_no in range(1, 16):
         url = ("https://gall.dcinside.com/mgallery/board/lists/"
                f"?id=mhmobile&page={page_no}")
         try:
@@ -271,7 +289,7 @@ def collect_dc_leaks(existing):
                 new_count += 1
     posts = sorted(by_no.values(),
                    key=lambda x: (x.get("date") or "", int(x["recommend"]) if str(x.get("recommend", "")).isdigit() else 0),
-                   reverse=True)[:20]
+                   reverse=True)[:60]
     return posts, new_count, errors
 
 
@@ -296,7 +314,7 @@ def main():
     status["dc_recommend"] = ({"status": "error", "error": dc_errors[0]}
                               if dc_errors and not posts
                               else {"status": 200, "new_candidates": new_count,
-                                    "pages": 3, "total": len(posts),
+                                    "pages": 10, "leak_pages": 15, "total": len(posts),
                                     "leak_new": leak_new, "leak_total": len(leaks),
                                     "leak_errors": leak_errors[:1]})
     any_ok = any(v.get("status") == 200 for v in status.values())
@@ -309,7 +327,7 @@ def main():
     for e in news.get("events", []):
         ends = e.get("ends")
         e["ended"] = bool(ends and datetime.datetime.fromisoformat(ends) < now)
-    news["dc_note"] = ("개념글 중 정보·공략 카테고리만 추렸어요. 위 데이터 마이닝 섹션은 "
+    news["dc_note"] = ("개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 "
                        "개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.")
     if not isinstance(news.get("events"), list) or not news["events"]:
         raise SystemExit("events 비어 있음 — 기존 news.json 보존하고 중단")
