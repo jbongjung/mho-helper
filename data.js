@@ -1,6 +1,6 @@
-// 몬헌 아웃랜더스 도우미 데이터 (2026-12-21 확인 기준)
+// 몬헌 아웃랜더스 도우미 데이터 (2026-12-25 확인 기준)
 // 시즌 분기: 시즌 전환 때 이 메타와 EVENTS의 season 값만 먼저 바꾸면 종료 고정·배지가 따라감
-const APP_META={season:0,seasonName:"시즌 0",seasonEnds:"2026-12-25T04:59:00+09:00",nextSeason:"S1 ‘작일의 하늘, 창광의 밤’",nextSeasonStarts:"2026-12-25",curatedAt:"2026-12-21",autoCollectHours:4};
+const APP_META={season:0,seasonName:"시즌 0",seasonEnds:"2026-12-25T04:59:00+09:00",nextSeason:"S1 ‘작일의 하늘, 창광의 밤’",nextSeasonStarts:"2026-12-25",curatedAt:"2026-12-25",autoCollectHours:4};
 const DAILY_TASKS=[
 {id:"d1",p:1,t:"모험 제안 활약도 120",d:"일일 미션으로 활약도 120 달성",r:"루타코인 50 · 모험 경험치 3,600 · 범용 깨달음 티켓"},
 {id:"d2",p:1,t:"의뢰 사냥에 에너지 소모",d:"에너지 1회 20, 상한 120, 12분당 1 회복. 상한에 닿기 전에 소모",r:"육성 재료 · 경험치 · 제니"},

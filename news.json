@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T10:43:47+09:00",
+ "checked_at": "2026-12-25T10:49:52+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -779,19 +779,152 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 41500,
+   "title": "미도리(동료) 떡상하겠노",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41500",
+   "category": "정보",
+   "summary": "시즌1에서 미도리(동료)가 딜을 무한히 넣어주는 구조가 됐다는 캡처 정보 글. 구체 수치·조건은 캡처 중심이라 원문과 게임 내 스킬 설명으로 확인하세요. 공식 확인 전 유저 평가예요.",
+   "points": [
+    "미도리 동료 딜 구조 상향 제보",
+    "수치·조건은 원문 캡처 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41495,
+   "title": "신규지역 ㅈㄴ답답해서 젤먼저해야하는 의뢰퀘",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41495",
+   "category": "정보",
+   "summary": "신규 지역(용암 호수)이 답답하면 가장 먼저 해야 하는 의뢰 퀘스트를 캡처로 알려주는 글. 가서 말만 걸면 된다고 해요. 퀘스트 위치·대상은 원문 캡처를 확인하세요.",
+   "points": [
+    "신규 지역 먼저 할 의뢰 퀘스트 캡처",
+    "가서 말 걸면 진행"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41466,
+   "title": "거몬격 일단 나중에 깨라",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41466",
+   "category": "일반",
+   "summary": "거대 몬스터 격투장-마스터는 지배자 티켓 상한이 걸려 있어 월요일 리필 전에 깨면 손해라는 주의 글. 한 단계만 깨도 1장, 다 깨면 총 4장 손해라는 주장인데, 상한·리필 규칙은 공식 확인 전이라 게임 내 화면으로 먼저 확인하세요. 시즌 코인은 거몬격이 낫다는 글(41241)과 함께 봐야 해요.",
+   "points": [
+    "거몬격 티켓 상한 손해 주의 (미확인 제보)",
+    "월요일 리필 전 클리어 전 게임 내 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41376,
+   "title": "협동교환 상점에 새 덧입기랑 호감도선물 들어옴",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41376",
+   "category": "일반",
+   "summary": "협동 교환 상점에 새 덧입기와 호감도 선물이 들어왔다는 캡처 글. 품목과 교환 재화는 원문 캡처와 게임 내 상점으로 확인하세요.",
+   "points": [
+    "협동교환 상점 신규 덧입기·호감도 선물",
+    "품목·재화는 원문 캡처 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41304,
+   "title": "s0 지배자무기 분해정보",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41304",
+   "category": "정보",
+   "summary": "시즌0 지배자 무기 분해 정보를 캡처로 정리한 글. 분해 보상 수치는 캡처 중심이라 원문 캡처를 확인하세요. 지배자 무기 반환은 일반 무기와 별도라는 기존 정리(40829)와 함께 보고, 분해 전에 게임 내 보상 화면에서 먼저 확인하세요.",
+   "points": [
+    "S0 지배자 무기 분해 캡처 정보",
+    "분해 전 게임 내 보상 화면 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41296,
+   "title": "스토리 삽화파밍버그",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41296",
+   "category": "일반",
+   "summary": "시즌 스토리 시작 직후 융석 4개 지점에서 몹을 처치하면 갈무리 지시가 나오는데, 해당 몹이 둥지 판정이 아닌 필드몹 판정이라 삽화가 드랍된다는 버그 제보. 갈무리하지 않고 삽화만 그린 뒤 재접속하면 반복 가능하다고 해요. 버그 악용은 제재 위험이 있을 수 있으니 주의하세요. 공식 확인 전 제보예요.",
+   "points": [
+    "스토리 삽화 반복 파밍 버그 제보 (미확인)",
+    "악용 시 제재 위험 주의"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41283,
+   "title": "아 주인공 깨달음 상한30이네",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41283",
+   "category": "일반",
+   "summary": "주인공 깨달음 상한이 30이라는 캡처 글. 개당 50코인·2돌 관련 글(41219)과 함께 보고, 정확한 조건은 원문 캡처와 게임 내 화면으로 확인하세요.",
+   "points": [
+    "주인공 깨달음 상한 30 제보",
+    "조건은 원문 캡처 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41275,
+   "title": "복주머니 이거 무조건 사야겠네",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41275",
+   "category": "일반",
+   "summary": "복주머니 결과가 최악이어도 최소 55장 수준이라 주간 팩 중 효율이 가장 좋다는 유저 평가 글. 가격·구성·확률은 공식 확인 전이라 구매 전에 게임 내 상점 화면으로 직접 확인하세요.",
+   "points": [
+    "복주머니 효율 좋다는 유저 평가 (미확인)",
+    "구매 전 상점 구성 직접 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
    "no": 41369,
    "title": "유미아 vs 케레스 2편 익스융광도스기르오스",
    "date": "2026-12-25",
    "recommend": "11",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41369",
    "category": "정보",
-   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+   "summary": "시즌1 개막일 유미아 vs 케레스 비교 2편. 둘 다 풀돌, 동료는 스티리아·브릭스·프레야로 익스 융광종 도스기르오스를 토벌했는데 케레스가 약 15% 빨리 잡았다는 유저 실측이에요. 유미아 숙련도 차이도 감안해야 하고, 공식 평가가 아니에요.",
    "body": [
     {
      "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269b3d420c0c08342be4d8c48040bc9da5\">\n세팅은 이전 글 참고해주셈\n이번엔 둘 다 풀돌 상태로 익스 융광종 도스기르오스 토벌 영상을 쪄봤다.\n동료 모험가는 스티리아, 브릭스, 프레야로 진행\n1. 케레스\n2. 유미아\n총평\n케레스가 15% 정도 빨리 토벌했다.\n유미아가 익숙하지 않아서 그런 문제도 있겠지만\n그것도 감안해도 케레스가 전혀 밀리지 않는다\n티~미 이시발련들아\n- dc official App\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "points": [
+    "풀돌 실측: 케레스가 약 15% 빠름 (유저 1인 측정)",
+    "유미아 숙련도 변수 있음 — 확정 티어 아님"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)"
   },
   {
    "no": 41357,
@@ -800,7 +933,7 @@
    "recommend": "8",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41357",
    "category": "정보",
-   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+   "summary": "시즌1 개막일 유미아 vs 케레스 비교 1편(통나무 딜 체크). 동일 장비·삽화(파룡 4·무예 2·회심)로 2돌/4돌/풀돌을 비교했고, 공격 옵션 끈 통나무 기준 케레스가 딜에서 밀리지 않으며 오의 전 DPS는 케레스가 앞선다는 결론이에요. 수치는 캡처 중심이라 원문 확인이 필요해요.",
    "body": [
     {
      "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269b3e4c0c0cea1ebd99eb197faf4ebaa4\">\n안녕 갤럼들\n오늘 5시 땡하자마자 유미아를 풀돌하고\n유미아 vs 케레스 1편을 쪄봤다.\n1편은 통나무 상대로 딜 체크 해본 영상이며,\n각각 2돌, 4돌, 풀돌 상태로 체크해봤다.\n1. 스펙\n평가의 공정성을 위해,\n케레스와 유미아는 동일 장비, 동일 삽화를 착용해주었다.\n삽화옵션은 파룡 4 무예 2 회심 셋이다.\n케레스는 풀각인은 아니고 일부 각인은 재화부족으로 못 찍었다.\n우선 케레스부터 보자"
@@ -912,7 +1045,12 @@
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f444160b83aebbea9bc07823c75c065c78b7296ba3991a8cb653dab321cd1cf3f85dc",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f444160b83be4bda9bc01d33875995b6247c33d9c8a10150715311ca643c23bac8002",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f444160b83ce6efa9bc07d43975c140791041adf4ca26476a4c05db874c87c75ddc46"
-   ]
+   ],
+   "points": [
+    "동일 장비·삽화 통나무 비교: 케레스 딜 안 밀림",
+    "오의 전 DPS는 케레스 우세라는 유저 측정"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)"
   },
   {
    "no": 41317,
@@ -921,7 +1059,7 @@
    "recommend": "5",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41317",
    "category": "정보",
-   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+   "summary": "모험가별 인연 호감도 선물 정리 정보 글. 본문이 캡처 중심이라 모험가별 선호 선물 목록은 원문 캡처를 확인하세요.",
    "body": [
     {
      "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269b3a4c0c0c364836a372b69c11f41fea\">"
@@ -935,7 +1073,12 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc15268b48a8ef46e0509d0bf3bf362f6cd62f536d5d27b8e14004e6cf29a3deb8b08e"
-   ]
+   ],
+   "points": [
+    "모험가별 호감도 선물 캡처 정리",
+    "목록은 원문 캡처 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)"
   },
   {
    "no": 41235,
@@ -2939,51 +3082,24 @@
   }
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [
-  "gamewith_events",
-  "gamewith_latest",
-  "game8_dailies",
-  "gamewith_monsters",
-  "gamewith_adventurers",
-  "gamewith_best_builds",
-  "gamewith_hero_build",
-  "gamewith_gacha",
-  "gamewith_visage",
-  "mho_planner"
- ],
+ "changed_sources": [],
  "dc_leaks": [
   {
-   "no": 41416,
-   "title": "S1 프레야 삽화 뭐씀?",
+   "no": 41486,
+   "title": "클뜯사이트로 미공개방어구 스킬검색하기",
    "date": "2026-12-25",
    "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41416",
-   "category": "질질문",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41486",
+   "category": "일반",
    "unofficial": true,
    "spoiler": false,
-   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269c3a4d0c0c6373af8db92611342b3f4c\">\n크샬 S0옵 끝났잖아\n- dc official App\n<script"
-    }
+   "summary": "비공식 데이터마이닝 사이트(mhobuilds.com/armor-planner/)로 미공개 방어구 17성까지 시즌스킬·일반스킬을 검색하는 방법을 알려주는 글. 스킬 영문명을 알아야 검색할 수 있다고 해요. 비공식 클뜯 기반이라 공식 발표·인게임 수치와 다를 수 있어요.",
+   "points": [
+    "mhobuilds 방어구 플래너로 미공개 스킬 검색 (비공식)",
+    "스킬 영문명 필요, 공식 수치와 다를 수 있음"
    ],
-   "images": []
-  },
-  {
-   "no": 41352,
-   "title": "시즌1 삽화 옵션 어디서봄?",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41352",
-   "category": "질질문",
-   "unofficial": true,
-   "spoiler": false,
-   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269b3e490c0ca5d384c5af35f3cb722174\">\n시즌상점에서 좀 볼수있게 해주지 시발ㅋㅋ\n클릭하니까 퀘깨라고하너ㅋㅋ 병신겜\n<script"
-    }
-   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
    "images": []
   },
   {
@@ -3754,5 +3870,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-25T10:43:47+09:00"
+ "last_attempt_at": "2026-12-25T10:49:52+09:00"
 }

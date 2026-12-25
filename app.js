@@ -267,7 +267,7 @@ function renderEvents(){
  const intro=live.find(e=>e.pin);
  const introCard=intro?(()=>{const bg=eventBg(intro);return '<div class="row-item" id="event-0"><div style="flex:1;min-width:0">'
   +(bg?'<div class="event-card-bg" style="background-image:url('+bg[0]+');background-position:'+bg[1]+';background-size:'+(bg[2]||'cover')+'" aria-hidden="true"></div>':"")
-  +'<span class="chip hot">'+esc(ddayText(intro.starts))+'</span><span class="chip">'+esc(intro.kind)+'</span>'
+  +'<span class="chip hot">'+esc(intro.starts&&new Date(intro.starts)<=Date.now()?"진행 중":ddayText(intro.starts))+'</span><span class="chip">'+esc(intro.kind)+'</span>'
   +'<span class="t">'+esc(intro.title)+'</span><div class="d">'+esc(intro.detail)+'</div>'
   +introHTML(intro)+videoHTML(intro)+galleryHTML(intro)+koFullHTML(intro)
   +'<div class="d">'+fmtDate(intro.starts).replace(" 종료"," 개막")+' · <a href="'+intro.src+'" target="_blank" rel="noopener">출처 ›</a></div></div></div>'})():"";
@@ -276,7 +276,7 @@ function renderEvents(){
  if(urgentIdx<0)urgentIdx=live.findIndex(e=>!e.pin&&e.ends&&new Date(e.ends)>Date.now());
  const urgent=urgentIdx>=0?live.find(e=>e.pin):null;
  if(urgent){const bg=eventBg(urgent);const mainSeason=urgent.pin&&urgent.kind==="시즌 소개";
-  const sub=mainSeason&&urgent.starts?esc(ddayText(urgent.starts))+' ('+fmtDate(urgent.starts).replace(" 종료"," 개막")+') — 눌러서 시즌1 소개 보기':esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기';
+  const sub=mainSeason&&urgent.starts?esc(new Date(urgent.starts)<=Date.now()?"진행 중":ddayText(urgent.starts))+' ('+fmtDate(urgent.starts).replace(" 종료"," 개막")+') — 눌러서 시즌1 소개 보기':esc(ddayText(urgent.ends))+' ('+fmtDate(urgent.ends)+') — 눌러서 이벤트 보기';
   $("urgent").innerHTML='<div class="banner event-hero" role="button" tabindex="0" onclick="goEvent('+urgentIdx+')" onkeydown="if(event.key===\'Enter\')goEvent('+urgentIdx+')"'+(bg?' style="background-image:linear-gradient(90deg,rgba(12,6,4,.88) 30%,rgba(12,6,4,.35) 65%,rgba(12,6,4,.05)),url('+bg[0]+');background-position:0 0,'+bg[1]+';background-size:100% 100%,'+(bg[2]||'cover')+'"':"")+'><div><b>'+esc(urgent.title)+'</b><div class="banner-sub">'+sub+'</div></div></div>';}
  const pin=$("seasonPin");
  if(pin){
