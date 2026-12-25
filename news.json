@@ -1,15 +1,15 @@
 {
- "checked_at": "2026-12-25T21:34:09+09:00",
+ "checked_at": "2026-12-25T21:00:00+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
-   "bytes": 230642,
-   "hash": "e8a52cea92bcf694"
+   "bytes": 214756,
+   "hash": "a067c91afea72f2d"
   },
   "gamewith_latest": {
    "status": 200,
-   "bytes": 440045,
-   "hash": "ee699b3e0a7418e9"
+   "bytes": 432638,
+   "hash": "8b369cebb9e3eaeb"
   },
   "gamenavi_events": {
    "status": 200,
@@ -23,33 +23,33 @@
   },
   "gamewith_monsters": {
    "status": 200,
-   "bytes": 574824,
-   "hash": "48099f691ee33342"
+   "bytes": 567912,
+   "hash": "a31dff064652c745"
   },
   "gamewith_adventurers": {
    "status": 200,
-   "bytes": 267940,
-   "hash": "e3cd53ebeaab1deb"
+   "bytes": 256501,
+   "hash": "bcdb468a46b79798"
   },
   "gamewith_best_builds": {
    "status": 200,
-   "bytes": 532379,
-   "hash": "ace5ab8b8a876503"
+   "bytes": 528590,
+   "hash": "5c88cec34a0a32e5"
   },
   "gamewith_hero_build": {
    "status": 200,
-   "bytes": 276960,
-   "hash": "3b80a07504238d1f"
+   "bytes": 269422,
+   "hash": "8ed51da66a801b75"
   },
   "gamewith_gacha": {
    "status": 200,
-   "bytes": 193579,
-   "hash": "d479a02b3e4df3d6"
+   "bytes": 186041,
+   "hash": "e292f3cfd03667d1"
   },
   "gamewith_visage": {
    "status": 200,
-   "bytes": 209362,
-   "hash": "1e6f85487fc6c0b4"
+   "bytes": 200780,
+   "hash": "13f226dc9efb18ad"
   },
   "mho_planner": {
    "status": 200,
@@ -58,12 +58,12 @@
   },
   "dc_recommend": {
    "status": 200,
-   "new_candidates": 0,
+   "new_candidates": 3,
    "pages": 10,
    "leak_pages": 15,
-   "total": 80,
-   "leak_new": 3,
-   "leak_total": 30,
+   "total": 62,
+   "leak_new": 2,
+   "leak_total": 28,
    "leak_errors": []
   }
  },
@@ -774,15 +774,469 @@
    "src": "https://youtu.be/Efw2aVrovEg",
    "srcLang": "한국어",
    "ended": false
+  },
+  {
+   "kind": "이벤트",
+   "title": "융광종 토벌: 융광종 도스쟈그라스",
+   "starts": "2026-12-25T05:00:00+09:00",
+   "ends": "2026-12-28T04:59:00+09:00",
+   "detail": "네이버 공식 라운지 공지: 2026-12-25 05:00~12-28 04:59 KST, 보상 교환은 2027-01-01 04:59까지. 스토리 제6장 「진홍빛 황혼」 진행으로 융광종 토벌이 해금된 헌터가 참여해요. 융광종 도스쟈그라스에게 도전해 사냥 코인을 모아 육성 소재 등으로 교환하고, 보너스 모험가는 주인공(쌍검)·프레야·미도리예요.",
+   "reward": "루타코인 · 육성 소재 (사냥 코인 교환)",
+   "src": "https://game.naver.com/lounge/monsterhunteroutlanders/board/detail/8626832",
+   "srcLang": "한국어",
+   "ended": false
+  },
+  {
+   "kind": "이벤트",
+   "title": "사냥의 순간 공유 1탄",
+   "ends": null,
+   "detail": "네이버 공식 라운지에 2026-12-25 저녁 올라온 공지예요. 본문이 로그인 필요로 막혀 기간·보상·참여 조건은 미확인이라 라운지 원문에서 확인하세요.",
+   "reward": "미확인",
+   "src": "https://game.naver.com/lounge/monsterhunteroutlanders/board/detail/8627271",
+   "srcLang": "한국어",
+   "ended": false
   }
  ],
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": "42049",
+   "title": "익스찐오 프레야 간단팁",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42049",
+   "category": "일반",
+   "summary": "익스트림 진오우거에서 프레야 운용 간단 팁 글. 본문이 차단돼 제목만 확인했으니 세부 팁은 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "42046",
+   "title": "서포터들 상태이상 ㅈㄴ 안 걸리게 바껴서 어쩌지",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42046",
+   "category": "일반",
+   "summary": "시즌1 이후 서포터에게 상태이상이 잘 걸리지 않게 바뀌었다는 관찰 글. 마비·수면이 안 걸린다는 41872 글과 같은 주제일 수 있고, 패치인지 버그인지는 공식 확인 전이에요. 본문 미확인.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "42043",
+   "title": "휘광 교환 이거 아냐?",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42043",
+   "category": "일반",
+   "summary": "개념글에도 오른 휘광 교환 관련 글. 휘광의 결정 1개당 2만 제니 교환과 관련된 내용으로 보이지만 본문이 차단돼 세부 내용은 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "42028",
+   "title": "이게 유미에 전용 삽화인가",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42028",
+   "category": "일반",
+   "summary": "유미아 전용 삽화로 보이는 캡처 글. 삽화 이름·효과는 본문이 차단돼 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41976",
+   "title": "치녀 17랭 기준 장비 고점 미쳤는데?",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41976",
+   "category": "공략",
+   "summary": "공략 말머리, 레어도 17 기준 장비 고점 관련 글. 본문이 차단돼 세부 세팅은 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41958",
+   "title": "주인공 깨달음 선택을 위한 헤보/활/해머 dps 비교",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41958",
+   "category": "정보",
+   "summary": "정보 말머리, 주인공 깨달음 선택을 위한 헤비보우건·활·해머 DPS 비교 글. 수치는 본문이 차단돼 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41952",
+   "title": "백양초 잠수함 패치했나?",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41952",
+   "category": "일반",
+   "summary": "백양초 관련 공지 없는 변경(잠수함 패치) 주장 글. 사실 여부는 공식 확인 전이라 미확인으로 표시해요. 본문 미확인.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41887",
+   "title": "유미아 이벤격대 해보고 느낀 점.....av",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41887",
+   "category": "일반",
+   "summary": "개념글에 오른 유미아 이벤트 격대 후기 글. 본문이 차단돼 세부 평가는 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41872",
+   "title": "서포터들한테 달아놓은 마비랑 수면 안걸리네",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41872",
+   "category": "일반",
+   "summary": "서포터에게 달아놓은 마비·수면이 걸리지 않는다는 관찰 글. 42046 글과 같은 주제일 수 있고 공식 확인 전이에요. 본문 미확인.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41864",
+   "title": "이번 시즌전용 강화재화들",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41864",
+   "category": "일반",
+   "summary": "시즌1 전용 강화 재화를 정리한 글로 보여요. 본문이 차단돼 재화 목록은 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41861",
+   "title": "화산 융회석 채집 정보",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41861",
+   "category": "일반",
+   "summary": "시즌1 신규 지역 화산·용암 호수에서 융회석을 모으는 위치·방법을 정리한 정보글. 세부 위치는 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41820",
+   "title": "화산 입장 퀘스트 약점 순서",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41820",
+   "category": "일반",
+   "summary": "화산 입장 퀘스트 몬스터 약점 순서를 정리한 정보글. 순서는 유저 정리 기준이라 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41748",
+   "title": "TBM 장소 정보",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41748",
+   "category": "일반",
+   "summary": "TBM 출현·진행 장소를 정리한 정보글. 세부 장소는 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41725",
+   "title": "용암호수 목재 채집 정보",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41725",
+   "category": "일반",
+   "summary": "용암 호수 지역에서 목재를 모으는 위치를 정리한 정보글. 세부 위치는 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41624",
+   "title": "SkillWeave 12-25 update",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41624",
+   "category": "일반",
+   "summary": "스킬 세팅 시뮬레이터 SkillWeave 12/25 업데이트 공지. 시즌1 신규 장비 도도가마루·볼가노스·진오우거 세트(희귀도 14·15 부위)가 반영됐고, 한국어/영어 이름 미확인이라 가번역 표시예요. 시즌0 한정 삽화 효과(크샬다오라·네르기간테·루가 에알다 코어 등)는 제거됐고, 신규 삽화·일부 무기 이름은 데이터가 올라오는 대로 추가 예정이에요.",
+   "points": [
+    "S1 신규 장비 3세트 반영 (가번역)",
+    "S0 한정 삽화 효과 제거"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41603",
+   "title": "S1 프레야 범용 삽화 이걸로 시마이",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41603",
+   "category": "일반",
+   "summary": "시즌1 프레야 범용 삽화 세팅 캡처 글. 세팅 구성은 캡처 중심이라 원문 캡처를 확인하세요. 프레야 삽화 공용 졸업셋 글(41524)과 함께 보고, 공식·교복 확정 세팅은 아니에요.",
+   "points": [
+    "S1 프레야 범용 삽화 캡처",
+    "41524와 함께 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41566",
+   "title": "헌터카드 12-25 업데이트",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41566",
+   "category": "일반",
+   "summary": "장비 세팅·DPS 계산기 헌터카드(huntercard.app) 12/25 업데이트 공지. 시즌1 몬스터 장비, 유미아 계산기, 새로 생긴 스킬, 시즌 재능이 추가됐고 레어도 17까지 스킬이 크게 늘었다고 해요. 자세한 내용은 사이트 우측 상단 패치노트 확인.",
+   "points": [
+    "S1 장비·유미아 계산기 추가",
+    "새 스킬·시즌 재능 반영"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41563",
+   "title": "지금 마격 깨도 상관없는 이유",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41563",
+   "category": "일반",
+   "summary": "거몬격 티켓 정정 글. 5/6으로 보이는 건 쓰지 못한 시즌0 지배자 티켓 3장이 합산된 것이고, 이번 주 시즌0 티켓을 다 쓴 사람은 0장에서 마격 보상 2장을 받아 2/6이라는 설명이에요. 먼저 올라온 '나중에 깨라'(41466) 주의와 함께 보고, 본인 티켓 보유량을 게임 내에서 확인하세요.",
+   "points": [
+    "5/6은 S0 티켓 합산 표시라는 설명",
+    "41466 주의 글과 함께 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41524",
+   "title": "프레야 삽화 공용 졸업셋",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41524",
+   "category": "일반",
+   "summary": "프레야 삽화 공용 졸업셋 캡처 글. 구성은 캡처 중심이라 원문 캡처를 확인하세요. S1 프레야 범용 삽화 글(41603)과 함께 보고, 공식 확정 세팅은 아니에요.",
+   "points": [
+    "프레야 삽화 공용 졸업셋 캡처",
+    "41603과 함께 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41348",
+   "title": "용암호수 목재 39/13",
+   "date": "2026-12-25",
+   "recommend": "4",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41348",
+   "category": "정보",
+   "summary": "용암 호수 목재 채집 위치 정보 글(정보 말머리). 위치는 캡처 중심이라 원문 캡처를 확인하세요.",
+   "points": [
+    "용암 호수 목재 위치 캡처"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41500,
+   "title": "미도리(동료) 떡상하겠노",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41500",
+   "category": "정보",
+   "summary": "시즌1에서 미도리(동료)가 딜을 무한히 넣어주는 구조가 됐다는 캡처 정보 글. 구체 수치·조건은 캡처 중심이라 원문과 게임 내 스킬 설명으로 확인하세요. 공식 확인 전 유저 평가예요.",
+   "points": [
+    "미도리 동료 딜 구조 상향 제보",
+    "수치·조건은 원문 캡처 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41495,
+   "title": "신규지역 ㅈㄴ답답해서 젤먼저해야하는 의뢰퀘",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41495",
+   "category": "정보",
+   "summary": "신규 지역(용암 호수)이 답답하면 가장 먼저 해야 하는 의뢰 퀘스트를 캡처로 알려주는 글. 가서 말만 걸면 된다고 해요. 퀘스트 위치·대상은 원문 캡처를 확인하세요.",
+   "points": [
+    "신규 지역 먼저 할 의뢰 퀘스트 캡처",
+    "가서 말 걸면 진행"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41466,
+   "title": "거몬격 일단 나중에 깨라",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41466",
+   "category": "일반",
+   "summary": "거대 몬스터 격투장-마스터는 지배자 티켓 상한이 걸려 있어 월요일 리필 전에 깨면 손해라는 주의 글. 한 단계만 깨도 1장, 다 깨면 총 4장 손해라는 주장인데, 상한·리필 규칙은 공식 확인 전이라 게임 내 화면으로 먼저 확인하세요. 시즌 코인은 거몬격이 낫다는 글(41241)과 함께 봐야 해요. 이후 정정 글(41563)에서 5/6은 시즌0 티켓 합산 표시라는 설명이 나왔으니 함께 확인하세요.",
+   "points": [
+    "거몬격 티켓 상한 손해 주의 (미확인 제보)",
+    "월요일 리필 전 클리어 전 게임 내 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41376,
+   "title": "협동교환 상점에 새 덧입기랑 호감도선물 들어옴",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41376",
+   "category": "일반",
+   "summary": "협동 교환 상점에 새 덧입기와 호감도 선물이 들어왔다는 캡처 글. 품목과 교환 재화는 원문 캡처와 게임 내 상점으로 확인하세요.",
+   "points": [
+    "협동교환 상점 신규 덧입기·호감도 선물",
+    "품목·재화는 원문 캡처 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41304,
+   "title": "s0 지배자무기 분해정보",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41304",
+   "category": "정보",
+   "summary": "시즌0 지배자 무기 분해 정보를 캡처로 정리한 글. 분해 보상 수치는 캡처 중심이라 원문 캡처를 확인하세요. 지배자 무기 반환은 일반 무기와 별도라는 기존 정리(40829)와 함께 보고, 분해 전에 게임 내 보상 화면에서 먼저 확인하세요.",
+   "points": [
+    "S0 지배자 무기 분해 캡처 정보",
+    "분해 전 게임 내 보상 화면 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41296,
+   "title": "스토리 삽화파밍버그",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41296",
+   "category": "일반",
+   "summary": "시즌 스토리 시작 직후 융석 4개 지점에서 몹을 처치하면 갈무리 지시가 나오는데, 해당 몹이 둥지 판정이 아닌 필드몹 판정이라 삽화가 드랍된다는 버그 제보. 갈무리하지 않고 삽화만 그린 뒤 재접속하면 반복 가능하다고 해요. 버그 악용은 제재 위험이 있을 수 있으니 주의하세요. 공식 확인 전 제보예요.",
+   "points": [
+    "스토리 삽화 반복 파밍 버그 제보 (미확인)",
+    "악용 시 제재 위험 주의"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41283,
+   "title": "아 주인공 깨달음 상한30이네",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41283",
+   "category": "일반",
+   "summary": "주인공 깨달음 상한이 30이라는 캡처 글. 개당 50코인·2돌 관련 글(41219)과 함께 보고, 정확한 조건은 원문 캡처와 게임 내 화면으로 확인하세요.",
+   "points": [
+    "주인공 깨달음 상한 30 제보",
+    "조건은 원문 캡처 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 41275,
+   "title": "복주머니 이거 무조건 사야겠네",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41275",
+   "category": "일반",
+   "summary": "복주머니 결과가 최악이어도 최소 55장 수준이라 주간 팩 중 효율이 가장 좋다는 유저 평가 글. 가격·구성·확률은 공식 확인 전이라 구매 전에 게임 내 상점 화면으로 직접 확인하세요.",
+   "points": [
+    "복주머니 효율 좋다는 유저 평가 (미확인)",
+    "구매 전 상점 구성 직접 확인"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [],
+   "images": []
+  },
+  {
    "no": 41369,
    "title": "유미아 vs 케레스 2편 익스융광도스기르오스",
    "date": "2026-12-25",
-   "recommend": "15",
+   "recommend": "11",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41369",
    "category": "정보",
    "summary": "시즌1 개막일 유미아 vs 케레스 비교 2편. 둘 다 풀돌, 동료는 스티리아·브릭스·프레야로 익스 융광종 도스기르오스를 토벌했는데 케레스가 약 15% 빨리 잡았다는 유저 실측이에요. 유미아 숙련도 차이도 감안해야 하고, 공식 평가가 아니에요.",
@@ -802,7 +1256,7 @@
    "no": 41357,
    "title": "유미아 vs 케레스 1편 통나무",
    "date": "2026-12-25",
-   "recommend": "9",
+   "recommend": "8",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41357",
    "category": "정보",
    "summary": "시즌1 개막일 유미아 vs 케레스 비교 1편(통나무 딜 체크). 동일 장비·삽화(파룡 4·무예 2·회심)로 2돌/4돌/풀돌을 비교했고, 공격 옵션 끈 통나무 기준 케레스가 딜에서 밀리지 않으며 오의 전 DPS는 케레스가 앞선다는 결론이에요. 수치는 캡처 중심이라 원문 확인이 필요해요.",
@@ -925,96 +1379,10 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)"
   },
   {
-   "no": "41861",
-   "title": "정보) 갤주 쓸모있는 곳 찾았다",
-   "date": "2026-12-25",
-   "recommend": "8",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41861",
-   "category": "정보",
-   "summary": "시즌1 신규 지역 화산·용암 호수에서 융회석을 모으는 위치·방법을 정리한 정보글. 세부 위치는 원문 확인이 필요해 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d26903d4a0c0cccc0140239f6e204a44dc0\">\n새로운 맵 화산에서는 융회석이 초반에 굉장히 모자름"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a3519a3ccebd8e72ea3fdb42fad1b9f7e70fd7783cfe9f63c666874a79a8b017eda65f411e4cda3206cad"
-    },
-    {
-     "t": "전망 좋은 집 업글할 때도 필요하고"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d421460b939e4bca9bc02856d75995e2c0c1018fb07f60dd15b5b111f27563533540e"
-    },
-    {
-     "t": "글라이더 업글할 때도 많이 들어가서 굉장히 중요한데"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d421460b93cb2bca9bc07853875c19ac514860687975319a79fece2b00a0f8e3c1ac7"
-    },
-    {
-     "t": "이 로드햄만 파티와 함께 있으면 확률적으로 한개를 더 얻을 수 있다는 말씀임"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d421460b93febbba9bc06d33575c03cab2c823e7363e0ea142788e063b47bb41ca939"
-    },
-    {
-     "t": "이러면 로드 햄을 뽑지 않을 수 없겠지?"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d421460b93fb7b8a9bc02823c75c15f9612dfffb09f38b20114a037175fcf3410053c"
-    },
-    {
-     "t": "크리스마스엔 모두 산타 로드와 함께 아랜이나 하자고\n- dc official App\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a3519a3ccebd8e72ea3fdb42fad1b9f7e70fd7783cfe9f63c666874a79a8b017eda65f411e4cda3206cad",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d421460b939e4bca9bc02856d75995e2c0c1018fb07f60dd15b5b111f27563533540e",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d421460b93cb2bca9bc07853875c19ac514860687975319a79fece2b00a0f8e3c1ac7",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d421460b93febbba9bc06d33575c03cab2c823e7363e0ea142788e063b47bb41ca939",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d421460b93fb7b8a9bc02823c75c15f9612dfffb09f38b20114a037175fcf3410053c"
-   ]
-  },
-  {
-   "no": "41725",
-   "title": "용암호수 목재 42/14",
-   "date": "2026-12-25",
-   "recommend": "8",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41725",
-   "category": "정보",
-   "summary": "용암 호수 지역에서 목재를 모으는 위치를 정리한 정보글. 세부 위치는 원문 확인이 필요해 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269f394e0c0c62ffe267df651312993be3\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e038ebeba9bc01de69759ad6aaadd7bdc334e04ff28a65d252ce121e1c9f25"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e039eabca9bc07d46e75c0260f58e7e232c2c2618c9249dade3a73ea93c23a"
-    },
-    {
-     "t": "- dc official App\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e038ebeba9bc01de69759ad6aaadd7bdc334e04ff28a65d252ce121e1c9f25",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e039eabca9bc07d46e75c0260f58e7e232c2c2618c9249dade3a73ea93c23a"
-   ]
-  },
-  {
    "no": 41317,
    "title": "모험가별 인연 호감도선물 정리",
    "date": "2026-12-25",
-   "recommend": "8",
+   "recommend": "5",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41317",
    "category": "정보",
    "summary": "모험가별 인연 호감도 선물 정리 정보 글. 본문이 캡처 중심이라 모험가별 선호 선물 목록은 원문 캡처를 확인하세요.",
@@ -1037,33 +1405,6 @@
     "목록은 원문 캡처 확인"
    ],
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)"
-  },
-  {
-   "no": "41348",
-   "title": "용암호수 목재 39/13",
-   "date": "2026-12-25",
-   "recommend": "6",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41348",
-   "category": "정보",
-   "summary": "용암 호수 목재 채집 위치 정보 글(정보 말머리). 위치는 캡처 중심이라 원문 캡처를 확인하세요.",
-   "points": [
-    "용암 호수 목재 위치 캡처"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269b3f430c0cf60cb09442602a2cd1d4d9\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f441660e76db6eda9bc05d13d75c01b93069b7c55fa54003f4edb9bd0bbfa7b22f742"
-    },
-    {
-     "t": "- dc official App\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f441660e76db6eda9bc05d13d75c01b93069b7c55fa54003f4edb9bd0bbfa7b22f742"
-   ]
   },
   {
    "no": 41235,
@@ -1122,460 +1463,6 @@
    "body": [
     {
      "t": "오로라 해파리 포획 공략 글. 협곡 사이에서 스폰됐는지 확인하고, 해파리는 무조건 가장 높은 곳으로 고정 동선으로 올라가니 미리 오는 위치에서 대기하면 알아서 기어온다고 해요. 1·2트 시도가 제일 쉽고 3트부터는 멀리 가니 초반에 잡는 게 좋아요. 유저 공략이라 공식 확인 전이에요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": "41820",
-   "title": "화산 입장 퀘스트 약점 순서",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41820",
-   "category": "일반",
-   "summary": "화산 입장 퀘스트 몬스터 약점 순서를 정리한 정보글. 순서는 유저 정리 기준이라 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2690394b0c0c54fd35bc3a12770dd3b16a\">\n거목의 벌판-번개\n열사의 평원-얼음\n찬란한 군도-불\n부패의 심연-얼음\n이렇게 무기들고 엔피씨한테 말거셈"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f19bb265b1da743df07272563a81bf9852665c68e97698dc6f23a7a4eef5d7a76c78b8"
-    },
-    {
-     "t": "<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f19bb265b1da743df07272563a81bf9852665c68e97698dc6f23a7a4eef5d7a76c78b8"
-   ]
-  },
-  {
-   "no": "41748",
-   "title": "TBM 장소 정보",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41748",
-   "category": "일반",
-   "summary": "TBM 출현·진행 장소를 정리한 정보글. 세부 장소는 원문 확인이 필요해 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269f3f430c0c705aaf2aee5873f8af6206\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c124760e36bb2bfa9bc02d235759905525edff266fe58e1b884567a94184435c9472f"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c124760e36eb1eaa9bc01846d759ad781b139b29580533456de6755c1ff06ae22b69b"
-    },
-    {
-     "t": "- dc official App\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c124760e36bb2bfa9bc02d235759905525edff266fe58e1b884567a94184435c9472f",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c124760e36eb1eaa9bc01846d759ad781b139b29580533456de6755c1ff06ae22b69b"
-   ]
-  },
-  {
-   "no": "41624",
-   "title": "SkillWeave 12-25 update",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41624",
-   "category": "일반",
-   "summary": "스킬 세팅 시뮬레이터 SkillWeave 12/25 업데이트 공지. 시즌1 신규 장비 도도가마루·볼가노스·진오우거 세트(희귀도 14·15 부위)가 반영됐고, 한국어/영어 이름 미확인이라 가번역 표시예요. 시즌0 한정 삽화 효과(크샬다오라·네르기간테·루가 에알다 코어 등)는 제거됐고, 신규 삽화·일부 무기 이름은 데이터가 올라오는 대로 추가 예정이에요.",
-   "points": [
-    "S1 신규 장비 3세트 반영 (가번역)",
-    "S0 한정 삽화 효과 제거"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269e394f0c0c8f3c9ceacef5ec6e90fcce\">\nhttps://gall.dcinside.com/mgallery/board/view?id=mhmobile&no=10304"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130e9e36264a0210ca97a7779895736b18ab38827052baadb00dd26330732dcd7252229bd7d1b8f79a"
-    },
-    {
-     "t": "스킬 세팅 시뮬레이터(SkillWeave) 2026-12-25 updated    - 몬스터헌터 아웃랜더스 마이너 갤러리\nhttps://mhoskillweave.github.io/MHO-Skillweave/ SkillWeave 스킬위브SkillWeave 스킬위브mhoskillweave.github.io기본적으로 구현하고 싶었던 기능은 최\ngall.dcinside.com\n[SkillWeave 12/25 업데이트]\n■ 추가\n- 시즌 1(S1) 신규 장비 반영: 도도가마루·볼가노스·진오우거 세트 (희귀도 14, 15부위)\n※ 아직 게임 내 한국어/영어 이름이 확인되지 않아 가번역으로 표시됨. 확인되면 수정 예정\n■ 수정\n- S0 시즌 한정이던 삽화 효과 제거 (쿠샬라다오라, 네르기간테, 루저 아이달 코어 효과 등)\n- 시즌 1 상시 특성으로 바뀌는 항목은 확인되는 대로 반영 예정\n※ 신규 삽화와 일부 무기 이름은 데이터가 올라오는 대로 추가함\n나도 시즌좀 즐긴다고 업데이트가 좀 늦었음\n시즌초에는 DB가 수시로 갱신이 되어서 하루에 1~2회정도 계속 확인해서 업데이트 예정\n원하는 기능이나 피드백 환영 ㅅㄱ\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130e9e36264a0210ca97a7779895736b18ab38827052baadb00dd26330732dcd7252229bd7d1b8f79a"
-   ]
-  },
-  {
-   "no": "41603",
-   "title": "S1 프레야 범용 삽화 이걸로 시마이",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41603",
-   "category": "일반",
-   "summary": "시즌1 프레야 범용 삽화 세팅 캡처 글. 세팅 구성은 캡처 중심이라 원문 캡처를 확인하세요. 프레야 삽화 공용 졸업셋 글(41524)과 함께 보고, 공식·교복 확정 세팅은 아니에요.",
-   "points": [
-    "S1 프레야 범용 삽화 캡처",
-    "41524와 함께 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269e3b480c0ca4b36a97f823f1df3538c6\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a3519a3ccebd8e72fa3f4b42faa409b7e70f97e8ecf5750ad13b6fa73083c666677ce9b293b822bdd2f44"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b930e1b0a9bc07873c75c08e1d11f3fad1d11d7ea32f340f16be3884749cfd"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b931e1b8a9bc05803575c02efa1e25443d53a69447d81f80610c79046387cf"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b931b0b8a9bc05df3a7599e597a81e45ee1c8236f24a512daf04b316bff622"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b969e7bea9bc01d435759a0215cd3d2e543852a440b8b4405b369b7494fffe"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b969b7b9a9bc06806d759a015cf303ce5c400665046b8c4faf8c373772673d"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b96ae7eca9bc04d23b75c091d3b8cece86a05806dc1fbc174fe30d57c2bb79"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b96ab0e8a9bc02d33575c0491cbe7a2c487e0a30d9c3c0e250b6ce405afdbc"
-    },
-    {
-     "t": "작염 4 + 무예 2\n1) 작염 3코 / 융광 리오 속속 4 1옵\n2) 작염 4코 / 융광 쿠루루 회회 4 3 옵\n3) 작염 3코 / 쿠루루 속속 4 4 옵\n4) 무예 1코 / 파쟈푸 속회 4 4 옵\n5) 무예 1코 / 쟈그 속 회 4 3 옵\n- dc official App\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a3519a3ccebd8e72fa3f4b42faa409b7e70f97e8ecf5750ad13b6fa73083c666677ce9b293b822bdd2f44",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b930e1b0a9bc07873c75c08e1d11f3fad1d11d7ea32f340f16be3884749cfd",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b931e1b8a9bc05803575c02efa1e25443d53a69447d81f80610c79046387cf",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b931b0b8a9bc05df3a7599e597a81e45ee1c8236f24a512daf04b316bff622",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b969e7bea9bc01d435759a0215cd3d2e543852a440b8b4405b369b7494fffe",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b969b7b9a9bc06806d759a015cf303ce5c400665046b8c4faf8c373772673d",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b96ae7eca9bc04d23b75c091d3b8cece86a05806dc1fbc174fe30d57c2bb79",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c421d60b96ab0e8a9bc02d33575c0491cbe7a2c487e0a30d9c3c0e250b6ce405afdbc"
-   ]
-  },
-  {
-   "no": "41566",
-   "title": "헌터카드 12-25 업데이트",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41566",
-   "category": "일반",
-   "summary": "장비 세팅·DPS 계산기 헌터카드(huntercard.app) 12/25 업데이트 공지. 시즌1 몬스터 장비, 유미아 계산기, 새로 생긴 스킬, 시즌 재능이 추가됐고 레어도 17까지 스킬이 크게 늘었다고 해요. 자세한 내용은 사이트 우측 상단 패치노트 확인.",
-   "points": [
-    "S1 장비·유미아 계산기 추가",
-    "새 스킬·시즌 재능 반영"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269d3d4d0c0ca4cdd2249e48e7f0a67a90\">\nhttps://huntercard.app\n몬헌 아웃랜더스 장비 세팅 · 스킬 시뮬레이터 · DPS 계산기 | 헌터카드\n몬스터헌터 아웃랜더스(몬헌 아웃랜더스) 장비 세팅을 만들어 이미지와 링크로 공유합니다. 스킬 시뮬레이터, 콤보 DPS 계산기, 지배자 무기 제련 · 삽화 시뮬레이터, 숙제 체크, 쿠폰 코드와 일정을 한곳에서 봅니다.\nhuntercard.app\n- 1시즌 몬스터 장비 추가\n- 유미아 계산기 추가\n- 새로 생긴 스킬들 추가\n- S1 시즌 재능 추가\n- 기타 등등 자세한 건 사이트 우측상단 패치노트 확인\n계속 추가, 수정 중이니까 부족한 점이나 바라는거 있으면 알려줘\n레어도 17까지 나오면서 스킬 엄청 늘었음"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dff162a8b4ba9e214e050980babbfc8e6db894ae4df56bde8083bec4ad28461f050ae08"
-    },
-    {
-     "t": "<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dff162a8b4ba9e214e050980babbfc8e6db894ae4df56bde8083bec4ad28461f050ae08"
-   ]
-  },
-  {
-   "no": "41563",
-   "title": "지금 마격 깨도 상관없는 이유",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41563",
-   "category": "일반",
-   "summary": "거몬격 티켓 정정 글. 5/6으로 보이는 건 쓰지 못한 시즌0 지배자 티켓 3장이 합산된 것이고, 이번 주 시즌0 티켓을 다 쓴 사람은 0장에서 마격 보상 2장을 받아 2/6이라는 설명이에요. 먼저 올라온 '나중에 깨라'(41466) 주의와 함께 보고, 본인 티켓 보유량을 게임 내에서 확인하세요.",
-   "points": [
-    "5/6은 S0 티켓 합산 표시라는 설명",
-    "41466 주의 글과 함께 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269d3d480c0c7cf4a263053d2fa1fc5824\">\n5/6 이라는 애들은 쓰지도 못할 시즌0 티켓 3개 이번주꺼 안써서 합산해서 나오는거고\n부지런하게 이번주 시즌0 지배자티켓 3개 털은 애들은 0장에 마격 2장 받고 2/6임\n<script"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": "41524",
-   "title": "프레야 삽화 공용 졸업셋",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41524",
-   "category": "일반",
-   "summary": "프레야 삽화 공용 졸업셋 캡처 글. 구성은 캡처 중심이라 원문 캡처를 확인하세요. S1 프레야 범용 삽화 글(41603)과 함께 보고, 공식 확정 세팅은 아니에요.",
-   "points": [
-    "프레야 삽화 공용 졸업셋 캡처",
-    "41603과 함께 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269d394f0c0cd8907222f496cc6548d2cf\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161660e730b6bea9bc00d03a75c096de553c6106e9489b81d367072fc17cc78df9ca"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161660e769e0b8a9bc07d63475c01c5f56be7bbf98fbe463f6d7b43c6d5b76839696"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161660e76ae6efa9bc06873b75c19759a6f0ddaae10d918430add0a344bf45b5e4d7"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161660e76beabfa9bc04d13575c1b851043ed14c2af45f951b832d6576048c636e76"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161660e76cb0bea9bc01826875c173a8ea9337297cc2d4b2cac65d31cd62fc95b742"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161060b039e3bca9bc03d63d759967791d4b5d790281bbb72ce8d78b87fef893a986"
-    },
-    {
-     "t": "채색작은 더해야하긴함.\n지배자무기 무기옵션 다빠지니 속성뎀 30퍼 회심 3퍼정도 빠지노.\n이번시즌 지배자는 회심 40 불속 182 맞춰야지\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161660e730b6bea9bc00d03a75c096de553c6106e9489b81d367072fc17cc78df9ca",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161660e769e0b8a9bc07d63475c01c5f56be7bbf98fbe463f6d7b43c6d5b76839696",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161660e76ae6efa9bc06873b75c19759a6f0ddaae10d918430add0a344bf45b5e4d7",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161660e76beabfa9bc04d13575c1b851043ed14c2af45f951b832d6576048c636e76",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161660e76cb0bea9bc01826875c173a8ea9337297cc2d4b2cac65d31cd62fc95b742",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f161060b039e3bca9bc03d63d759967791d4b5d790281bbb72ce8d78b87fef893a986"
-   ]
-  },
-  {
-   "no": 41500,
-   "title": "미도리(동료) 떡상하겠노",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41500",
-   "category": "정보",
-   "summary": "시즌1에서 미도리(동료)가 딜을 무한히 넣어주는 구조가 됐다는 캡처 정보 글. 구체 수치·조건은 캡처 중심이라 원문과 게임 내 스킬 설명으로 확인하세요. 공식 확인 전 유저 평가예요.",
-   "points": [
-    "미도리 동료 딜 구조 상향 제보",
-    "수치·조건은 원문 캡처 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269d3b4b0c0cf50bcfce4a6286d2c55980\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f299bb46d4bc4e08b91f97c3b2d466683938abef29f8d81a6bbf61cd95d6d2eba9d90b"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f299bb46d7e8480fb91f9393b2d43d693c6aabb03083eef414d2baf62a462b51e5806d"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f299b8988a9310f344a1e2424cba857b2b32f650cf96a4440c9da4dd875fc95af7965c"
-    },
-    {
-     "t": "미도리가 이 딜 무한으로 계속 넣어준다는거잖아 ㄷㄷ\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f299bb46d4bc4e08b91f97c3b2d466683938abef29f8d81a6bbf61cd95d6d2eba9d90b",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f299bb46d7e8480fb91f9393b2d43d693c6aabb03083eef414d2baf62a462b51e5806d",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f299b8988a9310f344a1e2424cba857b2b32f650cf96a4440c9da4dd875fc95af7965c"
-   ]
-  },
-  {
-   "no": 41495,
-   "title": "신규지역 ㅈㄴ답답해서 젤먼저해야하는 의뢰퀘",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41495",
-   "category": "정보",
-   "summary": "신규 지역(용암 호수)이 답답하면 가장 먼저 해야 하는 의뢰 퀘스트를 캡처로 알려주는 글. 가서 말만 걸면 된다고 해요. 퀘스트 위치·대상은 원문 캡처를 확인하세요.",
-   "points": [
-    "신규 지역 먼저 할 의뢰 퀘스트 캡처",
-    "가서 말 걸면 진행"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269c324e0c0c72941c55f1dfc44aa5784d\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b18afec47e0509e0ca1bf7168e38184152a49a8c242c755e42a010d778d4947"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b1cfebe14e050990af3bfa9629ca70b84fe3748cd7d4d8a2892269d9ef1a46b"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447b8b4ef8e840e0509d0af7bfb31ab3ebe59fa1155a3761f5ee582e3bcc17534f2e"
-    },
-    {
-     "t": "걍 가서 말만 걸면됨\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b18afec47e0509e0ca1bf7168e38184152a49a8c242c755e42a010d778d4947",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b1cfebe14e050990af3bfa9629ca70b84fe3748cd7d4d8a2892269d9ef1a46b",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447b8b4ef8e840e0509d0af7bfb31ab3ebe59fa1155a3761f5ee582e3bcc17534f2e"
-   ]
-  },
-  {
-   "no": 41466,
-   "title": "거몬격 일단 나중에 깨라",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41466",
-   "category": "일반",
-   "summary": "거대 몬스터 격투장-마스터는 지배자 티켓 상한이 걸려 있어 월요일 리필 전에 깨면 손해라는 주의 글. 한 단계만 깨도 1장, 다 깨면 총 4장 손해라는 주장인데, 상한·리필 규칙은 공식 확인 전이라 게임 내 화면으로 먼저 확인하세요. 시즌 코인은 거몬격이 낫다는 글(41241)과 함께 봐야 해요. 이후 정정 글(41563)에서 5/6은 시즌0 티켓 합산 표시라는 설명이 나왔으니 함께 확인하세요.",
-   "points": [
-    "거몬격 티켓 상한 손해 주의 (미확인 제보)",
-    "월요일 리필 전 클리어 전 게임 내 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269c3d4d0c0c7f8f2c37f3a0f9f415cea3\">\n이 개새끼들 또 지배자티켓 상한걸어뒀다\n만약 월요일 리필나면 한단계만 깨도 한장손해\n지금 다깨면 일단 한장손해보고 총 4장손해남\n생각없이 1단계 하나 깼네\n- dc official App\n<script"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 41376,
-   "title": "협동교환 상점에 새 덧입기랑 호감도선물 들어옴",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41376",
-   "category": "일반",
-   "summary": "협동 교환 상점에 새 덧입기와 호감도 선물이 들어왔다는 캡처 글. 품목과 교환 재화는 원문 캡처와 게임 내 상점으로 확인하세요.",
-   "points": [
-    "협동교환 상점 신규 덧입기·호감도 선물",
-    "품목·재화는 원문 캡처 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269b3c4d0c0c84f8c987e52a511938ba80\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f461d60e438e2eca9bc04df3575c09695c9e0521a8eae63a54f094f87302599516991"
-    },
-    {
-     "t": "예아\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f461d60e438e2eca9bc04df3575c09695c9e0521a8eae63a54f094f87302599516991"
-   ]
-  },
-  {
-   "no": 41304,
-   "title": "s0 지배자무기 분해정보",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41304",
-   "category": "정보",
-   "summary": "시즌0 지배자 무기 분해 정보를 캡처로 정리한 글. 분해 보상 수치는 캡처 중심이라 원문 캡처를 확인하세요. 지배자 무기 반환은 일반 무기와 별도라는 기존 정리(40829)와 함께 보고, 분해 전에 게임 내 보상 화면에서 먼저 확인하세요.",
-   "points": [
-    "S0 지배자 무기 분해 캡처 정보",
-    "분해 전 게임 내 보상 화면 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269b3b4f0c0ca110ab631b0e66e14c4444\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc167d8b1ff4bf15e0509f0faabfa7ba14a456644cc1ede59b3f2f9c8f7fcea523bb94"
-    },
-    {
-     "t": "ㅇㅇ\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc167d8b1ff4bf15e0509f0faabfa7ba14a456644cc1ede59b3f2f9c8f7fcea523bb94"
-   ]
-  },
-  {
-   "no": 41296,
-   "title": "스토리 삽화파밍버그",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41296",
-   "category": "일반",
-   "summary": "시즌 스토리 시작 직후 융석 4개 지점에서 몹을 처치하면 갈무리 지시가 나오는데, 해당 몹이 둥지 판정이 아닌 필드몹 판정이라 삽화가 드랍된다는 버그 제보. 갈무리하지 않고 삽화만 그린 뒤 재접속하면 반복 가능하다고 해요. 버그 악용은 제재 위험이 있을 수 있으니 주의하세요. 공식 확인 전 제보예요.",
-   "points": [
-    "스토리 삽화 반복 파밍 버그 제보 (미확인)",
-    "악용 시 제재 위험 주의"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269a324d0c0c9c8ee82018ef72a0fa1fb2\">\n스토리 시작하자마자 융석 4개 가보라 하고 가면\n몹 잡고 잡으면 갈무리 하라는데\n이때 잡으라는 몹들 둥지판정이 아니라 필드몹 판정이라\n삽화 드랍이 되고 있음\n몹 잡음 -> 삽화그리기 -> 갈무리 안하고 재접 -> 몹잡으라는 퀘부터 시작 -> 반복\nㅇㅇ\n<script"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 41283,
-   "title": "아 주인공 깨달음 상한30이네",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41283",
-   "category": "일반",
-   "summary": "주인공 깨달음 상한이 30이라는 캡처 글. 개당 50코인·2돌 관련 글(41219)과 함께 보고, 정확한 조건은 원문 캡처와 게임 내 화면으로 확인하세요.",
-   "points": [
-    "주인공 깨달음 상한 30 제보",
-    "조건은 원문 캡처 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269a33480c0cd8c9024a5047f25ea29f3a\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb88837164160b469b2b8a9bc00d138759a31bd0b9a9eccbc24d2f62c877462ed6a71a81bba"
-    },
-    {
-     "t": "흠...\n- dc official App\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb88837164160b469b2b8a9bc00d138759a31bd0b9a9eccbc24d2f62c877462ed6a71a81bba"
-   ]
-  },
-  {
-   "no": 41275,
-   "title": "복주머니 이거 무조건 사야겠네",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41275",
-   "category": "일반",
-   "summary": "복주머니 결과가 최악이어도 최소 55장 수준이라 주간 팩 중 효율이 가장 좋다는 유저 평가 글. 가격·구성·확률은 공식 확인 전이라 구매 전에 게임 내 상점 화면으로 직접 확인하세요.",
-   "points": [
-    "복주머니 효율 좋다는 유저 평가 (미확인)",
-    "구매 전 상점 구성 직접 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269a3c4e0c0c84723ae36bb8fc6e746507\">\n결과 ㅈ박아도 3,3,2등이라 최소 55장\n주간 팩에서 젤 효율 좋은 1뽑=60아카하네 급임\n<script"
     }
    ],
    "images": []
@@ -1828,7 +1715,7 @@
    "no": 40772,
    "title": "시즌1 전반 캘린더",
    "date": "2026-12-24",
-   "recommend": "10",
+   "recommend": "9",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40772",
    "category": "소식",
    "summary": "시즌1 전반 캘린더 이미지 글. S1 전반 12/25~01/22, 용암 호수 개방, 프레야 픽업 11/27~01/22, 유미아 픽업 12/25~01/22, 지배자 챌린지 01/01~02/19, 진오우거 테마 12/25~01/07, 정체 비공개 ‘??? 습격’ 01/08~01/21이 표시돼 있어요. 캘린더 원본 이미지는 원문에서 확인하세요.",
@@ -2439,7 +2326,7 @@
    "no": 40205,
    "title": "잠깐만!!! 너네 이건 알고 지금 아랜하냐??",
    "date": "2026-12-23",
-   "recommend": "10",
+   "recommend": "9",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40205",
    "category": "정보",
    "summary": "12/23 패치 뒤 인연 페이지에서 캐릭터를 터치하면 일어나는 연출이 추가됐고, 일어난 상태에서는 줌인·회전으로 가까이서 감상할 수 있다는 정보 글. 선물 줄 캐릭터 교체가 인연 페이지에서 바로 되는 건 원래 있던 기능이라고 글 안에서 정정됐어요.",
@@ -2835,7 +2722,7 @@
    "no": 38533,
    "title": "몬스터헌터 아웃랜더스 육성 계산기",
    "date": "2026-12-19",
-   "recommend": "15",
+   "recommend": "14",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38533",
    "category": "공략",
    "summary": "커뮤니티 육성 계산기 소개 글. 모험가·동반자(유미아·비트라나 등 신캐 포함)를 담아 부족한 제니·필요 에너지·예상 기간을 합산하고, 스크린샷으로 재료 보유량을 읽어 채우며, 의뢰 사냥 보상 2배 이벤트와 제니 수급 콘텐츠까지 반영해요. 계산기 링크는 원문에 있어요.",
@@ -2872,665 +2759,10 @@
      "t": "제미나이 딸깍으로 번역함\n특정명석 16000개는 회심이면 기본명석, 속성up이면 속성명석 들어간다는거임\nhttps://x.com/MHOutlanders_GW/status/2134249894260924443?a=c6dYSYyiNe1_0pER_3w&s=20\n원본 게시물\n<script"
     }
    ]
-  },
-  {
-   "no": 37623,
-   "title": "둥지사냥 대풍작 꿀팁",
-   "date": "2026-12-18",
-   "recommend": "11",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37623",
-   "category": "정보",
-   "summary": "둥지사냥에서 잡은 다른 몬스터 소재도 2배로 뻥튀기된다는 팁. 소재 파밍할 때 둥지사냥을 같이 돌리면 이득.",
-   "images": [
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c6a6a859d69709294ec256fba0e67daa00f1ef638df48b9df56a484ee5dabbcbbd59dbc"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209e39480c0f49c27086526816a4b90fc397ad\">"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c6a6a859d69709294ec256fba0e67daa00f1ef638df48b9df56a484ee5dabbcbbd59dbc"
-    },
-    {
-     "t": "둥지사냥에 있는 다른 몬스터 잡은 소재도 2배 뻥튀기댐\n<script"
-    }
-   ]
-  },
-  {
-   "no": 37922,
-   "title": "캐릭터 / 동반자 풀육성 재화 필요량....jpg",
-   "date": "2026-12-18",
-   "recommend": "6",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37922",
-   "category": "정보",
-   "summary": "캐릭터 80레벨·풀각인과 동반자 풀육성에 드는 재화 필요량을 이미지로 정리한 글. 버던트/클리어·아쿠아/글림·미스틱/쉬머와 공명석·명석 표기 대응도 적혀 있고, 수치표는 원문 이미지에서 확인하세요.",
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be583a64b2fb6c6ed6fc67d3af5914e6d37377a73349313f31b480894174fe3739656cb5c66a094256f66eaf9b86",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be583a64df946d3e855f6d4ae01cfd673c55eef5de97e0f6cb2c58b0b737249294e82f07e5206daad69195f52c",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be583a64df946d3e855f6d4ae01cfd683b56eef5dbc2e1f6901077ab12db342b9fb2a91785d794d7836b6d03cb"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209139490c0f8cda0ebb095b26afe9b961278c\">\n1. 캐릭터 80렙"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be583a64b2fb6c6ed6fc67d3af5914e6d37377a73349313f31b480894174fe3739656cb5c66a094256f66eaf9b86"
-    },
-    {
-     "t": "버던트 / 클리어 = 초록이\n아쿠아 / 글림 = 퍼랭이\n미스틱 / 쉬머 = 보라돌이\n2. 캐릭터 풀각인"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be583a64df946d3e855f6d4ae01cfd673c55eef5de97e0f6cb2c58b0b737249294e82f07e5206daad69195f52c"
-    },
-    {
-     "t": "레조넌스 = 공명석\n젬 = 명석\n3. 동반자"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be583a64df946d3e855f6d4ae01cfd683b56eef5dbc2e1f6901077ab12db342b9fb2a91785d794d7836b6d03cb"
-    },
-    {
-     "t": "출처)\nhttps://www.gacha.gg/monster-hunter-outlanders/buddies/kojiro\nKojiro: Monster Hunter Outlanders buddy skills and Aid\nKojiro is an SSR Assault buddy in Monster Hunter Outlanders. Aid: When the Adventurer carrying this Buddy deals rupture damage, fire damage dealt is increased b\nwww.gacha.gg\nhttps://www.reddit.com/r/MHOutlanders/comments/1ynrjz9/checklist_materials_to_take_a_new_adventurer_from/\n<script"
-    }
-   ]
-  },
-  {
-   "no": 37444,
-   "title": "내일 융광토벌 대비 랜스 가장 쉽게 쓰는 법...av",
-   "date": "2026-12-17",
-   "recommend": "12",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37444",
-   "category": "공략",
-   "summary": "주인공 랜스 실전 압축 공략. 깨달음은 위력축적+찌르기의 미학, 딜은 평타 위주, 가드는 2스킬 두 번 파워가드만 쓰고 성공하면 3스킬+평타로 돌진피니시.",
-   "images": [
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce593228f739fc478770f420ed0e53613babe33c88bcd01aee82681f104fcb8a57c1b987ebfa4d464ea51e8e27bd858c81fb78b6f46e9de12"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209c3f4f0c0fda10aba93f0d25835156ec46\">"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce593228f739fc478770f420ed0e53613babe33c88bcd01aee82681f104fcb8a57c1b987ebfa4d464ea51e8e27bd858c81fb78b6f46e9de12"
-    },
-    {
-     "t": "깨달음은 위력축적과 찌르기의 미학을 씀\n아래 깨달음 설명은 안읽어도 됨ㅇㅇ 어차피 세 번 쓰고 버릴무기임\n찌르기의 미학) 평타 3단계 이후에도 3단계 공격만 계속 쓸 수 있음 + 평타강화\n위력축적) 모든 3단계 대미지 강화 + 파워가드 후 바로 3단계 돌진피니시 가능\n다른건 쓰기 어려우니깐 이 둘 ㄱㄱ\n운영법)\n괄호 안에 있는 건 부연설명이니 안읽어도 됨\n1. 기본적으로 딜은 평타만 누름\n(대경직때도 평타만 누름 토비 꼬리는 돌진쓰면 통과해버리기 때문에 돌진딜 불가)\n2. 거리가 벌어졌다면 이동스틱을 원하는 방향으로 밀면서 3스킬을 한 번 누르고 평타\n(영상에서 대시 한 번 후 뛰어들어서 찌르는게 이 공격임)\n3. 가드는 2스킬을 두 번 눌러서 발동하는 파워가드만 사용\n주의) 2스킬 연타하면 파워가드를 쓰자마자 풀어버리니깐 두 번만 눌러야함\n4. 파워가드에 성공했다면 3스킬을 누르고 평타를 누르면 됨\n(이러면 돌진피니시가 나가는데, 강한 공격이나 포효를 막으면 바로 3단계 돌진피니시가 나가서\n랜스의 유일한 필살기 판정 공격을 때릴 수 있음)\n괜히 튜토가서 모션 다 공부하고 고생하지 말고 실전압축 공략으로 먹버 ㄱㄱ\n<script"
-    }
-   ]
-  },
-  {
-   "no": 37199,
-   "title": "모그이 리롤 공략 영상",
-   "date": "2026-12-17",
-   "recommend": "12",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37199",
-   "summary": "모그이 금관 리롤법. 스폰 위치에 캠프 5개 설치, 뜨는 날씨→안 뜨는 날씨 순으로 리롤(1~2마리면 낮→저녁 추가 리롤). 잡거나 도망가게 하면 안 되고 밤 단계에 스폰 위치를 안 가면 리롤 불가.",
-   "category": "정보",
-   "images": [],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209932420c0f5e786bd1bff8f8ea85b64a0d3f\">\n영상 용량이 커서 안 올라감;;\n개쉽고 편하니까 해봐라 개날먹임\n1. 스폰 위치에 5캠깔기\n( 집라인은 시간이 너무 오래걸림 )\n2. 뜨는 날씨 > 안 뜨는 날씨 순서로 리롤하면 끝\n( 모그이 1~2마리뜨면 낮에서 저녁으로 추가 리롤)\n주의점으로는 절대 모그이를 잡거나 도망가게 하지말고,\n밤 단계에서 스폰 위치를 안 가면 리롤이 불가능함\n( 해봤는데 크기가 계속 고정 )\n이론상 다른 환경 생물들도 똑같이 가능할 것임\n금관만 골라서 잡아먹으면 된다\n그럼 끝\n- dc official App\n<script"
-    }
-   ]
-  },
-  {
-   "no": 37433,
-   "title": "오 헤보 기관용탄 후딜 줄이는 법 있네",
-   "date": "2026-12-17",
-   "recommend": "11",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37433",
-   "category": "정보",
-   "summary": "헤비보우건 기관용탄 후딜을 줄이는 법을 다룬 글. 세부 동작은 원문에서 확인하세요.",
-   "images": [
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209c38480c0f32791538af83a9e4185f5a3905\">"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-    },
-    {
-     "t": "https://x.com/TikTokdoran/status/2133533970252103792?a=e9iHmgcHGAE-IGKYJUw&s=09\n기관용탄 장전 -> 철컥 소리 쯤에 가드  이럼 후딜 적어지네\n- dc official App\n<script"
-    }
-   ]
-  },
-  {
-   "no": 36680,
-   "title": "시즌0 대검 정보/공략 최종판",
-   "date": "2026-12-15",
-   "recommend": "16",
-   "summary": "대검 속성별 세팅(삽화·동반자·채색 포함). 지배자 무기는 불/얼음/번개 권장, 융광종 상대 시 삽화 채색 속성공격력이 중요하다는 정리.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36680",
-   "category": "정보",
-   "images": [
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c076e8823edb230fca8782e35cd2e4a5c02f896e338c0029e11c3d8e3c289",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c043edd23edb467fca8796798da2cc3293087edc39759fbfea3e84345089c",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c05638623edb667f4a87856529be3a1feecf79ebad29cc469252c6c7dd72a",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c026f8723edb534f2a822e27f09449293945cceff8313bb15aaf5aa21b6a4",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c036b8623edb433fda8212b12445713ed1e50fc9e981191b54575de5555b9",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c033fdf23edb13af6a822e43b988182e8019df1fc95eedcaddbc0cc6f1bd8",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c003bdd23edb764a1a8216f7310f0a31787a7870505049219a92481f91941",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d0153a566d8f23edb033a7a878947d1263183b83589c96288e0a4423661ae99f35",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d0153a57698f23edb734f3a879d20617bf37f752da76e0f44ebcafe81d965e92d5",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d0153a573c8b23edb033a1a822494a227773a5c8fa6bef64635976ca638ad64872",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d0153a54388d23edb264a0a87870a56ee5e2e75d0a13ebac76efbd100b35b86a83"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a219e334b0c0f20c539bfdac053b75b691b4f79\">\n대검관련 질문을 꽤 많이받았음\n생각보다 대검유저가 많노\n싹다 헤보타락한줄 알았는데...\n나는 대검밖에 모르는 바보노짱이라 내가 아는선의 정보를 최대한 풀어보겠음\n집 나간 대붕이도 돌아온다는 대검공략 시작한다\n념글 보내줘잉\n--------------------\n1. 속성별 세팅 (삽화 포함)\n※ 모으기강화7의 지속시간이 짧아 자주 꺼지기 때문에 나는 범용세팅을 사용하지 않음\n※ 대검은 타수가 적어 회심률 의존도가 높기때문에 나는 대부분 세팅에 회심을 조금 더 채용했음\n지배자 무기는 불/얼음/번개 를 권장하며 막히는구간에서는 지배자를 뽀개쓰는것이 정답이되는 경우가 많음\n융광종을 상대할땐 삽화채색 속성공격력+ 가 굉장히 중요함\n<불속성>"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c076e8823edb230fca8782e35cd2e4a5c02f896e338c0029e11c3d8e3c289"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c043edd23edb467fca8796798da2cc3293087edc39759fbfea3e84345089c"
-    },
-    {
-     "t": "- 방어구 : 불속7 융광활성\n- 동반자 : 코지로\n- 삽화 : 메인 루가에알다 작염4, 무예2 (33411)\n- 삽화옵션 : 4코,1코 회심회심 / 3코 속뎀속뎀\n- 삽화채색 : 불속성공격력 위주 채색\n☆추가코멘트 : 상시회심을 주는 코지로 채용\n<물속성>"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c05638623edb667f4a87856529be3a1feecf79ebad29cc469252c6c7dd72a"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c026f8723edb534f2a822e27f09449293945cceff8313bb15aaf5aa21b6a4"
-    },
-    {
-     "t": "- 방어구 : 물속7 융광활성\n- 동반자 : 코지로\n- 삽화 : 메인 크샬다오라, 무예2, 공명2 (33411)\n- 삽화옵션 : 4코,1코 회심회심 / 3코 속뎀속뎀\n- 삽화채색 : 데미지, 속성회심데미지 위주 채색\n☆추가코멘트 : 수어, 파룡 등 4세트 효과 발동시키기 어려운 경우 크회회를 사용하나 수어4도 좋은 선택지임 / 상시회심을 주는 코지로 채용\n<용속성>"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c036b8623edb433fda8212b12445713ed1e50fc9e981191b54575de5555b9"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c033fdf23edb13af6a822e43b988182e8019df1fc95eedcaddbc0cc6f1bd8"
-    },
-    {
-     "t": "- 방어구 : 용속7 융광활성\n- 동반자 : 타이쇼\n- 삽화 : 메인 크샬다오라, 무예2, 공명2 (33411)\n- 삽화옵션 : 4코,1코 회심회심 / 3코 속뎀속뎀\n- 삽화채색 : 데미지, 속성회심데미지 위주 채색\n☆추가코멘트 : 파룡, 수어 등 4세트 효과 발동시키기 어려운 경우 크회회를 사용하나 파룡4도 좋은 선택지임 / 굳센용맹 발동시 용속성뎀증을 주는 타이쇼 채용\n<번개속성>"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d1156c003bdd23edb764a1a8216f7310f0a31787a7870505049219a92481f91941"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d0153a566d8f23edb033a7a878947d1263183b83589c96288e0a4423661ae99f35"
-    },
-    {
-     "t": "- 방어구 : 뇌속7 융광활성\n- 동반자 : 코지로\n- 삽화 : 메인 크샬다오라, 용뢰4 (33411)\n- 삽화옵션 : 4코,1코 회심회심 / 3코 속뎀속뎀\n- 삽화채색 : 번개속성공격력 위주 채색\n☆추가코멘트 : 상시회심을 주는 코지로 채용\n<얼음속성>"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d0153a57698f23edb734f3a879d20617bf37f752da76e0f44ebcafe81d965e92d5"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d0153a573c8b23edb033a1a822494a227773a5c8fa6bef64635976ca638ad64872"
-    },
-    {
-     "t": "- 방어구 : 빙속7 융광활성\n- 동반자 : 크롤라\n- 삽화 : 메인 네르기간테 빙상4, 무예2 (33411)\n- 삽화옵션 : 4코,1코 회심회심 / 3코 속뎀속뎀\n- 삽화채색 : 얼음속성공격력 위주 채색\n☆추가코멘트 : 모으기 공격시 빙속성뎀증을 주는 크롤라 채용\n--------------------\n2. 교란형주인공과 제르타를 사용하지 않는 이유\n대검은 아주 긴 선/후딜레이를 가지고 있음\n최종컨텐츠들을 쭉 진행해본 결과 섬광으로 몬스터 패턴을 강제로 끊어먹는 플레이가 필수불가결한데,\n대검의 긴 선/후딜레이 때문에 공격중 교란오의가 빠르게 발동하지 않음\n때문에 돌격형 모험가를 사용하며\n대신 동료로 브릭스를 채용함\n동반자 제르타가 주는 수면의 메리트와\n섬광격추를 포기해야하고 동반자버프의 효과가 미미하다는 디메리트가 동시에 작용하게 됨\n때문에 돌격형 회심/속성데미지버프 동반자를 사용함\n--------------------\n3. 깨달음"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0ba74d0153a54388d23edb264a0a87870a56ee5e2e75d0a13ebac76efbd100b35b86a83"
-    },
-    {
-     "t": "2돌파 기준\n집중모으기, 전력태클 고정해라\n어떤 상황에서도 저거 두개보다 전반적으로 좋은 깨달음이 없다\n심지어 집중은 본가때부터 전통적으로 없으면 ㅈㄴ답답한 스킬이라\n--------------------\n4. 딜사이클\n발도베기 >> 강모아베기 3차지(중요) >> 태클(중요) >> 참모아베기 or 진심베기 >> 뛰베넘\n가장 기본적이고 많이 사용하는 사이클.\n여기서 강모아베기3차지와 다음 태클이 중요한데,\n깨달음 전력태클로 인한 강모아베기 단계에서의 진심베기 파생으로 dps에서의 큰 이득을 볼수있고\n이어지는 태클로 강모아베기 이후 참모아로 넘어가는 어쩔수없는 좆나 큰 딜레이 사이에 높은기절치+데미지 를 줄수 있기에\n태클을 섞지 않을 이유가 없다고 봐도 무방하다\n참모아베기와 진심베기의 선택지는 쉽게 말해\n몹이 스탠딩 상태일땐 진심베기\n몹이 대경직 상태일땐 참모아베기\n진심베기는 통짜하이퍼아머를 가지고 있어서 참모아베기 시전 시 쳐맞고 끊길것 같으면 반드시 진심베기를 사용하는게 안전하다\n다만 진심베기는 몹이 조금만 움직여도 빗나가는 억까가 허다하기 때문에 몹의 움직임에 따라 록온을 돌려서 적절한 부위를 때릴수 있게 해주는 버릇을 들여놓으샘\n--------------------\n5. 시련원정 떡벽 비룡종 3대장 공략\n극한의 하메플 없이 패턴을 적절하게 끊어주고 부위파괴치 봐가며 기상참 하는 플레이만으로도 공략이 가능함\n-화염의시련10 아카이누 융광종 레이기에나\nhttps://m.dcinside.com/board/mhmobile/34544\n-광뢰의시련10 키자루 융광종 리오레우스\nhttps://m.dcinside.com/board/mhmobile/34095\n-엄빙의시련10 아오키지 융광종 디아블로스 아종\nhttps://m.dcinside.com/board/mhmobile/35641\n-시련원정 150층 융광종 디아블로스 아종\nhttps://m.dcinside.com/board/mhmobile/35510\n--------------------\n-마치며-\n성능으로는 절대 좋은평가를 받는 무기가 아님\n대검 두글자만 검색해도 열이면 열명한테 쓰레기중의 쓰레기 취급받음\n시련원정 기준 특정무기는 쉬울지언정 대검한테는 모든몹이 굉장히 높은 숙련도를 요구함\n처맞아서 HP걸레짝 될수밖에 없는 딜사이클 구조 / 파티플레이 중에 선후딜때문에 협동공격 못누르고 참모아,진베도 팀원눈치봐가며 써야하는 상황 / 한판에 한두번꼴은 반드시 나오는 진심베기 빗나감억까 등등 대검을 깊게 안해본놈들은 절대 공감할수 없는 개좃같음이 있음\n반박시 대안분 씹쌔끼일 확률 99.9%\n그럼에도 불구하고 대검만으로도 컨텐츠 올클리어가 가능함\n타격감 하나만큼은 고트로 평가받는 무기이고\n나한텐 구작시절부터 오랜 시간 함께한 애착있는 무기임\n앞으로도 대검러가 많아졌으면 좋겠고 집나간 대붕이들도 다시 돌아왔으면 좋겠고\n상향도 씨발 간절히 바라고 있음\n초보자거나 마격,시련 등 고난이도 컨텐츠 준비하는 대붕이들에게 도움이 됐으면 한다\n궁금한거 댓글로 얼마든지 물어보샘\n- dc official App\n<script"
-    }
-   ]
-  },
-  {
-   "no": 36825,
-   "title": "[시련 원정 - 원정의 길] 124~150층 등장 몬스터 정리",
-   "date": "2026-12-15",
-   "recommend": "13",
-   "summary": "124~150층 등장 몬스터와 약점 속성 목록. 무기 제작·분해 전 참고용.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36825",
-   "category": "정보",
-   "images": [
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b076c8f23edb261a7a878c8b54d3abc2003bf42cbcd64f1adb94a19a267bf",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b073b8e23edb13aa1a8222f77c0a5e71d9c44f58141d8bb61174f6e5491b6",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b04688723edb231fda821d8939ba74a000764c01254d7c9091b27c68215a1",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b046c8923edb460a1a8211a270e0092ba2cce3457d94dac0d826fc8051065",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bbe889e4240cf36aeac514aec74f686ea4213e34ac73d031f4b153aab1e3",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bbec88e4240ef63eeaced8199096b3a6386301b9b74abec0a4bed254bdad",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b05688923edb761f1a822fdc05cffc97696b07cf455f223a2742163818127",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601babe87e4240ea06aea3ed6641aa289b0b9353c4c2d57fe5463a8642c8413",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b053bdc23edb331a1a8221f2978e0cc49ceb74e3192a4823e32cef7a0d87d",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601baec88e42408a53deabf5718660d9a50522442b8e7c3ba5213b75b223998",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b026b8623edb335f3a879013d9b9b697db39decd4c62e8969000df7c5124f",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b026f8b23edb732a7a821f0725da63105319a2e77a75f1684cf753ffbe716",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bde888e42409aa37ea5b91dbd0654dbcdf4af189a7b578cf76b91542ac0e",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b023edd23edb564a0a879cd2cc94e4b3d747aaf9fa8fddbc14775daf6c23b",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bcb888e4240af46ceacfc94c3a72af05875082340efd71039746d6f5f0b1",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bcbd88e4240bf037ea8e0c373ab2e4b13c091ad9b2c1d9034b99e680f843"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2190394e0c0f6b8560ac4ed5f97901547100\">\n다음 층에서 등장하는 몬스터를 미리 볼 수 없기 때문에\n무기 분해나 생성하는데에 참고하라고 따로 정리함\n- 124층\n레이기에나 번개약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b076c8f23edb261a7a878c8b54d3abc2003bf42cbcd64f1adb94a19a267bf"
-    },
-    {
-     "t": "세부 내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b073b8e23edb13aa1a8222f77c0a5e71d9c44f58141d8bb61174f6e5491b6"
-    },
-    {
-     "t": "- 125층\n디아블로스 아종 얼음약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b04688723edb231fda821d8939ba74a000764c01254d7c9091b27c68215a1"
-    },
-    {
-     "t": "세부 내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b046c8923edb460a1a8211a270e0092ba2cce3457d94dac0d826fc8051065"
-    },
-    {
-     "t": "- 126층\n오도가론 얼음약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bbe889e4240cf36aeac514aec74f686ea4213e34ac73d031f4b153aab1e3"
-    },
-    {
-     "t": "세부내용 없음\n- 127층\n디아블로스 아종 얼음약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bbec88e4240ef63eeaced8199096b3a6386301b9b74abec0a4bed254bdad"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b05688923edb761f1a822fdc05cffc97696b07cf455f223a2742163818127"
-    },
-    {
-     "t": "- 128층\n라도발킨 용약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601babe87e4240ea06aea3ed6641aa289b0b9353c4c2d57fe5463a8642c8413"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b053bdc23edb331a1a8221f2978e0cc49ceb74e3192a4823e32cef7a0d87d"
-    },
-    {
-     "t": "- 129층\n디아블로스 얼음약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601baec88e42408a53deabf5718660d9a50522442b8e7c3ba5213b75b223998"
-    },
-    {
-     "t": "세부내용 없음\n- 130층\n디아블로스 아종 얼음약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b026b8623edb335f3a879013d9b9b697db39decd4c62e8969000df7c5124f"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b026f8b23edb732a7a821f0725da63105319a2e77a75f1684cf753ffbe716"
-    },
-    {
-     "t": "- 131층\n리오레이아 아종 용약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bde888e42409aa37ea5b91dbd0654dbcdf4af189a7b578cf76b91542ac0e"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b023edd23edb564a0a879cd2cc94e4b3d747aaf9fa8fddbc14775daf6c23b"
-    },
-    {
-     "t": "- 132층\n디아블로스 아종 얼음약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bcb888e4240af46ceacfc94c3a72af05875082340efd71039746d6f5f0b1"
-    },
-    {
-     "t": "세부내용 없음\n- 133층\n레이기에나 번개약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bcbd88e4240bf037ea8e0c373ab2e4b13c091ad9b2c1d9034b99e680f843"
-    },
-    {
-     "t": "세부내용 없음\n- 134층\n융광종 토비카가치 물약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bcbe87e42408a13aea4b345089c9053b080f87ae82e9be8a5c3e092e9166"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b03388a23edb436fca822116fa1c31592880e3b37ad44e3ebe98a38b7d5fe"
-    },
-    {
-     "t": "-135층\n융광종 파오우르무 불약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bfb9d6e4240af63bea52a05599876b3cf800495ad40f85748e87b6fe1ff0"
-    },
-    {
-     "t": "세부내용 없음\n- 136층\n융광종 안쟈나프 물약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bfbc80e4240af33eea6cce54fdb60ad5f697dfddcb333c13ee847c8dc8ad"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153b0062dc23edb035a7a822401b502e6f82ab668d31fe797fcb4ec1cba4b8e9"
-    },
-    {
-     "t": "- 137층\n융광종 라도발킨 용약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173601bfec83e4240ba33fea30140add4cd554daa721b5e4a1c7db315dd8f608d6"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153856688e23edb366f7a878ad2da561ef9d0334d118ed62cbcfbb0db18d638b"
-    },
-    {
-     "t": "- 138층\n융광종 오도가론 얼음약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173602e9bf80e4240df73beacce337272b2bc46275a4265c37e35ed4ecfced9ff0"
-    },
-    {
-     "t": "세부내용 없음\n- 139층\n융광종 토비카가치 물약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153856638723edb233f2a87877b9be9e21d07e48e16417e05c89524ceed74062"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b723851538563f8c23edb266a0a8228eca2152da6815f46cffdf86bb3ae7abf89c0690"
-    },
-    {
-     "t": "- 140층\n융광종 디아블로스 얼음약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173602e8bad5e42409a638eae2bd5848e0db16f36bbdb1697a1a412e15fd2e3a0e"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b723851538576ddf23edb532f2a878bc65b279cb4d1ba7075eefc37f6937ce346a5fe5"
-    },
-    {
-     "t": "- 141층\n융광종 파오우르무 불약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b7238515385738db23edb667f0a878cd885fb963f337dc04bce02ff08c187052cc4b1c"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b723851538546a8623edb231f4a879316b86920580d0f4562787afde2c9984f251a4d8"
-    },
-    {
-     "t": "- 142층\n융광종 리오레우스 번개약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173602ebbf80e42408f73aea249ce21db523a5768e4c096508c44607abedf81fe0"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b723851538543b8e23edb532a3a878bb71fd5c0c70ef3be0efb6838b19b8a010589587"
-    },
-    {
-     "t": "- 143층\n융광종 리오레이아 번개약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173602ebecd5e42408a63dea7a9857f798ab0ae2d5e4aa373dbff8fbe1df730925"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b7238515385568df23edb230a1a879584f644ff998fe16c9fe0dd4f57fb627270b4793"
-    },
-    {
-     "t": "- 144층\n융광종 레이기에나 불약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b723851538556cda23edb73afca82221fb33e6651425d87d74c2829dc9a7dec75dafb4"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153855388e23edb735a0a821d1108d1af026b21946273c3c0a55e578cd8aec05"
-    },
-    {
-     "t": "- 145층\n융광종 오도가론 얼음약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173602edb887e4240ff33bea0776946dacba3a97a8ebab22f5e2e257782e3490b8"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b723851538526f8d23edb336a4a822fb45c8327349bff066289435b0729d6a7e6d14d4"
-    },
-    {
-     "t": "- 146층\n융광종 라도발킨 용약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173602edb083e42408f43eea629753c7f82ced4c3e4f32fb699fd453f9fa13ff28"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153852398923edb666f7a878d53c7962c59d35d9f04be67b3dfc9fa0e9c3472f"
-    },
-    {
-     "t": "- 147층\n융광종 디아블로스 얼음약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173602ecbbd4e4240aa33aeadd9cf722e5f71a6a244687b5d743569200521e90b8"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b723851538536c8a23edb136a7a879f0fc2da02b45791d09c17caaeac2bbe701da6515"
-    },
-    {
-     "t": "- 148층\n융광종 리오레이아 아종 용약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b7238515385338da23edb367f2a878a83689b07654ae475136690214426629439e1f9c"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b723851538506a8f23edb035a7a879f06f7fe5e136264fb320c96762dab1aaf0ccf17b"
-    },
-    {
-     "t": "- 149층\n융광종 리오레우스 번개약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b723851538506e8923edb737a0a8222894b97357b243aed4c4b93e5e96d9c4a9da77c9"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b72385153850638623edb366a1a8783f4570edc51e7a231a5c5857532642d95d829579"
-    },
-    {
-     "t": "- 150층\n융광종 디아블로스 아종 얼음약점"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f64f209801041bfd71d0173602efef87e4240df136ea013dfd5fed1d1128f0141f38ccb62ad0717aeb70c6"
-    },
-    {
-     "t": "세부내용"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b7238515385168df23edb534f6a879cb654a24c80e1d82bcdcb290d73d5d3cd141081a"
-    },
-    {
-     "t": "- 124~150층 등장 몬스터 약점 갯수\n• 불 : 3마리\n• 물 : 3마리\n• 용 : 5마리\n• 얼음 : 11마리\n• 번개 : 5마리\n틀린 내용 있으면 댓글점\n<script"
-    }
-   ]
-  },
-  {
-   "no": 36855,
-   "title": "교란형 모험가에 대해 알아보자.arabozi",
-   "date": "2026-12-15",
-   "recommend": "10",
-   "summary": "교란형(프레야·라야·페페·브릭스·케레스 등) 역할과 캐릭터별 세팅·운용. 프레야는 불속성 대미지%만큼 오의 다운 시간이 늘어 속성% 확보가 핵심.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36855",
-   "category": "정보",
-   "images": [
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e526ed823edb760a1a8793148caff1dfff0a170089e01deddd665fd593c67",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e536b8e23edb066f6a822b72e2f1647b39ccefcc2fef67b37a0c94fc7eb68",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e53398723edb466a1a821008b3a5c509b2e110c0c491ab1a19fdce138e07c",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e50638823edb334f4a82166fa227d974b4d943e3cbf57cff56bd97a27a2dd",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e51688e23edb064a0a8214f9ffc087422a286ba4d1817b18d192aa000aae6",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e513fdb23edb734f5a878f6f94409cca9a8b2255df74954c9a500376fcdcf",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e5e3e8f23edb632fca879181cbec3ad7c98d836ab14d9a1f68f9985b3edd0"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a21903e4e0c0f087534ad2825faf1eab309a6\">\n안녕 갤럼들.\n오늘은 교란형 모험가에 대해 알아보자\n아랜뉴비나 몬헌이 첨인 사람들을 위해\n엄청까지는 아니지만 상세히 적어볼 예정이다.\n1. 교란형 모험가란?\n모험가 분류에 교란형으로 분류된 모험가로,\n오의가 몬스터를 제압하거나 디버프를 부여하는 특징을 가지고 있다.\n주로 메인 조작 캐릭터(메인 딜러)로 기용하기 보다는\n서포터로 많이 채용하는 타입이다.\n2. 교란형 모험가의 종류\na. 불속성\n프레야, 라야\nb. 물속성\n페페\nc. 뇌속성\n브릭스\nd. 용속성\n케레스\ne. 빙속성\n갤주\n3. 교란형 모험가별 세팅 및 운용법\na. 프레야 - 불속성 대검"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e526ed823edb760a1a8793148caff1dfff0a170089e01deddd665fd593c67"
-    },
-    {
-     "t": "교란형이지만 메인 딜러까지 가능한 다재다능한 모험가.\n오의는 몬스터를 다운(대경직) 시킨다.\n- 프레야의 코어패시브를 살펴보자."
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e536b8e23edb066f6a822b72e2f1647b39ccefcc2fef67b37a0c94fc7eb68"
-    },
-    {
-     "t": "코어패시브를 살펴보면 불속성 특화를 발동 중이면\n불속성 데미지 % 증가마다 오의로 인한 몬스터 다운 시간이 증가 한다.\n몬스터 다운 시간의 증가는 곧 딜 타임의 증가이므로\n프레야는 장비와 삽화에서 불속성 데미지 %를 챙기는 것이 좋다.\n기본적인 장비는 아래와 같이 불속성 7을 발동시켜주고\n원하는 생존 세팅을 챙겨주면 된다."
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e53398723edb466a1a821008b3a5c509b2e110c0c491ab1a19fdce138e07c"
-    },
-    {
-     "t": "무기의 경우, 상태이상 무기를 들려주는 것이 일반적이다.\n상태이상 무기로도 속성 특화가 발동하기 때문에\n마비나 수면 상태이상 무기를 쥐어주자.\n- 프레야의 삽화를 살펴보자.\n프레야는 오의통이 방댕이마냥 커서 오의충전률의 효율이 좋은 편이다. 다만 속성 데미지를 어느정도 챙겨서 다운 시간을 늘려주는 것도 좋은 선택이다.\n프레야 메인 삽화는"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e50638823edb334f4a82166fa227d974b4d943e3cbf57cff56bd97a27a2dd"
-    },
-    {
-     "t": "리오레우스를 추천한다.\n오의가 제압을 부여하므로 리오레우스 삽화와 궁합이 좋다.\n삽화의 세트 옵션은\n삽화의 인도 4셋 + 오의충전5% 2셋을 추천한다.\n세트 효과만으로 오의충전률을 10% 땡길 수 있다.\n삽화 옵션은 속성이나 오의충전률 중 극옵 우선으로 땡겨쓰자.\n- 서폿 프레야의 깨달음\n프레야는 명함으로도 충분히 좋지만, 2돌파까지 서폿으로의 능력이 엄청나게 상승하는 특징을 가진다.\n서폿 프레야의 주요 깨달음은 아래와 같다."
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e51688e23edb064a0a8214f9ffc087422a286ba4d1817b18d192aa000aae6"
-    },
-    {
-     "t": "단죄의 업화.\n오의가 명중하면 몬스터의 받는 피해 데미지를 15초간 25%나 올려준다. 이는 엄청난 딜 상승인데 기본적으로 데미지 공식은 기초데미지×데미지증가×스킬데미지증가× 받는피해 이기 때문.\n여기서 아직 해결되지 않는 것은 디버프를 부여한다고 되어 있는데, 이게 삽화의 무예나 리오레이아 아종의 메인 삽화 옵션을 발동시키는지는 아직 밝혀지지 않았다.\n시간 많은 갤럼이 테스트 해주면 좋겠다."
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e513fdb23edb734f5a878f6f94409cca9a8b2255df74954c9a500376fcdcf"
-    },
-    {
-     "t": "꺼지지 않는 심화\n오의로 인한 제압 시간이 무려 2초나 증가한다.\n달리 설명할 필요가 없는 goat.\n- 프레야의 동반자\n프레야를 서포터로 채용할 경우, 동반자의 오의 스킬은 사용할 수 없다. 그래서 패시브 옵션을 따져봐야 하는데\n기본적으로 풀돌 ssr 동반자의 경우 멤버 전원이 주는 데미지를 5% 증가 시켜주기 때문에 불속성 데미지 % 보너스가 있는 제르타를 추천한다."
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce591228f01157608b48453147252f6224f995157c0b67387153e5e3e8f23edb632fca879181cbec3ad7c98d836ab14d9a1f68f9985b3edd0"
-    },
-    {
-     "t": "아 시발 프레야 쓰니까 에너지 다 빨림\n나머지도 추가해서 차근차근 업데이트 하겠음.\n- dc official App\n<script"
-    }
-   ]
-  },
-  {
-   "no": 36656,
-   "title": "모르는 애들이 많은거 같은데 넬기 업적은 이거로 해라",
-   "date": "2026-12-14",
-   "recommend": "8",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=36656",
-   "category": "정보",
-   "summary": "네르기간테 업적 달성 방법을 다룬 글. 세부 조건은 원문에서 확인하세요.",
-   "images": [
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce590228f44b8f9aa0a6fc765588d1be7ad6eaa92c03b980da5becd0d18d6a4a88e181bcf70a80f79453bc6b1de80f42904f9cb49a62ce6b8",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce590228f44b8f9aa0a6fc765588d1be7ad6eaa92c03b980da5becc0d1dd6a4adda4d1bcf4e8bc8959173fa959d4faca52cb468c1f112f17c",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce590228f44b8f9aa0a6fc765588d1be7ad6eaa92c03b980da5be940c4bd6a4a88e1c1b971ab87e9f8f9fc05adb5a92a8f03391cf28d66c79"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a219e3e4d0c0fefafa866c2222d3101878b8f\">"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce590228f44b8f9aa0a6fc765588d1be7ad6eaa92c03b980da5becd0d18d6a4a88e181bcf70a80f79453bc6b1de80f42904f9cb49a62ce6b8"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce590228f44b8f9aa0a6fc765588d1be7ad6eaa92c03b980da5becc0d1dd6a4adda4d1bcf4e8bc8959173fa959d4faca52cb468c1f112f17c"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce590228f44b8f9aa0a6fc765588d1be7ad6eaa92c03b980da5be940c4bd6a4a88e1c1b971ab87e9f8f9fc05adb5a92a8f03391cf28d66c79"
-    },
-    {
-     "t": "자 이게 클릭이야 알겠지 ?\n싫은데 ? 난 멀티에서 할건데 ? 하는 새기는\n니가 맞으니까 니가 알아서 하삼\n<script"
-    }
-   ]
-  },
-  {
-   "no": 35928,
-   "title": "여고생도 이해 가능한 픽업&풀돌 필요재화.manwha",
-   "date": "2026-12-13",
-   "recommend": "15",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=35928",
-   "category": "정보",
-   "summary": "픽업 캐릭터 확보와 풀돌파에 필요한 재화를 정리한 만화 형식 글. 수치표는 원문에서 확인하세요.",
-   "images": [
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce597228f6d7888988b4e09ddab7f773bdaa59b591d546bdb0b83ffecd762ad84a166f9a07065f76670331f69f0abab4864513168",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce597228f6d7888988b4e09ddab7f773bdaa59b591d54368f0483ffead165ad84a66aaba0eeb4faddb82c391b2e9fbde52a6797be",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce597228f6d7888988b4e09ddab7f773bdaa59b591d55638d0483ffed8566addea538fea076102b2b62939340a1ac22d07229bba5"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a229139430c0fbe05c05a263f5acc1373ae49dd\">"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce597228f6d7888988b4e09ddab7f773bdaa59b591d546bdb0b83ffecd762ad84a166f9a07065f76670331f69f0abab4864513168"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce597228f6d7888988b4e09ddab7f773bdaa59b591d54368f0483ffead165ad84a66aaba0eeb4faddb82c391b2e9fbde52a6797be"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce597228f6d7888988b4e09ddab7f773bdaa59b591d55638d0483ffed8566addea538fea076102b2b62939340a1ac22d07229bba5"
-    },
-    {
-     "t": "그러니 몬붕이들은 흰티&돌핀팬츠를 입고 현명한 뽑기를 하도록 하자\n대충 만들어서 들어가는 비용은 좀 다를수있음\n메커니즘이 이렇다 정도로만 보셈\n패키지도 나중에 바뀔수있고 초회 이미 다 턴 몬붕이들도있을거라 ㅇㅇ\n<script"
-    }
-   ]
   }
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [
-  "gamewith_events",
-  "gamewith_latest",
-  "gamewith_monsters",
-  "gamewith_adventurers",
-  "gamewith_best_builds",
-  "gamewith_hero_build",
-  "gamewith_gacha",
-  "gamewith_visage"
- ],
+ "changed_sources": [],
  "dc_leaks": [
   {
    "no": 41486,
@@ -3547,74 +2779,7 @@
     "스킬 영문명 필요, 공식 수치와 다를 수 있음"
    ],
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269c334d0c0cfbe783212653a666aeeee8\">\nhttps://mhobuilds.com/armor-planner/\nArmor Planner - Monster Hunter Outlanders | MHO Builds\nSee every armor set in Monster Hunter Outlanders side by side, pick the skills you want and mix pieces, including Season 1 sets.\nmhobuilds.com"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f131d60b56cebeda9bc02d76a75c05bc9bcb193369510d4258642ef7a3f15f90a4553"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f131d60b56db1bca9bc05d06975c1fb5081b91f7f6a502179b930d19a2493cb831f58"
-    },
-    {
-     "t": "스킬 영문명을 알아야한다는 좆귀찮음이 있긴 한데 미공개방어구 17성까지 시즌스킬이랑 일반스킬 다 찾을 수 있음\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f131d60b56cebeda9bc02d76a75c05bc9bcb193369510d4258642ef7a3f15f90a4553",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f131d60b56db1bca9bc05d06975c1fb5081b91f7f6a502179b930d19a2493cb831f58"
-   ]
-  },
-  {
-   "no": 41935,
-   "title": "시즌1 모험가 한돌 특정 무기 올리는거네",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41935",
-   "category": "일반",
-   "unofficial": true,
-   "spoiler": false,
-   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2691384e0c0cd21baf11a7098633f5d039\">\nㅅㅂ 당연히 전체 한돌인줄 알고 광클했다가 대검 올렸다;\n유미아 별로래서 차액이랑 헤보 올려야했는데 개망함\n<script"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 41416,
-   "title": "S1 프레야 삽화 뭐씀?",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41416",
-   "category": "질질문",
-   "unofficial": true,
-   "spoiler": false,
-   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269c3a4d0c0c6373ab83a23a133e2b3d4e\">\n크샬 S0옵 끝났잖아\n- dc official App\n<script"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 41352,
-   "title": "시즌1 삽화 옵션 어디서봄?",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41352",
-   "category": "질질문",
-   "unofficial": true,
-   "spoiler": false,
-   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269b3e490c0ca5d380cbb429f1c1722376\">\n시즌상점에서 좀 볼수있게 해주지 시발ㅋㅋ\n클릭하니까 퀘깨라고하너ㅋㅋ 병신겜\n<script"
-    }
-   ],
+   "body": [],
    "images": []
   },
   {
@@ -4385,5 +3550,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-25T21:34:09+09:00"
+ "last_attempt_at": "2026-12-25T17:20:00+09:00"
 }
