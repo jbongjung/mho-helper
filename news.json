@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T21:34:09+09:00",
+ "checked_at": "2026-12-26T00:49:00+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -795,10 +795,65 @@
    "src": "https://game.naver.com/lounge/monsterhunteroutlanders/board/detail/8627271",
    "srcLang": "한국어",
    "ended": false
+  },
+  {
+   "kind": "공지",
+   "title": "무점검 데이터 패치 안내",
+   "ends": null,
+   "detail": "네이버 공식 라운지에 올라온 무점검 데이터 패치 공지예요. 본문이 로그인 필요로 막혀 패치 내용은 미확인이라 라운지 원문에서 확인하세요.",
+   "reward": "미확인",
+   "src": "https://game.naver.com/lounge/monsterhunteroutlanders",
+   "srcLang": "한국어",
+   "ended": false
   }
  ],
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
+  {
+   "no": "42181",
+   "title": "삽화 붓 관련 글",
+   "date": "2026-12-26",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42181",
+   "category": "일반",
+   "summary": "삽화 붓 관련 정보 글 무리 중 하나예요. 본문이 차단돼 제목만 확인했으니 세부 내용은 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 00:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "42142",
+   "title": "동반자 호감도 10 선물 주의",
+   "date": "2026-12-26",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42142",
+   "category": "일반",
+   "summary": "동반자 호감도 10 단계 선물 관련 주의 글. 본문이 차단돼 제목만 확인했으니 세부 내용은 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 00:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "42112",
+   "title": "크리스마스 선물",
+   "date": "2026-12-26",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42112",
+   "category": "개념글",
+   "summary": "크리스마스 선물 관련 개념글. 본문이 차단돼 제목만 확인했으니 보상·수령 방법은 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 00:49 점검, 제목만 확인·본문 차단)",
+   "body": [],
+   "images": []
+  },
   {
    "no": "42049",
    "title": "익스찐오 프레야 간단팁",
@@ -2966,83 +3021,6 @@
     }
    ],
    "images": []
-  },
-  {
-   "no": 38183,
-   "title": "시즌 1 패치노트 요약 번역본",
-   "date": "2026-12-19",
-   "recommend": "15",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38183",
-   "category": "정보",
-   "summary": "공식 영어 패치노트 요약 번역. 시즌0 지배자 무기 제니 전액 환급, 레어도 12~14 무기 환급(총 상한 100만 제니), 익명 의뢰→긴급 의뢰 개편, 주인공 무기·스티리아·페퍼 조정 등 시즌1 변경 핵심을 정리한 글.",
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485b3394cfd8e884451944074af59fd4861773869a2a660b159f57d6a6b538affbdcffdeb96be8318e1d630fb58",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485b3394cfd8e884451944074af59f81a31253869a5a43db10d5beded99d2a7a12eb57da4a3fc22d4953af1680b",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485b3394cfd8e884451944074af59f24667273869a1f135b12f345f728c88ddd31c12493e6d87495767b7ba5369",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485b3394cfd8e884451944074af59a94967753869a7f163b1556fcc659a4ab0cb4290f555a3908399a80c4ba38a"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2f9933480c0fe8f3dd916c12588a13d840ad9a\">\nhttps://monsterhunteroutlanders.com/en/news-molten-sun-spark-of-blue-version-update-notice1225.html\n원문은 여기\n가레나에서 올린건 아니고 레벨 인피니트 측에서 올린 건데 패치는 똑같지 않을까 해서 올림\n전체 번역은 아니고 나름 중요한 부분만 추려서 제미나이 돌림\n궁금하면 원문 ㄱㄱ"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485b3394cfd8e884451944074af59fd4861773869a2a660b159f57d6a6b538affbdcffdeb96be8318e1d630fb58"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485b3394cfd8e884451944074af59f81a31253869a5a43db10d5beded99d2a7a12eb57da4a3fc22d4953af1680b"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485b3394cfd8e884451944074af59f24667273869a1f135b12f345f728c88ddd31c12493e6d87495767b7ba5369"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485b3394cfd8e884451944074af59a94967753869a7f163b1556fcc659a4ab0cb4290f555a3908399a80c4ba38a"
-    },
-    {
-     "t": "<script"
-    }
-   ]
-  },
-  {
-   "no": 38533,
-   "title": "몬스터헌터 아웃랜더스 육성 계산기",
-   "date": "2026-12-19",
-   "recommend": "15",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38533",
-   "category": "공략",
-   "summary": "커뮤니티 육성 계산기 소개 글. 모험가·동반자(유미아·비트라나 등 신캐 포함)를 담아 부족한 제니·필요 에너지·예상 기간을 합산하고, 스크린샷으로 재료 보유량을 읽어 채우며, 의뢰 사냥 보상 2배 이벤트와 제니 수급 콘텐츠까지 반영해요. 계산기 링크는 원문에 있어요.",
-   "images": [],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2f9d38480c0f27ff747415fbed91499800185f\">\nhttps://mhopotatomogyi.github.io/outlanders-calculator/\n메인 화면\n맨 위에 부족한 제니, 필요한 에너지, 예상 기간이 나옴. 예상 기간에는 언제쯤 끝나는지 날짜랑 하루에\n쓰는 에너지도 같이 보여줌.\n캐릭터 추가\n모험가, 동반자 둘 다 지원하고, 신캐\n유미아, 비트라나, 베로나도 추가해둠\n이름, 무기, 속성으로\n검색 가능하고 희귀도, 무기, 종족, 속성으로 걸러 볼 수도 있음.\n여러 캐릭터를 한꺼번에 담아서 합산 가능함. 육성 목록은 꾹 눌러서\n드래그하면 순서 바뀌고, X 누르면 빠짐.\n각인 선택\n각인은 게임이랑 같은 모양의 표에서 칸 눌러서 켜고 끌 수 있음. 스킬\n강화, 오의, 속성 특화,\n코어 패시브, 핵심 능력치별 필요 제니도 같이 나옴.\n모험가 각인은 속성에 맞는 명석으로 알아서 계산됨.\n스샷으로 보유량 입력\n주머니 > 육성란 스크린샷 올리면 재료 보유량을 자동으로 읽어서\n채워줌. 한 화면에 다 안 나오면 스크롤해서 여러 장 같이 올리면 되고, 겹친 부분은 한 번만 셈.\n필요 에너지 계산\n부족한 재료 채우려면 의뢰 사냥(난이도 V)을 몇 번 돌아야 하는지, 에너지가 얼마나 드는지 재료별로 보여줌.\n자연 회복, 에너지병, 루타\n코인 보충 횟수(0~5회) 정하면 하루 에너지랑 루타 코인\n소모량까지 계산함.\n지금 있는 에너지랑 에너지병 개수도 넣을 수 있음.\n의뢰 사냥 보상 2배 이벤트도 반영됨. 오늘 남은 횟수만 고르면 되고, 이벤트 끝나면 자동으로 빠짐.\n제니 수급 컨텐츠\n연속 사냥, 활약도, 격투대회, 각종 교환처럼 매일, 매주, 매달\n챙기는 컨텐츠 고르면 그만큼 제니 의뢰 횟수가 줄어듦.\n이미 받은 컨텐츠는 받음 누르면 다음 초기화부터 계산하고, 초기화\n시간 지나면 자동으로 풀림. 묶음별로 모두 받음 버튼도 있음.\n사실 어려운 기능 없고 그냥 들어가보면 될거임\n의뢰 사냥 / 연속 사냥 보상은 최고 보상 기준임\n원하는 기능 있으면 댓글로 ㄱㄱ\n<script"
-    }
-   ]
-  },
-  {
-   "no": 38613,
-   "title": "ssr 캐릭터 육성 소모 재화 2짤 정리",
-   "date": "2026-12-19",
-   "recommend": "13",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38613",
-   "category": "정보",
-   "summary": "SSR 캐릭터 육성에 드는 소모 재화를 이미지 2장으로 정리한 글. 단계별 수치표는 원문 이미지에서 확인하세요.",
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485f46d4f9086dc11ffa5a59865109072993ebec98aac38e3cd346b5a47f39035053d5728e6547b1ebfef",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485f46d4f9086dc11ffa5a4cf3d1690729b38eec9d3fe3cbf8a90a424059d6c50301b190a0da5a673dccc"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2f9e3a480c0f0067b2ea22c585d28911455b82\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485f46d4f9086dc11ffa5a59865109072993ebec98aac38e3cd346b5a47f39035053d5728e6547b1ebfef"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e342f4a8e6d68c15608eaa485f46d4f9086dc11ffa5a4cf3d1690729b38eec9d3fe3cbf8a90a424059d6c50301b190a0da5a673dccc"
-    },
-    {
-     "t": "제미나이 딸깍으로 번역함\n특정명석 16000개는 회심이면 기본명석, 속성up이면 속성명석 들어간다는거임\nhttps://x.com/MHOutlanders_GW/status/2134249894260924443?a=c6dYSYyiNe1_0pER_3w&s=20\n원본 게시물\n<script"
-    }
-   ]
   }
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
