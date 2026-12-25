@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T05:34:00+09:00",
+ "checked_at": "2026-12-25T04:53:00+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -474,7 +474,7 @@
    "detail": "얼음 활 지원형 SSR. 시즌 0 종료와 함께 마감, 종료 후 상시 편입 예정 없음.",
    "reward": "스티리아",
    "src": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update",
-   "ended": true
+   "ended": false
   },
   {
    "kind": "이벤트",
@@ -483,7 +483,7 @@
    "detail": "체험 스티리아로 스테이지 클리어.",
    "reward": "루타코인 · 육성 재료",
    "src": "https://gamenavi.net/monster-hunter-outlanders/guides/events/",
-   "ended": true,
+   "ended": false,
    "srcLang": "일본어",
    "koSummary": [
     "일본어 이벤트 정리 번역: 체험 스티리아를 써서 스테이지를 깨는 체험 이벤트예요.",
@@ -497,7 +497,7 @@
    "detail": "퀘스트로 화로 레벨을 올려 보상 수령.",
    "reward": "지원형 SSR 동반자 이스타브 · 육성 보상",
    "src": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/latest-update",
-   "ended": true
+   "ended": false
   },
   {
    "kind": "이벤트",
@@ -506,7 +506,7 @@
    "detail": "로그인 체크인 보상이 날짜별로 개방.",
    "reward": "상시 모집권 총 10장",
    "src": "https://gamenavi.net/monster-hunter-outlanders/guides/events/",
-   "ended": true,
+   "ended": false,
    "srcLang": "일본어",
    "koSummary": [
     "일본어 이벤트 정리 번역: 로그인 체크인 보상이 날짜별로 열리는 보급 이벤트예요.",
@@ -520,7 +520,7 @@
    "detail": "사냥 의뢰·자유 사냥 소재 드롭 2배, 각각 하루 3회까지. 매일 05:00 KST(20:00 UTC) 횟수 리셋, 남은 횟수는 이벤트 센터에서 확인. 모험 EXP·첫 클리어 보상은 2배 아님.",
    "reward": "몬스터 소재 2배",
    "src": "https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list",
-   "ended": true,
+   "ended": false,
    "srcLang": "영어",
    "koSummary": [
     "영어 이벤트 목록 번역: 사냥 의뢰와 자유 사냥에서 몬스터 소재가 2배로 떨어져요.",
@@ -534,7 +534,7 @@
    "detail": "스티리아 모집·체험, 캠프 보급 계획 등이 시즌 0과 함께 종료. 남은 보상은 종료 전에 수령.",
    "reward": "-",
    "src": "https://gamenavi.net/monster-hunter-outlanders/guides/events/",
-   "ended": true,
+   "ended": false,
    "srcLang": "일본어",
    "koSummary": [
     "일본어 이벤트 정리 번역: 스티리아 모집·체험과 캠프 보급 계획 등이 시즌 0 종료와 함께 끝나요.",
@@ -779,102 +779,6 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
-   "no": 41241,
-   "title": "코인먹을람 긴퀘가 아니라 거몬격을 해야하는구나",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41241",
-   "category": "일반",
-   "summary": "시즌 코인은 긴급 의뢰(긴퀘)보다 거대 몬스터 격투장-마스터(거몬격) 쪽이 낫다는 시즌1 개막 직후 유저 확인 글. 캡처 중심이라 코인 수량·효율은 원문 캡처와 게임 내 보상 화면으로 확인하세요. 긴퀘를 먼저 털라는 의견 글도 있어 확정 효율로 보지 마세요.",
-   "points": [
-    "코인 수급은 거몬격 우선이라는 개막 직후 제보",
-    "수량·효율은 미확인, 게임 내 보상 화면 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": 41235,
-   "title": "모험가 4돌이 되네...",
-   "date": "2026-12-25",
-   "recommend": "1",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41235",
-   "category": "일반",
-   "summary": "시즌1 개막 뒤 모험가 돌파가 4돌까지 열린다는 캡처 글. 대상 모험가와 필요 재화는 원문 캡처와 게임 내 화면으로 확인하세요. 공식 확인 전 유저 제보예요.",
-   "points": [
-    "모험가 4돌 개방 제보 (공식 확인 전)",
-    "대상·재화는 원문 캡처 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": 41228,
-   "title": "찡오 방어구 스킬",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41228",
-   "category": "정보",
-   "summary": "진오우거 방어구 스킬을 캡처로 정리한 정보 글. 스킬명과 수치는 본문이 캡처 중심이라 원문 캡처를 확인하세요.",
-   "points": [
-    "진오우거 방어구 스킬 캡처",
-    "스킬명·수치는 원문 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": 41226,
-   "title": "연속사냥 6단계 정보",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41226",
-   "category": "일반",
-   "summary": "연속 조사 사냥 6단계 정보 글. 최소 레벨컷 54, 글쓴이 기준 4일 후 오픈이며 방어구 강화재료를 제공한다고 해요. 오픈 날짜는 게임 내 화면으로 다시 확인하세요.",
-   "points": [
-    "최소 레벨컷 54",
-    "글 기준 4일 후 오픈, 방어구 강화재료 제공"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": 41225,
-   "title": "이거 기존장비들도 15~17 신스킬 생김",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41225",
-   "category": "일반",
-   "summary": "기존 장비도 레어도 15~17 구간에서 새 스킬이 생긴다는 캡처 글. 대상 장비와 스킬 수치는 원문 캡처를 확인하세요. 시즌1 한정 신규 방어구 스킬 글과 함께 보면 돼요.",
-   "points": [
-    "기존 장비 레어도 15~17 신스킬 제보",
-    "대상·수치는 원문 캡처 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": 41219,
-   "title": "주인공 깨달음 개당50코인 2돌",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41219",
-   "category": "일반",
-   "summary": "주인공 깨달음이 개당 50코인이고 2돌과 관련된다는 캡처 글. 코인 종류와 구매처·조건은 원문 캡처와 게임 내 상점으로 확인하세요.",
-   "points": [
-    "주인공 깨달음 개당 50코인 제보",
-    "코인 종류·구매처는 미확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [],
-   "images": []
-  },
-  {
    "no": 41211,
    "title": "환상뱀 리롤 하는 법",
    "date": "2026-12-25",
@@ -913,22 +817,6 @@
      "t": "오로라 해파리 포획 공략 글. 협곡 사이에서 스폰됐는지 확인하고, 해파리는 무조건 가장 높은 곳으로 고정 동선으로 올라가니 미리 오는 위치에서 대기하면 알아서 기어온다고 해요. 1·2트 시도가 제일 쉽고 3트부터는 멀리 가니 초반에 잡는 게 좋아요. 유저 공략이라 공식 확인 전이에요."
     }
    ],
-   "images": []
-  },
-  {
-   "no": 41209,
-   "title": "지를 갤럼들 확인해라 구글플포적립이벤한다",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41209",
-   "category": "정보",
-   "summary": "결제 예정이면 구글 플레이 포인트 적립 이벤트를 확인하라는 정보 글. 기간과 적립률은 원문 캡처와 플레이스토어 화면으로 확인하세요. 세부 조건은 미확인이라 결제 전에 직접 확인이 필요해요.",
-   "points": [
-    "구글 플레이 포인트 적립 이벤트 제보",
-    "기간·적립률 미확인, 결제 전 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [],
    "images": []
   },
   {
@@ -3438,5 +3326,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-25T05:34:00+09:00"
+ "last_attempt_at": "2026-12-25T04:53:00+09:00"
 }
