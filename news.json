@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-26T00:49:00+09:00",
+ "checked_at": "2026-12-26T04:26:33+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -24,7 +24,7 @@
   "gamewith_monsters": {
    "status": 200,
    "bytes": 574824,
-   "hash": "48099f691ee33342"
+   "hash": "63f1f9493add5e7e"
   },
   "gamewith_adventurers": {
    "status": 200,
@@ -62,8 +62,8 @@
    "pages": 10,
    "leak_pages": 15,
    "total": 80,
-   "leak_new": 3,
-   "leak_total": 30,
+   "leak_new": 0,
+   "leak_total": 28,
    "leak_errors": []
   }
  },
@@ -821,7 +821,11 @@
     "미확인 — 원문에서 세부 확인 필요"
    ],
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 00:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2599334a0c0a8458085af071d97bedfcfb\">\n무~~~조건 시즌 삽화에 4속공이상 붙을 때까지 무한 리롤해서 속성별로 시즌삽화 5개 만들어놓고 남은 거를 다른 곳에 투자\n그러고 나서 시즌 말에 삽화에 쓰인 붓과 제니 일부 환불해준다 공지뜨면 리롤한 것도 돌려주냐고 무한 문의\n리터칭 한 건 안 돌려준다고 공지&답변 와도 징징대며 이미 써버린 붓 어떡하냐고 책임지라고 무한 문의, 0시즌 때는 돌려줬는데 초심 잃었냐며 무한 문의\n이러면 2시즌에 리터칭한 거까지 돌려줄거다 무조건 이렇게 하도록\n보라색 루가 2속뎀 5개 건지면 속성별로 4속공 띄워야징\n<script"
+    }
+   ],
    "images": []
   },
   {
@@ -836,7 +840,11 @@
     "미확인 — 원문에서 세부 확인 필요"
    ],
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 00:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d25993f490c0afb391bcb5f2b24fc4b5986\">\n개씨발 뭔가했네\n<script"
+    }
+   ],
    "images": []
   },
   {
@@ -851,158 +859,20 @@
     "미확인 — 원문에서 세부 확인 필요"
    ],
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 00:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": "42049",
-   "title": "익스찐오 프레야 간단팁",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42049",
-   "category": "일반",
-   "summary": "익스트림 진오우거에서 프레야 운용 간단 팁 글. 본문이 차단돼 제목만 확인했으니 세부 팁은 원문 확인이 필요해 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d25993a490c0a9158965854a123a6b468d9\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f7cbbbbba4821cd8e0d599c1e8640750eecf125ce1aceb757810f83ea9dccc00d7b58a"
+    },
+    {
+     "t": "시발 3연속 픽뚫이라니 BM 줜나 맵다\n<script"
+    }
    ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": "42046",
-   "title": "서포터들 상태이상 ㅈㄴ 안 걸리게 바껴서 어쩌지",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42046",
-   "category": "일반",
-   "summary": "시즌1 이후 서포터에게 상태이상이 잘 걸리지 않게 바뀌었다는 관찰 글. 마비·수면이 안 걸린다는 41872 글과 같은 주제일 수 있고, 패치인지 버그인지는 공식 확인 전이에요. 본문 미확인.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": "42043",
-   "title": "휘광 교환 이거 아냐?",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42043",
-   "category": "일반",
-   "summary": "개념글에도 오른 휘광 교환 관련 글. 휘광의 결정 1개당 2만 제니 교환과 관련된 내용으로 보이지만 본문이 차단돼 세부 내용은 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": "42028",
-   "title": "이게 유미에 전용 삽화인가",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42028",
-   "category": "일반",
-   "summary": "유미아 전용 삽화로 보이는 캡처 글. 삽화 이름·효과는 본문이 차단돼 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": "41976",
-   "title": "치녀 17랭 기준 장비 고점 미쳤는데?",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41976",
-   "category": "공략",
-   "summary": "공략 말머리, 레어도 17 기준 장비 고점 관련 글. 본문이 차단돼 세부 세팅은 원문 확인이 필요해 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": "41958",
-   "title": "주인공 깨달음 선택을 위한 헤보/활/해머 dps 비교",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41958",
-   "category": "정보",
-   "summary": "정보 말머리, 주인공 깨달음 선택을 위한 헤비보우건·활·해머 DPS 비교 글. 수치는 본문이 차단돼 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": "41952",
-   "title": "백양초 잠수함 패치했나?",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41952",
-   "category": "일반",
-   "summary": "백양초 관련 공지 없는 변경(잠수함 패치) 주장 글. 사실 여부는 공식 확인 전이라 미확인으로 표시해요. 본문 미확인.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": "41887",
-   "title": "유미아 이벤격대 해보고 느낀 점.....av",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41887",
-   "category": "일반",
-   "summary": "개념글에 오른 유미아 이벤트 격대 후기 글. 본문이 차단돼 세부 평가는 원문 확인이 필요해 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": "41872",
-   "title": "서포터들한테 달아놓은 마비랑 수면 안걸리네",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41872",
-   "category": "일반",
-   "summary": "서포터에게 달아놓은 마비·수면이 걸리지 않는다는 관찰 글. 42046 글과 같은 주제일 수 있고 공식 확인 전이에요. 본문 미확인.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
-   "images": []
-  },
-  {
-   "no": "41864",
-   "title": "이번 시즌전용 강화재화들",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41864",
-   "category": "일반",
-   "summary": "시즌1 전용 강화 재화를 정리한 글로 보여요. 본문이 차단돼 재화 목록은 원문 확인이 필요해 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
-   "body": [],
-   "images": []
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f7cbbbbba4821cd8e0d599c1e8640750eecf125ce1aceb757810f83ea9dccc00d7b58a"
+   ]
   },
   {
    "no": 41369,
@@ -1028,7 +898,7 @@
    "no": 41357,
    "title": "유미아 vs 케레스 1편 통나무",
    "date": "2026-12-25",
-   "recommend": "9",
+   "recommend": "10",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41357",
    "category": "정보",
    "summary": "시즌1 개막일 유미아 vs 케레스 비교 1편(통나무 딜 체크). 동일 장비·삽화(파룡 4·무예 2·회심)로 2돌/4돌/풀돌을 비교했고, 공격 옵션 끈 통나무 기준 케레스가 딜에서 밀리지 않으며 오의 전 DPS는 케레스가 앞선다는 결론이에요. 수치는 캡처 중심이라 원문 확인이 필요해요.",
@@ -1154,7 +1024,7 @@
    "no": "41861",
    "title": "정보) 갤주 쓸모있는 곳 찾았다",
    "date": "2026-12-25",
-   "recommend": "8",
+   "recommend": "10",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41861",
    "category": "정보",
    "summary": "시즌1 신규 지역 화산·용암 호수에서 융회석을 모으는 위치·방법을 정리한 정보글. 세부 위치는 원문 확인이 필요해 미확인으로 표시해요.",
@@ -1209,7 +1079,7 @@
    "no": "41725",
    "title": "용암호수 목재 42/14",
    "date": "2026-12-25",
-   "recommend": "8",
+   "recommend": "10",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41725",
    "category": "정보",
    "summary": "용암 호수 지역에서 목재를 모으는 위치를 정리한 정보글. 세부 위치는 원문 확인이 필요해 미확인으로 표시해요.",
@@ -1240,7 +1110,7 @@
    "no": 41317,
    "title": "모험가별 인연 호감도선물 정리",
    "date": "2026-12-25",
-   "recommend": "8",
+   "recommend": "9",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41317",
    "category": "정보",
    "summary": "모험가별 인연 호감도 선물 정리 정보 글. 본문이 캡처 중심이라 모험가별 선호 선물 목록은 원문 캡처를 확인하세요.",
@@ -1289,6 +1159,42 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886f441660e76db6eda9bc05d13d75c01b93069b7c55fa54003f4edb9bd0bbfa7b22f742"
+   ]
+  },
+  {
+   "no": 41495,
+   "title": "신규지역 ㅈㄴ답답해서 젤먼저해야하는 의뢰퀘",
+   "date": "2026-12-25",
+   "recommend": "5",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41495",
+   "category": "정보",
+   "summary": "신규 지역(용암 호수)이 답답하면 가장 먼저 해야 하는 의뢰 퀘스트를 캡처로 알려주는 글. 가서 말만 걸면 된다고 해요. 퀘스트 위치·대상은 원문 캡처를 확인하세요.",
+   "points": [
+    "신규 지역 먼저 할 의뢰 퀘스트 캡처",
+    "가서 말 걸면 진행"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269c324e0c0c72941c55f1dfc44aa5784d\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b18afec47e0509e0ca1bf7168e38184152a49a8c242c755e42a010d778d4947"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b1cfebe14e050990af3bfa9629ca70b84fe3748cd7d4d8a2892269d9ef1a46b"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447b8b4ef8e840e0509d0af7bfb31ab3ebe59fa1155a3761f5ee582e3bcc17534f2e"
+    },
+    {
+     "t": "걍 가서 말만 걸면됨\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b18afec47e0509e0ca1bf7168e38184152a49a8c242c755e42a010d778d4947",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b1cfebe14e050990af3bfa9629ca70b84fe3748cd7d4d8a2892269d9ef1a46b",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447b8b4ef8e840e0509d0af7bfb31ab3ebe59fa1155a3761f5ee582e3bcc17534f2e"
    ]
   },
   {
@@ -1348,6 +1254,252 @@
    "body": [
     {
      "t": "오로라 해파리 포획 공략 글. 협곡 사이에서 스폰됐는지 확인하고, 해파리는 무조건 가장 높은 곳으로 고정 동선으로 올라가니 미리 오는 위치에서 대기하면 알아서 기어온다고 해요. 1·2트 시도가 제일 쉽고 3트부터는 멀리 가니 초반에 잡는 게 좋아요. 유저 공략이라 공식 확인 전이에요."
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": "42049",
+   "title": "익스찐오 프레야 간단팁",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42049",
+   "category": "일반",
+   "summary": "익스트림 진오우거에서 프레야 운용 간단 팁 글. 본문이 차단돼 제목만 확인했으니 세부 팁은 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d25983f420c0a455676a24171b8346252f6\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886a401260b938b5eca9bc02d23c75c08fa831e1498a170dbb06be1afe077e39eb039840"
+    },
+    {
+     "t": "낙석위치로 이동 후\n초반에 슬링어로 징어1대맞춤\n징어가 달려오기전에 2스차징하고있다가\n오면 붕붕이 돌리면서 수면\n붕붕이 막타까지다들어가고 수면낙석 ㄱ\n낙석2대기록임 저거는\n동료는 아케 스티 미도리\n아케는 쉴드로 얘들 급사방지+ 힐 + 뎀증\n스티는 당연히 뎀증원툴\n미도리는 연계기데미지+ 속성공명으로 빠른부파\n중간에 섬광벌레도 꼭 써서 미도리 연계기 터쳐주고\n붕붕이쓰다가 회피로 꼭 패턴 다 피해주기 한두대맞으면 죽으니 조심\n익스만깨도 현시점 50위가능하더라\n츄라이 츄라이\n- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886a401260b938b5eca9bc02d23c75c08fa831e1498a170dbb06be1afe077e39eb039840"
+   ]
+  },
+  {
+   "no": "42046",
+   "title": "서포터들 상태이상 ㅈㄴ 안 걸리게 바껴서 어쩌지",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42046",
+   "category": "일반",
+   "summary": "시즌1 이후 서포터에게 상태이상이 잘 걸리지 않게 바뀌었다는 관찰 글. 마비·수면이 안 걸린다는 41872 글과 같은 주제일 수 있고, 패치인지 버그인지는 공식 확인 전이에요. 본문 미확인.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d25983f4d0c0afb50ee49ec36cbfea4887c\">\n껴놔도 1~3분따리는 걸리지가 않는데\n<script"
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": "42043",
+   "title": "휘광 교환 이거 아냐?",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42043",
+   "category": "일반",
+   "summary": "개념글에도 오른 휘광 교환 관련 글. 휘광의 결정 1개당 2만 제니 교환과 관련된 내용으로 보이지만 본문이 차단돼 세부 내용은 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d25983f480c0a6b2583b0cc8702be459221\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886a401760e530e3eba9bc01843a75c1e3f2c451b8d195ed1bd2c453d8a81219df24732f"
+    },
+    {
+     "t": "나 얘한테 다 바꿔먹었는데 얘 말고 다른 교환을 준대?\n- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886a401760e530e3eba9bc01843a75c1e3f2c451b8d195ed1bd2c453d8a81219df24732f"
+   ]
+  },
+  {
+   "no": "42028",
+   "title": "이게 유미에 전용 삽화인가",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42028",
+   "category": "일반",
+   "summary": "유미아 전용 삽화로 보이는 캡처 글. 삽화 이름·효과는 본문이 차단돼 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259839430c0a0b512e4d65fe972222e5af\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d161360b531b5eda9bc01d76f75c17aba8d31036069ff852ec4a9421becc031238d6e"
+    },
+    {
+     "t": "딱봐도 파밍하려면 일주일 뒤에나 가능할듯 이블죠나 리오레우스 아종이 줄거같음\n- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d161360b531b5eda9bc01d76f75c17aba8d31036069ff852ec4a9421becc031238d6e"
+   ]
+  },
+  {
+   "no": "41976",
+   "title": "치녀 17랭 기준 장비 고점 미쳤는데?",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41976",
+   "category": "공략",
+   "summary": "공략 말머리, 레어도 17 기준 장비 고점 관련 글. 본문이 차단돼 세부 세팅은 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d26913c4d0c0a90baa43d7dcb7b10e03a74\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d111660b33ae2b0a9bc01803975c1b1d79fbd5a58e5076c04701dcaf341405ce0709f"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d111660b33eeae8a9bc07d56d75c0ef8e9c28e95d35f491d406c0d8b49d876a0ea3ef"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d111660b36be7b9a9bc06d03475999d1437d01da791f1641f67553df45a312bb4ea69"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d111660b23ae1b1a9bc02de3c759a0451dedf7d1b068400584bc32577b84ed57c9ea4"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d111660b23de2bca9bc00de6f75c0b10831ec2b73efb05c5c0181038006a616f4c5d6"
+    },
+    {
+     "t": "이 세팅으로 융광 회심격 용7 격류까지 다 켜짐 ㅋㅋㅋ\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d111660b33ae2b0a9bc01803975c1b1d79fbd5a58e5076c04701dcaf341405ce0709f",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d111660b33eeae8a9bc07d56d75c0ef8e9c28e95d35f491d406c0d8b49d876a0ea3ef",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d111660b36be7b9a9bc06d03475999d1437d01da791f1641f67553df45a312bb4ea69",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d111660b23ae1b1a9bc02de3c759a0451dedf7d1b068400584bc32577b84ed57c9ea4",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d111660b23de2bca9bc00de6f75c0b10831ec2b73efb05c5c0181038006a616f4c5d6"
+   ]
+  },
+  {
+   "no": "41958",
+   "title": "주인공 깨달음 선택을 위한 헤보/활/해머 dps 비교",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41958",
+   "category": "정보",
+   "summary": "정보 말머리, 주인공 깨달음 선택을 위한 헤비보우건·활·해머 DPS 비교 글. 수치는 본문이 차단돼 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d26913e430c0a10e109a755c88a255856a2\">\n1. 헤보\n라이플링강화 + 숙련된거너\n모험단 헤보\n빙7 융앵화셋\ndps 2,670\n2. 활\n심신합일 + 활당기기완력\n모험단 활\n빙7 모으기강사5 탄도강화\ndps 2,414\n3. 빅뱅 적당히 실패한 해머\n노도의 내려치기\n모험단 해머\n빙7 융앵화\ndps 3,729\n헤보 해머 가야겠다 나는ㅋㅋㅋㅋ\n<script"
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": "41952",
+   "title": "백양초 잠수함 패치했나?",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41952",
+   "category": "일반",
+   "summary": "백양초 관련 공지 없는 변경(잠수함 패치) 주장 글. 사실 여부는 공식 확인 전이라 미확인으로 표시해요. 본문 미확인.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d26913e490c0a942941c13faba5cec1c380\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d474060e33ee1b0a9bc038235759ac50501d62575fcd8be26d2dd0c4f4ff8703928fb"
+    },
+    {
+     "t": "여기 원래 백양초 3개 나왔었는데 없어졌네??\n마을 근처도 하나 줄고\n- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d474060e33ee1b0a9bc038235759ac50501d62575fcd8be26d2dd0c4f4ff8703928fb"
+   ]
+  },
+  {
+   "no": "41887",
+   "title": "유미아 이벤격대 해보고 느낀 점.....av",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41887",
+   "category": "일반",
+   "summary": "개념글에 오른 유미아 이벤트 격대 후기 글. 본문이 차단돼 세부 평가는 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2690334c0c0a9cb7807fe7408f73292621\">\n1. 캐릭 컨셉\n저회 저가에 미친 카운터충ㅋㅋㅋ\n저회저가를 해야 자원에서 막대한 이득을 보고\n깨달음 역시도 저회저가를 해야 어마어마한 스증댐을 가져갈 수 있음\n아래는 내가 쓴 사이클들이고 양학 TA 영상 보면 적 패턴을 못보니깐 저회저가가 안돼서 그런지\n그냥 도끼모드 지속 좆까고 33333333333 하다가 병 다떨어지면 바로 오의써서 도끼모드 풀더라\n양학 TA 사이클)\n검모드) 223 223 223 223 223 223\n평타 안씀\n도끼모드) 333333332 오의 후 검모드 복귀\n깨달음 별로 없을땐 위 TA사이클이 깨달음빨 덜받아서 더 좋아보임\n2. 검모드일때\n2스를 누르면 찌르기 -> 장전베기 나가는데 찌르기에서 에너지가 한 절반은 참\n그래서 검3 -> 2스로 충전하는편 검4 한번도 안썼음\n1스로 저가하면 병충전 + 에너지 즉시 병으로 전환이라 저가 후 바로 풀파워 초고출 박는게 굉장히 이득이 큼\n초고출은 모션도 짧고 후딜도 거의 없고 병폭발 범위도 도끼 타점에 모여있는 떡버프를 받아서 난사해도 좋았음\n영상 보면 검3 2스연타 3스 검3 2스연타 3스 이지랄만 함\n3. 도끼모드일 때\n대경직 or 위험하지 않을 때 말뚝딜 = 2스 연타\n2스는 모션동안 1스로 캔슬회피가 안돼서 위험할때 막쓰면 대가리 터짐\n(3스를 저회저가 없이 그냥 쓰면 병 순식간에 털려서 유지가 안됨)\n적 공격이 올 때 = 3스 저가하거나 1스로 저회하고 3스로 대가리 깨기\n그리고 도끼모드 끝나갈 때쯤 오의 한 번 더 눌러서 검모드 6병으로 시작하기\n4. 결론\n안뽑음 ㅅㄱ\n카운터에 미친년이라 패턴빨도 좀 타고 저회저가 부담스럽기도 하고 깨달음빨도 심할것 같아서 포기함ㅋㅋㅋㅋ\n재미는 그래도 있었음\n그리고 깨달음중에 피격모션 한 번 없애는 거 대미지는 그대로 받더라\n댐감없이 그냥 직통으로 박히는듯함 고난이도에서는 처맞으면 빈사돼서 큰 의미 없을듯\n<script"
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": "41872",
+   "title": "서포터들한테 달아놓은 마비랑 수면 안걸리네",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41872",
+   "category": "일반",
+   "summary": "서포터에게 달아놓은 마비·수면이 걸리지 않는다는 관찰 글. 42046 글과 같은 주제일 수 있고 공식 확인 전이에요. 본문 미확인.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d26903c490c0aba59b5d1c615c5813b573b\">\n바뀌었나\n- dc official App\n<script"
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": "41864",
+   "title": "이번 시즌전용 강화재화들",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41864",
+   "category": "일반",
+   "summary": "시즌1 전용 강화 재화를 정리한 글로 보여요. 본문이 차단돼 재화 목록은 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-25 20:49 점검, 제목만 확인·본문 차단)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d26903d4f0c0add5fd1503287e261432fea\">\n템 갈면 다시 환수가능?\n- dc official App\n<script"
     }
    ],
    "images": []
@@ -1624,42 +1776,6 @@
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f299bb46d4bc4e08b91f97c3b2d466683938abef29f8d81a6bbf61cd95d6d2eba9d90b",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f299bb46d7e8480fb91f9393b2d43d693c6aabb03083eef414d2baf62a462b51e5806d",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f299b8988a9310f344a1e2424cba857b2b32f650cf96a4440c9da4dd875fc95af7965c"
-   ]
-  },
-  {
-   "no": 41495,
-   "title": "신규지역 ㅈㄴ답답해서 젤먼저해야하는 의뢰퀘",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41495",
-   "category": "정보",
-   "summary": "신규 지역(용암 호수)이 답답하면 가장 먼저 해야 하는 의뢰 퀘스트를 캡처로 알려주는 글. 가서 말만 걸면 된다고 해요. 퀘스트 위치·대상은 원문 캡처를 확인하세요.",
-   "points": [
-    "신규 지역 먼저 할 의뢰 퀘스트 캡처",
-    "가서 말 걸면 진행"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269c324e0c0c72941c55f1dfc44aa5784d\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b18afec47e0509e0ca1bf7168e38184152a49a8c242c755e42a010d778d4947"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b1cfebe14e050990af3bfa9629ca70b84fe3748cd7d4d8a2892269d9ef1a46b"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447b8b4ef8e840e0509d0af7bfb31ab3ebe59fa1155a3761f5ee582e3bcc17534f2e"
-    },
-    {
-     "t": "걍 가서 말만 걸면됨\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b18afec47e0509e0ca1bf7168e38184152a49a8c242c755e42a010d778d4947",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447a8b1cfebe14e050990af3bfa9629ca70b84fe3748cd7d4d8a2892269d9ef1a46b",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37234a98e4eed4864e1bc046d846345e5b3500e65dfc447b8b4ef8e840e0509d0af7bfb31ab3ebe59fa1155a3761f5ee582e3bcc17534f2e"
    ]
   },
   {
@@ -3025,14 +3141,7 @@
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
  "changed_sources": [
-  "gamewith_events",
-  "gamewith_latest",
-  "gamewith_monsters",
-  "gamewith_adventurers",
-  "gamewith_best_builds",
-  "gamewith_hero_build",
-  "gamewith_gacha",
-  "gamewith_visage"
+  "gamewith_monsters"
  ],
  "dc_leaks": [
   {
@@ -3077,7 +3186,7 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41935",
    "category": "일반",
    "unofficial": true,
-   "spoiler": true,
+   "spoiler": false,
    "summary": "시즌1 모험가 한계돌파가 특정 무기 성능을 올리는 구조라는 데이터마이닝성 주장 글. 비공식 정보이며 공식 발표와 다를 수 있고, 본문이 차단돼 세부 내용은 미확인으로 표시해요.",
    "body": [
     {
@@ -3854,5 +3963,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-25T21:34:09+09:00"
+ "last_attempt_at": "2026-12-26T04:26:33+09:00"
 }
