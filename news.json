@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T12:53:25+09:00",
+ "checked_at": "2026-12-25T17:20:00+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -778,6 +778,66 @@
  ],
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
+  {
+   "no": "41861",
+   "title": "화산 융회석 채집 정보",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41861",
+   "category": "일반",
+   "summary": "시즌1 신규 지역 화산·용암 호수에서 융회석을 모으는 위치·방법을 정리한 정보글. 세부 위치는 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41820",
+   "title": "화산 입장 퀘스트 약점 순서",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41820",
+   "category": "일반",
+   "summary": "화산 입장 퀘스트 몬스터 약점 순서를 정리한 정보글. 순서는 유저 정리 기준이라 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41748",
+   "title": "TBM 장소 정보",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41748",
+   "category": "일반",
+   "summary": "TBM 출현·진행 장소를 정리한 정보글. 세부 장소는 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": "41725",
+   "title": "용암호수 목재 채집 정보",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41725",
+   "category": "일반",
+   "summary": "용암 호수 지역에서 목재를 모으는 위치를 정리한 정보글. 세부 위치는 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
+   "body": [],
+   "images": []
+  },
   {
    "no": "41624",
    "title": "SkillWeave 12-25 update",
@@ -3965,5 +4025,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-25T12:53:25+09:00"
+ "last_attempt_at": "2026-12-25T17:20:00+09:00"
 }
