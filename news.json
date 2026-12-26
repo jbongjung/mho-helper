@@ -1,55 +1,55 @@
 {
- "checked_at": "2026-12-26T17:01:00+09:00",
+ "checked_at": "2026-12-26T20:55:11+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
-   "bytes": 230642,
-   "hash": "e8a52cea92bcf694"
+   "bytes": 231914,
+   "hash": "0bb63229181c2835"
   },
   "gamewith_latest": {
    "status": 200,
-   "bytes": 440045,
-   "hash": "ee699b3e0a7418e9"
+   "bytes": 452806,
+   "hash": "aa9807fa5c4ef42f"
   },
   "gamenavi_events": {
    "status": 200,
-   "bytes": 162204,
-   "hash": "d46d1fccae68a05c"
+   "bytes": 183935,
+   "hash": "1400e0e336469147"
   },
   "game8_dailies": {
-   "status": 202,
-   "bytes": 0,
-   "hash": "e3b0c44298fc1c14"
+   "status": 200,
+   "bytes": 235433,
+   "hash": "a72a7854ce9b5961"
   },
   "gamewith_monsters": {
    "status": 200,
-   "bytes": 574824,
-   "hash": "a6151d1462fbeb30"
+   "bytes": 574958,
+   "hash": "e4316fe12a9b45b2"
   },
   "gamewith_adventurers": {
    "status": 200,
-   "bytes": 267940,
-   "hash": "e3cd53ebeaab1deb"
+   "bytes": 269054,
+   "hash": "b016a56e60b89719"
   },
   "gamewith_best_builds": {
    "status": 200,
-   "bytes": 532379,
-   "hash": "ace5ab8b8a876503"
+   "bytes": 533993,
+   "hash": "b01fb56bd1d4f4cf"
   },
   "gamewith_hero_build": {
    "status": 200,
-   "bytes": 276960,
-   "hash": "3b80a07504238d1f"
+   "bytes": 278074,
+   "hash": "67d588bd2b8dc651"
   },
   "gamewith_gacha": {
    "status": 200,
-   "bytes": 193579,
-   "hash": "d479a02b3e4df3d6"
+   "bytes": 194693,
+   "hash": "19eb646a0b766ec5"
   },
   "gamewith_visage": {
    "status": 200,
-   "bytes": 209362,
-   "hash": "1e6f85487fc6c0b4"
+   "bytes": 210476,
+   "hash": "0db59ee7d94a73cb"
   },
   "mho_planner": {
    "status": 200,
@@ -58,12 +58,12 @@
   },
   "dc_recommend": {
    "status": 200,
-   "new_candidates": 0,
+   "new_candidates": 2,
    "pages": 10,
    "leak_pages": 15,
    "total": 80,
-   "leak_new": 0,
-   "leak_total": 28,
+   "leak_new": 2,
+   "leak_total": 30,
    "leak_errors": []
   }
  },
@@ -810,6 +810,36 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 42633,
+   "title": "익스트림 진오우거 시련46 5분 9초 유미아 플레이 영상 및 간단 공략",
+   "date": "2026-12-26",
+   "recommend": "9",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42633",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259e38480c0b490dfc7cbf2d2f07bd5ea8e9\">\n용량 문제로 유튜브 링크로 올림 ㅈㅅㅈㅅ (수익x)\n팁\n1. 초반 낙석 이후 223 쓰면 오의가 on 된다.\n바로 오의 후 첫 포효 저회 후 3 그 다음 포효도 저회나 가드 후 3스를 날려주자.\n2. 첫 패턴은 땅 두 번 찍고 꼬리로 내려 찍기 후 꼬리 돌리기인데, 조우 후 콤보를 맞춰놨으면 프레야 오의가 곧 on 될 거임. 여기서 핵심은 프레야 오의를 쓰기전에 저회를 해서 병을 채운 후 프레야 오의를 갈겨야 함. 안 그러면 벙찌게 됨.\n3. 아케니아 오의는 프레야 오의 후 3스 연타할 때 써주는게 베스트지만 동료들 살리려면 쿨마다 써줄 수 밖에 없음.\n4. 스티리아 오의는 꼭 도끼모드에서만 사용\n5. 프레야 오의는 좆같은 패턴 끊기나 검모드 현자타임 때 써서 빠르게 오의 게이지를 채우는 것도 좋다.\n6. 오의 후 오의는 마지막 공격을 꼭 맞춰주는게 좋다. 거의 6만딜임.\n7. 도끼모드 일 때 패턴을 다 저회해서 병을 채워주는 것이 좋고, 저회를 2번 이상+병이 3개 이상일 때 프레야 오의을 갈겨줘야 현자타임을 줄일 수 있다.\n마지막 오의 막타만 맞았어도 더 빨리 잡았을텐데 아쉽.\n- dc official App\n<script"
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": 42632,
+   "title": "갤주도 된다",
+   "date": "2026-12-26",
+   "recommend": "7",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42632",
+   "category": "정보",
+   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259e38490c0b644ec3c18edb26e281672f7e\">\n근데 자꾸 연행됨 ㅅㅂ\n<script"
+    }
+   ],
+   "images": []
+  },
+  {
    "no": 42589,
    "title": "비자발적 대검단 이거보고 기초알아라",
    "date": "2026-12-26",
@@ -1392,7 +1422,13 @@
     "디아블로스 아종 체력 약 20% 감소 체감, 음폭탄 증가",
     "도도가마루 불 내성, 볼가노스 섬광 주의, 진오우거 원거리 추천"
    ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 04:49 점검, 본문 확인·유저 실측)"
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 04:49 점검, 본문 확인·유저 실측)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259a3d4d0c0bb4add1a311162ff967621fb4\">\n1. 융광 리오레우스\n맵이 일반 리오레우스 맵으로 바뀜\n메테오 패턴도 사라진듯 함\n체력 줄어들음\n2.융광종 레이기에나\n낙석없이도 무난하게 깨는거보면\n체력 줄어든거 말고 다른 점은 없는듯\n3.융광종 라도발킨\n자주 안해봐서 차이점을 잘모르겠지만\n체력 조금 줄어든듯\n4. 디아블로스 아종\n체감상피가 20퍼 가까이 줄어서 낙석없이 해도 됨\n협동 10만만 나와도 클리어됨\n주변에 음폭탄 많아지고 음폭탄 무효도 안돼서 더 쉬워짐\n5. 융광종 디아블로스 아종\n바닥 균열생기면서 광격기 넣는 기술하나 생김\n체력 10퍼정도 줄인듯\n+새로나온 애들\n1.도도가마론\n직선으로 바닥훑으면서 돌진하는거랑\n불덩어리 뱉는 패턴밖에 특이한거 없음\n바닥 훑는 거리가 꽤 되기 때문에 멀티에서는 원거리들은 근거리들을 위해 섬광으로 끊어주자\n또 불덩어리 주변에 많이 뱉는 패턴도 근거리들을 위해서 섬광으로 끊어주자\n불속성 완전 내성에 체력도 많아서 시간 오래걸린다\n불덩이에 한번에 죽는거만 아니면 그렇게 어렵지 않다\n2.볼가노스\n왠만해서는 섬광을 쓰지말자\n섬광먹으면 뒤돌아서 엄청 멀리 가버린 다음에 땅으로 들어가서\n나왔다 불덩이 뱉고 들어가기를 3번 반복한다\n딜타임이 안나온다\n멀티에서는 불속성 친구 한명 데려가서 몸 녹여야한다\n솔플이면 미도리나 프레야 동료로\n이놈도 체력이 많지만 음폭탄도 있고 패턴이 그리 어렵지는 않아서\n시간만 잡아먹지 못깰정도는 아니다\n3.진오우거\n이거는 원거리가 압도적으로 편하다\n근거리는 패턴이 많아서 어렵다\n원거리하면 가끔 달려오는 건지 공격모션인지 헷갈리는 돌진모션만 조심\n랭킹하는 익스트림도 많이 해볼테니 익숙해지면 쉬울듯\n위에 두놈들보다 체력이 적어서 원거리로만 해도 1,2분 남기고 클리어 가능\n<script"
+    }
+   ],
+   "images": []
   },
   {
    "no": 42244,
@@ -1424,7 +1460,21 @@
    "points": [
     "긴급 의뢰 보상 획득·잔여 개수 표시"
    ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 04:49 점검, 본문 확인)"
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 04:49 점검, 본문 확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259a384b0c0b31c524cc5cf76295287ed63d\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37204a8c034e966da9a5df4ebf319f0e20fde3b90633ceafe529950aed67b4446377517dfe71320ee4eab806599ee4893db09de5c9aa8a86"
+    },
+    {
+     "t": "하다가 중간에 끄고 딴거 하고 오면 몇번 더먹어야되는지 기억안나서 계속 돌았는데\n이제 몇개씩 먹었는지 보이네\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37204a8c034e966da9a5df4ebf319f0e20fde3b90633ceafe529950aed67b4446377517dfe71320ee4eab806599ee4893db09de5c9aa8a86"
+   ]
   },
   {
    "no": "42181",
@@ -1441,25 +1491,6 @@
    "body": [
     {
      "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2599334a0c0a8458085af071d97bedfcfb\">\n무~~~조건 시즌 삽화에 4속공이상 붙을 때까지 무한 리롤해서 속성별로 시즌삽화 5개 만들어놓고 남은 거를 다른 곳에 투자\n그러고 나서 시즌 말에 삽화에 쓰인 붓과 제니 일부 환불해준다 공지뜨면 리롤한 것도 돌려주냐고 무한 문의\n리터칭 한 건 안 돌려준다고 공지&답변 와도 징징대며 이미 써버린 붓 어떡하냐고 책임지라고 무한 문의, 0시즌 때는 돌려줬는데 초심 잃었냐며 무한 문의\n이러면 2시즌에 리터칭한 거까지 돌려줄거다 무조건 이렇게 하도록\n보라색 루가 2속뎀 5개 건지면 속성별로 4속공 띄워야징\n<script"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42143,
-   "title": "지배자 무기 제니 반환",
-   "date": "2026-12-25",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42143",
-   "category": "일반",
-   "summary": "지배자 무기 제니 반환 관련 유저 글. 본문이 차단돼 세부 내용은 미확인이라 원문에서 확인하세요. 기존 규칙은 지배자 무기 강화·각성·담금질 제니 전액 순차 환급이에요.",
-   "points": [
-    "지배자 무기 제니 반환 (세부 미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "지배자 무기 제니 반환 관련 유저 글. 본문이 차단돼 세부 내용은 미확인이라 원문에서 확인하세요. 기존 규칙은 지배자 무기 강화·각성·담금질 제니 전액 순차 환급이에요."
     }
    ],
    "images": []
@@ -1534,7 +1565,7 @@
    "no": "41725",
    "title": "용암호수 목재 42/14",
    "date": "2026-12-25",
-   "recommend": "11",
+   "recommend": "12",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41725",
    "category": "정보",
    "summary": "용암 호수 지역에서 목재를 모으는 위치를 정리한 정보글. 세부 위치는 원문 확인이 필요해 미확인으로 표시해요.",
@@ -1774,7 +1805,7 @@
    "no": "41348",
    "title": "용암호수 목재 39/13",
    "date": "2026-12-25",
-   "recommend": "6",
+   "recommend": "8",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41348",
    "category": "정보",
    "summary": "용암 호수 목재 채집 위치 정보 글(정보 말머리). 위치는 캡처 중심이라 원문 캡처를 확인하세요.",
@@ -1801,7 +1832,7 @@
    "no": 41495,
    "title": "신규지역 ㅈㄴ답답해서 젤먼저해야하는 의뢰퀘",
    "date": "2026-12-25",
-   "recommend": "5",
+   "recommend": "7",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41495",
    "category": "정보",
    "summary": "신규 지역(용암 호수)이 답답하면 가장 먼저 해야 하는 의뢰 퀘스트를 캡처로 알려주는 글. 가서 말만 걸면 된다고 해요. 퀘스트 위치·대상은 원문 캡처를 확인하세요.",
@@ -1890,6 +1921,25 @@
    "body": [
     {
      "t": "오로라 해파리 포획 공략 글. 협곡 사이에서 스폰됐는지 확인하고, 해파리는 무조건 가장 높은 곳으로 고정 동선으로 올라가니 미리 오는 위치에서 대기하면 알아서 기어온다고 해요. 1·2트 시도가 제일 쉽고 3트부터는 멀리 가니 초반에 잡는 게 좋아요. 유저 공략이라 공식 확인 전이에요."
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": 42143,
+   "title": "지배자 무기 제니 반환",
+   "date": "2026-12-25",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42143",
+   "category": "일반",
+   "summary": "지배자 무기 제니 반환 관련 유저 글. 본문이 차단돼 세부 내용은 미확인이라 원문에서 확인하세요. 기존 규칙은 지배자 무기 강화·각성·담금질 제니 전액 순차 환급이에요.",
+   "points": [
+    "지배자 무기 제니 반환 (세부 미확인)"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
+   "body": [
+    {
+     "t": "지배자 무기 제니 반환 관련 유저 글. 본문이 차단돼 세부 내용은 미확인이라 원문에서 확인하세요. 기존 규칙은 지배자 무기 강화·각성·담금질 제니 전액 순차 환급이에요."
     }
    ],
    "images": []
@@ -2781,64 +2831,43 @@
     }
    ],
    "images": []
-  },
-  {
-   "no": 40675,
-   "title": "목재 채집시설 최적화",
-   "date": "2026-12-24",
-   "recommend": "11",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40675",
-   "category": "정보",
-   "summary": "목재 채집시설 배치 최적화 공략 글. 본문 수치로 거목 21/7, 열사 24/8, 부패 39/13(기존 30/10 대비), 찬란 24/8이 읽혀요. 배치 위치는 이미지 중심이라 원문 캡처를 확인하세요.",
-   "points": [
-    "거목 21/7 · 열사 24/8 · 부패 39/13(기존 30/10) · 찬란 24/8",
-    "세부 배치는 원문 이미지 확인"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-24 확인)",
-   "body": [
-    {
-     "t": "목재 채집시설 최적화 캡처 공략. 세부 배치는 원문 이미지를 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 40772,
-   "title": "시즌1 전반 캘린더",
-   "date": "2026-12-24",
-   "recommend": "10",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40772",
-   "category": "소식",
-   "summary": "시즌1 전반 캘린더 이미지 글. S1 전반 12/25~01/22, 용암 호수 개방, 프레야 픽업 11/27~01/22, 유미아 픽업 12/25~01/22, 지배자 챌린지 01/01~02/19, 진오우거 테마 12/25~01/07, 정체 비공개 ‘??? 습격’ 01/08~01/21이 표시돼 있어요. 캘린더 원본 이미지는 원문에서 확인하세요.",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279f3c490c0dc6f60f26af7c46aac9f297\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce690228f9dc4b699161005d07033414eb7b3cede4bc0d838c4d320150ef379e262784dd87557e62524e52806bc2c48dc0c33a843a50adf16"
-    },
-    {
-     "t": "- dc official App\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce690228f9dc4b699161005d07033414eb7b3cede4bc0d838c4d320150ef379e262784dd87557e62524e52806bc2c48dc0c33a843a50adf16"
-   ],
-   "points": [
-    "S1 전반 12/25~01/22, 유미아·프레야 픽업 ~01/22",
-    "지배자 챌린지 01/01~02/19, 진오우거 ~01/07",
-    "‘??? 습격’ 01/08~01/21 정체 비공개"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 소식 글 (2026-12-25 확인)"
   }
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [],
+ "changed_sources": [
+  "gamewith_events",
+  "gamewith_latest",
+  "gamenavi_events",
+  "game8_dailies",
+  "gamewith_monsters",
+  "gamewith_adventurers",
+  "gamewith_best_builds",
+  "gamewith_hero_build",
+  "gamewith_gacha",
+  "gamewith_visage"
+ ],
  "dc_leaks": [
+  {
+   "no": 42421,
+   "title": "스포) 데이터마이닝",
+   "date": "2026-12-26",
+   "recommend": "10",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42421",
+   "category": "일반",
+   "summary": "데이터마이닝 정보 공유 글. 비공식 정보이며 스포일러가 포함될 수 있어요. 본문이 차단돼 세부 내용은 미확인이고 공식 발표와 다를 수 있어요.",
+   "points": [
+    "데이터마이닝 공유 (비공식·스포일러, 본문 미확인)"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
+   "body": [
+    {
+     "t": "데이터마이닝 정보 공유 글. 비공식 정보이며 스포일러가 포함될 수 있어요. 본문이 차단돼 세부 내용은 미확인이고 공식 발표와 다를 수 있어요."
+    }
+   ],
+   "images": [],
+   "unofficial": true,
+   "spoiler": true
+  },
   {
    "no": 42546,
    "title": "시즌2 키린이 나올라나",
@@ -2882,25 +2911,46 @@
    "spoiler": true
   },
   {
-   "no": 42421,
-   "title": "스포 데이터마이닝",
+   "no": 42629,
+   "title": "시즌1 무기 활 삽화 질문좀",
    "date": "2026-12-26",
    "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42421",
-   "category": "일반",
-   "summary": "데이터마이닝 정보 공유 글. 비공식 정보이며 스포일러가 포함될 수 있어요. 본문이 차단돼 세부 내용은 미확인이고 공식 발표와 다를 수 있어요.",
-   "points": [
-    "데이터마이닝 공유 (비공식·스포일러, 본문 미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42629",
+   "category": "질질문",
+   "unofficial": true,
+   "spoiler": false,
+   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
    "body": [
     {
-     "t": "데이터마이닝 정보 공유 글. 비공식 정보이며 스포일러가 포함될 수 있어요. 본문이 차단돼 세부 내용은 미확인이고 공식 발표와 다를 수 있어요."
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259e39420c0b94eccc3a434fb2f11db13a23\">\n주인공 활 끼고있는데 시즌0때는 크샬 메인 서브로 속성 4개 뒀거든\n시즌1때는 메인 속성 두고 서브에 다 속성 넣는건지 아님\n크샬 깡 체급이 높으니 서브에 크샬 같은 삽화 넣는지 알려주라\n1. 속성(메인), 크샬, 속성, 속성, 속성\n2. 속성(메인), 속성, 속성, 공명, 공명\n공명같은 회심 2셋 노리고 넣을시엔 1짜리 2개 넣을까 생각중임\n<script"
     }
    ],
-   "images": [],
+   "images": []
+  },
+  {
+   "no": 42386,
+   "title": "시즌상점 덧입기 마이닝 풀린거 있냐",
+   "date": "2026-12-26",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42386",
+   "category": "일반",
    "unofficial": true,
-   "spoiler": true
+   "spoiler": false,
+   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259b334d0c0b14f7e25ca7897f1d3a9ac466\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec50c87de004b5262453d72b6f23ab43184b0f3438a3f1d7a4a7c53eef60639139cbd4a74f40ab208a0406"
+    },
+    {
+     "t": "요거 풀샷 보고싶은데\n- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec50c87de004b5262453d72b6f23ab43184b0f3438a3f1d7a4a7c53eef60639139cbd4a74f40ab208a0406"
+   ]
   },
   {
    "no": 41486,
@@ -3617,5 +3667,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-26T10:41:28+09:00"
+ "last_attempt_at": "2026-12-26T20:55:11+09:00"
 }
