@@ -2263,15 +2263,6 @@ body[data-palette="zinogre"] #glassBackdrop::after{background:linear-gradient(18
 body.immerse[data-palette="zinogre"] #fieldLayer{background-size:210% auto;background-position:62% 4%;background-repeat:no-repeat;background-color:#08141d}
 body.immerse[data-palette="zinogre"] #fieldLayer::after{background:linear-gradient(180deg,transparent 40%,rgba(8,20,29,.30) 52%,rgba(8,20,29,.92) 64%,#08141d 74%)}
 body.immerse[data-palette="zinogre"] #heroBg{background:linear-gradient(180deg,#0a1c28,#08141d 60%,#050e15)}
-
-/* ===== v.154 플로팅바 탭 전환 뒷배경 지지직 수정 =====
-   원인: 탭 콘텐츠 fade+translate 애니메이션이 글래스 main의 backdrop-filter(블러)를
-   매 프레임 다시 계산하게 만들어 고정 배경이 깜빡임. 글래스에선 이동 없이 옅은 페이드만,
-   배경 레이어는 자체 합성 레이어로 격리. */
-body[data-theme="glass"] .tab.on{animation:tabFade .18s ease}
-@keyframes tabFade{from{opacity:.4}to{opacity:1}}
-#glassBackdrop{transform:translateZ(0);backface-visibility:hidden}
-body[data-theme="glass"] main{isolation:isolate}
 </style>
 </head>
 <body>
@@ -5912,8 +5903,8 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
-  {v:"2026.12.26.154",d:"12월 26일",items:["하단 플로팅바를 누를 때 뒷배경이 지지직거리던 것을 줄였어요 — 탭 전환 애니메이션이 글래스 블러를 매 프레임 다시 계산하던 게 원인이었어요"]},
-  {v:"2026.12.26.153",d:"12월 26일",items:["감상 모드에서 진오우거 달밤 사진이 다시 보여요 — 밤 시간대 어둡게 필터가 사진까지 까맣게 죽이던 것을 고치고, 세로 화면에서 달과 진오우거가 함께 보이게 구도를 맞췄어요","도감 진오우거 이미지를 올바른 진오우거 아이콘으로 바꿨어요 — 다른 몬스터 그림이 잘못 붙어 있었어요"]},
+  {v:"2026.12.26.154",d:"12월 26일",items:["저녁 점검으로 디시 새 글을 반영했어요 — 익스트림 진오우거 시련46 유미아 공략(5분 9초) 요약을 채우고, 활 장비스킬·유미아 현상금·익스 도스쟈그라스 등 새 정보 글 10건을 더했어요 (제목만 확인한 글은 미확인 표시)","질문성 글이라 데이터 마이닝에 잘못 들어갔던 2건과 내용 없는 개념글 1건을 뺐어요"]},
+  {v:"2026.12.26.154",d:"12월 26일",items:["감상 모드에서 진오우거 달밤 사진이 다시 보여요 — 밤 시간대 어둡게 필터가 사진까지 까맣게 죽이던 것을 고치고, 세로 화면에서 달과 진오우거가 함께 보이게 구도를 맞췄어요","도감 진오우거 이미지를 올바른 진오우거 아이콘으로 바꿨어요 — 다른 몬스터 그림이 잘못 붙어 있었어요"]},
   {v:"2026.12.26.152",d:"12월 26일",items:["디시 새 정보글 20건과 데이터마이닝 2건을 더했어요 — 아케니아 회심률·속성 피해 제보, 대검 기초, 무기 해금 일정, 진오우거 일섭 1위 조합 등 (본문이 막혀 제목만 확인한 글은 미확인 표시)","네이버 공식 라운지 새 공지와 새 쿠폰은 없었어요"]},
   {v:"2026.12.26.151",d:"12월 26일",items:["진오우거 달이 무대에서도 보여요 — 달이 들어간 구도로 배경을 다시 뜨고 위치를 맞춰, 감상 모드에서도 달과 월광이 함께 보여요","시트 불투명도를 낮추면 뒤 배경이 실제로 비쳐요 — 블러와 어두운 오버레이를 줄여 배경 모양이 비쳐 보여요","캐릭터 말풍선 지지직거림을 줄였어요 — 위치를 완만히 따라가고 매 프레임 다시 재지 않아요"]},
   {v:"2026.12.26.151",d:"12월 26일",items:["진오우거 달밤의 달을 사진 속 달 하나로 정리했어요 — 하얀 공처럼 겹쳐 보이던 CSS 달을 빼고, 달에서 월광이 비스듬히 쏟아지는 빛줄기와 은은한 달빛 번짐을 얹었어요 (감상 모드에서 특히 잘 보여요)","시트 불투명도 슬라이더가 실제로 먹어요 — 낮추면 진오우거 배경이 시트 뒤로 비쳐요 (테마 기본값이 슬라이더를 덮던 것 수정)"]},
