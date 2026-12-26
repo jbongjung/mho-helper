@@ -2260,9 +2260,11 @@ body[data-palette="zinogre"] #fieldLayer{background-position:62% 18%}
 body[data-palette="zinogre"] #fieldLayer::after{background:linear-gradient(180deg,rgba(4,14,20,.10),transparent 34%,rgba(4,14,20,.08) 62%,rgba(3,10,16,.55) 100%)}
 body[data-palette="zinogre"] #glassBackdrop{background-position:62% 10%;filter:saturate(1.08) brightness(1)}
 body[data-palette="zinogre"] #glassBackdrop::after{background:linear-gradient(180deg,rgba(4,14,20,.05),rgba(4,14,20,.14) 55%,rgba(3,10,16,.38) 100%)}
-body.immerse[data-palette="zinogre"] #fieldLayer{background-size:210% auto;background-position:62% 4%;background-repeat:no-repeat;background-color:#08141d}
-body.immerse[data-palette="zinogre"] #fieldLayer::after{background:linear-gradient(180deg,transparent 40%,rgba(8,20,29,.30) 52%,rgba(8,20,29,.92) 64%,#08141d 74%)}
-body.immerse[data-palette="zinogre"] #heroBg{background:linear-gradient(180deg,#0a1c28,#08141d 60%,#050e15)}
+/* ===== v.155 감상 모드 아래 빈 공간 제거: 같은 사진을 흐리게 깔아 전체를 채우고 선명한 사진은 안개로 녹임 ===== */
+body.immerse[data-palette="zinogre"] #heroBg{inset:-36px;height:auto;background-image:var(--field-img)!important;background-size:cover;background-position:58% center;background-repeat:no-repeat;filter:blur(16px) brightness(.8) saturate(1.06);opacity:1;animation:none}
+body.immerse[data-palette="zinogre"] #heroBg::after{background:linear-gradient(180deg,rgba(6,18,26,.08),transparent 42%,rgba(5,14,21,.34) 100%)}
+body.immerse[data-palette="zinogre"] #fieldLayer{background-size:260% auto;background-position:55% 0;background-repeat:no-repeat;background-color:transparent;-webkit-mask-image:linear-gradient(180deg,#000 54%,transparent 72%);mask-image:linear-gradient(180deg,#000 54%,transparent 72%)}
+body.immerse[data-palette="zinogre"] #fieldLayer::after{background:linear-gradient(180deg,transparent 46%,rgba(6,18,26,.16) 68%,rgba(5,14,21,.30) 100%)}
 </style>
 </head>
 <body>
@@ -2285,7 +2287,7 @@ body.immerse[data-palette="zinogre"] #heroBg{background:linear-gradient(180deg,#
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.26.154</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.26.155</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2867,9 +2869,9 @@ body.immerse[data-palette="zinogre"] #heroBg{background:linear-gradient(180deg,#
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.26.154"></script>
-<script src="app.js?v=2026.12.26.154"></script>
-<script src="runner.js?v=2026.12.26.154"></script>
+<script src="data.js?v=2026.12.26.155"></script>
+<script src="app.js?v=2026.12.26.155"></script>
+<script src="runner.js?v=2026.12.26.155"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2977,7 +2979,7 @@ body.immerse[data-palette="zinogre"] #heroBg{background:linear-gradient(180deg,#
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.26.154", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.26.155", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -3121,7 +3123,7 @@ body.immerse[data-palette="zinogre"] #heroBg{background:linear-gradient(180deg,#
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.26.154";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.26.155";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -5144,7 +5146,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.26.154').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.26.155').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5903,6 +5905,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+  {v:"2026.12.26.155",d:"12월 26일",items:["감상 모드 아래 빈 공간을 없앴어요 — 달과 진오우거 사진이 화면 전체를 채우고 아래쪽은 안개처럼 부드럽게 이어져 경계선이 안 보여요"]},
   {v:"2026.12.26.154",d:"12월 26일",items:["저녁 점검으로 디시 새 글을 반영했어요 — 익스트림 진오우거 시련46 유미아 공략(5분 9초) 요약을 채우고, 활 장비스킬·유미아 현상금·익스 도스쟈그라스 등 새 정보 글 10건을 더했어요 (제목만 확인한 글은 미확인 표시)","질문성 글이라 데이터 마이닝에 잘못 들어갔던 2건과 내용 없는 개념글 1건을 뺐어요"]},
   {v:"2026.12.26.154",d:"12월 26일",items:["감상 모드에서 진오우거 달밤 사진이 다시 보여요 — 밤 시간대 어둡게 필터가 사진까지 까맣게 죽이던 것을 고치고, 세로 화면에서 달과 진오우거가 함께 보이게 구도를 맞췄어요","도감 진오우거 이미지를 올바른 진오우거 아이콘으로 바꿨어요 — 다른 몬스터 그림이 잘못 붙어 있었어요"]},
   {v:"2026.12.26.152",d:"12월 26일",items:["디시 새 정보글 20건과 데이터마이닝 2건을 더했어요 — 아케니아 회심률·속성 피해 제보, 대검 기초, 무기 해금 일정, 진오우거 일섭 1위 조합 등 (본문이 막혀 제목만 확인한 글은 미확인 표시)","네이버 공식 라운지 새 공지와 새 쿠폰은 없었어요"]},
@@ -5987,7 +5990,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.26.154",KEY="mho-release-seen";
+ var CUR="2026.12.26.155",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
