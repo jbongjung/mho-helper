@@ -1220,7 +1220,8 @@ body[data-palette="rathalos"] .fc{filter:drop-shadow(0 4px 8px rgba(232,106,44,.
 body[data-palette="village"] .fc{filter:drop-shadow(0 4px 8px rgba(230,190,110,.55)) brightness(1.06)}
 body[data-palette="deviljho"] .fc{filter:drop-shadow(0 4px 8px rgba(168,217,78,.5)) hue-rotate(6deg)}
 body[data-palette="light"] .fc{filter:drop-shadow(0 4px 7px rgba(255,179,122,.6)) brightness(1.05)}
-body[data-palette="zinogre"] #fieldLayer::before,body[data-palette="kushala"] #fieldLayer::before{background:radial-gradient(420px 220px at 70% 22%,color-mix(in srgb,var(--field-glow) 26%,transparent),transparent 70%)}
+body[data-palette="kushala"] #fieldLayer::before{background:radial-gradient(420px 220px at 70% 22%,color-mix(in srgb,var(--field-glow) 26%,transparent),transparent 70%)}
+body[data-palette="zinogre"] #fieldLayer::before{background:radial-gradient(560px 320px at 88% -4%,rgba(214,238,234,.16),transparent 70%)}
 body[data-palette="volganos"] #fieldLayer::before,body[data-palette="teo"] #fieldLayer::before{background:radial-gradient(460px 240px at 50% 88%,color-mix(in srgb,var(--field-glow) 30%,transparent),transparent 72%)}
 body[data-palette="ruga2"] #fieldLayer::before{background:radial-gradient(420px 260px at 30% 18%,color-mix(in srgb,var(--field-glow) 28%,transparent),transparent 70%)}
 body[data-palette="village"] #fieldLayer::before,body[data-palette="light"] #fieldLayer::before{background:radial-gradient(480px 260px at 24% 26%,color-mix(in srgb,var(--field-glow) 30%,transparent),transparent 72%)}
@@ -2173,11 +2174,31 @@ body[data-palette="zinogre"] #glassBackdrop{animation:zinKen 26s ease-in-out inf
 /* 달빛 글로우 + 번개 맥박 + 안개 흐름 레이어 */
 #zinFx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;display:none}
 body[data-palette="zinogre"] #zinFx{display:block}
-#zinFx .zin-moon{position:absolute;top:6%;right:-64px;width:190px;height:190px;border-radius:50%;
- background:radial-gradient(circle at 42% 40%,rgba(245,250,246,.95),rgba(205,225,220,.55) 55%,rgba(160,200,200,.12) 72%,transparent 78%);
- filter:blur(1px);opacity:.85;animation:zinMoon 7s ease-in-out infinite alternate}
-body:not(.immerse) #zinFx .zin-moon{width:120px;height:120px;right:-44px;top:4%;opacity:.7}
-@keyframes zinMoon{from{opacity:.62;transform:scale(1)}to{opacity:.95;transform:scale(1.045)}}
+/* v.150 달은 사진 속 달 하나만: CSS 하얀 원 제거, 월광이 쏟아지는 빛줄기+은은한 달빛 번짐 */
+body[data-palette="zinogre"] .stage-moon{display:none!important}
+#zinFx .zin-moon{display:none!important}
+#zinFx .zin-wash{position:absolute;inset:0;mix-blend-mode:screen;
+ background:radial-gradient(90% 62% at 88% -6%,rgba(226,242,238,.34),rgba(170,220,218,.14) 42%,transparent 72%),
+  linear-gradient(205deg,rgba(214,238,234,.16),transparent 46%);
+ animation:zinWash 9s ease-in-out infinite alternate}
+@keyframes zinWash{from{opacity:.55}to{opacity:1}}
+#zinFx .zin-rays{position:absolute;top:-24%;right:-38%;width:150%;height:135%;mix-blend-mode:screen;
+ transform-origin:82% 0;transform:rotate(24deg);
+ background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(222,244,240,.10) 52px,rgba(190,232,228,.20) 74px,rgba(222,244,240,.05) 104px,transparent 138px);
+ -webkit-mask-image:radial-gradient(78% 72% at 82% 0%,#000 0%,rgba(0,0,0,.75) 38%,transparent 78%);
+ mask-image:radial-gradient(78% 72% at 82% 0%,#000 0%,rgba(0,0,0,.75) 38%,transparent 78%);
+ filter:blur(6px);animation:zinRays 11s ease-in-out infinite alternate}
+@keyframes zinRays{from{opacity:.45;transform:rotate(22.5deg) translateX(-1.2%)}to{opacity:.9;transform:rotate(25.5deg) translateX(1.2%)}}
+#zinFx .zin-rays2{position:absolute;top:-18%;right:-30%;width:130%;height:120%;mix-blend-mode:screen;
+ transform-origin:84% 0;transform:rotate(31deg);
+ background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(200,238,232,.13) 84px,transparent 128px);
+ -webkit-mask-image:radial-gradient(72% 66% at 84% 0%,#000 0%,transparent 74%);
+ mask-image:radial-gradient(72% 66% at 84% 0%,#000 0%,transparent 74%);
+ filter:blur(9px);animation:zinRays2 14s ease-in-out infinite alternate}
+@keyframes zinRays2{from{opacity:.35;transform:rotate(29.5deg)}to{opacity:.75;transform:rotate(32.5deg)}}
+body:not(.immerse) #zinFx .zin-wash{opacity:.75}
+body:not(.immerse) #zinFx .zin-rays,body:not(.immerse) #zinFx .zin-rays2{opacity:.6}
+body.immerse #zinFx .zin-wash{animation-duration:7s}
 #zinFx .zin-pulse{position:absolute;left:8%;right:4%;top:38%;height:52%;mix-blend-mode:screen;
  background:radial-gradient(46% 42% at 46% 58%,rgba(63,226,232,.34),rgba(63,226,232,.10) 55%,transparent 75%);
  animation:zinPulse 3.8s ease-in-out infinite}
@@ -2238,7 +2259,7 @@ body.immerse.bgm-open{overflow:hidden}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.26.149</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.26.150</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2820,9 +2841,9 @@ body.immerse.bgm-open{overflow:hidden}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.26.149"></script>
-<script src="app.js?v=2026.12.26.149"></script>
-<script src="runner.js?v=2026.12.26.149"></script>
+<script src="data.js?v=2026.12.26.150"></script>
+<script src="app.js?v=2026.12.26.150"></script>
+<script src="runner.js?v=2026.12.26.150"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2930,7 +2951,7 @@ body.immerse.bgm-open{overflow:hidden}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.26.149", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.26.150", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -3074,7 +3095,7 @@ body.immerse.bgm-open{overflow:hidden}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.26.149";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.26.150";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -5090,7 +5111,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.26.149').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.26.150').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5849,10 +5870,11 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
-  {v:"2026.12.26.149",d:"12월 26일",items:["감상 모드에서 BGM 플레이어가 아래에 확실히 보여요 — 곡명과 재생/정지 버튼이 그대로 있고, 아래에 남던 창 조각과 발자국 장식은 감상 중 사라져요","진오우거 달밤 배경을 세로 고화질로 다시 떴어요 — 폰 화면에 맞게 덜 확대돼 덜 뭉개져요","진오우거 테마에선 그림판풍 환경생물 대신 뇌광충 빛무리가 궤적을 남기며 날아다녀요 — 배경도 느리게 줌·팬하고 번개 빛이 맥박처럼 빛나요 (실제 게임 영상은 아니고 정지 이미지에 움직임 연출을 얹은 거예요)"]},
-  {v:"2026.12.26.149",d:"12월 26일",items:["감상 모드 추가 — 상단 감상 버튼을 누르면 버튼·메뉴·하단 독이 내려가고 테마 배경과 BGM만 남아요. 화면을 탭하거나 닫기 버튼으로 돌아와요"]},
-  {v:"2026.12.26.149",d:"12월 26일",items:["진오우거 달밤 테마를 기본으로 바꿨어요 — 큰 달 아래 울부짖는 진오우거와 반짝이는 뇌광충이 무대에 깔리고, 처음 여는 분은 이 테마로 시작해요 (이미 고른 테마는 그대로 유지)"]},
-  {v:"2026.12.26.149",d:"12월 26일",items:["디시 글마다 링크 복사·디시에서 열기 버튼 추가 — 목록 카드와 원문 화면에서 바로 복사하거나 디시 앱/브라우저로 그 글을 열어요"]},
+  {v:"2026.12.26.150",d:"12월 26일",items:["진오우거 달밤의 달을 사진 속 달 하나로 정리했어요 — 하얀 공처럼 겹쳐 보이던 CSS 달을 빼고, 달에서 월광이 비스듬히 쏟아지는 빛줄기와 은은한 달빛 번짐을 얹었어요 (감상 모드에서 특히 잘 보여요)"]},
+  {v:"2026.12.26.150",d:"12월 26일",items:["감상 모드에서 BGM 플레이어가 아래에 확실히 보여요 — 곡명과 재생/정지 버튼이 그대로 있고, 아래에 남던 창 조각과 발자국 장식은 감상 중 사라져요","진오우거 달밤 배경을 세로 고화질로 다시 떴어요 — 폰 화면에 맞게 덜 확대돼 덜 뭉개져요","진오우거 테마에선 그림판풍 환경생물 대신 뇌광충 빛무리가 궤적을 남기며 날아다녀요 — 배경도 느리게 줌·팬하고 번개 빛이 맥박처럼 빛나요 (실제 게임 영상은 아니고 정지 이미지에 움직임 연출을 얹은 거예요)"]},
+  {v:"2026.12.26.150",d:"12월 26일",items:["감상 모드 추가 — 상단 감상 버튼을 누르면 버튼·메뉴·하단 독이 내려가고 테마 배경과 BGM만 남아요. 화면을 탭하거나 닫기 버튼으로 돌아와요"]},
+  {v:"2026.12.26.150",d:"12월 26일",items:["진오우거 달밤 테마를 기본으로 바꿨어요 — 큰 달 아래 울부짖는 진오우거와 반짝이는 뇌광충이 무대에 깔리고, 처음 여는 분은 이 테마로 시작해요 (이미 고른 테마는 그대로 유지)"]},
+  {v:"2026.12.26.150",d:"12월 26일",items:["디시 글마다 링크 복사·디시에서 열기 버튼 추가 — 목록 카드와 원문 화면에서 바로 복사하거나 디시 앱/브라우저로 그 글을 열어요"]},
   {v:"2026.12.26.145",d:"12월 26일",items:["도감에 시즌1 몬스터 7종 추가 — 진오우거(얼음 약점)·도도가마루(번개)·볼가노스(물)와 소형 가스토돈·바르노스, 융광종 소형까지 사진·약점 별점 반영 (육질은 미확인 표시)","디시 정보글 추가 — 익스트림 변경점·신규 몬스터 실측 팁, 긴급 의뢰 보상 잔여 표시, 시즌0 삽화 리롤 재화 반환 안내·아케니아 오의 회심 파티 적용 등 12건과 데이터마이닝 1건 (본문 차단으로 제목만 확인·미확인 표시)"]},
   {v:"2026.12.26.144",d:"12월 25일",items:["공식 쿠폰 mhos1go 추가 — 루타코인 200·제니 5만, 교환은 2027-02-19 04:59까지예요","유미아 GameWith 티어 SS 반영 (세팅은 미확인)","디시 정보글 4건(화산 융회석·용암호수 목재·TBM 장소·화산입장퀘 약점 순서) 추가"]},
   {v:"2026.12.25.142",d:"12월 25일",items:["시즌1 개막 반영 — 시즌 소개가 종료가 아니라 진행 중으로 표시되고, 상단 안내도 시즌1 기준으로 바뀌었어요","개막 후 디시 정보글(유미아 vs 케레스 비교, 인연 호감도 선물, 신규 지역 의뢰 등)을 개념글에 추가했어요"]},
@@ -5928,7 +5950,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.26.149",KEY="mho-release-seen";
+ var CUR="2026.12.26.150",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
@@ -6281,7 +6303,7 @@ lastY=y;tick=false})},{passive:true});})();
 (function(){
  var header=document.querySelector('header');if(!header)return;
  var fx=document.createElement('div');fx.id='zinFx';fx.setAttribute('aria-hidden','true');
- fx.innerHTML='<div class="zin-moon"></div><div class="zin-pulse"></div><div class="zin-mist"></div>';
+ fx.innerHTML='<div class="zin-wash"></div><div class="zin-rays"></div><div class="zin-rays2"></div><div class="zin-pulse"></div><div class="zin-mist"></div>';
  header.appendChild(fx);
  var cv=document.createElement('canvas');cv.id='thunderCanvas';cv.setAttribute('aria-hidden','true');
  header.appendChild(cv);
