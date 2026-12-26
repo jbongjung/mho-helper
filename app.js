@@ -1018,10 +1018,37 @@ function dcLists(){
  season.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  return {season,guide};
 }
+
+function dcLinkBtns(x){
+ if(!x||!x.url)return "";
+ return '<div class="dc-link-btns"><button type="button" class="dc-link-btn" data-dccopy="'+esc(x.url)+'" aria-label="디시 원문 링크 복사">링크 복사</button>'
+  +'<a class="dc-link-btn dc-open-btn" href="'+esc(x.url)+'" target="_blank" rel="noopener" aria-label="디시에서 원문 열기">디시에서 열기 ›</a></div>';
+}
+function dcCopyFallback(url){
+ const ta=document.createElement("textarea");ta.value=url;ta.setAttribute("readonly","");
+ ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);
+ ta.focus();ta.select();try{ta.setSelectionRange(0,url.length)}catch(e){}
+ let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+ ta.remove();return ok;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest?e.target.closest("[data-dccopy]"):null;if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ const url=b.getAttribute("data-dccopy"),orig=b.textContent;
+ const done=ok=>{b.textContent=ok?"복사됨 ✓":"복사 실패 — 길게 눌러 복사";b.classList.add("copied");
+  setTimeout(()=>{b.textContent=orig;b.classList.remove("copied")},1800)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(()=>done(true)).catch(()=>done(dcCopyFallback(url)));
+ }else done(dcCopyFallback(url));
+});
+document.addEventListener("click",e=>{
+ const a=e.target.closest?e.target.closest(".dc-open-btn"):null;
+ if(a)e.stopPropagation();
+},true);
 function renderDcList(elId,list,attr){
  const el=$(elId);if(!el)return;
- el.innerHTML=list.length?list.map((x,i)=>'<div class="row-item" role="button" tabindex="0" data-kind="'+(x.unofficial?"unofficial":"official")+'" '+attr+'="'+i+'" style="cursor:pointer"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'<b>'+esc(x.title)+'</b><div class="d">'+esc(dcPending(x)?"요약 준비 중 — 눌러서 확인":x.summary)+'</div></div><div aria-hidden="true" style="align-self:center;color:var(--muted)">›</div></div>').join(""):'<div class="row-item"><div class="d">아직 수집된 글이 없어요.</div></div>';
- el.querySelectorAll("["+attr+"]").forEach(node=>{const open=()=>openDc(list,+node.getAttribute(attr));node.addEventListener("click",open);node.addEventListener("keydown",e=>{if(e.key==="Enter")open()})});
+ el.innerHTML=list.length?list.map((x,i)=>'<div class="row-item" role="button" tabindex="0" data-kind="'+(x.unofficial?"unofficial":"official")+'" '+attr+'="'+i+'" style="cursor:pointer"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'<b>'+esc(x.title)+'</b><div class="d">'+esc(dcPending(x)?"요약 준비 중 — 눌러서 확인":x.summary)+'</div>'+dcLinkBtns(x)+'</div><div aria-hidden="true" style="align-self:center;color:var(--muted)">›</div></div>').join(""):'<div class="row-item"><div class="d">아직 수집된 글이 없어요.</div></div>';
+ el.querySelectorAll("["+attr+"]").forEach(node=>{const open=()=>openDc(list,+node.getAttribute(attr));node.addEventListener("click",e=>{if(e.target.closest(".dc-link-btns"))return;open()});node.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.target.closest(".dc-link-btns"))open()})});
 }
 function renderDcPager(pagerId,key,total){
  const el=$(pagerId);if(!el)return;
@@ -1066,6 +1093,7 @@ function openDc(list,i){
  +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>')+imgsHtml;
  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(x.title)+'</p>'
  +'<p style="margin:6px 0 0"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식 데이터 마이닝</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'</p></div>'
+ +dcLinkBtns(x)
  +'<div class="dc-tabs" role="tablist">'
  +'<button type="button" class="on" data-dctab="orig">원문</button>'
  +'<button type="button" data-dctab="sum">요약·핵심</button></div>'
