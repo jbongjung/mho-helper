@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-26T04:26:33+09:00",
+ "checked_at": "2026-12-26T10:41:28+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -24,7 +24,7 @@
   "gamewith_monsters": {
    "status": 200,
    "bytes": 574824,
-   "hash": "63f1f9493add5e7e"
+   "hash": "a6151d1462fbeb30"
   },
   "gamewith_adventurers": {
    "status": 200,
@@ -895,6 +895,37 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)"
   },
   {
+   "no": "41725",
+   "title": "용암호수 목재 42/14",
+   "date": "2026-12-25",
+   "recommend": "11",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41725",
+   "category": "정보",
+   "summary": "용암 호수 지역에서 목재를 모으는 위치를 정리한 정보글. 세부 위치는 원문 확인이 필요해 미확인으로 표시해요.",
+   "points": [
+    "미확인 — 원문에서 세부 확인 필요"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269f394e0c0c62ffe267df651312993be3\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e038ebeba9bc01de69759ad6aaadd7bdc334e04ff28a65d252ce121e1c9f25"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e039eabca9bc07d46e75c0260f58e7e232c2c2618c9249dade3a73ea93c23a"
+    },
+    {
+     "t": "- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e038ebeba9bc01de69759ad6aaadd7bdc334e04ff28a65d252ce121e1c9f25",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e039eabca9bc07d46e75c0260f58e7e232c2c2618c9249dade3a73ea93c23a"
+   ]
+  },
+  {
    "no": 41357,
    "title": "유미아 vs 케레스 1편 통나무",
    "date": "2026-12-25",
@@ -1073,37 +1104,6 @@
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d421460b93cb2bca9bc07853875c19ac514860687975319a79fece2b00a0f8e3c1ac7",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d421460b93febbba9bc06d33575c03cab2c823e7363e0ea142788e063b47bb41ca939",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886d421460b93fb7b8a9bc02823c75c15f9612dfffb09f38b20114a037175fcf3410053c"
-   ]
-  },
-  {
-   "no": "41725",
-   "title": "용암호수 목재 42/14",
-   "date": "2026-12-25",
-   "recommend": "10",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41725",
-   "category": "정보",
-   "summary": "용암 호수 지역에서 목재를 모으는 위치를 정리한 정보글. 세부 위치는 원문 확인이 필요해 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반/정보 글 (2026-12-25 16:49 점검)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269f394e0c0c62ffe267df651312993be3\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e038ebeba9bc01de69759ad6aaadd7bdc334e04ff28a65d252ce121e1c9f25"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e039eabca9bc07d46e75c0260f58e7e232c2c2618c9249dade3a73ea93c23a"
-    },
-    {
-     "t": "- dc official App\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e038ebeba9bc01de69759ad6aaadd7bdc334e04ff28a65d252ce121e1c9f25",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e039eabca9bc07d46e75c0260f58e7e232c2c2618c9249dade3a73ea93c23a"
    ]
   },
   {
@@ -3963,5 +3963,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-26T04:26:33+09:00"
+ "last_attempt_at": "2026-12-26T10:41:28+09:00"
 }
