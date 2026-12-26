@@ -2199,6 +2199,16 @@ body[data-palette="zinogre"] .stage-moon{display:none!important}
 body:not(.immerse) #zinFx .zin-wash{opacity:.75}
 body:not(.immerse) #zinFx .zin-rays,body:not(.immerse) #zinFx .zin-rays2{opacity:.6}
 body.immerse #zinFx .zin-wash{animation-duration:7s}
+/* v.150 진오우거+글래스: 불투명도 낮추면 실제로 뒤가 비치게 (어두운 오버레이·흰 번짐을 슬라이더에 연동) */
+body[data-palette="zinogre"][data-theme="glass"] #glassBackdrop::after{
+ background:linear-gradient(180deg,rgba(6,14,18,.06),rgba(6,14,18,.14) 46%,rgba(6,14,18,.34) 100%)}
+body[data-palette="zinogre"][data-theme="glass"] main{
+ background-image:radial-gradient(560px 300px at 85% -40px,color-mix(in srgb,var(--accent) calc(var(--sheet-alpha)*22%),transparent),transparent 65%),
+  linear-gradient(160deg,color-mix(in srgb,#fff calc(var(--sheet-alpha)*14%),transparent),transparent 46%);
+ backdrop-filter:blur(20px) saturate(165%);-webkit-backdrop-filter:blur(20px) saturate(165%)}
+body[data-palette="zinogre"][data-theme="glass"] main h2,body[data-palette="zinogre"][data-theme="glass"] main h3,
+body[data-palette="zinogre"][data-theme="glass"] main p,body[data-palette="zinogre"][data-theme="glass"] main li{
+ text-shadow:0 1px 8px rgba(2,12,16,.55)}
 #zinFx .zin-pulse{position:absolute;left:8%;right:4%;top:38%;height:52%;mix-blend-mode:screen;
  background:radial-gradient(46% 42% at 46% 58%,rgba(63,226,232,.34),rgba(63,226,232,.10) 55%,transparent 75%);
  animation:zinPulse 3.8s ease-in-out infinite}
@@ -3337,8 +3347,8 @@ lastY=y;tick=false})},{passive:true});})();
   if(!isFinite(v))v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(a[2]));
   return isFinite(v)?v:1;}
  function setAlpha(a,v,save){
-  if(a[0]==='sheet')document.documentElement.style.setProperty(a[2],v);
-  else document.body.style.setProperty(a[2],v);
+  /* v.150 시트도 body에: body[data-theme]의 --sheet-alpha 기본값이 :root 인라인을 덮어 슬라이더가 안 먹던 것 수정 */
+  document.body.style.setProperty(a[2],v);
   if(save)try{localStorage.setItem(a[3],v)}catch(err){}}
  try{
   var t=localStorage.getItem('mho-ui-theme');
@@ -5870,7 +5880,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
-  {v:"2026.12.26.150",d:"12월 26일",items:["진오우거 달밤의 달을 사진 속 달 하나로 정리했어요 — 하얀 공처럼 겹쳐 보이던 CSS 달을 빼고, 달에서 월광이 비스듬히 쏟아지는 빛줄기와 은은한 달빛 번짐을 얹었어요 (감상 모드에서 특히 잘 보여요)"]},
+  {v:"2026.12.26.150",d:"12월 26일",items:["진오우거 달밤의 달을 사진 속 달 하나로 정리했어요 — 하얀 공처럼 겹쳐 보이던 CSS 달을 빼고, 달에서 월광이 비스듬히 쏟아지는 빛줄기와 은은한 달빛 번짐을 얹었어요 (감상 모드에서 특히 잘 보여요)","시트 불투명도 슬라이더가 실제로 먹어요 — 낮추면 진오우거 배경이 시트 뒤로 비쳐요 (테마 기본값이 슬라이더를 덮던 것 수정)"]},
   {v:"2026.12.26.150",d:"12월 26일",items:["감상 모드에서 BGM 플레이어가 아래에 확실히 보여요 — 곡명과 재생/정지 버튼이 그대로 있고, 아래에 남던 창 조각과 발자국 장식은 감상 중 사라져요","진오우거 달밤 배경을 세로 고화질로 다시 떴어요 — 폰 화면에 맞게 덜 확대돼 덜 뭉개져요","진오우거 테마에선 그림판풍 환경생물 대신 뇌광충 빛무리가 궤적을 남기며 날아다녀요 — 배경도 느리게 줌·팬하고 번개 빛이 맥박처럼 빛나요 (실제 게임 영상은 아니고 정지 이미지에 움직임 연출을 얹은 거예요)"]},
   {v:"2026.12.26.150",d:"12월 26일",items:["감상 모드 추가 — 상단 감상 버튼을 누르면 버튼·메뉴·하단 독이 내려가고 테마 배경과 BGM만 남아요. 화면을 탭하거나 닫기 버튼으로 돌아와요"]},
   {v:"2026.12.26.150",d:"12월 26일",items:["진오우거 달밤 테마를 기본으로 바꿨어요 — 큰 달 아래 울부짖는 진오우거와 반짝이는 뇌광충이 무대에 깔리고, 처음 여는 분은 이 테마로 시작해요 (이미 고른 테마는 그대로 유지)"]},
