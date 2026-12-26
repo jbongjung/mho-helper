@@ -213,7 +213,7 @@ body.themed[data-palette="rathalos"]{--bg:#241a18;--card:#372622;--card2:#4a332c
 body.themed[data-palette="deviljho"]{--bg:#171d12;--card:#26301c;--card2:#36452a;--text:#f2f7e4;--muted:#c9d6a8;--accent:#a8d94e;--accent-soft:#3a4d1e;--sep:rgba(210,235,170,.18);background-image:radial-gradient(720px 380px at 85% -60px,rgba(168,217,78,.24),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(190,40,35,.20),transparent 65%),radial-gradient(560px 360px at 105% 72%,rgba(70,95,45,.26),transparent 65%),linear-gradient(180deg,#202a16,#171d12 320px,#12170d)}
 body.themed[data-palette="village"]{--bg:#1d2417;--card:#2b3622;--card2:#3a4a2e;--text:#f4f7e8;--muted:#c8d6ae;--accent:#7fb069;--accent-soft:#33491f;--sep:rgba(220,240,190,.18);background-image:radial-gradient(720px 380px at 85% -60px,rgba(127,176,105,.28),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(230,190,110,.18),transparent 65%),linear-gradient(180deg,#26301d,#1d2417 320px,#151b10)}
 /* 시즌1 신규 몬스터 테마 */
-body.themed[data-palette="zinogre"]{--bg:#141a26;--card:#1f2938;--card2:#2b3a4f;--text:#eef4ff;--muted:#a9c2e0;--accent:#4db2ff;--accent-soft:#173a5c;--sep:rgba(160,205,255,.20);background-image:radial-gradient(720px 380px at 85% -60px,rgba(77,178,255,.30),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(232,200,90,.20),transparent 65%),linear-gradient(180deg,#1a2334,#141a26 320px,#0f141f)}
+body.themed[data-palette="zinogre"]{--bg:#0b1620;--card:#12242f;--card2:#1a3442;--text:#eef7f4;--muted:#a9c9c2;--accent:#3fd2d8;--accent-soft:#0e3a42;--sep:rgba(140,220,215,.20);background-image:radial-gradient(720px 380px at 85% -60px,rgba(63,210,216,.24),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(232,242,238,.10),transparent 65%),linear-gradient(180deg,#10222e,#0b1620 320px,#071018)}
 body.themed[data-palette="ruga"]{--bg:#241c12;--card:#342818;--card2:#46361f;--text:#fdf3df;--muted:#dcc49a;--accent:#d8a84e;--accent-soft:#54401c;--sep:rgba(240,214,160,.20);background-image:radial-gradient(720px 380px at 85% -60px,rgba(216,168,78,.30),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(165,131,232,.16),transparent 65%),linear-gradient(180deg,#2e2416,#241c12 320px,#1a140c)}
 body.themed[data-palette="ruga2"]{--bg:#1a1228;--card:#281c3e;--card2:#382855;--text:#f4efff;--muted:#c9b8ec;--accent:#d84ae0;--accent-soft:#47245e;--sep:rgba(215,185,255,.20);background-image:radial-gradient(720px 380px at 85% -60px,rgba(216,74,224,.30),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(120,80,220,.22),transparent 65%),linear-gradient(180deg,#221638,#1a1228 320px,#120c1e)}
 body.themed[data-palette="volganos"]{--bg:#241109;--card:#361a0e;--card2:#4a2513;--text:#fff0e0;--muted:#e0b18c;--accent:#ff5a1f;--accent-soft:#5c2408;--sep:rgba(255,190,140,.20);background-image:radial-gradient(720px 380px at 85% -60px,rgba(255,90,31,.34),transparent 65%),radial-gradient(640px 420px at -10% 32%,rgba(160,30,10,.26),transparent 65%),linear-gradient(180deg,#30170b,#241109 320px,#180b05)}
@@ -892,7 +892,7 @@ body[data-theme="contrast"] .coupon code{color:#fff}
 /* ===== v.28 시안 스타일 살리기: 여유 있는 무대·달/능선·파티클·상단 캐릭터·BGM 알약 =====
    화면 스타일 4종이 시안처럼 각자 색감을 갖고, 몹 팔레트 색은 섞여 남아요.
    길드=앰버, 글래스=하늘빛 프로스트, 수첩=세이지+크림, 하이콘=검정+오렌지. */
-body[data-palette="zinogre"]{--pal-accent:#4db2ff}body[data-palette="ruga"]{--pal-accent:#d8a84e}
+body[data-palette="zinogre"]{--pal-accent:#3fd2d8}body[data-palette="ruga"]{--pal-accent:#d8a84e}
 body[data-palette="ruga2"]{--pal-accent:#d84ae0}body[data-palette="teo"]{--pal-accent:#e86a2c}
 body[data-palette="volganos"]{--pal-accent:#ff5a1f}body[data-palette="azure"]{--pal-accent:#38b6e8}
 body[data-palette="dodogama"]{--pal-accent:#5aa9e6}body[data-palette="uragaan"]{--pal-accent:#e8a13a}
@@ -1071,7 +1071,7 @@ body[data-daypart="night"] .stage-moon{top:96px;right:34px;left:auto}
    몬스터 사진을 확대해 깔던 방식(픽셀 깨짐)을 걷어내고, 각 몬스터 서식지 느낌의
    필드 풍경 레이어(원경 산·하늘 / 중경 언덕·나무·바위 / 근경 지면)로 교체.
    날씨·시간대·파티클·달·캐릭터·BGM은 그 위에 그대로 합성됨. */
-body[data-palette="zinogre"]{--field-sky1:#0a1830;--field-sky2:#1d3d63;--field-far:#21466e;--field-mid:#16304e;--field-near:#0a1a2e;--field-glow:#4db2ff}
+body[data-palette="zinogre"]{--field-sky1:#0a1a26;--field-sky2:#17394a;--field-far:#1d4658;--field-mid:#122e3e;--field-near:#06121c;--field-glow:#3fd2d8}
 body[data-palette="ruga"]{--field-sky1:#2a1e0e;--field-sky2:#5c421c;--field-far:#6e5326;--field-mid:#4a3717;--field-near:#241806;--field-glow:#e8c85a}
 body[data-palette="ruga2"]{--field-sky1:#120a26;--field-sky2:#33205e;--field-far:#3d2870;--field-mid:#28184c;--field-near:#120826;--field-glow:#d84ae0}
 body[data-palette="teo"]{--field-sky1:#2e1408;--field-sky2:#6e2f10;--field-far:#7a3a18;--field-mid:#4e2410;--field-near:#221006;--field-glow:#ff8a3d}
@@ -1301,6 +1301,12 @@ body[data-daypart="night"] .stage-moon{top:98px;left:auto;right:20%}
  animation:fieldKen 30s ease-in-out infinite alternate}
 @keyframes fieldKen{from{background-position:center 38%}to{background-position:center 50%}}
 #fieldLayer svg{display:none}
+/* ===== v.147 진오우거 달밤 기본 테마 ===== */
+body[data-palette="zinogre"] #fieldLayer{background-position:center 38%}
+body[data-palette="zinogre"] .stage-moon{display:none}
+body[data-palette="zinogre"] #glassBackdrop{background-position:center 38%}
+body[data-palette="zinogre"] header h1,body[data-palette="zinogre"] header>p{text-shadow:0 2px 16px rgba(2,12,16,.85),0 1px 3px rgba(2,12,16,.9)}
+
 #fieldLayer::after{opacity:1;mix-blend-mode:normal;
  background:linear-gradient(180deg,rgba(6,4,8,.30),rgba(6,4,8,.06) 34%,rgba(6,4,8,.18) 62%,rgba(6,4,8,.82) 100%)}
 body[data-palette="light"] #fieldLayer::after{background:linear-gradient(180deg,rgba(30,24,16,.16),rgba(30,24,16,.02) 36%,rgba(24,18,12,.30) 78%,rgba(20,14,10,.62) 100%)}
@@ -2157,7 +2163,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.26.146</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.26.147</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2739,9 +2745,9 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.26.146"></script>
-<script src="app.js?v=2026.12.26.146"></script>
-<script src="runner.js?v=2026.12.26.146"></script>
+<script src="data.js?v=2026.12.26.147"></script>
+<script src="app.js?v=2026.12.26.147"></script>
+<script src="runner.js?v=2026.12.26.147"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -2849,7 +2855,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.26.146", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.26.147", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -2930,13 +2936,13 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
   if(!hero)hero="네르기간테";
   var el=document.getElementById("heroBg");
   if(el)el.style.backgroundImage="none";var ri=document.getElementById("navRunnerImg");if(ri&&MON_IMG[hero])ri.src=MON_IMG[hero];
-  var THEME={"네르기간테":"#d92b2b","크샬다오라":"#2fa8a0","테오-테스카토르":"#e86a2c","테오 테스카토르":"#e86a2c","리오레우스":"#e2483d","레이기에나":"#5cc6d6","루가 에알다":"#a583e8","진오우거":"#4db2ff","볼가노스":"#ff5a1f","리오레우스 아종":"#38b6e8","도도가마루":"#5aa9e6","우라간킨":"#e8a13a"};
+  var THEME={"네르기간테":"#d92b2b","크샬다오라":"#2fa8a0","테오-테스카토르":"#e86a2c","테오 테스카토르":"#e86a2c","리오레우스":"#e2483d","레이기에나":"#5cc6d6","루가 에알다":"#a583e8","진오우거":"#3fd2d8","볼가노스":"#ff5a1f","리오레우스 아종":"#38b6e8","도도가마루":"#5aa9e6","우라간킨":"#e8a13a"};
   document.body.classList.add("themed");
   document.body.setAttribute("data-event-monster",hero);
-  var PALETTES=[["zinogre","진오우거 (시즌1 신규)",["#141a26","#4db2ff","#e8c85a","#a9c2e0"]],["ruga","루가 에알다",["#241c12","#d8a84e","#a583e8","#dcc49a"]],["ruga2","변모한 루가 에알다 (시즌1)",["#1a1228","#d84ae0","#a583e8","#c9b8ec"]],["teo","테오 테스카토르 (시즌1 후반)",["#26170f","#e86a2c","#e3c39c","#be3c23"]],["volganos","볼가노스 (시즌1 신규)",["#241109","#ff5a1f","#e0b18c","#a01e0a"]],["azure","리오레우스 아종 (시즌1 신규)",["#12202e","#38b6e8","#f0965a","#a8c8de"]],["dodogama","도도가마루 (시즌1 신규)",["#16202b","#5aa9e6","#f0963a","#e8eef2"]],["uragaan","우라간킨 (시즌1 신규)",["#201a12","#e8a13a","#8c8c96","#d8c096"]],["nergi","네르기간테",["#221a14","#e0322a","#e8d5b7","#6f6862"]],["kushala","크샬다오라",["#16211f","#2fa8a0","#b9d2c8","#8ca09b"]],["rathalos","리오레우스",["#241a18","#e2483d","#dcbda9","#788c96"]],["village","마을 (푸케푸케)",["#1d2417","#7fb069","#c8d6ae","#e6be6e"]],["deviljho","이블조 (공폭룡)",["#171d12","#a8d94e","#c9d6a8","#be2823"]],["light","밝은 테마 (안쟈나프)",["#f4efe6","#d92b2b","#e8d5b7","#7a6a58"]]];
+  var PALETTES=[["zinogre","진오우거 (달밤·기본)",["#0b1620","#3fd2d8","#e8f2ee","#7fb5ad"]],["ruga","루가 에알다",["#241c12","#d8a84e","#a583e8","#dcc49a"]],["ruga2","변모한 루가 에알다 (시즌1)",["#1a1228","#d84ae0","#a583e8","#c9b8ec"]],["teo","테오 테스카토르 (시즌1 후반)",["#26170f","#e86a2c","#e3c39c","#be3c23"]],["volganos","볼가노스 (시즌1 신규)",["#241109","#ff5a1f","#e0b18c","#a01e0a"]],["azure","리오레우스 아종 (시즌1 신규)",["#12202e","#38b6e8","#f0965a","#a8c8de"]],["dodogama","도도가마루 (시즌1 신규)",["#16202b","#5aa9e6","#f0963a","#e8eef2"]],["uragaan","우라간킨 (시즌1 신규)",["#201a12","#e8a13a","#8c8c96","#d8c096"]],["nergi","네르기간테",["#221a14","#e0322a","#e8d5b7","#6f6862"]],["kushala","크샬다오라",["#16211f","#2fa8a0","#b9d2c8","#8ca09b"]],["rathalos","리오레우스",["#241a18","#e2483d","#dcbda9","#788c96"]],["village","마을 (푸케푸케)",["#1d2417","#7fb069","#c8d6ae","#e6be6e"]],["deviljho","이블조 (공폭룡)",["#171d12","#a8d94e","#c9d6a8","#be2823"]],["light","밝은 테마 (안쟈나프)",["#f4efe6","#d92b2b","#e8d5b7","#7a6a58"]]];
   var EVENT_PAL={"네르기간테":"nergi","크샬다오라":"kushala","테오-테스카토르":"teo","테오 테스카토르":"teo","리오레우스":"rathalos","이블조":"deviljho","루가 에알다":"ruga","변모한 루가 에알다":"ruga2","진오우거":"zinogre","볼가노스":"volganos","리오레우스 아종":"azure","도도가마루":"dodogama","우라간킨":"uragaan"};
   var savedPal=null;try{savedPal=localStorage.getItem("mho-palette");if(savedPal==="dodogama")savedPal="dodogama"}catch(e){}
-  var curPal=(savedPal&&PALETTES.some(function(x){return x[0]===savedPal}))?savedPal:"light"; // 기본: 밝은 테마(안쟈나프), 저장된 선택은 유지
+  var curPal=(savedPal&&PALETTES.some(function(x){return x[0]===savedPal}))?savedPal:"zinogre"; // 기본: 진오우거 달밤, 저장된 선택은 유지
   var PAL_MON={"nergi":"네르기간테","kushala":"크샬다오라","teo":"테오-테스카토르","rathalos":"리오레우스","village":"푸케푸케","light":"안쟈나프","deviljho":"이블조","zinogre":"진오우거","ruga":"루가 에알다","ruga2":"변모한 루가 에알다","volganos":"볼가노스","azure":"리오레우스 아종","dodogama":"도도가마루","uragaan":"우라간킨"};
   var TEO_IMG="https://lh3.googleusercontent.com/TTX2GHKWdFVTlt6VraFLpuXcVl0d1bqhylFaapsRKOH7KfNOdApQrXorCsgOdDZkzdpv3qUfs0I1IAdOIVtIQDyfRAL6Mv6PiJM=s0-e365";
   // 시즌1 공식 발표 사진 (© CAPCOM / Proxima Beta) — 신규 몹 히어로 배경
@@ -2993,7 +2999,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.26.146";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.26.147";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -3044,7 +3050,7 @@ body.sheet-open .stage-mist,body.sheet-open .stage-sweep{animation-play-state:pa
  var sel=document.getElementById("bgmSel"),btn=document.getElementById("bgmBtn"),desc=document.getElementById("bgmDesc"),embed=document.getElementById("bgmEmbed");
  if(!sel||!btn)return;
  Object.keys(THEMES).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});
- try{var saved=localStorage.getItem("mho-bgm-theme");if(saved&&THEMES[saved])sel.value=saved;else if(!savedPal)sel.value="안쟈나프 (만악룡)"}catch(e){}
+ try{var saved=localStorage.getItem("mho-bgm-theme");if(saved&&THEMES[saved])sel.value=saved;else if(!savedPal)sel.value="진오우거 (뇌랑룡)"}catch(e){}
  function showDesc(){
   if(desc)desc.textContent=THEMES[sel.value].desc;
   var t=document.getElementById("bgmTitle");if(t)t.textContent=sel.value;
@@ -4988,6 +4994,7 @@ lastY=y;tick=false})},{passive:true});})();
  function bgStyle(){try{var v=localStorage.getItem('mho-bg-style')||'photo';return v==='water'?'oil':v}catch(e){return 'photo'}}
  function bgMode(){try{return localStorage.getItem('mho-bg-mode')||'fixed'}catch(e){return 'fixed'}}
  function fileFor(pal){
+  if(pal==='zinogre'&&bgMode()!=='rotate')return 'zinogre-moon'; // 진오우거 달밤 스크린샷 배경
   var st=bgStyle();
   if(st==='paint'&&bgMode()!=='rotate')return pal;
   var region=(bgMode()==='rotate'&&rotateIdx>=0)?REGIONS[rotateIdx]:(REGION[pal]||'giantwood');
@@ -5008,7 +5015,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.26.146').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.26.147').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5767,7 +5774,8 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
-  {v:"2026.12.26.146",d:"12월 26일",items:["디시 글마다 링크 복사·디시에서 열기 버튼 추가 — 목록 카드와 원문 화면에서 바로 복사하거나 디시 앱/브라우저로 그 글을 열어요"]},
+  {v:"2026.12.26.147",d:"12월 26일",items:["진오우거 달밤 테마를 기본으로 바꿨어요 — 큰 달 아래 울부짖는 진오우거와 반짝이는 뇌광충이 무대에 깔리고, 처음 여는 분은 이 테마로 시작해요 (이미 고른 테마는 그대로 유지)"]},
+  {v:"2026.12.26.147",d:"12월 26일",items:["디시 글마다 링크 복사·디시에서 열기 버튼 추가 — 목록 카드와 원문 화면에서 바로 복사하거나 디시 앱/브라우저로 그 글을 열어요"]},
   {v:"2026.12.26.145",d:"12월 26일",items:["도감에 시즌1 몬스터 7종 추가 — 진오우거(얼음 약점)·도도가마루(번개)·볼가노스(물)와 소형 가스토돈·바르노스, 융광종 소형까지 사진·약점 별점 반영 (육질은 미확인 표시)","디시 정보글 추가 — 익스트림 변경점·신규 몬스터 실측 팁, 긴급 의뢰 보상 잔여 표시, 시즌0 삽화 리롤 재화 반환 안내·아케니아 오의 회심 파티 적용 등 12건과 데이터마이닝 1건 (본문 차단으로 제목만 확인·미확인 표시)"]},
   {v:"2026.12.26.144",d:"12월 25일",items:["공식 쿠폰 mhos1go 추가 — 루타코인 200·제니 5만, 교환은 2027-02-19 04:59까지예요","유미아 GameWith 티어 SS 반영 (세팅은 미확인)","디시 정보글 4건(화산 융회석·용암호수 목재·TBM 장소·화산입장퀘 약점 순서) 추가"]},
   {v:"2026.12.25.142",d:"12월 25일",items:["시즌1 개막 반영 — 시즌 소개가 종료가 아니라 진행 중으로 표시되고, 상단 안내도 시즌1 기준으로 바뀌었어요","개막 후 디시 정보글(유미아 vs 케레스 비교, 인연 호감도 선물, 신규 지역 의뢰 등)을 개념글에 추가했어요"]},
@@ -5843,7 +5851,7 @@ lastY=y;tick=false})},{passive:true});})();
   {v:"2026.12.20.60~64",d:"12월 20일",items:["개념글 시즌정보/정보공략 분리, 5개씩 페이지","알람 아이콘 DR 배지 + 테마 캐릭터","캐릭터 혼잣말 자주"]},
   {v:"2026.12.20.48~59",d:"12월 20일",items:["길드 공지 — 누구나 올릴 수 있고 모두에게 같은 공지","배경이 시간대 따라 노을·밤색으로 물듦","투명도 슬라이더(시트·카드·플로팅 독)","DR/DRC 팀 표시, 현진 합류"]}
  ];
- var CUR="2026.12.26.146",KEY="mho-release-seen";
+ var CUR="2026.12.26.147",KEY="mho-release-seen";
  var sheet=document.getElementById("notesSheet"),box=document.getElementById("notesBox");
  if(!sheet||!box)return;
  function itemHtml(n,openIt){
