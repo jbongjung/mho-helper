@@ -2952,9 +2952,9 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.27.175"></script>
-<script src="app.js?v=2026.12.27.175"></script>
-<script src="runner.js?v=2026.12.27.175"></script>
+<script src="data.js?v=2026.12.27.176"></script>
+<script src="app.js?v=2026.12.27.176"></script>
+<script src="runner.js?v=2026.12.27.176"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -3062,7 +3062,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.27.175", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.27.176", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -3206,7 +3206,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.175";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.176";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -5229,7 +5229,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.27.175').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.27.176').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5988,7 +5988,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
-   {v:"2026.12.27.175",d:"12월 27일",items:["추천 세팅 자동채우기가 덜 들어가던 걸 고쳤어요 — 세팅 해보기 장비 데이터(7세트)에 없는 부위도 이름은 채워지고, 스킬 데이터가 없는 부위만 합산에서 빠져요"]},
+   {v:"2026.12.27.176",d:"12월 27일",items:["추천 세팅 자동채우기가 덜 들어가던 걸 고쳤어요 — 세팅 해보기 장비 데이터(7세트)에 없는 부위도 이름은 채워지고, 스킬 데이터가 없는 부위만 합산에서 빠져요","주인공 무기군을 고르면 아래 무기 목록은 그 무기군만 떠요. 모험가도 자기 무기만 떠요"]},
    {v:"2026.12.27.174",d:"12월 27일",items:["속성 선택을 글자 대신 불·물·번개·얼음·용 모양 아이콘으로 바꿨어요"]},
    {v:"2026.12.27.173",d:"12월 27일",items:["아래 접기 4개를 참고 DB 하나로 합쳤어요 — 분류·검색으로 티어·도감·특훈·내 기록을 한 번만 봐요","삽화 세팅 테스트가 위 세팅 해보기와 중복이라 없앴어요. 삽화는 위에서 세팅하고, 아래 DB에서는 가이드·도감만 봐요"]},
    {v:"2026.12.27.172",d:"12월 27일",items:["캐릭터 선택을 가나다순 풀다운으로 바꿨어요 — 칩이 길게 나열돼 스크롤이 길던 걸 줄였어요. 무기·속성도 풀다운으로 압축했어요"]},
@@ -6642,7 +6642,7 @@ var WEAPONS=[
 var ELEMUP=[[0,0],[3,8],[6,15],[9,23],[12,30],[16,40],[20,50],[28,70]];
 var VCOST=[3,3,4,1,1];
 var VOPT={4:{'회심':2.80,'오의':2.89},3:{'속성':3.91,'오의':2.67},1:{'회심':1.47,'속성':2.49,'오의':1.45}};
-var state={weapon:'용',rarity:15,sel:[null,null,null,null,null],open:-1,core:0,vsel:[0,1,1,1,2],vopt:[['속성','오의'],['속성','오의'],['회심','오의'],['회심','오의'],['회심','오의']],voptVal:[[null,null],[null,null],[null,null],[null,null],[null,null]],buddy:0,wpn:0,wpnCustom:[null,null,null]};
+var state={weapon:'용',rarity:15,sel:[null,null,null,null,null],open:-1,core:0,vsel:[0,1,1,1,2],vopt:[['속성','오의'],['속성','오의'],['회심','오의'],['회심','오의'],['회심','오의']],voptVal:[[null,null],[null,null],[null,null],[null,null],[null,null]],buddy:0,wpn:0,wpnType:'',wpnCustom:[null,null,null]};
 try{var saved=JSON.parse(localStorage.getItem('mho-armor-sim')||'null');if(saved){if(saved.sel)state.sel=saved.sel;state.weapon=saved.weapon||'용';state.rarity=saved.rarity||15;if(saved.vsel)state.vsel=saved.vsel;if(saved.vopt)state.vopt=saved.vopt.map(function(v,vi){if(Array.isArray(v))return v;var alt=Object.keys(VOPT[VCOST[vi]]).filter(function(o){return o!==v})[0];return [v,alt||v];});
 if(saved.voptVal)state.voptVal=saved.voptVal.map(function(v){return Array.isArray(v)?v:[v,null];});if(saved.core!=null)state.core=saved.core;if(saved.buddy!=null)state.buddy=saved.buddy;if(saved.wpn!=null)state.wpn=saved.wpn;if(saved.wpnCustom)state.wpnCustom=saved.wpnCustom;}}catch(e){}
 function save(){try{localStorage.setItem('mho-armor-sim',JSON.stringify({sel:state.sel,weapon:state.weapon,rarity:state.rarity,vsel:state.vsel,vopt:state.vopt,voptVal:state.voptVal,core:state.core,buddy:state.buddy,wpn:state.wpn,wpnCustom:state.wpnCustom}))}catch(e){}}
@@ -6667,7 +6667,7 @@ function render(){
   wlab.innerHTML='<b>무기</b> '+(cw[1]?cw[1]+' · ':'')+cw[0]+' · 공격력 '+(state.wpnCustom[0]!=null?state.wpnCustom[0]:cw[3])+' · '+cw[2]+' '+(state.wpnCustom[1]!=null?state.wpnCustom[1]:cw[4])+' · 회심 '+(state.wpnCustom[2]!=null?state.wpnCustom[2]:cw[5])+'%';
   wp.appendChild(wlab);
   var wsel=document.createElement('select');wsel.className='uni-select';wsel.setAttribute('aria-label','무기 고르기');
-  WEAPONS.forEach(function(wd,wi){var op=document.createElement('option');op.value=wi;
+  WEAPONS.forEach(function(wd,wi){if(state.wpnType&&wd[1]&&wd[1]!==state.wpnType)return;var op=document.createElement('option');op.value=wi;
    op.textContent=(wd[1]?wd[1]+' · ':'')+wd[0]+' · 공격력 '+wd[3]+' · '+wd[2]+' '+wd[4]+' · 회심 '+wd[5]+'%';
    if(state.wpn===wi)op.selected=true;wsel.appendChild(op);});
   wsel.addEventListener('change',function(){var wi=+wsel.value,wd=WEAPONS[wi];state.wpn=wi;
@@ -6821,8 +6821,16 @@ if(presetBtn)presetBtn.addEventListener('click',function(){preset([[0,0],[0,1],[
 var clear=document.getElementById('simClear');
 if(clear)clear.addEventListener('click',function(){state.sel=[null,null,null,null,null];state.open=-1;save();render();});
 function normName(x){return String(x||'').replace(/[\u2160-\u2169]/g,'').replace(/\s+/g,'').replace(/\(.*?\)/g,'');}
-window.MHO_SIM={apply:function(opt){
+function setWeaponType(t){state.wpnType=t||'';
+ if(state.wpnType){var cur=WEAPONS[state.wpn];
+  if(!cur||(cur[1]&&cur[1]!==state.wpnType)){
+   var pick=-1;WEAPONS.forEach(function(wd,wi){if(pick<0&&wd[1]===state.wpnType&&(wd[2]===state.weapon||state.weapon==='무속성'))pick=wi;});
+   if(pick<0)WEAPONS.forEach(function(wd,wi){if(pick<0&&wd[1]===state.wpnType)pick=wi;});
+   if(pick>=0){state.wpn=pick;state.wpnCustom=[null,null,null];}}}
+ save();render();}
+window.MHO_SIM={setWeaponType:setWeaponType,apply:function(opt){
  opt=opt||{};
+ if(opt.weaponType!==undefined)state.wpnType=opt.weaponType||'';
  if(opt.element)state.weapon=opt.element;
  state.rarity=15;state.open=-1;state.voptVal=[[null,null],[null,null],[null,null],[null,null],[null,null]];
  var missing=[];
@@ -6835,6 +6843,7 @@ window.MHO_SIM={apply:function(opt){
  if(opt.set){var hits=[];VSETS.forEach(function(v,vi){if(opt.set.indexOf(v[0])>=0)hits.push(vi);});
    if(hits.length)state.vsel=[hits[0],hits[0],hits[0],hits[0],hits[1]!=null?hits[1]:hits[0]];}
  if(opt.buddy){BUDDIES.forEach(function(b,bi){if(b[0]===opt.buddy)state.buddy=bi;});}
+ if(state.wpnType){var cur2=WEAPONS[state.wpn];if(!cur2||(cur2[1]&&cur2[1]!==state.wpnType)){var pk=-1;WEAPONS.forEach(function(wd,wi){if(pk<0&&wd[1]===state.wpnType&&wd[2]===state.weapon)pk=wi;});if(pk<0)WEAPONS.forEach(function(wd,wi){if(pk<0&&wd[1]===state.wpnType)pk=wi;});if(pk>=0){state.wpn=pk;state.wpnCustom=[null,null,null];}}}
  save();render();
  return missing;
 },render:render};
@@ -6904,6 +6913,7 @@ function render(){
  var elements=document.getElementById('uniElements');elements.innerHTML='';
  var btns=document.getElementById('uniRecBtns');btns.innerHTML='';
  var detail=document.getElementById('uniRecDetail');
+ if(window.MHO_SIM&&window.MHO_SIM.setWeaponType)window.MHO_SIM.setWeaponType(st.char==='주인공'?st.weapon:((curChar()||{}).weapon||''));
  if(st.char==='주인공'){
   weapons.appendChild(selectEl(HERO_WEAPONS.map(function(w){return [w.name,w.name+' · '+w.tier];}),st.weapon,function(v){st.weapon=v;save();render();},'무기 고르기'));
   var erow=document.createElement('div');erow.className='el-row';
