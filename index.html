@@ -2518,16 +2518,17 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <p class="uni-label">장비</p>
 <div id="simTabGear">
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="simWeapon"></div>
+<div id="simWeaponPick" style="margin-bottom:10px"></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="simRarity"></div>
 <div id="simSlots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px"></div>
 <div id="simPicker" style="margin-top:12px"></div>
 </div>
-<p class="uni-label">삽화 · 기본값은 추천 세팅 기준, 수치는 직접 입력 가능</p>
+<p class="uni-label">삽화 · 슬롯당 옵션 2개, 기본값은 추천 세팅 기준, 수치는 직접 입력 가능</p>
 <div id="simTabVisage"><div id="simVisage"></div></div>
 <p class="uni-label">동반자</p>
 <div id="simTabBuddy"><div id="simBuddy"></div></div>
 <div class="group flush" id="simFinal" style="padding:12px;margin-bottom:12px"></div>
-<p class="small" style="margin-top:12px">👍는 추천 세팅에 들어가는 부위예요. 장비 7세트(융광종 리오하트·리오하트·디아네로·디아블로스·본·타로스·오우비트) 기준이고, S1 시즌 스킬은 <a href="https://mhobuilds.com/season-1/new-skills/" target="_blank" rel="noopener">mhobuilds 시즌1 신규 스킬 목록</a>(시즌 시작 전 예측·미확인)과 GameWith JP 멸망의 격류 페이지(12/25, 본메일·타로스코일 확인)를 나눠 표시해요. 전수 아카이빙은 <a href="https://mhoskillweave.github.io/MHO-Skillweave/" target="_blank" rel="noopener">SkillWeave</a>(디시 41624, 12/26 S1 스킬 29종 반영)가 더 넓어요. 삽화 옵션은 기본값 Lv.1 상옵이고 직접 입력한 수치가 있으면 그걸로 합산해요. 무기 자체 스킬은 제외예요. 2026-12-27 확인.</p>
+<p class="small" style="margin-top:12px">👍는 추천 세팅에 들어가는 부위예요. 장비 7세트(융광종 리오하트·리오하트·디아네로·디아블로스·본·타로스·오우비트) 기준이고, S1 시즌 스킬은 <a href="https://mhobuilds.com/season-1/new-skills/" target="_blank" rel="noopener">mhobuilds 시즌1 신규 스킬 목록</a>(시즌 시작 전 예측·미확인)과 GameWith JP 멸망의 격류 페이지(12/25, 본메일·타로스코일 확인)를 나눠 표시해요. 전수 아카이빙은 <a href="https://mhoskillweave.github.io/MHO-Skillweave/" target="_blank" rel="noopener">SkillWeave</a>(디시 41624, 12/26 S1 스킬 29종 반영)가 더 넓어요. 삽화 옵션은 슬롯당 2개씩 들어가고, 기본값 Lv.1 상옵에 직접 입력한 수치가 있으면 그걸로 합산해요. 무기 수치는 GameWith 무기별 최강 장비(2026-12-26 기준)와 mhobuilds 무기 목록에서 확인한 것만 넣었고, 출처마다 기준 레어도가 달라 직접 입력으로 내 무기 수치에 맞출 수 있어요. 최종 스탯은 무기+스킬+삽화+동반자 합산이고, 캐릭터 레벨·기념품·삽화 장비 자체의 고정 공격력/속성공격력은 출처에 전수 데이터가 없어 제외했어요(미확인). 예상 딜 지수는 mhobuilds 대미지 계산식(물리=공격력, 속성=속성값×속성 보너스, 회심 1.25배 기대값) 기준 상대 지수예요 — 모션값·육질·조건부 버프는 빠져서 실제 대미지가 아니에요. 2026-12-27 확인.</p>
 </div>
 <details class="uni-fold" id="fold-hero"><summary>주인공 티어 · 돌파 · 내 기록</summary><div class="settings-panel on" id="settings-hero">
 <div class="seg" data-seg="hero">
@@ -2960,9 +2961,9 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.27.170"></script>
-<script src="app.js?v=2026.12.27.170"></script>
-<script src="runner.js?v=2026.12.27.170"></script>
+<script src="data.js?v=2026.12.27.171"></script>
+<script src="app.js?v=2026.12.27.171"></script>
+<script src="runner.js?v=2026.12.27.171"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -3070,7 +3071,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.27.170", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.27.171", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -3214,7 +3215,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.170";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.171";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -5237,7 +5238,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.27.170').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.27.171').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5996,6 +5997,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+   {v:"2026.12.27.171",d:"12월 27일",items:["세팅 해보기 삽화 옵션을 슬롯당 2개씩 고를 수 있게 했어요 — 옵션1·옵션2를 각각 속성/회심/오의 중에서 고르고 수치도 따로 직접 입력할 수 있어요. 최종 합산에 두 옵션 다 들어가요","삽화 슬롯 행을 압축했어요 — 세트 칩은 옆으로 밀어서 고르는 한 줄로 줄였어요","무기까지 골라서 최종 공격력·속성공격력·회심률·오의 충전과 예상 딜 지수를 보여줘요 — 무기 수치는 직접 입력으로도 맞출 수 있고, 계산식은 mhobuilds 대미지 가이드 기준 상대 지수예요"]},
    {v:"2026.12.27.165",d:"12월 27일",items:["유미아 카드에 얼굴 이미지를 넣었어요 — 보라색 ‘유’ 글자 프사 대신 게임 스크린샷에서 크롭한 얼굴이 보여요. 다른 모험가는 전부 얼굴 이미지가 있어요"]},
    {v:"2026.12.27.170",d:"12월 27일",items:["세팅 탭을 하나로 합쳤어요 — 맨 위에서 캐릭터·무기·속성을 고르면 추천 세팅 버튼이 뜨고, 누르면 아래 세팅 해보기(장비·삽화·동반자·최종 합산)에 바로 채워져요","주인공·모험가·삽화 가이드·동반자로 쪼개져 있던 하위 탭은 아래 접기 섹션으로 옮겨 그대로 볼 수 있어요. 세팅 해보기 아래가 빈 화면으로 보이던 문제도 이 구조로 없어졌어요","추천 세팅 버튼을 누르면 장비·삽화·동반자가 자동채우기로 파파박 들어가요. 동반자(냥이) 버프도 최종 합산에 넣었어요 — 동반자를 고르면 버프 효과와 속성 공격·회심률 같은 스탯이 최종 스킬·스탯에 같이 떠요"]},
    {v:"2026.12.27.167",d:"12월 27일",items:["세팅 해보기를 깔끔하게 합쳤어요 — 추천 세팅 버튼(유미아 ①②)을 누르면 장비·삽화·동반자가 한 번에 채워지고, 최종 스킬·스탯이 맨 위에 딱 떠요. 추천 부위에는 👍 표시가 붙어요","삽화(코어·세트·옵션 합산)와 동반자까지 골라 바꿀 수 있어요. 시즌 스킬은 mhobuilds 목록(예측·미확인)과 SkillWeave를 참고해 부위별로 나눠 표시해요 — 유미아 ② 구성에서 멸망의 격류 3부위가 재현돼요"]},
@@ -6622,11 +6624,33 @@ var BUDDIES=[
 ['제르타','S·교란',0,'발도 공격 명중 시 불 피해 증가 · 오의로 몬스터 수면(첫 타 2배)',['수면 오의 (첫 타 2배)']],
 ['에이비','S·교란',0,'오의 자동 포대로 몬스터 마비 · 제압된 몬스터에게 파티 피해 +2%',['마비 오의','파티 피해 +2% (제압 시)']],
 ['없음','',0,'',[]]];
+/* 무기: [이름,종류,속성,공격력,속성값,회심%] GameWith 최강 장비 12/26 기준, ★는 mhobuilds 목록 기준(레어도 기준 다름) */
+var WEAPONS=[
+['융광종 증오의불꽃Ⅵ ★','차지액스','용',1071,535,6.3],
+['융광종 염부 액셀리온Ⅵ','차지액스','불',997,498,3],
+['융광종 화룡의강궁Ⅵ','활','불',997,498,3],
+['융광종 비뢰궁이테카가치Ⅵ','활','번개',997,498,3],
+['융광종 워터슛Ⅵ','활','물',988,494,0],
+['융광종 펀라이크Ⅵ','활','얼음',988,494,0],
+['로제스애로우Ⅵ','활','용',944,472,6],
+['합금궁Ⅵ','활','마비',1260,630,0],
+['흡혈의사슬낫Ⅵ','쌍검','불',944,472,6],
+['다크리퍼Ⅵ','쌍검','마비',1299,650,0],
+['쟈나프스트라이크Ⅵ','해머','불',989,495,-3],
+['블로스헤드Ⅵ','해머','얼음',1032,516,-6],
+['융광종 스틸러Ⅵ','태도','얼음',1019,510,0],
+['다크시미터Ⅵ','태도','마비',1299,650,0],
+['융광종 레드테일Ⅵ','랜스','불',997,498,3],
+['융광종 워터스파이크Ⅵ','랜스','물',1019,510,0],
+['흑강의랜스Ⅵ','랜스','용',988,494,0],
+['없음 (직접 입력)','','무속성',0,0,0]];
+var ELEMUP=[[0,0],[3,8],[6,15],[9,23],[12,30],[16,40],[20,50],[28,70]];
 var VCOST=[3,3,4,1,1];
 var VOPT={4:{'회심':2.80,'오의':2.89},3:{'속성':3.91,'오의':2.67},1:{'회심':1.47,'속성':2.49,'오의':1.45}};
-var state={weapon:'용',rarity:15,sel:[null,null,null,null,null],open:-1,core:0,vsel:[0,1,1,1,2],vopt:['속성','속성','회심','회심','회심'],voptVal:[null,null,null,null,null],buddy:0};
-try{var saved=JSON.parse(localStorage.getItem('mho-armor-sim')||'null');if(saved){if(saved.sel)state.sel=saved.sel;state.weapon=saved.weapon||'용';state.rarity=saved.rarity||15;if(saved.vsel)state.vsel=saved.vsel;if(saved.vopt)state.vopt=saved.vopt;if(saved.voptVal)state.voptVal=saved.voptVal;if(saved.core!=null)state.core=saved.core;if(saved.buddy!=null)state.buddy=saved.buddy;}}catch(e){}
-function save(){try{localStorage.setItem('mho-armor-sim',JSON.stringify({sel:state.sel,weapon:state.weapon,rarity:state.rarity,vsel:state.vsel,vopt:state.vopt,voptVal:state.voptVal,core:state.core,buddy:state.buddy}))}catch(e){}}
+var state={weapon:'용',rarity:15,sel:[null,null,null,null,null],open:-1,core:0,vsel:[0,1,1,1,2],vopt:[['속성','오의'],['속성','오의'],['회심','오의'],['회심','오의'],['회심','오의']],voptVal:[[null,null],[null,null],[null,null],[null,null],[null,null]],buddy:0,wpn:0,wpnCustom:[null,null,null]};
+try{var saved=JSON.parse(localStorage.getItem('mho-armor-sim')||'null');if(saved){if(saved.sel)state.sel=saved.sel;state.weapon=saved.weapon||'용';state.rarity=saved.rarity||15;if(saved.vsel)state.vsel=saved.vsel;if(saved.vopt)state.vopt=saved.vopt.map(function(v,vi){if(Array.isArray(v))return v;var alt=Object.keys(VOPT[VCOST[vi]]).filter(function(o){return o!==v})[0];return [v,alt||v];});
+if(saved.voptVal)state.voptVal=saved.voptVal.map(function(v){return Array.isArray(v)?v:[v,null];});if(saved.core!=null)state.core=saved.core;if(saved.buddy!=null)state.buddy=saved.buddy;if(saved.wpn!=null)state.wpn=saved.wpn;if(saved.wpnCustom)state.wpnCustom=saved.wpnCustom;}}catch(e){}
+function save(){try{localStorage.setItem('mho-armor-sim',JSON.stringify({sel:state.sel,weapon:state.weapon,rarity:state.rarity,vsel:state.vsel,vopt:state.vopt,voptVal:state.voptVal,core:state.core,buddy:state.buddy,wpn:state.wpn,wpnCustom:state.wpnCustom}))}catch(e){}}
 function pieceOf(sel){if(!sel)return null;var s=SETS[sel[0]];return s?{set:s.set,bonus:s.bonus,p:s.pieces[sel[1]]}:null;}
 function chip(label,on,fn){var b=document.createElement('button');b.type='button';b.textContent=label;
  b.style.cssText='min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);cursor:pointer;font-weight:'+(on?'800':'500')+';background:'+(on?'var(--accent)':'var(--card)')+';color:'+(on?'#fff':'var(--text)');
@@ -6637,6 +6661,26 @@ function render(){
  var r=document.getElementById('simRarity');r.innerHTML='';
  [14,15].forEach(function(rv){r.appendChild(chip('레어도'+rv,state.rarity===rv,function(){state.rarity=rv;save();render();}));});
 
+ var wp=document.getElementById('simWeaponPick');
+ if(wp){wp.innerHTML='';
+  var wlab=document.createElement('p');wlab.className='small';wlab.style.margin='0 0 6px';
+  var cw=WEAPONS[state.wpn]||WEAPONS[0];
+  wlab.innerHTML='<b>무기</b> '+(cw[1]?cw[1]+' · ':'')+cw[0]+' · 공격력 '+(state.wpnCustom[0]!=null?state.wpnCustom[0]:cw[3])+' · '+cw[2]+' '+(state.wpnCustom[1]!=null?state.wpnCustom[1]:cw[4])+' · 회심 '+(state.wpnCustom[2]!=null?state.wpnCustom[2]:cw[5])+'%';
+  wp.appendChild(wlab);
+  var wrow=document.createElement('div');wrow.style.cssText='display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch';
+  WEAPONS.forEach(function(wd,wi){var b=chip(wd[0],state.wpn===wi,function(){state.wpn=wi;state.weapon=wd[2]==='마비'||wd[2]==='무속성'?state.weapon:wd[2];save();render();});
+   b.style.minHeight='32px';b.style.padding='3px 9px';b.style.fontSize='13px';b.style.flex='0 0 auto';wrow.appendChild(b);});
+  wp.appendChild(wrow);
+  var crow2=document.createElement('div');crow2.style.cssText='display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:5px';
+  [['공격력',0],['속성값',1],['회심%',2]].forEach(function(f){
+   var inp=document.createElement('input');inp.type='number';inp.step='0.1';
+   inp.placeholder=f[0]+' 직접';inp.setAttribute('aria-label','무기 '+f[0]+' 직접 입력');
+   inp.style.cssText='width:92px;min-height:32px;padding:3px 7px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px';
+   if(state.wpnCustom[f[1]]!=null)inp.value=state.wpnCustom[f[1]];
+   inp.addEventListener('change',function(){var v=parseFloat(inp.value);state.wpnCustom[f[1]]=isFinite(v)?v:null;save();render();});
+   crow2.appendChild(inp);});
+  wp.appendChild(crow2);
+ }
  var slots=document.getElementById('simSlots');slots.innerHTML='';
  SLOTS.forEach(function(slot,i){
   var cur=pieceOf(state.sel[i]);
@@ -6668,21 +6712,30 @@ function render(){
  CORES.forEach(function(c,ci){crow.appendChild(chip((c[1]?'👍 ':'')+c[0],state.core===ci,function(){state.core=ci;save();render();}));});
  vb.appendChild(crow);
  VCOST.forEach(function(cost,vi){
-  var row=document.createElement('div');row.style.cssText='margin-bottom:10px';
-  var lab=document.createElement('p');lab.className='small';lab.style.margin='0 0 6px';lab.innerHTML='<b>삽화 '+(vi+1)+'</b> · 코스트 '+cost+' · 옵션';
-  Object.keys(VOPT[cost]).forEach(function(o){
-   var b=chip(o+' +'+VOPT[cost][o]+'%',state.vopt[vi]===o,function(){state.vopt[vi]=o;state.voptVal[vi]=null;save();render();});
-   b.style.minHeight='36px';b.style.padding='4px 10px';b.style.marginLeft='6px';lab.appendChild(b);
-  });
-  var inp=document.createElement('input');inp.type='number';inp.step='0.01';inp.min='0';
-  inp.placeholder='직접 입력 %';inp.setAttribute('aria-label','삽화 '+(vi+1)+' 옵션 수치 직접 입력');
-  inp.style.cssText='width:104px;min-height:36px;margin-left:6px;padding:4px 8px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text)';
-  if(state.voptVal[vi]!=null)inp.value=state.voptVal[vi];
-  inp.addEventListener('change',function(){var v=parseFloat(inp.value);state.voptVal[vi]=isFinite(v)?v:null;save();render();});
-  lab.appendChild(inp);
+  var row=document.createElement('div');row.style.cssText='margin-bottom:8px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--card)';
+  var vs=VSETS[state.vsel[vi]];
+  var lab=document.createElement('p');lab.className='small';lab.style.margin='0 0 6px';
+  lab.innerHTML='<b>삽화 '+(vi+1)+'</b> · 코스트 '+cost+' · '+(vs[1]?'👍 ':'')+vs[0];
   row.appendChild(lab);
-  var srow=document.createElement('div');srow.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
-  VSETS.forEach(function(vs,vsi){srow.appendChild(chip((vs[1]?'👍 ':'')+vs[0],state.vsel[vi]===vsi,function(){state.vsel[vi]=vsi;save();render();}));});
+  [0,1].forEach(function(oi){
+   var orow=document.createElement('div');orow.style.cssText='display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:5px';
+   var tag=document.createElement('span');tag.className='small';tag.style.cssText='opacity:.75;min-width:38px';tag.textContent='옵션'+(oi+1);
+   orow.appendChild(tag);
+   Object.keys(VOPT[cost]).forEach(function(o){
+    var b=chip(o+' +'+VOPT[cost][o]+'%',state.vopt[vi][oi]===o,function(){state.vopt[vi][oi]=o;state.voptVal[vi][oi]=null;save();render();});
+    b.style.minHeight='32px';b.style.padding='3px 9px';b.style.fontSize='13px';orow.appendChild(b);
+   });
+   var inp=document.createElement('input');inp.type='number';inp.step='0.01';inp.min='0';
+   inp.placeholder='직접 %';inp.setAttribute('aria-label','삽화 '+(vi+1)+' 옵션'+(oi+1)+' 수치 직접 입력');
+   inp.style.cssText='width:76px;min-height:32px;padding:3px 7px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px';
+   if(state.voptVal[vi][oi]!=null)inp.value=state.voptVal[vi][oi];
+   inp.addEventListener('change',function(){var v=parseFloat(inp.value);state.voptVal[vi][oi]=isFinite(v)?v:null;save();render();});
+   orow.appendChild(inp);
+   row.appendChild(orow);
+  });
+  var srow=document.createElement('div');srow.style.cssText='display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch';
+  VSETS.forEach(function(vs2,vsi){var b=chip((vs2[1]?'👍 ':'')+vs2[0],state.vsel[vi]===vsi,function(){state.vsel[vi]=vsi;save();render();});
+   b.style.minHeight='32px';b.style.padding='3px 9px';b.style.fontSize='13px';b.style.flex='0 0 auto';srow.appendChild(b);});
   row.appendChild(srow);vb.appendChild(row);
  });
  /* 동반자 */
@@ -6705,7 +6758,7 @@ function render(){
   if(c>=4)vlines.push('👍 '.slice(0,vs[1]?3:0)+vs[0]+' '+c+'세트 — '+vs[2]+' · '+vs[3]);
   else if(c>=2)vlines.push(vs[0]+' '+c+'세트 — '+vs[2]);});
  var osum={'속성':0,'회심':0,'오의':0};
- VCOST.forEach(function(cost,vi){osum[state.vopt[vi]]+=(state.voptVal[vi]!=null?state.voptVal[vi]:(VOPT[cost][state.vopt[vi]]||0));});
+ VCOST.forEach(function(cost,vi){[0,1].forEach(function(oi){var o=state.vopt[vi][oi];osum[o]+=(state.voptVal[vi][oi]!=null?state.voptVal[vi][oi]:(VOPT[cost][o]||0));});});
  order.sort(function(a,b){return totals[b]-totals[a];});
  s1order.sort(function(a,b){return s1tot[b]-s1tot[a];});
  var html='<p class="small" style="margin:0 0 8px"><b>최종 스킬 · 스탯</b> · 무기 '+state.weapon+' · 레어도'+state.rarity+'</p>';
@@ -6715,8 +6768,41 @@ function render(){
  if(bonusLines.length)html+='<p class="small" style="margin:10px 0 0"><b>세트 스킬</b> '+bonusLines.join(' · ')+'</p>';
  if(state.rarity>=15&&s1order.length)html+='<p class="small" style="margin:10px 0 6px"><b>시즌 스킬 (S1)</b></p><div style="display:flex;flex-wrap:wrap;gap:6px">'+s1order.map(function(k){
    var parts=k.split('|');return '<span style="padding:6px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--card)"><b>'+parts[0]+'</b> Lv'+s1tot[k]+' · '+parts[1]+'</span>';}).join('')+'</div>';
- html+='<p class="small" style="margin:10px 0 0"><b>삽화</b> 코어 '+(CORES[state.core][1]?'👍 ':'')+CORES[state.core][0]+(CORES[state.core][2]?' ('+CORES[state.core][2]+')':'')+(vlines.length?'<br>'+vlines.join('<br>'):'')+'<br>옵션 합산(기본값 Lv.1 상옵·직접 입력 반영) 속성 +'+osum['속성'].toFixed(2)+'% · 회심 +'+osum['회심'].toFixed(2)+'% · 오의 충전 +'+osum['오의'].toFixed(2)+'%</p>';
+ html+='<p class="small" style="margin:10px 0 0"><b>삽화</b> 코어 '+(CORES[state.core][1]?'👍 ':'')+CORES[state.core][0]+(CORES[state.core][2]?' ('+CORES[state.core][2]+')':'')+(vlines.length?'<br>'+vlines.join('<br>'):'')+'<br>옵션 합산(슬롯당 옵션 2개·기본값 Lv.1 상옵·직접 입력 반영) 속성 +'+osum['속성'].toFixed(2)+'% · 회심 +'+osum['회심'].toFixed(2)+'% · 오의 충전 +'+osum['오의'].toFixed(2)+'%</p>';
  var bd=BUDDIES[state.buddy]||BUDDIES[0];
+ /* 최종 스탯·예상 딜 지수 (mhobuilds 대미지 계산식 기준, 모션값·육질 제외) */
+ var wpn=WEAPONS[state.wpn]||WEAPONS[0];
+ var wAtk=state.wpnCustom[0]!=null?state.wpnCustom[0]:wpn[3];
+ var wElem=state.wpnCustom[1]!=null?state.wpnCustom[1]:wpn[4];
+ var wAff=state.wpnCustom[2]!=null?state.wpnCustom[2]:wpn[5];
+ var elemName=wpn[2];
+ var upLv=Math.min(7,totals[elemName+'속성 대미지 UP']||0);
+ var buddyElemFlat=0,buddyAff=0,buddyElemPct=0;
+ (bd[4]||[]).forEach(function(x){
+  var m=x.match(/속성 공격 \+(\d+)/);if(m)buddyElemFlat+=+m[1];
+  m=x.match(/회심률 \+([\d.]+)%/);if(m)buddyAff+=+m[1];
+  m=x.match(/보너스 \+([\d.]+)%/);if(m)buddyElemPct+=+m[1];
+ });
+ var setElemPct=0,setAff=0;
+ Object.keys(vcount).forEach(function(k){var vs=VSETS[k],c=vcount[k];
+  if(c>=2&&(vs[0]==='무예'||vs[0]==='공명'))setAff+=5;
+  if(c>=2&&vs[2].indexOf(elemName+'속성')===0)setElemPct+=5;});
+ var coreElemPct=(state.core===0&&elemName==='용')?7:(state.core===1?2:0);
+ var elemFlat=wElem+(upLv>=7?50:0)+buddyElemFlat;
+ var elemPct=osum['속성']+ELEMUP[upLv][0]+setElemPct+coreElemPct+buddyElemPct;
+ var elemPctRad=osum['속성']+ELEMUP[upLv][1]+setElemPct+coreElemPct+buddyElemPct;
+ var aff=wAff+osum['회심']+setAff+buddyAff;
+ var critF=1+aff/100*0.25;
+ var idx=Math.round((wAtk+elemFlat*(1+elemPct/100))*critF);
+ var idxRad=Math.round((wAtk+elemFlat*(1+elemPctRad/100))*critF);
+ html+='<p class="small" style="margin:12px 0 6px"><b>최종 스탯</b> (무기+스킬+삽화+동반자, 캐릭터 레벨·기념품 고정값 제외·미확인)</p>'
+  +'<div style="display:flex;flex-wrap:wrap;gap:6px">'
+  +'<span style="padding:6px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--card)"><b>공격력 '+wAtk+'</b></span>'
+  +'<span style="padding:6px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--card)"><b>'+elemName+' 속성공격력 '+elemFlat+'</b> (무기 '+wElem+(upLv>=7?' + 속성UP Lv7 50':'')+(buddyElemFlat?' + 동반자 '+buddyElemFlat:'')+') · 속성 피해 +'+elemPct.toFixed(1)+'%'+(upLv?' (융광종 +'+elemPctRad.toFixed(1)+'%)':'')+'</span>'
+  +'<span style="padding:6px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--card)"><b>회심률 '+aff.toFixed(1)+'%</b> (무기 '+wAff+' + 삽화 '+osum['회심'].toFixed(2)+(setAff?' + 세트 '+setAff:'')+(buddyAff?' + 동반자 '+buddyAff:'')+')</span>'
+  +'<span style="padding:6px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--card)"><b>오의 충전 +'+osum['오의'].toFixed(2)+'%</b> (삽화 옵션)</span>'
+  +'<span style="padding:6px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--card)"><b>예상 딜 지수 '+idx.toLocaleString()+'</b>'+(upLv?' · 융광종 '+idxRad.toLocaleString():'')+' (모션값·육질 제외 상대 지수)</span>'
+  +'</div>';
  html+='<p class="small" style="margin:10px 0 6px"><b>동반자 버프</b> '+(bd[2]?'👍 ':'')+bd[0]+(bd[1]?' '+bd[1]:'')+(bd[3]?' — '+bd[3]:'')+'</p>';
  if(bd[4]&&bd[4].length)html+='<div style="display:flex;flex-wrap:wrap;gap:6px">'+bd[4].map(function(x){
    return '<span style="padding:6px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--card)"><b>'+x+'</b></span>';}).join('')+'</div>';
@@ -6725,7 +6811,7 @@ function render(){
 document.addEventListener('click',function(e){
 
 },true);
-function preset(sel){state.sel=sel;state.weapon='용';state.rarity=15;state.open=-1;state.core=0;state.vsel=[0,0,0,0,1];state.vopt=['오의','속성','회심','회심','회심'];state.buddy=0;save();render();}
+function preset(sel){state.sel=sel;state.weapon='용';state.wpn=0;state.wpnCustom=[null,null,null];state.rarity=15;state.open=-1;state.core=0;state.vsel=[0,0,0,0,1];state.vopt=[['오의','속성'],['속성','오의'],['회심','오의'],['회심','오의'],['회심','오의']];state.voptVal=[[null,null],[null,null],[null,null],[null,null],[null,null]];state.buddy=0;save();render();}
 var p1=document.getElementById('simPreset1');
 if(p1)p1.addEventListener('click',function(){preset([[0,0],[0,1],[1,2],[1,3],[0,4]]);});
 var presetBtn=document.getElementById('simPresetYumia');
@@ -6736,7 +6822,7 @@ function normName(x){return String(x||'').replace(/[\u2160-\u2169]/g,'').replace
 window.MHO_SIM={apply:function(opt){
  opt=opt||{};
  if(opt.element)state.weapon=opt.element;
- state.rarity=15;state.open=-1;state.voptVal=[null,null,null,null,null];
+ state.rarity=15;state.open=-1;state.voptVal=[[null,null],[null,null],[null,null],[null,null],[null,null]];
  var missing=[];
  if(opt.armor){state.sel=opt.armor.map(function(name,i){
    var want=normName(name),found=null;
