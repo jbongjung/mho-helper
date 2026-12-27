@@ -419,6 +419,7 @@ function charHTML(c){
   +(st.owned?' <span class="chip good">보유</span>':"")
     +'<div class="small" style="margin-top:3px">'+esc(c.summary)+'</div></div><span class="chev">›</span></div></summary>'
   +'<div class="detail"><h3>딜러 세팅 (직접 조작) '+(dealerGear(c).note.includes("공통")?'<span class="chip warn">미검증 · 공통 패턴</span>':'')+'</h3>'+gearTable(dealerGear(c))
+  +(c.builds?c.builds.map(b=>'<h3>추천 세팅 · '+esc(b.name)+'</h3>'+gearTable(b)).join(""):"")
   +'<h3>서폿 세팅 (파티 보조) '+(supportGear(c).note.includes("공통")?'<span class="chip warn">미검증 · 공통 패턴</span>':'')+'</h3>'+gearTable(supportGear(c))
   +'<h3>내 기록</h3><label><input type="checkbox" data-char-owned="'+esc(c.name)+'" '+(st.owned?"checked":"")+' style="width:auto"> 보유 중</label>'
   +'<div class="row"><div><label>레벨</label><input type="number" min="1" max="70" data-char-level="'+esc(c.name)+'" value="'+(st.level||"")+'"></div>'
