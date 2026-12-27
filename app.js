@@ -22,10 +22,9 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="tab-"+b.dataset.tab));
  window.scrollTo({top:tabScroll[curTab]||0,behavior:"instant"})});
 function showSettings(which){
- document.querySelectorAll("#settingsSeg button").forEach(x=>x.classList.toggle("on",x.dataset.settings===which));
- document.querySelectorAll(".settings-panel").forEach(p=>p.classList.toggle("on",p.id==="settings-"+which));
+ const fold=document.getElementById("fold-"+which);
+ if(fold){fold.open=true;fold.scrollIntoView({behavior:"smooth",block:"start"});}
 }
-document.querySelectorAll("#settingsSeg button").forEach(b=>b.addEventListener("click",()=>showSettings(b.dataset.settings)));
 function goTab(name){
  if(name==="hero"||name==="chars"||name==="visage"){document.querySelector('nav button[data-tab="settings"]').click();showSettings(name);return}
  document.querySelector('nav button[data-tab="'+name+'"]').click()}

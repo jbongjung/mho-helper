@@ -2304,6 +2304,22 @@ body.immerse .bgm-details .detail{display:block!important;content-visibility:vis
 body.immerse .bgm-mini{transform:translateZ(0)}
 body.immerse .bgm-disc{will-change:transform;opacity:1!important;visibility:visible!important}
 body.immerse .bgm-details summary{pointer-events:none!important}
+
+/* v.168 세팅 통합 */
+#tab-settings .settings-panel{display:block}
+.uni-label{font-size:13px;font-weight:800;opacity:.75;margin:14px 2px 8px}
+.uni-label:first-child{margin-top:2px}
+.uni-row{display:flex;gap:6px;flex-wrap:wrap}
+.uni-chip{min-height:44px;padding:8px 13px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-weight:600;font-size:14px}
+.uni-chip.on{background:var(--accent);color:#fff;font-weight:800;border-color:var(--accent)}
+.uni-chip small{opacity:.8;font-weight:600}
+.uni-rec-btn{min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid var(--accent);background:var(--card);color:var(--text);cursor:pointer;font-weight:800;font-size:15px;text-align:left}
+.uni-rec-btn.on{background:var(--accent);color:#fff}
+details.uni-fold{margin-top:14px;border:1px solid var(--border);border-radius:14px;background:var(--card);padding:4px 12px}
+details.uni-fold>summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:800;font-size:15px;list-style:none}
+details.uni-fold>summary::-webkit-details-marker{display:none}
+details.uni-fold>summary::after{content:"›";margin-left:auto;font-size:20px;opacity:.6}
+details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 </style>
 </head>
 <body>
@@ -2479,8 +2495,35 @@ body.immerse .bgm-details summary{pointer-events:none!important}
 </section>
 
 <section class="tab" id="tab-settings">
-<div class="seg" id="settingsSeg"><button data-settings="hero" class="on">주인공</button><button data-settings="chars">모험가</button><button data-settings="visage">삽화 가이드</button><button data-settings="buddy">동반자</button><button data-settings="sim">세팅 해보기</button></div>
-<div class="settings-panel on" id="settings-hero">
+<p class="sec-title">캐릭터 고르기</p>
+<div class="uni-row" id="uniChars"></div>
+<p class="uni-label">무기</p>
+<div class="uni-row" id="uniWeapons"></div>
+<p class="uni-label">속성</p>
+<div class="uni-row" id="uniElements"></div>
+<p class="sec-title" style="margin-top:22px">추천 세팅</p>
+<div class="uni-row" id="uniRecBtns"></div>
+<div class="group flush" id="uniRecDetail" style="padding:12px;margin-top:10px"></div>
+<div id="settings-sim">
+<p class="sec-title" style="margin-top:22px">세팅 해보기</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+<button type="button" id="simClear" style="min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)">비우기</button>
+</div>
+<p class="uni-label">장비</p>
+<div id="simTabGear">
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="simWeapon"></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="simRarity"></div>
+<div id="simSlots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px"></div>
+<div id="simPicker" style="margin-top:12px"></div>
+</div>
+<p class="uni-label">삽화 · 기본값은 추천 세팅 기준, 수치는 직접 입력 가능</p>
+<div id="simTabVisage"><div id="simVisage"></div></div>
+<p class="uni-label">동반자</p>
+<div id="simTabBuddy"><div id="simBuddy"></div></div>
+<div class="group flush" id="simFinal" style="padding:12px;margin-bottom:12px"></div>
+<p class="small" style="margin-top:12px">👍는 추천 세팅에 들어가는 부위예요. 장비 7세트(융광종 리오하트·리오하트·디아네로·디아블로스·본·타로스·오우비트) 기준이고, S1 시즌 스킬은 <a href="https://mhobuilds.com/season-1/new-skills/" target="_blank" rel="noopener">mhobuilds 시즌1 신규 스킬 목록</a>(시즌 시작 전 예측·미확인)과 GameWith JP 멸망의 격류 페이지(12/25, 본메일·타로스코일 확인)를 나눠 표시해요. 전수 아카이빙은 <a href="https://mhoskillweave.github.io/MHO-Skillweave/" target="_blank" rel="noopener">SkillWeave</a>(디시 41624, 12/26 S1 스킬 29종 반영)가 더 넓어요. 삽화 옵션은 기본값 Lv.1 상옵이고 직접 입력한 수치가 있으면 그걸로 합산해요. 무기 자체 스킬은 제외예요. 2026-12-27 확인.</p>
+</div>
+<details class="uni-fold" id="fold-hero"><summary>주인공 티어 · 돌파 · 내 기록</summary><div class="settings-panel on" id="settings-hero">
 <div class="seg" data-seg="hero">
 <button data-sub="tier" class="on">티어·돌파</button><button data-sub="builds">무기×속성 세팅</button>
 </div>
@@ -2513,7 +2556,8 @@ body.immerse .bgm-details summary{pointer-events:none!important}
 <div class="group flush"><div style="overflow-x:auto"><table id="heroElements"><thead><tr><th>속성</th><th>삽화 세트</th><th>공명 파트너</th><th>메모</th></tr></thead><tbody></tbody></table></div></div>
 </div>
 </div>
-<div class="settings-panel" id="settings-chars">
+</details>
+<details class="uni-fold" id="fold-chars"><summary>모험가 전체 목록 · 내 기록</summary><div class="settings-panel" id="settings-chars">
 <div id="sub-chars-list">
 <p class="sec-title">모험가 육성 · 장비 · 삽화</p>
 <p class="sec-note">GameWith · 2026-12-12</p>
@@ -2522,7 +2566,8 @@ body.immerse .bgm-details summary{pointer-events:none!important}
 <div class="group" id="charList"></div>
 </div>
 </div>
-<div class="settings-panel" id="settings-visage">
+</details>
+<details class="uni-fold" id="fold-visage"><summary>삽화 가이드 · 도감 · 테스트</summary><div class="settings-panel" id="settings-visage">
 <div id="sub-settings-visage">
 <p class="sec-title">삽화, 이것만 기억</p>
 <p class="sec-note">주인공·모험가 공통</p>
@@ -2637,7 +2682,8 @@ body.immerse .bgm-details summary{pointer-events:none!important}
 </div>
 </div>
 
-<div class="settings-panel" id="settings-buddy">
+</details>
+<details class="uni-fold" id="fold-buddy"><summary>동반자 티어 · 도감 · 특훈</summary><div class="settings-panel" id="settings-buddy">
 <div id="sub-settings-buddy">
 <div class="seg" id="bdTabs"><button data-bdtab="tier" class="on">티어·추천</button><button data-bdtab="dex">동반자 도감</button><button data-bdtab="train">특훈·레벨업</button></div>
 <div class="bd-panel on" id="bd-panel-tier">
@@ -2780,26 +2826,7 @@ body.immerse .bgm-details summary{pointer-events:none!important}
 <p class="small" style="margin-top:10px">출처: <a href="https://gamewith.ai/monster-hunter-outlanders/ko/articles/buddy-tier-list" target="_blank" rel="noopener">GameWith 동반자 티어표</a> · <a href="https://kazena.co.kr/monster-hunter-outlanders/companions" target="_blank" rel="noopener">kazena 동반자 티어</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/ko/buddies" target="_blank" rel="noopener">GameWith 동반자 목록</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/ko/articles/buddy-level-up-guide" target="_blank" rel="noopener">GameWith 동반자 레벨업·특훈</a> (2026-12-22 확인, 베로다는 kazena 티어·유미아 공략으로 2026-12-27 갱신).</p>
 </div>
 </div>
-<div class="settings-panel" id="settings-sim">
-<p class="sec-title">세팅 해보기</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-<button type="button" id="simPreset1" style="min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700">👍 유미아 ① 장전 강화형</button>
-<button type="button" id="simPresetYumia" style="min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700">👍 유미아 ② 용속7 앵화형</button>
-<button type="button" id="simClear" style="min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)">비우기</button>
-</div>
-<div class="group flush" id="simResult" style="padding:12px;margin-bottom:12px"></div>
-<div class="seg" id="simSeg" style="margin-bottom:12px"><button type="button" data-simtab="gear" class="on">장비</button><button type="button" data-simtab="visage">삽화</button><button type="button" data-simtab="buddy">동반자</button></div>
-<div id="simTabGear">
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="simWeapon"></div>
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="simRarity"></div>
-<div id="simSlots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px"></div>
-<div id="simPicker" style="margin-top:12px"></div>
-</div>
-<div id="simTabVisage" style="display:none"><div id="simVisage"></div></div>
-<div id="simTabBuddy" style="display:none"><div id="simBuddy"></div></div>
-<p class="small" style="margin-top:12px">👍는 추천 세팅에 들어가는 부위예요. 장비 7세트(융광종 리오하트·리오하트·디아네로·디아블로스·본·타로스·오우비트) 기준이고, S1 시즌 스킬은 <a href="https://mhobuilds.com/season-1/new-skills/" target="_blank" rel="noopener">mhobuilds 시즌1 신규 스킬 목록</a>(시즌 시작 전 예측·미확인)과 GameWith JP 멸망의 격류 페이지(12/25, 본메일·타로스코일 확인)를 나눠 표시해요. 전수 아카이빙은 <a href="https://mhoskillweave.github.io/MHO-Skillweave/" target="_blank" rel="noopener">SkillWeave</a>(디시 41624, 12/26 S1 스킬 29종 반영)가 더 넓어요. 삽화 옵션 합산은 Lv.1 상옵 기준, 무기 자체 스킬은 제외예요. 2026-12-27 확인.</p>
-</div>
-</div>
+</details>
 </section>
 
 <section class="tab" id="tab-monsters">
@@ -2927,9 +2954,9 @@ body.immerse .bgm-details summary{pointer-events:none!important}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.27.167"></script>
-<script src="app.js?v=2026.12.27.167"></script>
-<script src="runner.js?v=2026.12.27.167"></script>
+<script src="data.js?v=2026.12.27.168"></script>
+<script src="app.js?v=2026.12.27.168"></script>
+<script src="runner.js?v=2026.12.27.168"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -3037,7 +3064,7 @@ body.immerse .bgm-details summary{pointer-events:none!important}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.27.167", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.27.168", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -3181,7 +3208,7 @@ body.immerse .bgm-details summary{pointer-events:none!important}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.167";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.168";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4907,7 +4934,7 @@ lastY=y;tick=false})},{passive:true});})();
    var close=document.getElementById('monClose');if(close)close.click();
    var navBtn=nav.querySelector('button[data-tab="settings"]');if(navBtn)navBtn.click();
    setTimeout(function(){
-    var hero=document.querySelector('#settingsSeg button[data-settings="hero"]');if(hero)hero.click();
+    var fold=document.getElementById('fold-hero');if(fold)fold.open=true;
     var builds=document.querySelector('.seg[data-seg="hero"] button[data-sub="builds"]');if(builds)builds.click();
     setTimeout(function(){
      var eb=document.querySelector('#heroBuildElements button[data-be="'+pick+'"]');if(eb)eb.click();
@@ -5204,7 +5231,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.27.167').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.27.168').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5964,6 +5991,7 @@ lastY=y;tick=false})},{passive:true});})();
 (function(){
  var NOTES=[
    {v:"2026.12.27.165",d:"12월 27일",items:["유미아 카드에 얼굴 이미지를 넣었어요 — 보라색 ‘유’ 글자 프사 대신 게임 스크린샷에서 크롭한 얼굴이 보여요. 다른 모험가는 전부 얼굴 이미지가 있어요"]},
+   {v:"2026.12.27.168",d:"12월 27일",items:["세팅 탭을 하나로 합쳤어요 — 맨 위에서 캐릭터·무기·속성을 고르면 추천 세팅 버튼이 뜨고, 누르면 아래 세팅 해보기(장비·삽화·동반자·최종 합산)에 바로 채워져요","주인공·모험가·삽화 가이드·동반자로 쪼개져 있던 하위 탭은 아래 접기 섹션으로 옮겨 그대로 볼 수 있어요. 세팅 해보기 아래가 빈 화면으로 보이던 문제도 이 구조로 없어졌어요"]},
    {v:"2026.12.27.167",d:"12월 27일",items:["세팅 해보기를 깔끔하게 합쳤어요 — 추천 세팅 버튼(유미아 ①②)을 누르면 장비·삽화·동반자가 한 번에 채워지고, 최종 스킬·스탯이 맨 위에 딱 떠요. 추천 부위에는 👍 표시가 붙어요","삽화(코어·세트·옵션 합산)와 동반자까지 골라 바꿀 수 있어요. 시즌 스킬은 mhobuilds 목록(예측·미확인)과 SkillWeave를 참고해 부위별로 나눠 표시해요 — 유미아 ② 구성에서 멸망의 격류 3부위가 재현돼요"]},
    {v:"2026.12.27.166",d:"12월 27일",items:["세팅 탭에 세팅 해보기를 넣었어요 — 무기 속성과 방어구 5부위를 골라 끼우면 켜지는 스킬 합산이 바로 떠요. 지금은 융광종 리오하트·리오하트·디아네로·본·타로스·오우비트 6세트이고, 시즌 특성(S1)은 확인된 부위와 미확인 부위를 나눠 표시해요","유미아 용속7 앵화형으로도 멸망의 격류가 풀로 켜지는 걸 실측으로 확인해 세팅 설명을 고쳤어요 — 시즌 특성이 장비별로 어디에 붙는지는 아직 전수 아카이빙된 출처가 없어서 그 한계도 적었어요","유미아 얼굴 이미지를 넣었어요 — 보라색 글자 프사가 아니라 얼굴이 보여요"]},
    {v:"2026.12.27.165",d:"12월 27일",items:["유미아 추천 세팅을 3개로 나눴어요 — ①장전 강화형(범용) ②용속7 앵화형(융광종 특화) ③멸망의 격류 시즌 스킬형(파티 용 버프·미확인). 아케니아도 딜 특화 대안을 따로 표시해요","멸망의 격류는 본메일·타로스코일 레어도15 S1 스킬로, 포효·분노·피로 시 파티 용 피해를 올려요. 출처·확인 날짜를 세팅마다 적었어요"]},
@@ -6237,20 +6265,20 @@ lastY=y;tick=false})},{passive:true});})();
     ['🧾','내 과금 기록',function(){go('spend');sub('spend','log');scrollToId('sub-spend-log');}]]},
   settings:{title:'세팅 빠른 기능',items:[
     ['⚔️','무기×속성 세팅',function(){go('settings');
-       var b=document.querySelector('#settingsSeg button[data-settings="hero"]');if(b)b.click();
+       var f=document.getElementById('fold-hero');if(f)f.open=true;
        sub('hero','builds');scrollToId('sub-hero-builds');}],
     ['🔍','모험가 검색',function(){go('settings');
-       var b=document.querySelector('#settingsSeg button[data-settings="chars"]');if(b)b.click();
+       var f=document.getElementById('fold-chars');if(f)f.open=true;
        focusEl('charSearch');}],
     ['🎨','삽화 가이드',function(){go('settings');
-       var b=document.querySelector('#settingsSeg button[data-settings="visage"]');if(b)b.click();
+       var f=document.getElementById('fold-visage');if(f)f.open=true;
        scrollToId('sub-settings-visage');}],
     ['🐾','동반자 티어',function(){go('settings');
-       var b=document.querySelector('#settingsSeg button[data-settings="buddy"]');if(b)b.click();
+       var f=document.getElementById('fold-buddy');if(f)f.open=true;
        var t=document.querySelector('#bdTabs button[data-bdtab="tier"]');if(t)t.click();
        scrollToId('sub-settings-buddy');}],
     ['📖','동반자 도감',function(){go('settings');
-       var b=document.querySelector('#settingsSeg button[data-settings="buddy"]');if(b)b.click();
+       var f=document.getElementById('fold-buddy');if(f)f.open=true;
        var t=document.querySelector('#bdTabs button[data-bdtab="dex"]');if(t)t.click();
        scrollToId('sub-settings-buddy');}]]},
   monsters:{title:'도감 빠른 기능',items:[
@@ -6577,9 +6605,9 @@ var CORES=[['디아블로스 아종',1,'용 무기 시 용 피해 +7%'],['크샬
 var BUDDIES=[['베로다','SS·돌격',1,'병 소모 시 용 피해 +25%(10초)·파티 +2% — 유미아 1순위'],['코지로','SS·돌격',0,'열파 명중 시 불 피해 +30%(10초)·파티 +2%, 속성공격 +350·회심률 +9%'],['네가르','SS·교란',0,'연격 + 받는 피해 디버프 (수치 미확인)'],['나일','SS·지원',0,'효과 수치 미확인'],['스쿠가','SS·지원',0,'효과 수치 미확인'],['이스타브','SS·지원',0,'kazena는 S 평가, 효과 수치 미확인'],['타이쇼','S·돌격',0,'회피·간파 뒤 용 +21%'],['제르타','S·교란',0,'수면 오의'],['없음','',0,'']];
 var VCOST=[3,3,4,1,1];
 var VOPT={4:{'회심':2.80,'오의':2.89},3:{'속성':3.91,'오의':2.67},1:{'회심':1.47,'속성':2.49,'오의':1.45}};
-var state={weapon:'용',rarity:15,sel:[null,null,null,null,null],open:-1,tab:'gear',core:0,vsel:[0,1,1,1,2],vopt:['속성','속성','회심','회심','회심'],buddy:0};
-try{var saved=JSON.parse(localStorage.getItem('mho-armor-sim')||'null');if(saved){if(saved.sel)state.sel=saved.sel;state.weapon=saved.weapon||'용';state.rarity=saved.rarity||15;if(saved.vsel)state.vsel=saved.vsel;if(saved.vopt)state.vopt=saved.vopt;if(saved.core!=null)state.core=saved.core;if(saved.buddy!=null)state.buddy=saved.buddy;}}catch(e){}
-function save(){try{localStorage.setItem('mho-armor-sim',JSON.stringify({sel:state.sel,weapon:state.weapon,rarity:state.rarity,vsel:state.vsel,vopt:state.vopt,core:state.core,buddy:state.buddy}))}catch(e){}}
+var state={weapon:'용',rarity:15,sel:[null,null,null,null,null],open:-1,core:0,vsel:[0,1,1,1,2],vopt:['속성','속성','회심','회심','회심'],voptVal:[null,null,null,null,null],buddy:0};
+try{var saved=JSON.parse(localStorage.getItem('mho-armor-sim')||'null');if(saved){if(saved.sel)state.sel=saved.sel;state.weapon=saved.weapon||'용';state.rarity=saved.rarity||15;if(saved.vsel)state.vsel=saved.vsel;if(saved.vopt)state.vopt=saved.vopt;if(saved.voptVal)state.voptVal=saved.voptVal;if(saved.core!=null)state.core=saved.core;if(saved.buddy!=null)state.buddy=saved.buddy;}}catch(e){}
+function save(){try{localStorage.setItem('mho-armor-sim',JSON.stringify({sel:state.sel,weapon:state.weapon,rarity:state.rarity,vsel:state.vsel,vopt:state.vopt,voptVal:state.voptVal,core:state.core,buddy:state.buddy}))}catch(e){}}
 function pieceOf(sel){if(!sel)return null;var s=SETS[sel[0]];return s?{set:s.set,bonus:s.bonus,p:s.pieces[sel[1]]}:null;}
 function chip(label,on,fn){var b=document.createElement('button');b.type='button';b.textContent=label;
  b.style.cssText='min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);cursor:pointer;font-weight:'+(on?'800':'500')+';background:'+(on?'var(--accent)':'var(--card)')+';color:'+(on?'#fff':'var(--text)');
@@ -6589,10 +6617,7 @@ function render(){
  ['무속성','불','물','번개','얼음','용'].forEach(function(el){w.appendChild(chip(el,state.weapon===el,function(){state.weapon=el;save();render();}));});
  var r=document.getElementById('simRarity');r.innerHTML='';
  [14,15].forEach(function(rv){r.appendChild(chip('레어도'+rv,state.rarity===rv,function(){state.rarity=rv;save();render();}));});
- document.querySelectorAll('#simSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-simtab')===state.tab);});
- document.getElementById('simTabGear').style.display=state.tab==='gear'?'':'none';
- document.getElementById('simTabVisage').style.display=state.tab==='visage'?'':'none';
- document.getElementById('simTabBuddy').style.display=state.tab==='buddy'?'':'none';
+
  var slots=document.getElementById('simSlots');slots.innerHTML='';
  SLOTS.forEach(function(slot,i){
   var cur=pieceOf(state.sel[i]);
@@ -6627,9 +6652,15 @@ function render(){
   var row=document.createElement('div');row.style.cssText='margin-bottom:10px';
   var lab=document.createElement('p');lab.className='small';lab.style.margin='0 0 6px';lab.innerHTML='<b>삽화 '+(vi+1)+'</b> · 코스트 '+cost+' · 옵션';
   Object.keys(VOPT[cost]).forEach(function(o){
-   var b=chip(o+' +'+VOPT[cost][o]+'%',state.vopt[vi]===o,function(){state.vopt[vi]=o;save();render();});
+   var b=chip(o+' +'+VOPT[cost][o]+'%',state.vopt[vi]===o,function(){state.vopt[vi]=o;state.voptVal[vi]=null;save();render();});
    b.style.minHeight='36px';b.style.padding='4px 10px';b.style.marginLeft='6px';lab.appendChild(b);
   });
+  var inp=document.createElement('input');inp.type='number';inp.step='0.01';inp.min='0';
+  inp.placeholder='직접 입력 %';inp.setAttribute('aria-label','삽화 '+(vi+1)+' 옵션 수치 직접 입력');
+  inp.style.cssText='width:104px;min-height:36px;margin-left:6px;padding:4px 8px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text)';
+  if(state.voptVal[vi]!=null)inp.value=state.voptVal[vi];
+  inp.addEventListener('change',function(){var v=parseFloat(inp.value);state.voptVal[vi]=isFinite(v)?v:null;save();render();});
+  lab.appendChild(inp);
   row.appendChild(lab);
   var srow=document.createElement('div');srow.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
   VSETS.forEach(function(vs,vsi){srow.appendChild(chip((vs[1]?'👍 ':'')+vs[0],state.vsel[vi]===vsi,function(){state.vsel[vi]=vsi;save();render();}));});
@@ -6655,7 +6686,7 @@ function render(){
   if(c>=4)vlines.push('👍 '.slice(0,vs[1]?3:0)+vs[0]+' '+c+'세트 — '+vs[2]+' · '+vs[3]);
   else if(c>=2)vlines.push(vs[0]+' '+c+'세트 — '+vs[2]);});
  var osum={'속성':0,'회심':0,'오의':0};
- VCOST.forEach(function(cost,vi){osum[state.vopt[vi]]+=VOPT[cost][state.vopt[vi]]||0;});
+ VCOST.forEach(function(cost,vi){osum[state.vopt[vi]]+=(state.voptVal[vi]!=null?state.voptVal[vi]:(VOPT[cost][state.vopt[vi]]||0));});
  order.sort(function(a,b){return totals[b]-totals[a];});
  s1order.sort(function(a,b){return s1tot[b]-s1tot[a];});
  var html='<p class="small" style="margin:0 0 8px"><b>최종 스킬 · 스탯</b> · 무기 '+state.weapon+' · 레어도'+state.rarity+'</p>';
@@ -6665,24 +6696,13 @@ function render(){
  if(bonusLines.length)html+='<p class="small" style="margin:10px 0 0"><b>세트 스킬</b> '+bonusLines.join(' · ')+'</p>';
  if(state.rarity>=15&&s1order.length)html+='<p class="small" style="margin:10px 0 6px"><b>시즌 스킬 (S1)</b></p><div style="display:flex;flex-wrap:wrap;gap:6px">'+s1order.map(function(k){
    var parts=k.split('|');return '<span style="padding:6px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--card)"><b>'+parts[0]+'</b> Lv'+s1tot[k]+' · '+parts[1]+'</span>';}).join('')+'</div>';
- html+='<p class="small" style="margin:10px 0 0"><b>삽화</b> 코어 '+(CORES[state.core][1]?'👍 ':'')+CORES[state.core][0]+(CORES[state.core][2]?' ('+CORES[state.core][2]+')':'')+(vlines.length?'<br>'+vlines.join('<br>'):'')+'<br>옵션 합산(Lv.1 상옵) 속성 +'+osum['속성'].toFixed(2)+'% · 회심 +'+osum['회심'].toFixed(2)+'% · 오의 충전 +'+osum['오의'].toFixed(2)+'%</p>';
+ html+='<p class="small" style="margin:10px 0 0"><b>삽화</b> 코어 '+(CORES[state.core][1]?'👍 ':'')+CORES[state.core][0]+(CORES[state.core][2]?' ('+CORES[state.core][2]+')':'')+(vlines.length?'<br>'+vlines.join('<br>'):'')+'<br>옵션 합산(기본값 Lv.1 상옵·직접 입력 반영) 속성 +'+osum['속성'].toFixed(2)+'% · 회심 +'+osum['회심'].toFixed(2)+'% · 오의 충전 +'+osum['오의'].toFixed(2)+'%</p>';
  var bd=BUDDIES[state.buddy];
  html+='<p class="small" style="margin:10px 0 0"><b>동반자</b> '+(bd[2]?'👍 ':'')+bd[0]+(bd[1]?' '+bd[1]:'')+(bd[3]?' — '+bd[3]:'')+'</p>';
- document.getElementById('simResult').innerHTML=html;
+ document.getElementById('simFinal').innerHTML=html;
 }
 document.addEventListener('click',function(e){
- var sb=e.target.closest?e.target.closest('#simSeg button'):null;
- if(sb){state.tab=sb.getAttribute('data-simtab');render();return;}
- var b=e.target.closest?e.target.closest('#settingsSeg button'):null;if(!b)return;
- var v=b.getAttribute('data-settings');
- if(v==='sim'){
-   e.stopPropagation();e.preventDefault();
-   document.querySelectorAll('#settingsSeg button').forEach(function(x){x.classList.toggle('on',x===b);});
-   document.querySelectorAll('.settings-panel').forEach(function(p){p.classList.toggle('on',p.id==='settings-sim');});
-   render();
- }else{
-   var sim=document.getElementById('settings-sim');if(sim)sim.classList.remove('on');
- }
+
 },true);
 function preset(sel){state.sel=sel;state.weapon='용';state.rarity=15;state.open=-1;state.core=0;state.vsel=[0,0,0,0,1];state.vopt=['오의','속성','회심','회심','회심'];state.buddy=0;save();render();}
 var p1=document.getElementById('simPreset1');
@@ -6691,6 +6711,107 @@ var presetBtn=document.getElementById('simPresetYumia');
 if(presetBtn)presetBtn.addEventListener('click',function(){preset([[0,0],[0,1],[5,2],[2,3],[4,4]]);});
 var clear=document.getElementById('simClear');
 if(clear)clear.addEventListener('click',function(){state.sel=[null,null,null,null,null];state.open=-1;save();render();});
+function normName(x){return String(x||'').replace(/[\u2160-\u2169]/g,'').replace(/\s+/g,'').replace(/\(.*?\)/g,'');}
+window.MHO_SIM={apply:function(opt){
+ opt=opt||{};
+ if(opt.element)state.weapon=opt.element;
+ state.rarity=15;state.open=-1;state.voptVal=[null,null,null,null,null];
+ var missing=[];
+ if(opt.armor){state.sel=opt.armor.map(function(name,i){
+   var want=normName(name),found=null;
+   SETS.forEach(function(st,si){var pc=st.pieces[i];if(pc&&normName(pc.n)===want)found=[si,i];});
+   if(!found)missing.push(name);
+   return found;});}
+ if(opt.core){CORES.forEach(function(c,ci){if(opt.core.indexOf(c[0])>=0)state.core=ci;});}
+ if(opt.set){var hits=[];VSETS.forEach(function(v,vi){if(opt.set.indexOf(v[0])>=0)hits.push(vi);});
+   if(hits.length)state.vsel=[hits[0],hits[0],hits[0],hits[0],hits[1]!=null?hits[1]:hits[0]];}
+ if(opt.buddy){BUDDIES.forEach(function(b,bi){if(b[0]===opt.buddy)state.buddy=bi;});}
+ save();render();
+ return missing;
+},render:render};
+render();
+})();
+</script>
+
+<script>
+/* v.168 세팅 통합: 캐릭터·무기·속성 → 추천 세팅 → 세팅 해보기 한 흐름 */
+(function(){
+var els=['범용','불','물','번개','얼음','용'];
+var st={char:'유미아',weapon:'헤비보우건',element:'용',build:0};
+try{var saved=JSON.parse(localStorage.getItem('mho-uni-settings')||'null');if(saved)st=Object.assign(st,saved);}catch(e){}
+function save(){try{localStorage.setItem('mho-uni-settings',JSON.stringify(st));}catch(e){}}
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function chip(label,on,fn){var b=document.createElement('button');b.type='button';b.className='uni-chip'+(on?' on':'');b.innerHTML=label;b.addEventListener('click',fn);return b;}
+function curChar(){return CHARACTERS.find(function(c){return c.name===st.char;});}
+function buildsOf(c){
+ var list=[];
+ if(c.builds)c.builds.forEach(function(b){list.push({name:b.name,g:b});});
+ list.push({name:'딜러 세팅',g:dealerGear(c)});
+ list.push({name:'서폿 세팅',g:supportGear(c)});
+ return list;
+}
+function applyGear(g,element,buddyName){
+ var missing=[];
+ if(window.MHO_SIM)missing=window.MHO_SIM.apply({armor:g.armor,core:g.core,set:g.set,element:element,buddy:buddyName})||[];
+ return missing;
+}
+function render(){
+ var chars=document.getElementById('uniChars');if(!chars)return;
+ chars.innerHTML='';
+ chars.appendChild(chip('주인공',st.char==='주인공',function(){st.char='주인공';st.build=0;save();render();}));
+ CHARACTERS.forEach(function(c){
+  chars.appendChild(chip(esc(c.name)+' <small>'+esc(c.tier)+' · '+esc(c.weapon)+' · '+esc(c.element)+'</small>',st.char===c.name,function(){st.char=c.name;st.build=0;save();render();}));
+ });
+ var weapons=document.getElementById('uniWeapons');weapons.innerHTML='';
+ var elements=document.getElementById('uniElements');elements.innerHTML='';
+ var btns=document.getElementById('uniRecBtns');btns.innerHTML='';
+ var detail=document.getElementById('uniRecDetail');
+ if(st.char==='주인공'){
+  HERO_WEAPONS.forEach(function(w){
+   weapons.appendChild(chip(esc(w.name)+' <small>'+esc(w.tier)+'</small>',st.weapon===w.name,function(){st.weapon=w.name;save();render();}));
+  });
+  els.forEach(function(el){
+   elements.appendChild(chip(el,st.element===el,function(){st.element=el;save();render();}));
+  });
+  var w=HERO_WEAPONS.find(function(x){return x.name===st.weapon;})||HERO_WEAPONS[0];
+  var b=(st.element!=='범용'&&HERO_BUILDS[st.weapon])?HERO_BUILDS[st.weapon][st.element]:null;
+  var g=b?{weapon:b.weapon,apex:(b.apexNote||w.apex),armor:(b.stages?b.stages[b.stages.length-1][1]:b.armor),skills:(b.stages?b.stages[b.stages.length-1][2]:b.skills),core:'삽화-크샬다오라',coreEffect:'속성 +2%, 제압 시 +5%',set:b.visage,options:'속성 대미지 · 회심률',note:(b.note||'')+(b.src?' 출처: '+b.src:'')}
+         :{weapon:w.final,apex:w.apex,armor:w.armor,skills:w.skills,core:'삽화-크샬다오라',coreEffect:'속성 +2%, 제압 시 +5%',set:w.visage,options:'회심률 우선',note:w.note};
+  var rb=document.createElement('button');rb.type='button';rb.className='uni-rec-btn on';
+  rb.textContent='👍 '+st.weapon+' · '+st.element+' 추천 세팅 해보기에 채우기';
+  rb.addEventListener('click',function(){
+   var missing=applyGear(g,st.element==='범용'?'무속성':st.element,null);
+   detail.querySelector('.uni-missing').textContent=missing.length?('세팅 해보기 데이터에 없는 부위는 비워뒀어요: '+missing.join(' · ')):'아래 세팅 해보기에 채웠어요.';
+   document.getElementById('settings-sim').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  btns.appendChild(rb);
+  detail.innerHTML='<p style="margin:0 0 8px"><span class="chip hot">'+esc(w.tier)+'</span> <b>주인공 '+esc(st.weapon)+' · '+esc(st.element)+'</b></p>'
+   +gearTable(g)+'<p class="small uni-missing" style="margin-top:8px"></p>';
+ }else{
+  var c=curChar()||CHARACTERS[0];st.char=c.name;
+  weapons.appendChild(chip(esc(c.weapon),true,function(){}));
+  elements.appendChild(chip(esc(c.element)+' · '+esc(c.role),true,function(){}));
+  var list=buildsOf(c);
+  if(st.build>=list.length)st.build=0;
+  list.forEach(function(item,i){
+   var rb=document.createElement('button');rb.type='button';rb.className='uni-rec-btn'+(st.build===i?' on':'');
+   rb.textContent='👍 '+item.name;
+   rb.addEventListener('click',function(){st.build=i;save();render();
+    var buddyName=c.name==='유미아'?'베로다':null;
+    var missing=applyGear(item.g,c.element,buddyName);
+    var m=document.querySelector('#uniRecDetail .uni-missing');
+    if(m)m.textContent=missing.length?('세팅 해보기 데이터에 없는 부위는 비워뒀어요: '+missing.join(' · ')):'아래 세팅 해보기에 채웠어요.';
+    document.getElementById('settings-sim').scrollIntoView({behavior:'smooth',block:'start'});
+   });
+   btns.appendChild(rb);
+  });
+  var cur=list[st.build];
+  detail.innerHTML='<p style="margin:0 0 8px"><span class="chip hot">'+esc(c.tier)+'</span> <b>'+esc(c.name)+'</b> <span class="small">'+esc(c.rarity)+' · '+esc(c.weapon)+' · '+esc(c.element)+' · '+esc(c.role)+'</span></p>'
+   +'<p class="small" style="margin:0 0 10px">'+esc(c.summary)+'</p>'
+   +'<h3 style="margin:0 0 8px">추천 세팅 · '+esc(cur.name)+'</h3>'+gearTable(cur.g)
+   +'<p class="small uni-missing" style="margin-top:8px"></p>';
+ }
+}
 render();
 })();
 </script>
