@@ -593,6 +593,7 @@ function vgTotals(filled,counts){
   hi:base[st][1]+setBonus[st],lo:base[st][0]+setBonus[st]}));
 }
 function renderVgTest(){
+ if(!$("vgSlots"))return;
  const vt=vgState(),costs=vgCosts();
  document.querySelectorAll("#vgPattern button").forEach(b=>b.classList.toggle("on",b.dataset.vgpat===vt.pat));
  const vgNote=$("vgPatternNote");if(vgNote)vgNote.textContent=(VG_PATTERNS[vt.pat]||{}).note||"";
@@ -679,7 +680,7 @@ function vgAddToTest(mon){
  const vt=vgState(),costs=vgCosts();
  let idx=vt.slots.findIndex((slot,i)=>i<costs.length&&!slot.n&&costs[i]===mon[1]);
  if(idx<0)idx=costs.findIndex(c=>c===mon[1]);
- closeMonster();vgShowTab("test");
+ closeMonster();vgShowTab("guide");if(!$("vgSlots"))return;
  if(idx<0){renderVgTest();$("vgResult").innerHTML="<b>"+esc(mon[0])+"</b>은(는) 비용 "+mon[1]+"이라 지금 패턴("+costs.join("·")+")에 넣을 칸이 없어요. 패턴을 바꿔보세요.";return}
  vt.slots[idx]={n:mon[0],s:mon[2][0]};save();renderVgTest();
  $("vgSlots").scrollIntoView({behavior:"smooth",block:"center"});
@@ -739,7 +740,6 @@ function renderVgDex(){
 function renderVisage(){
  document.querySelector("#visageTable tbody").innerHTML=VISAGE_SETS.map(s=>
   "<tr><td>"+esc(s[0])+"</td><td>"+esc(s[1])+"</td><td>"+esc(s[2])+"</td></tr>").join("");
- if(!$("vgSlots"))return;
  document.querySelectorAll("#vgTabs button").forEach(b=>b.onclick=()=>vgShowTab(b.dataset.vgtab));
  document.querySelectorAll("#vgPattern button").forEach(b=>b.onclick=()=>{
   const vt=vgState();vt.pat=b.dataset.vgpat;vgPickSlot=-1;
@@ -748,8 +748,8 @@ function renderVisage(){
    if(i<costs.length&&mon&&mon[1]!==costs[i])vt.slots[i]={n:"",s:""}});
   save();renderVgTest();
  });
- $("vgCoreBonus").onchange=e=>{vgState().bonus=e.target.checked;save();renderVgTest()};
- $("vgClear").onclick=()=>{vgState().slots=[{n:"",s:""},{n:"",s:""},{n:"",s:""},{n:"",s:""},{n:"",s:""}];save();renderVgTest()};
+ if($("vgCoreBonus"))$("vgCoreBonus").onchange=e=>{vgState().bonus=e.target.checked;save();renderVgTest()};
+ if($("vgClear"))$("vgClear").onclick=()=>{vgState().slots=[{n:"",s:""},{n:"",s:""},{n:"",s:""},{n:"",s:""},{n:"",s:""}];save();renderVgTest()};
  /* 속성별·서포터 종류별 세팅 (3·3·3·1·1, 코어+백련의 증표로 4세트) */
  const VG_PRESETS={
   fire:[["크샬다오라","강룡"],["리오레이아","작염"],["융광종 리오레우스","작염"],["케스토돈","작염"],["바르노스","작염"]],

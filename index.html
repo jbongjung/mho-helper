@@ -2315,6 +2315,11 @@ body.immerse .bgm-details summary{pointer-events:none!important}
 .uni-chip small{opacity:.8;font-weight:600}
 .uni-select{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:16px;font-weight:700}
 .uni-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.el-row{display:flex;gap:6px;flex-wrap:wrap}
+.el-btn{width:48px;height:48px;border-radius:14px;border:2px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.el-btn svg{width:28px;height:28px}
+.el-btn.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:var(--card)}
+.el-btn small{font-size:10px;font-weight:800}
 .uni-rec-btn{min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid var(--accent);background:var(--card);color:var(--text);cursor:pointer;font-weight:800;font-size:15px;text-align:left}
 .uni-rec-btn.on{background:var(--accent);color:#fff}
 details.uni-fold{margin-top:14px;border:1px solid var(--border);border-radius:14px;background:var(--card);padding:4px 12px}
@@ -2532,7 +2537,15 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <div class="group flush" id="simFinal" style="padding:12px;margin-bottom:12px"></div>
 <p class="small" style="margin-top:12px">👍는 추천 세팅에 들어가는 부위예요. 장비 7세트(융광종 리오하트·리오하트·디아네로·디아블로스·본·타로스·오우비트) 기준이고, S1 시즌 스킬은 <a href="https://mhobuilds.com/season-1/new-skills/" target="_blank" rel="noopener">mhobuilds 시즌1 신규 스킬 목록</a>(시즌 시작 전 예측·미확인)과 GameWith JP 멸망의 격류 페이지(12/25, 본메일·타로스코일 확인)를 나눠 표시해요. 전수 아카이빙은 <a href="https://mhoskillweave.github.io/MHO-Skillweave/" target="_blank" rel="noopener">SkillWeave</a>(디시 41624, 12/26 S1 스킬 29종 반영)가 더 넓어요. 삽화 옵션은 슬롯당 2개씩 들어가고, 기본값 Lv.1 상옵에 직접 입력한 수치가 있으면 그걸로 합산해요. 무기 수치는 GameWith 무기별 최강 장비(2026-12-26 기준)와 mhobuilds 무기 목록에서 확인한 것만 넣었고, 출처마다 기준 레어도가 달라 직접 입력으로 내 무기 수치에 맞출 수 있어요. 최종 스탯은 무기+스킬+삽화+동반자 합산이고, 캐릭터 레벨·기념품·삽화 장비 자체의 고정 공격력/속성공격력은 출처에 전수 데이터가 없어 제외했어요(미확인). 예상 딜 지수는 mhobuilds 대미지 계산식(물리=공격력, 속성=속성값×속성 보너스, 회심 1.25배 기대값) 기준 상대 지수예요 — 모션값·육질·조건부 버프는 빠져서 실제 대미지가 아니에요. 2026-12-27 확인.</p>
 </div>
-<details class="uni-fold" id="fold-hero"><summary>주인공 티어 · 돌파 · 내 기록</summary><div class="settings-panel on" id="settings-hero">
+<details class="uni-fold" id="fold-db"><summary>참고 DB · 티어 · 도감 · 특훈 · 내 기록</summary>
+<div style="padding:4px 0 10px">
+<div class="uni-grid">
+<select class="uni-select" id="dbCat" aria-label="참고 DB 분류"><option value="all">전체</option><option value="hero">주인공</option><option value="chars">모험가</option><option value="visage">삽화</option><option value="buddy">동반자</option></select>
+<input type="text" id="dbSearch" placeholder="DB 검색 (예: 베로다, 파룡, 특훈)" aria-label="참고 DB 검색" style="min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:15px;width:100%">
+</div>
+<p class="small" id="dbCount" style="margin:8px 2px 0"></p>
+</div>
+<details class="uni-fold" id="fold-hero" data-db-cat="hero"><summary>주인공 티어 · 돌파 · 내 기록</summary><div class="settings-panel on" id="settings-hero">
 <div class="seg" data-seg="hero">
 <button data-sub="tier" class="on">티어·돌파</button><button data-sub="builds">무기×속성 세팅</button>
 </div>
@@ -2566,7 +2579,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 </div>
 </div>
 </details>
-<details class="uni-fold" id="fold-chars"><summary>모험가 전체 목록 · 내 기록</summary><div class="settings-panel" id="settings-chars">
+<details class="uni-fold" id="fold-chars" data-db-cat="chars"><summary>모험가 전체 목록 · 내 기록</summary><div class="settings-panel" id="settings-chars">
 <div id="sub-chars-list">
 <p class="sec-title">모험가 육성 · 장비 · 삽화</p>
 <p class="sec-note">GameWith · 2026-12-12</p>
@@ -2576,7 +2589,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 </div>
 </div>
 </details>
-<details class="uni-fold" id="fold-visage"><summary>삽화 가이드 · 도감 · 테스트</summary><div class="settings-panel" id="settings-visage">
+<details class="uni-fold" id="fold-visage" data-db-cat="visage"><summary>삽화 가이드 · 도감 · 테스트</summary><div class="settings-panel" id="settings-visage">
 <div id="sub-settings-visage">
 <p class="sec-title">삽화, 이것만 기억</p>
 <p class="sec-note">주인공·모험가 공통</p>
@@ -2586,34 +2599,9 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <div><b>비용 12</b><span>합계 맞추기</span></div>
 </div>
 
-<div class="seg" id="vgTabs"><button data-vgtab="test" class="on">세팅 테스트</button><button data-vgtab="guide">가이드</button><button data-vgtab="dex">삽화 도감</button></div>
-<div class="vg-panel on" id="vg-panel-test">
-<p class="sec-title">세팅 테스트</p>
-<p class="sec-note">슬롯을 누르면 삽화 카드가 떠요. 채워진 슬롯 아래 <b>상세 효과</b>를 누르면 그 삽화 효과를 바로 봐요. 첫 칸이 <b>코어</b>예요. 같은 몬스터라도 개체마다 붙는 세트가 둘 중 하나라, 세트 칩도 같이 골라야 해요. 결과에 <b>속성·회심·오의를 얼마나 챙길 수 있는지</b>도 같이 떠요. 삽화 카드는 <b>전설(금색)</b> 기준으로만 보여줘요.</p>
-<div class="seg" id="vgPattern"><button data-vgpat="33311" class="on">3·3·3·1·1</button><button data-vgpat="43311">4·3·3·1·1</button><button data-vgpat="44111">4·4·1·1·1</button><button data-vgpat="3333">3·3·3·3</button></div>
-<p class="sec-note" id="vgPatternNote" style="margin:-6px 2px 12px"></p>
-<div class="vg-preset-group"><p class="lab">딜러 · 속성별 세팅</p><div class="vg-presets">
-<button type="button" data-vgpreset="fire">불 · 작염 4세트</button>
-<button type="button" data-vgpreset="water">물 · 수어 4세트</button>
-<button type="button" data-vgpreset="thunder">번개 · 용뢰 4세트</button>
-<button type="button" data-vgpreset="ice">얼음 · 빙상 4세트</button>
-<button type="button" data-vgpreset="dragon">용 · 파룡 4세트</button>
-<button type="button" data-vgpreset="physical">물리·회심 · 맹력 4세트</button>
-</div></div>
-<div class="vg-preset-group"><p class="lab">서포터 · 종류별 세팅</p><div class="vg-presets">
-<button type="button" data-vgpreset="buff">버프 · 은혜 4세트</button>
-<button type="button" data-vgpreset="suppress">제압 · 인도 4세트</button>
-<button type="button" data-vgpreset="heal">힐·실드 · 수호 4세트</button>
-<button type="button" data-vgpreset="debuff">디버프 · 무예 4세트</button>
-<button type="button" data-vgpreset="sub">비조작 서브 · 공명 4세트</button>
-<button type="button" class="clear" id="vgClear">비우기</button>
-</div></div>
-<div id="vgSlots"></div>
-<label class="vg-check"><input type="checkbox" id="vgCoreBonus" checked> 백련의 증표 — 코어 세트를 1개 더 있는 것으로 계산</label>
-<div class="vg-result" id="vgResult" aria-live="polite"></div>
-
-</div>
-<div class="vg-panel" id="vg-panel-guide">
+<div class="seg" id="vgTabs"><button data-vgtab="guide" class="on">가이드</button><button data-vgtab="dex">삽화 도감</button></div>
+<p class="sec-note">삽화 세팅은 위 <b>세팅 해보기</b>에서 해요. 여기서는 가이드와 도감만 봐요.</p>
+<div class="vg-panel on" id="vg-panel-guide">
 <p class="sec-title">1. 역할별 세팅</p>
 <table class="vg-table"><thead><tr><th>역할</th><th>세팅</th></tr></thead><tbody>
 <tr><td>속성 딜러</td><td><span class="hot">크샬 코어 + 속성 4세트</span><span class="sub">불 작염 · 물 수어 · 번개 용뢰 · 얼음 빙상 · 용 파룡</span></td></tr>
@@ -2692,7 +2680,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 </div>
 
 </details>
-<details class="uni-fold" id="fold-buddy"><summary>동반자 티어 · 도감 · 특훈</summary><div class="settings-panel" id="settings-buddy">
+<details class="uni-fold" id="fold-buddy" data-db-cat="buddy"><summary>동반자 티어 · 도감 · 특훈</summary><div class="settings-panel" id="settings-buddy">
 <div id="sub-settings-buddy">
 <div class="seg" id="bdTabs"><button data-bdtab="tier" class="on">티어·추천</button><button data-bdtab="dex">동반자 도감</button><button data-bdtab="train">특훈·레벨업</button></div>
 <div class="bd-panel on" id="bd-panel-tier">
@@ -2836,6 +2824,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 </div>
 </div>
 </details>
+</details>
 </section>
 
 <section class="tab" id="tab-monsters">
@@ -2963,9 +2952,9 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.27.172"></script>
-<script src="app.js?v=2026.12.27.172"></script>
-<script src="runner.js?v=2026.12.27.172"></script>
+<script src="data.js?v=2026.12.27.174"></script>
+<script src="app.js?v=2026.12.27.174"></script>
+<script src="runner.js?v=2026.12.27.174"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -3073,7 +3062,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.27.172", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.27.174", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -3217,7 +3206,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.172";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.174";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -4943,7 +4932,7 @@ lastY=y;tick=false})},{passive:true});})();
    var close=document.getElementById('monClose');if(close)close.click();
    var navBtn=nav.querySelector('button[data-tab="settings"]');if(navBtn)navBtn.click();
    setTimeout(function(){
-    var fold=document.getElementById('fold-hero');if(fold)fold.open=true;
+    var db=document.getElementById('fold-db');if(db)db.open=true;var fold=document.getElementById('fold-hero');if(fold)fold.open=true;
     var builds=document.querySelector('.seg[data-seg="hero"] button[data-sub="builds"]');if(builds)builds.click();
     setTimeout(function(){
      var eb=document.querySelector('#heroBuildElements button[data-be="'+pick+'"]');if(eb)eb.click();
@@ -5240,7 +5229,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.27.172').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.27.174').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5999,6 +5988,8 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+   {v:"2026.12.27.174",d:"12월 27일",items:["속성 선택을 글자 대신 불·물·번개·얼음·용 모양 아이콘으로 바꿨어요"]},
+   {v:"2026.12.27.173",d:"12월 27일",items:["아래 접기 4개를 참고 DB 하나로 합쳤어요 — 분류·검색으로 티어·도감·특훈·내 기록을 한 번만 봐요","삽화 세팅 테스트가 위 세팅 해보기와 중복이라 없앴어요. 삽화는 위에서 세팅하고, 아래 DB에서는 가이드·도감만 봐요"]},
    {v:"2026.12.27.172",d:"12월 27일",items:["캐릭터 선택을 가나다순 풀다운으로 바꿨어요 — 칩이 길게 나열돼 스크롤이 길던 걸 줄였어요. 무기·속성도 풀다운으로 압축했어요"]},
    {v:"2026.12.27.171",d:"12월 27일",items:["세팅 해보기 삽화 옵션을 슬롯당 2개씩 고를 수 있게 했어요 — 옵션1·옵션2를 각각 속성/회심/오의 중에서 고르고 수치도 따로 직접 입력할 수 있어요. 최종 합산에 두 옵션 다 들어가요","삽화 슬롯 행을 압축했어요 — 세트 칩은 옆으로 밀어서 고르는 한 줄로 줄였어요","무기까지 골라서 최종 공격력·속성공격력·회심률·오의 충전과 예상 딜 지수를 보여줘요 — 무기 수치는 직접 입력으로도 맞출 수 있고, 계산식은 mhobuilds 대미지 가이드 기준 상대 지수예요"]},
    {v:"2026.12.27.165",d:"12월 27일",items:["유미아 카드에 얼굴 이미지를 넣었어요 — 보라색 ‘유’ 글자 프사 대신 게임 스크린샷에서 크롭한 얼굴이 보여요. 다른 모험가는 전부 얼굴 이미지가 있어요"]},
@@ -6276,20 +6267,20 @@ lastY=y;tick=false})},{passive:true});})();
     ['🧾','내 과금 기록',function(){go('spend');sub('spend','log');scrollToId('sub-spend-log');}]]},
   settings:{title:'세팅 빠른 기능',items:[
     ['⚔️','무기×속성 세팅',function(){go('settings');
-       var f=document.getElementById('fold-hero');if(f)f.open=true;
+       var db=document.getElementById('fold-db');if(db)db.open=true;var f=document.getElementById('fold-hero');if(f)f.open=true;
        sub('hero','builds');scrollToId('sub-hero-builds');}],
     ['🔍','모험가 검색',function(){go('settings');
-       var f=document.getElementById('fold-chars');if(f)f.open=true;
+       var db=document.getElementById('fold-db');if(db)db.open=true;var f=document.getElementById('fold-chars');if(f)f.open=true;
        focusEl('charSearch');}],
     ['🎨','삽화 가이드',function(){go('settings');
-       var f=document.getElementById('fold-visage');if(f)f.open=true;
+       var db=document.getElementById('fold-db');if(db)db.open=true;var f=document.getElementById('fold-visage');if(f)f.open=true;
        scrollToId('sub-settings-visage');}],
     ['🐾','동반자 티어',function(){go('settings');
-       var f=document.getElementById('fold-buddy');if(f)f.open=true;
+       var db=document.getElementById('fold-db');if(db)db.open=true;var f=document.getElementById('fold-buddy');if(f)f.open=true;
        var t=document.querySelector('#bdTabs button[data-bdtab="tier"]');if(t)t.click();
        scrollToId('sub-settings-buddy');}],
     ['📖','동반자 도감',function(){go('settings');
-       var f=document.getElementById('fold-buddy');if(f)f.open=true;
+       var db=document.getElementById('fold-db');if(db)db.open=true;var f=document.getElementById('fold-buddy');if(f)f.open=true;
        var t=document.querySelector('#bdTabs button[data-bdtab="dex"]');if(t)t.click();
        scrollToId('sub-settings-buddy');}]]},
   monsters:{title:'도감 빠른 기능',items:[
@@ -6660,7 +6651,11 @@ function chip(label,on,fn){var b=document.createElement('button');b.type='button
  b.addEventListener('click',fn);return b;}
 function render(){
  var w=document.getElementById('simWeapon');if(!w)return;w.innerHTML='';
- ['무속성','불','물','번개','얼음','용'].forEach(function(el){w.appendChild(chip(el,state.weapon===el,function(){state.weapon=el;save();render();}));});
+ var EL_ICON2={'무속성':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#9aa7b1" stroke-width="2.4"/><circle cx="12" cy="12" r="3" fill="#9aa7b1"/></svg>','불':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 6 13 3.5 12 2z" fill="#e2483d"/></svg>','물':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C12 2.5 5 10.5 5 15a7 7 0 0 0 14 0C19 10.5 12 2.5 12 2.5z" fill="#2f7fd0"/></svg>','번개':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.5h5L8 22l9.5-11.5h-5.2L13.5 2z" fill="#f2b705"/></svg>','얼음':'<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#3aa6b9" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/></g></svg>','용':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c6-1 11-6 13-13l3-4-1 6c-.5 6-5 11-11 12l-4-1z" fill="#7a4fd0"/><circle cx="16.5" cy="6.5" r="1.4" fill="#fff"/></svg>'};
+ ['무속성','불','물','번개','얼음','용'].forEach(function(el){
+  var b=document.createElement('button');b.type='button';b.className='el-btn'+(state.weapon===el?' on':'');
+  b.innerHTML=EL_ICON2[el];b.title=el;b.setAttribute('aria-label',el+' 속성');b.setAttribute('aria-pressed',state.weapon===el?'true':'false');
+  b.addEventListener('click',function(){state.weapon=el;save();render();});w.appendChild(b);});
  var r=document.getElementById('simRarity');r.innerHTML='';
  [14,15].forEach(function(rv){r.appendChild(chip('레어도'+rv,state.rarity===rv,function(){state.rarity=rv;save();render();}));});
 
@@ -6855,6 +6850,17 @@ try{var saved=JSON.parse(localStorage.getItem('mho-uni-settings')||'null');if(sa
 function save(){try{localStorage.setItem('mho-uni-settings',JSON.stringify(st));}catch(e){}}
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function chip(label,on,fn){var b=document.createElement('button');b.type='button';b.className='uni-chip'+(on?' on':'');b.innerHTML=label;b.addEventListener('click',fn);return b;}
+var EL_ICON={
+'범용':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#9aa7b1" stroke-width="2.4"/><circle cx="12" cy="12" r="3" fill="#9aa7b1"/></svg>',
+'무속성':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#9aa7b1" stroke-width="2.4"/><circle cx="12" cy="12" r="3" fill="#9aa7b1"/></svg>',
+'불':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 6 13 3.5 12 2z" fill="#e2483d"/><path d="M12 22a6.5 6.5 0 0 1-6.5-6.5C5.5 11 9 8 10 5c2 2 3 3.5 3 5.5 1-.5 1.8-1.4 2.2-2.7C17 9.5 18.5 12 18.5 15.5A6.5 6.5 0 0 1 12 22z" fill="#f07b2d" opacity=".85"/></svg>',
+'물':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C12 2.5 5 10.5 5 15a7 7 0 0 0 14 0C19 10.5 12 2.5 12 2.5z" fill="#2f7fd0"/><path d="M8.5 15a3.5 3.5 0 0 0 3 3.5" fill="none" stroke="#bfe0ff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+'번개':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.5h5L8 22l9.5-11.5h-5.2L13.5 2z" fill="#f2b705" stroke="#c9930a" stroke-width="1"/></svg>',
+'얼음':'<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#3aa6b9" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></g></svg>',
+'용':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c6-1 11-6 13-13l3-4-1 6c-.5 6-5 11-11 12l-4-1z" fill="#7a4fd0"/><path d="M7 17c3-.5 6-3 7.5-6.5" fill="none" stroke="#c9b3ff" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.5" cy="6.5" r="1.4" fill="#fff"/></svg>'};
+function elBtn(el,on,fn){var b=document.createElement('button');b.type='button';b.className='el-btn'+(on?' on':'');
+ b.innerHTML=EL_ICON[el]||el;b.title=el;b.setAttribute('aria-label',el+' 속성');b.setAttribute('aria-pressed',on?'true':'false');
+ b.addEventListener('click',fn);return b;}
 function selectEl(opts,value,fn,label){var sel=document.createElement('select');sel.className='uni-select';sel.setAttribute('aria-label',label);
  opts.forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];if(o[0]===value)op.selected=true;sel.appendChild(op);});
  sel.addEventListener('change',function(){fn(sel.value);});return sel;}
@@ -6899,7 +6905,9 @@ function render(){
  var detail=document.getElementById('uniRecDetail');
  if(st.char==='주인공'){
   weapons.appendChild(selectEl(HERO_WEAPONS.map(function(w){return [w.name,w.name+' · '+w.tier];}),st.weapon,function(v){st.weapon=v;save();render();},'무기 고르기'));
-  elements.appendChild(selectEl(els.map(function(el){return [el,el];}),st.element,function(v){st.element=v;save();render();},'속성 고르기'));
+  var erow=document.createElement('div');erow.className='el-row';
+  els.forEach(function(el){erow.appendChild(elBtn(el,st.element===el,function(){st.element=el;save();render();}));});
+  elements.appendChild(erow);
   var w=HERO_WEAPONS.find(function(x){return x.name===st.weapon;})||HERO_WEAPONS[0];
   var b=(st.element!=='범용'&&HERO_BUILDS[st.weapon])?HERO_BUILDS[st.weapon][st.element]:null;
   var g=b?{weapon:b.weapon,apex:(b.apexNote||w.apex),armor:(b.stages?b.stages[b.stages.length-1][1]:b.armor),skills:(b.stages?b.stages[b.stages.length-1][2]:b.skills),core:'삽화-크샬다오라',coreEffect:'속성 +2%, 제압 시 +5%',set:b.visage,options:'속성 대미지 · 회심률',note:(b.note||'')+(b.src?' 출처: '+b.src:'')}
@@ -6917,7 +6925,10 @@ function render(){
  }else{
   var c=curChar()||CHARACTERS[0];st.char=c.name;
   var ws=selectEl([[c.weapon,c.weapon]],c.weapon,function(){},'무기');ws.disabled=true;weapons.appendChild(ws);
-  var es=selectEl([[c.element,c.element+' · '+c.role]],c.element,function(){},'속성');es.disabled=true;elements.appendChild(es);
+  var erow2=document.createElement('div');erow2.className='el-row';
+  var eb=elBtn(c.element,true,function(){});eb.disabled=true;erow2.appendChild(eb);
+  var role=document.createElement('span');role.className='small';role.style.alignSelf='center';role.textContent=c.role;erow2.appendChild(role);
+  elements.appendChild(erow2);
   var list=buildsOf(c);
   if(st.build>=list.length)st.build=0;
   list.forEach(function(item,i){
@@ -6940,6 +6951,23 @@ function render(){
  }
 }
 render();
+})();
+</script>
+<script>
+/* v.173 참고 DB 검색·필터 */
+(function(){
+ var cat=document.getElementById('dbCat'),q=document.getElementById('dbSearch'),cnt=document.getElementById('dbCount');
+ if(!cat||!q)return;
+ function apply(){
+  var c=cat.value,kw=q.value.trim().toLowerCase(),shown=0;
+  document.querySelectorAll('#fold-db > details[data-db-cat]').forEach(function(d){
+   var ok=(c==='all'||d.getAttribute('data-db-cat')===c)&&(!kw||d.textContent.toLowerCase().indexOf(kw)>=0);
+   d.style.display=ok?'':'none';
+   if(ok){shown++;if(kw||c!=='all')d.open=true;}
+  });
+  if(cnt)cnt.textContent=(kw||c!=='all')?('보이는 분류 '+shown+'개'):'';
+ }
+ cat.addEventListener('change',apply);q.addEventListener('input',apply);
 })();
 </script>
 </body>
