@@ -2313,6 +2313,8 @@ body.immerse .bgm-details summary{pointer-events:none!important}
 .uni-chip{min-height:44px;padding:8px 13px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-weight:600;font-size:14px}
 .uni-chip.on{background:var(--accent);color:#fff;font-weight:800;border-color:var(--accent)}
 .uni-chip small{opacity:.8;font-weight:600}
+.uni-select{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:16px;font-weight:700}
+.uni-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .uni-rec-btn{min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid var(--accent);background:var(--card);color:var(--text);cursor:pointer;font-weight:800;font-size:15px;text-align:left}
 .uni-rec-btn.on{background:var(--accent);color:#fff}
 details.uni-fold{margin-top:14px;border:1px solid var(--border);border-radius:14px;background:var(--card);padding:4px 12px}
@@ -2502,11 +2504,11 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 
 <section class="tab" id="tab-settings">
 <p class="sec-title">캐릭터 고르기</p>
-<div class="uni-row" id="uniChars"></div>
-<p class="uni-label">무기</p>
-<div class="uni-row" id="uniWeapons"></div>
-<p class="uni-label">속성</p>
-<div class="uni-row" id="uniElements"></div>
+<div id="uniChars"></div>
+<div class="uni-grid">
+<div><p class="uni-label">무기</p><div id="uniWeapons"></div></div>
+<div><p class="uni-label">속성</p><div id="uniElements"></div></div>
+</div>
 <p class="sec-title" style="margin-top:22px">추천 세팅</p>
 <div class="uni-row" id="uniRecBtns"></div>
 <div class="group flush" id="uniRecDetail" style="padding:12px;margin-top:10px"></div>
@@ -2961,9 +2963,9 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.27.171"></script>
-<script src="app.js?v=2026.12.27.171"></script>
-<script src="runner.js?v=2026.12.27.171"></script>
+<script src="data.js?v=2026.12.27.172"></script>
+<script src="app.js?v=2026.12.27.172"></script>
+<script src="runner.js?v=2026.12.27.172"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -3071,7 +3073,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.27.171", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.27.172", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -3215,7 +3217,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.171";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.172";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -5238,7 +5240,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.27.171').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.27.172').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5997,6 +5999,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+   {v:"2026.12.27.172",d:"12월 27일",items:["캐릭터 선택을 가나다순 풀다운으로 바꿨어요 — 칩이 길게 나열돼 스크롤이 길던 걸 줄였어요. 무기·속성도 풀다운으로 압축했어요"]},
    {v:"2026.12.27.171",d:"12월 27일",items:["세팅 해보기 삽화 옵션을 슬롯당 2개씩 고를 수 있게 했어요 — 옵션1·옵션2를 각각 속성/회심/오의 중에서 고르고 수치도 따로 직접 입력할 수 있어요. 최종 합산에 두 옵션 다 들어가요","삽화 슬롯 행을 압축했어요 — 세트 칩은 옆으로 밀어서 고르는 한 줄로 줄였어요","무기까지 골라서 최종 공격력·속성공격력·회심률·오의 충전과 예상 딜 지수를 보여줘요 — 무기 수치는 직접 입력으로도 맞출 수 있고, 계산식은 mhobuilds 대미지 가이드 기준 상대 지수예요"]},
    {v:"2026.12.27.165",d:"12월 27일",items:["유미아 카드에 얼굴 이미지를 넣었어요 — 보라색 ‘유’ 글자 프사 대신 게임 스크린샷에서 크롭한 얼굴이 보여요. 다른 모험가는 전부 얼굴 이미지가 있어요"]},
    {v:"2026.12.27.170",d:"12월 27일",items:["세팅 탭을 하나로 합쳤어요 — 맨 위에서 캐릭터·무기·속성을 고르면 추천 세팅 버튼이 뜨고, 누르면 아래 세팅 해보기(장비·삽화·동반자·최종 합산)에 바로 채워져요","주인공·모험가·삽화 가이드·동반자로 쪼개져 있던 하위 탭은 아래 접기 섹션으로 옮겨 그대로 볼 수 있어요. 세팅 해보기 아래가 빈 화면으로 보이던 문제도 이 구조로 없어졌어요","추천 세팅 버튼을 누르면 장비·삽화·동반자가 자동채우기로 파파박 들어가요. 동반자(냥이) 버프도 최종 합산에 넣었어요 — 동반자를 고르면 버프 효과와 속성 공격·회심률 같은 스탯이 최종 스킬·스탯에 같이 떠요"]},
@@ -6667,10 +6670,13 @@ function render(){
   var cw=WEAPONS[state.wpn]||WEAPONS[0];
   wlab.innerHTML='<b>무기</b> '+(cw[1]?cw[1]+' · ':'')+cw[0]+' · 공격력 '+(state.wpnCustom[0]!=null?state.wpnCustom[0]:cw[3])+' · '+cw[2]+' '+(state.wpnCustom[1]!=null?state.wpnCustom[1]:cw[4])+' · 회심 '+(state.wpnCustom[2]!=null?state.wpnCustom[2]:cw[5])+'%';
   wp.appendChild(wlab);
-  var wrow=document.createElement('div');wrow.style.cssText='display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch';
-  WEAPONS.forEach(function(wd,wi){var b=chip(wd[0],state.wpn===wi,function(){state.wpn=wi;state.weapon=wd[2]==='마비'||wd[2]==='무속성'?state.weapon:wd[2];save();render();});
-   b.style.minHeight='32px';b.style.padding='3px 9px';b.style.fontSize='13px';b.style.flex='0 0 auto';wrow.appendChild(b);});
-  wp.appendChild(wrow);
+  var wsel=document.createElement('select');wsel.className='uni-select';wsel.setAttribute('aria-label','무기 고르기');
+  WEAPONS.forEach(function(wd,wi){var op=document.createElement('option');op.value=wi;
+   op.textContent=(wd[1]?wd[1]+' · ':'')+wd[0]+' · 공격력 '+wd[3]+' · '+wd[2]+' '+wd[4]+' · 회심 '+wd[5]+'%';
+   if(state.wpn===wi)op.selected=true;wsel.appendChild(op);});
+  wsel.addEventListener('change',function(){var wi=+wsel.value,wd=WEAPONS[wi];state.wpn=wi;
+   if(wd[2]!=='마비'&&wd[2]!=='무속성')state.weapon=wd[2];save();render();});
+  wp.appendChild(wsel);
   var crow2=document.createElement('div');crow2.style.cssText='display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:5px';
   [['공격력',0],['속성값',1],['회심%',2]].forEach(function(f){
    var inp=document.createElement('input');inp.type='number';inp.step='0.1';
@@ -6849,6 +6855,9 @@ try{var saved=JSON.parse(localStorage.getItem('mho-uni-settings')||'null');if(sa
 function save(){try{localStorage.setItem('mho-uni-settings',JSON.stringify(st));}catch(e){}}
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function chip(label,on,fn){var b=document.createElement('button');b.type='button';b.className='uni-chip'+(on?' on':'');b.innerHTML=label;b.addEventListener('click',fn);return b;}
+function selectEl(opts,value,fn,label){var sel=document.createElement('select');sel.className='uni-select';sel.setAttribute('aria-label',label);
+ opts.forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];if(o[0]===value)op.selected=true;sel.appendChild(op);});
+ sel.addEventListener('change',function(){fn(sel.value);});return sel;}
 function curChar(){return CHARACTERS.find(function(c){return c.name===st.char;});}
 function buildsOf(c){
  var list=[];
@@ -6881,21 +6890,16 @@ function applyGear(g,element,buddyName){
 function render(){
  var chars=document.getElementById('uniChars');if(!chars)return;
  chars.innerHTML='';
- chars.appendChild(chip('주인공',st.char==='주인공',function(){st.char='주인공';st.build=0;save();render();}));
- CHARACTERS.forEach(function(c){
-  chars.appendChild(chip(esc(c.name)+' <small>'+esc(c.tier)+' · '+esc(c.weapon)+' · '+esc(c.element)+'</small>',st.char===c.name,function(){st.char=c.name;st.build=0;save();render();}));
- });
+ var charOpts=[['주인공','주인공']].concat(CHARACTERS.slice().sort(function(a,b){return a.name.localeCompare(b.name,'ko');}).map(function(c){
+  return [c.name,c.name+' · '+c.tier+' · '+c.weapon+' · '+c.element];}));
+ chars.appendChild(selectEl(charOpts,st.char,function(v){st.char=v;st.build=0;save();render();},'캐릭터 고르기 (가나다순)'));
  var weapons=document.getElementById('uniWeapons');weapons.innerHTML='';
  var elements=document.getElementById('uniElements');elements.innerHTML='';
  var btns=document.getElementById('uniRecBtns');btns.innerHTML='';
  var detail=document.getElementById('uniRecDetail');
  if(st.char==='주인공'){
-  HERO_WEAPONS.forEach(function(w){
-   weapons.appendChild(chip(esc(w.name)+' <small>'+esc(w.tier)+'</small>',st.weapon===w.name,function(){st.weapon=w.name;save();render();}));
-  });
-  els.forEach(function(el){
-   elements.appendChild(chip(el,st.element===el,function(){st.element=el;save();render();}));
-  });
+  weapons.appendChild(selectEl(HERO_WEAPONS.map(function(w){return [w.name,w.name+' · '+w.tier];}),st.weapon,function(v){st.weapon=v;save();render();},'무기 고르기'));
+  elements.appendChild(selectEl(els.map(function(el){return [el,el];}),st.element,function(v){st.element=v;save();render();},'속성 고르기'));
   var w=HERO_WEAPONS.find(function(x){return x.name===st.weapon;})||HERO_WEAPONS[0];
   var b=(st.element!=='범용'&&HERO_BUILDS[st.weapon])?HERO_BUILDS[st.weapon][st.element]:null;
   var g=b?{weapon:b.weapon,apex:(b.apexNote||w.apex),armor:(b.stages?b.stages[b.stages.length-1][1]:b.armor),skills:(b.stages?b.stages[b.stages.length-1][2]:b.skills),core:'삽화-크샬다오라',coreEffect:'속성 +2%, 제압 시 +5%',set:b.visage,options:'속성 대미지 · 회심률',note:(b.note||'')+(b.src?' 출처: '+b.src:'')}
@@ -6912,8 +6916,8 @@ function render(){
    +gearTable(g)+'<p class="small uni-missing" style="margin-top:8px"></p>';
  }else{
   var c=curChar()||CHARACTERS[0];st.char=c.name;
-  weapons.appendChild(chip(esc(c.weapon),true,function(){}));
-  elements.appendChild(chip(esc(c.element)+' · '+esc(c.role),true,function(){}));
+  var ws=selectEl([[c.weapon,c.weapon]],c.weapon,function(){},'무기');ws.disabled=true;weapons.appendChild(ws);
+  var es=selectEl([[c.element,c.element+' · '+c.role]],c.element,function(){},'속성');es.disabled=true;elements.appendChild(es);
   var list=buildsOf(c);
   if(st.build>=list.length)st.build=0;
   list.forEach(function(item,i){
