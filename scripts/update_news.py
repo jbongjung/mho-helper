@@ -214,7 +214,7 @@ def collect_dc(existing):
                 new_count += 1
     posts = sorted(by_no.values(),
                    key=lambda x: (x.get("date") or "", int(x["recommend"]) if str(x.get("recommend", "")).isdigit() else 0),
-                   reverse=True)[:80]
+                   reverse=True)[:200]  # 정보공략 보관 상한: 계속 쌓이게 80→200
     return posts, new_count, errors
 
 
@@ -293,7 +293,7 @@ def collect_dc_leaks(existing, exclude_nos=()):
                 new_count += 1
     posts = sorted(by_no.values(),
                    key=lambda x: (x.get("date") or "", int(x["recommend"]) if str(x.get("recommend", "")).isdigit() else 0),
-                   reverse=True)[:60]
+                   reverse=True)[:120]  # 시즌정보(데이터 마이닝) 보관 상한: 60→120
     return posts, new_count, errors
 
 

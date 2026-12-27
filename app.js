@@ -1015,7 +1015,8 @@ function dcIsSeason(x){return !!(x.unofficial||x.spoiler||/패치노트|데이�
 function dcLists(){
  const season=[...DC_LEAKS],guide=[];
  DC_POSTS.forEach(x=>{(dcIsSeason(x)?season:guide).push(x)});
- season.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const byNew=(a,b)=>String(b.date).localeCompare(String(a.date))||((+b.no||0)-(+a.no||0));
+ season.sort(byNew);guide.sort(byNew);
  return {season,guide};
 }
 
@@ -1054,7 +1055,14 @@ function renderDcPager(pagerId,key,total){
  const el=$(pagerId);if(!el)return;
  const pages=Math.max(1,Math.ceil(total/DC_PAGE_SIZE));
  dcPage[key]=Math.min(Math.max(0,dcPage[key]),pages-1);
- let nums="";for(let p=0;p<pages;p++)nums+='<button type="button" class="dc-page-num'+(p===dcPage[key]?" on":"")+'" data-dcpage="'+p+'"'+(p===dcPage[key]?' aria-current="page"':"")+'>'+(p+1)+'</button>';
+ /* 글이 쌓여 페이지가 많아져도 버튼이 넘치지 않게 현재 페이지 주변만 보여준다 */
+ const cur=dcPage[key],show=new Set([0,pages-1,cur-2,cur-1,cur,cur+1,cur+2].filter(p=>p>=0&&p<pages));
+ let nums="",prevP=-2;
+ [...show].sort((a,b)=>a-b).forEach(p=>{
+  if(p-prevP>1)nums+='<span class="dc-page-gap" aria-hidden="true">…</span>';
+  nums+='<button type="button" class="dc-page-num'+(p===cur?" on":"")+'" data-dcpage="'+p+'"'+(p===cur?' aria-current="page"':"")+'>'+(p+1)+'</button>';
+  prevP=p;
+ });
  el.innerHTML='<button type="button" data-dcpage="prev"'+(dcPage[key]<=0?" disabled":"")+'>‹ 이전</button>'
   +nums
   +'<button type="button" data-dcpage="next"'+(dcPage[key]>=pages-1?" disabled":"")+'>다음 ›</button>';
@@ -1116,7 +1124,7 @@ renderTasks();renderEvents();renderCalc();
 fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(n=>{if(!n)return;NEWS_EVENTS=n.events;
  const ok=Object.values(n.source_status||{}).filter(s=>s.status===200).length;
  const total=Object.keys(n.source_status||{}).length;
- if(n.dc_posts){DC_POSTS=n.dc_posts.filter(x=>x.category==="정보"||x.category==="공략")} if(n.dc_leaks){DC_LEAKS=n.dc_leaks} renderDcPosts()
+ if(n.dc_posts){DC_POSTS=n.dc_posts} /* 보관된 글은 전부 정보성으로 추린 것이라 말머리(일반 등)로 거르지 않는다 — 거르면 대부분이 사라져 2페이지에서 끝났다 */ if(n.dc_leaks){DC_LEAKS=n.dc_leaks} renderDcPosts()
  /* dcNote는 짧은 고정 문구 유지 */
  const ageH=n.checked_at?(Date.now()-new Date(n.checked_at))/3600000:999;
  const stale=ageH>12?" · 오래됨":"";
