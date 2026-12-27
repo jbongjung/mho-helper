@@ -2952,9 +2952,9 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.27.177"></script>
-<script src="app.js?v=2026.12.27.177"></script>
-<script src="runner.js?v=2026.12.27.177"></script>
+<script src="data.js?v=2026.12.27.178"></script>
+<script src="app.js?v=2026.12.27.178"></script>
+<script src="runner.js?v=2026.12.27.178"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -3062,7 +3062,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.27.177", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.27.178", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -3206,7 +3206,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.177";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.178";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -5229,7 +5229,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.27.177').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.27.178').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5988,7 +5988,8 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
-   {v:"2026.12.27.177",d:"12월 27일",items:["추천 세팅 자동채우기가 덜 들어가던 걸 고쳤어요 — 세팅 해보기 장비 데이터(7세트)에 없는 부위도 이름은 채워지고, 스킬 데이터가 없는 부위만 합산에서 빠져요","주인공 무기군을 고르면 아래 무기 목록은 그 무기군만 떠요. 모험가도 자기 무기만 떠요"]},
+   {v:"2026.12.27.178",d:"12월 27일",items:["디시 새 정보글 4건 추가 — 유미아 소돌파 깨달음 비교, 시즌 수련 미리보기 효과, 서폿 수면·마비 무기 회의론, 내염 이너웨어 제작 주의(미확인)"]},
+   {v:"2026.12.27.178",d:"12월 27일",items:["추천 세팅 자동채우기가 덜 들어가던 걸 고쳤어요 — 세팅 해보기 장비 데이터(7세트)에 없는 부위도 이름은 채워지고, 스킬 데이터가 없는 부위만 합산에서 빠져요","주인공 무기군을 고르면 아래 무기 목록은 그 무기군만 떠요. 모험가도 자기 무기만 떠요"]},
    {v:"2026.12.27.174",d:"12월 27일",items:["속성 선택을 글자 대신 불·물·번개·얼음·용 모양 아이콘으로 바꿨어요"]},
    {v:"2026.12.27.173",d:"12월 27일",items:["아래 접기 4개를 참고 DB 하나로 합쳤어요 — 분류·검색으로 티어·도감·특훈·내 기록을 한 번만 봐요","삽화 세팅 테스트가 위 세팅 해보기와 중복이라 없앴어요. 삽화는 위에서 세팅하고, 아래 DB에서는 가이드·도감만 봐요"]},
    {v:"2026.12.27.172",d:"12월 27일",items:["캐릭터 선택을 가나다순 풀다운으로 바꿨어요 — 칩이 길게 나열돼 스크롤이 길던 걸 줄였어요. 무기·속성도 풀다운으로 압축했어요"]},
