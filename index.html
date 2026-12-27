@@ -2320,6 +2320,12 @@ details.uni-fold>summary{min-height:48px;display:flex;align-items:center;cursor:
 details.uni-fold>summary::-webkit-details-marker{display:none}
 details.uni-fold>summary::after{content:"›";margin-left:auto;font-size:20px;opacity:.6}
 details.uni-fold[open]>summary::after{transform:rotate(90deg)}
+
+@keyframes uniPop{0%{transform:scale(.86);opacity:.2}55%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+.uni-pop{animation:uniPop .38s ease both;outline:2px solid var(--accent)}
+@keyframes uniFlash{0%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 14px transparent}}
+.uni-flash{animation:uniFlash .7s ease both}
+@media(prefers-reduced-motion:reduce){.uni-pop,.uni-flash{animation:none}}
 </style>
 </head>
 <body>
@@ -2954,9 +2960,9 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.27.169"></script>
-<script src="app.js?v=2026.12.27.169"></script>
-<script src="runner.js?v=2026.12.27.169"></script>
+<script src="data.js?v=2026.12.27.170"></script>
+<script src="app.js?v=2026.12.27.170"></script>
+<script src="runner.js?v=2026.12.27.170"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -3064,7 +3070,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.27.169", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.27.170", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -3208,7 +3214,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.169";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.170";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -5231,7 +5237,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.27.169').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.27.170').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5991,7 +5997,7 @@ lastY=y;tick=false})},{passive:true});})();
 (function(){
  var NOTES=[
    {v:"2026.12.27.165",d:"12월 27일",items:["유미아 카드에 얼굴 이미지를 넣었어요 — 보라색 ‘유’ 글자 프사 대신 게임 스크린샷에서 크롭한 얼굴이 보여요. 다른 모험가는 전부 얼굴 이미지가 있어요"]},
-   {v:"2026.12.27.169",d:"12월 27일",items:["세팅 탭을 하나로 합쳤어요 — 맨 위에서 캐릭터·무기·속성을 고르면 추천 세팅 버튼이 뜨고, 누르면 아래 세팅 해보기(장비·삽화·동반자·최종 합산)에 바로 채워져요","주인공·모험가·삽화 가이드·동반자로 쪼개져 있던 하위 탭은 아래 접기 섹션으로 옮겨 그대로 볼 수 있어요. 세팅 해보기 아래가 빈 화면으로 보이던 문제도 이 구조로 없어졌어요","동반자(냥이) 버프도 최종 합산에 넣었어요 — 동반자를 고르면 버프 효과와 속성 공격·회심률 같은 스탯이 최종 스킬·스탯에 같이 떠요"]},
+   {v:"2026.12.27.170",d:"12월 27일",items:["세팅 탭을 하나로 합쳤어요 — 맨 위에서 캐릭터·무기·속성을 고르면 추천 세팅 버튼이 뜨고, 누르면 아래 세팅 해보기(장비·삽화·동반자·최종 합산)에 바로 채워져요","주인공·모험가·삽화 가이드·동반자로 쪼개져 있던 하위 탭은 아래 접기 섹션으로 옮겨 그대로 볼 수 있어요. 세팅 해보기 아래가 빈 화면으로 보이던 문제도 이 구조로 없어졌어요","추천 세팅 버튼을 누르면 장비·삽화·동반자가 자동채우기로 파파박 들어가요. 동반자(냥이) 버프도 최종 합산에 넣었어요 — 동반자를 고르면 버프 효과와 속성 공격·회심률 같은 스탯이 최종 스킬·스탯에 같이 떠요"]},
    {v:"2026.12.27.167",d:"12월 27일",items:["세팅 해보기를 깔끔하게 합쳤어요 — 추천 세팅 버튼(유미아 ①②)을 누르면 장비·삽화·동반자가 한 번에 채워지고, 최종 스킬·스탯이 맨 위에 딱 떠요. 추천 부위에는 👍 표시가 붙어요","삽화(코어·세트·옵션 합산)와 동반자까지 골라 바꿀 수 있어요. 시즌 스킬은 mhobuilds 목록(예측·미확인)과 SkillWeave를 참고해 부위별로 나눠 표시해요 — 유미아 ② 구성에서 멸망의 격류 3부위가 재현돼요"]},
    {v:"2026.12.27.166",d:"12월 27일",items:["세팅 탭에 세팅 해보기를 넣었어요 — 무기 속성과 방어구 5부위를 골라 끼우면 켜지는 스킬 합산이 바로 떠요. 지금은 융광종 리오하트·리오하트·디아네로·본·타로스·오우비트 6세트이고, 시즌 특성(S1)은 확인된 부위와 미확인 부위를 나눠 표시해요","유미아 용속7 앵화형으로도 멸망의 격류가 풀로 켜지는 걸 실측으로 확인해 세팅 설명을 고쳤어요 — 시즌 특성이 장비별로 어디에 붙는지는 아직 전수 아카이빙된 출처가 없어서 그 한계도 적었어요","유미아 얼굴 이미지를 넣었어요 — 보라색 글자 프사가 아니라 얼굴이 보여요"]},
    {v:"2026.12.27.165",d:"12월 27일",items:["유미아 추천 세팅을 3개로 나눴어요 — ①장전 강화형(범용) ②용속7 앵화형(융광종 특화) ③멸망의 격류 시즌 스킬형(파티 용 버프·미확인). 아케니아도 딜 특화 대안을 따로 표시해요","멸망의 격류는 본메일·타로스코일 레어도15 S1 스킬로, 포효·분노·피로 시 파티 용 피해를 올려요. 출처·확인 날짜를 세팅마다 적었어요"]},
@@ -6768,6 +6774,22 @@ function buildsOf(c){
 function applyGear(g,element,buddyName){
  var missing=[];
  if(window.MHO_SIM)missing=window.MHO_SIM.apply({armor:g.armor,core:g.core,set:g.set,element:element,buddy:buddyName})||[];
+ /* 자동채우기 파파박: 장비 슬롯→삽화→동반자→최종 합산 순서로 팝 */
+ requestAnimationFrame(function(){
+  var targets=[];
+  document.querySelectorAll('#simSlots>*').forEach(function(el){targets.push(el);});
+  var v=document.getElementById('simVisage');if(v)targets.push(v);
+  var b=document.getElementById('simBuddy');if(b)targets.push(b);
+  targets.forEach(function(el,i){
+   el.classList.remove('uni-pop');void el.offsetWidth;
+   el.style.animationDelay=(i*90)+'ms';el.classList.add('uni-pop');
+   setTimeout(function(){el.classList.remove('uni-pop');el.style.animationDelay='';},900+i*90);
+  });
+  var f=document.getElementById('simFinal');
+  if(f){f.classList.remove('uni-flash');void f.offsetWidth;
+   f.style.animationDelay=(targets.length*90)+'ms';f.classList.add('uni-flash');
+   setTimeout(function(){f.classList.remove('uni-flash');f.style.animationDelay='';},1400);}
+ });
  return missing;
 }
 function render(){
