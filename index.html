@@ -2952,9 +2952,9 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.27.179"></script>
-<script src="app.js?v=2026.12.27.179"></script>
-<script src="runner.js?v=2026.12.27.179"></script>
+<script src="data.js?v=2026.12.27.180"></script>
+<script src="app.js?v=2026.12.27.180"></script>
+<script src="runner.js?v=2026.12.27.180"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -3062,7 +3062,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.27.179", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.27.180", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -3206,7 +3206,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.179";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.27.180";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -5229,7 +5229,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.27.179').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.27.180').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5988,6 +5988,7 @@ lastY=y;tick=false})},{passive:true});})();
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
  var NOTES=[
+   {v:"2026.12.27.180",d:"12월 27일",items:["삽화 자동채우기를 실제 장착 수량 기준으로 고쳤어요 — 코어 삽화가 속한 세트는 실제 3장으로 4세트 효과가 켜져서, 미도리 불속 특화는 작염 3장+무예 2장이에요(무예 4장이 아니에요). 다른 캐릭터 추천도 같은 기준으로 전수 대조했어요","최종 합산에 코어 보너스를 반영해요 — 실제 장수·코어 보너스 포함 세트 수를 같이 보여주고, 작염 4세트·무예 2세트 효과까지 합산돼요"]},
    {v:"2026.12.27.179",d:"12월 27일",items:["장비 DB를 7세트에서 44세트로 채웠어요 — 추천 세팅에 등장하는 방어구 부위 전부 스킬 합산이 돼요. GameWith·thehunterpedia 레어도14 기준이고, S1 시즌 스킬은 mhobuilds 목록 기준 예측·미확인 표시예요","세트 스킬 +1(예: 체인 3부위 얼음속성 대미지 UP+1)도 최종 스킬 합산에 들어가요","호넷타우르암=타로스암, 왕풍뎅이토락스=오우비트펫처럼 표기가 다른 부위도 자동채우기가 알아봐요"]},
    {v:"2026.12.27.178",d:"12월 27일",items:["디시 새 정보글 4건 추가 — 유미아 소돌파 깨달음 비교, 시즌 수련 미리보기 효과, 서폿 수면·마비 무기 회의론, 내염 이너웨어 제작 주의(미확인)"]},
    {v:"2026.12.27.176",d:"12월 27일",items:["추천 세팅 자동채우기가 덜 들어가던 걸 고쳤어요 — 세팅 해보기 장비 데이터에 없는 부위도 이름은 채워지고, 스킬 데이터가 없는 부위만 합산에서 빠져요","주인공 무기군을 고르면 아래 무기 목록은 그 무기군만 떠요. 모험가도 자기 무기만 떠요"]},
@@ -6865,8 +6866,41 @@ var SETS=[
   {n:'모험가그리브',sk:[['통찰', 1], ['등반의 달인', 1]],s1:[['Surging Hunting Spirit', 0]]}
  ]}
 ];
-var VSETS=[['파룡',1,'용속성 +5%','오의 후 용속성 +24% (60초)'],['무예',1,'회심률 +5%','오의 디버프 시 전원 +6.5%'],['공명',1,'회심률 +5%','비조작 시 오의 +32%'],['불굴의 파괴자',1,'용속성 +5%','같은 부위 5연속 타격 시 속성 +20%·용 +10% (S1·획득처 미확인)'],['작염',0,'불속성 +5%','연한 부위 명중 시 불 +24%'],['빙상',0,'얼음속성 +5%','명중 시 얼음 +24%'],['용뢰',0,'번개속성 +5%','타격마다 번개 +5% 중첩'],['수어',0,'물속성 +5%','멤버 오의마다 물 +6% 중첩'],['맹력',0,'물리 +5%','회심격 시 물리 +12%'],['은혜',0,'오의 충전 +5%','버프 시 전원 +6.5%'],['인도',0,'오의 충전 +5%','제압 후 멤버 오의마다 전원 +2.2% 중첩'],['수호',0,'오의 충전 +5%','회복·실드 +20%, 전원 +6%']];
-var CORES=[['디아블로스 아종',1,'용 무기 시 용 피해 +7%'],['크샬다오라',0,'속성 +2%, 제압 시 +5% (시즌 무관)'],['진오우거',0,'미확인 (mhobuilds 예측)'],['리오레우스 아종',0,'미확인 (mhobuilds 예측)'],['융광종 리오레이아',0,'열파 시 불속성 +10% (20초)'],['안쟈나프',0,'버프 시 전원 +3.5%'],['없음',0,'']];
+var VSETS=[['파룡',1,'용속성 +5%','오의 후 용속성 +24% (60초)'],['무예',1,'회심률 +5%','오의 디버프 시 전원 +6.5%'],['공명',1,'회심률 +5%','비조작 시 오의 +32%'],['불굴의 파괴자',1,'용속성 +5%','같은 부위 5연속 타격 시 속성 +20%·용 +10% (S1·획득처 미확인)'],['작염',0,'불속성 +5%','연한 부위 명중 시 불 +24%'],['빙상',0,'얼음속성 +5%','명중 시 얼음 +24%'],['용뢰',0,'번개속성 +5%','타격마다 번개 +5% 중첩'],['수어',0,'물속성 +5%','멤버 오의마다 물 +6% 중첩'],['맹력',0,'물리 +5%','회심격 시 물리 +12%'],['은혜',0,'오의 충전 +5%','버프 시 전원 +6.5%'],['인도',0,'오의 충전 +5%','제압 후 멤버 오의마다 전원 +2.2% 중첩'],['수호',0,'오의 충전 +5%','회복·실드 +20%, 전원 +6%'],['강룡',0,'속성 +2%, 제압 시 +5% (시즌 무관 1장 효과)','강룡의 폭풍 위엄 2세트 효과는 S0 한정이라 지금은 안 켜져요']];
+var CORES=[['디아블로스 아종',1,'용 무기 시 용 피해 +7%'],['크샬다오라',0,'속성 +2%, 제압 시 +5% (시즌 무관)'],['진오우거',0,'미확인 (mhobuilds 예측)'],['리오레우스 아종',0,'미확인 (mhobuilds 예측)'],['융광종 리오레이아',0,'열파 시 불속성 +10% (20초)'],['안쟈나프',0,'버프 시 전원 +3.5%'],['없음',0,''],['리오레우스',0,'오의로 제압 명중 시 전원 대미지 +6%'],['융광종 쥬라토도스',0,'실드 스킬 후 전원 방어력+10·대미지+4% (45초)'],['푸케푸케',0,'오의로 회복 시 전원 대미지 +3.5%'],['치치야크',0,'현기증 연장 + 피격 대미지 +6%']];
+/* 코어 삽화가 속한 세트 (GameWith 삽화 목록 2026-12-27 확인). 진오우거·리오레우스 아종은 소속 세트 미확인이라 넣지 않음 */
+var CORE_SET={'디아블로스 아종':'파룡','크샬다오라':'강룡','융광종 리오레이아':'작염','안쟈나프':'무예','리오레우스':'인도','융광종 쥬라토도스':'수호','푸케푸케':'은혜','치치야크':'수어'};
+function coreSetIdx(coreIdx){var c=CORES[coreIdx];if(!c)return -1;var nm=CORE_SET[c[0]];if(!nm)return -1;
+ for(var i=0;i<VSETS.length;i++)if(VSETS[i][0]===nm)return i;return -1;}
+/* 추천 세트 문구(효과 기준 4세트+2세트)를 실제 장착 5장으로 변환.
+   백련의 증표로 코어 삽화 세트는 필요 개수가 1개 줄어, 코어가 메인 세트면 실제 3장으로 4세트 효과가 켜짐.
+   예: 미도리 작염 4+무예 2, 코어 융광종 리오레이아(작염) → 작염 3장+무예 2장.
+   코어가 메인 세트가 아니면(크샬 강룡+속성 4, 안쟈 무예+은혜 4) 코어 1장+메인 4장으로 채우고 보조 2세트는 넣지 않음. */
+function visageSlotsFor(setText,coreIdx){
+ var t=String(setText||'').split(/\s*\/\s*서브\s*:/)[0].replace(/\([^)]*\)/g,'').replace(/강룡의 폭풍 위엄/g,'강룡');
+ var segs=[];
+ t=t.replace(/([가-힣]+(?:\/[가-힣]+)+)\s*(?:중\s*)?(\d)\s*세트/g,function(m,names,n){
+  segs.push({name:names.split('/')[0],count:+n});return ' ';});
+ VSETS.slice().sort(function(a,b){return b[0].length-a[0].length;}).forEach(function(v){
+  var re=new RegExp(v[0]+'\\s*(\\d)(?:~(\\d))?\\s*세트','g'),m;
+  while((m=re.exec(t))){segs.push({name:v[0],count:+(m[2]||m[1])});}
+ });
+ var seen={},uniq=[];
+ segs.forEach(function(g){if(!seen[g.name]){seen[g.name]=1;uniq.push(g);}});
+ uniq.sort(function(a,b){return b.count-a.count;});
+ var cs=coreSetIdx(coreIdx);
+ var slots=[cs>=0?cs:null,null,null,null,null];
+ function idxOf(name){for(var i=0;i<VSETS.length;i++)if(VSETS[i][0]===name)return i;return -1;}
+ uniq.forEach(function(g){
+  var vi=idxOf(g.name);if(vi<0)return;
+  var physical=g.count-(vi===cs?1:0);if(physical<1)physical=1;
+  var have=slots.filter(function(x){return x===vi;}).length;
+  for(var i=0;i<5&&have<physical;i++)if(slots[i]==null){slots[i]=vi;have++;}
+ });
+ var main=uniq.length?idxOf(uniq[0].name):(cs>=0?cs:0);
+ for(var i=0;i<5;i++)if(slots[i]==null)slots[i]=main>=0?main:0;
+ return slots;
+}
 var BUDDIES=[
 ['베로다','SS·돌격',1,'병 소모 시 용 피해 +25%(10초) · 파티 피해 +2%',['용 피해 +25% (병 소모·10초)','파티 피해 +2%']],
 ['코지로','SS·돌격',0,'열파 명중 시 불 피해 +30%(10초) · 파티 피해 +2%',['불 피해 +30% (열파·10초)','파티 피해 +2%','속성 공격 +350','회심률 +9%']],
@@ -6912,7 +6946,7 @@ var WEAPONS=[
 var ELEMUP=[[0,0],[3,8],[6,15],[9,23],[12,30],[16,40],[20,50],[28,70]];
 var VCOST=[3,3,4,1,1];
 var VOPT={4:{'회심':2.80,'오의':2.89},3:{'속성':3.91,'오의':2.67},1:{'회심':1.47,'속성':2.49,'오의':1.45}};
-var state={weapon:'용',rarity:15,sel:[null,null,null,null,null],open:-1,core:0,vsel:[0,1,1,1,2],vopt:[['속성','오의'],['속성','오의'],['회심','오의'],['회심','오의'],['회심','오의']],voptVal:[[null,null],[null,null],[null,null],[null,null],[null,null]],buddy:0,wpn:0,wpnType:'',wpnCustom:[null,null,null]};
+var state={weapon:'용',rarity:15,sel:[null,null,null,null,null],open:-1,core:0,vsel:[0,0,0,1,1],vopt:[['속성','오의'],['속성','오의'],['회심','오의'],['회심','오의'],['회심','오의']],voptVal:[[null,null],[null,null],[null,null],[null,null],[null,null]],buddy:0,wpn:0,wpnType:'',wpnCustom:[null,null,null]};
 try{var saved=JSON.parse(localStorage.getItem('mho-armor-sim')||'null');if(saved){if(saved.sel)state.sel=saved.sel;state.weapon=saved.weapon||'용';state.rarity=saved.rarity||15;if(saved.vsel)state.vsel=saved.vsel;if(saved.vopt)state.vopt=saved.vopt.map(function(v,vi){if(Array.isArray(v))return v;var alt=Object.keys(VOPT[VCOST[vi]]).filter(function(o){return o!==v})[0];return [v,alt||v];});
 if(saved.voptVal)state.voptVal=saved.voptVal.map(function(v){return Array.isArray(v)?v:[v,null];});if(saved.core!=null)state.core=saved.core;if(saved.buddy!=null)state.buddy=saved.buddy;if(saved.wpn!=null)state.wpn=saved.wpn;if(saved.wpnCustom)state.wpnCustom=saved.wpnCustom;}}catch(e){}
 function save(){try{localStorage.setItem('mho-armor-sim',JSON.stringify({sel:state.sel,weapon:state.weapon,rarity:state.rarity,vsel:state.vsel,vopt:state.vopt,voptVal:state.voptVal,core:state.core,buddy:state.buddy,wpn:state.wpn,wpnCustom:state.wpnCustom}))}catch(e){}}
@@ -6981,13 +7015,13 @@ function render(){
  var vb=document.getElementById('simVisage');vb.innerHTML='';
  var cp=document.createElement('p');cp.className='small';cp.innerHTML='<b>코어 삽화</b>';vb.appendChild(cp);
  var crow=document.createElement('div');crow.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px';
- CORES.forEach(function(c,ci){crow.appendChild(chip((c[1]?'👍 ':'')+c[0],state.core===ci,function(){state.core=ci;save();render();}));});
+ CORES.forEach(function(c,ci){crow.appendChild(chip((c[1]?'👍 ':'')+c[0],state.core===ci,function(){state.core=ci;var cs=coreSetIdx(ci);if(cs>=0)state.vsel[0]=cs;save();render();}));});
  vb.appendChild(crow);
  VCOST.forEach(function(cost,vi){
   var row=document.createElement('div');row.style.cssText='margin-bottom:8px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--card)';
   var vs=VSETS[state.vsel[vi]];
   var lab=document.createElement('p');lab.className='small';lab.style.margin='0 0 6px';
-  lab.innerHTML='<b>삽화 '+(vi+1)+'</b> · 코스트 '+cost+' · '+(vs[1]?'👍 ':'')+vs[0];
+  lab.innerHTML='<b>삽화 '+(vi+1)+(vi===0?' · 코어 슬롯':'')+'</b> · 코스트 '+cost+' · '+(vs[1]?'👍 ':'')+vs[0]+(vi===0&&coreSetIdx(state.core)>=0?' <span style="opacity:.75">(코어 삽화 세트로 고정 · 코어 보너스로 필요 개수 -1)</span>':'');
   row.appendChild(lab);
   [0,1].forEach(function(oi){
    var orow=document.createElement('div');orow.style.cssText='display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:5px';
@@ -7005,10 +7039,13 @@ function render(){
    orow.appendChild(inp);
    row.appendChild(orow);
   });
-  var srow=document.createElement('div');srow.style.cssText='display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch';
-  VSETS.forEach(function(vs2,vsi){var b=chip((vs2[1]?'👍 ':'')+vs2[0],state.vsel[vi]===vsi,function(){state.vsel[vi]=vsi;save();render();});
-   b.style.minHeight='32px';b.style.padding='3px 9px';b.style.fontSize='13px';b.style.flex='0 0 auto';srow.appendChild(b);});
-  row.appendChild(srow);vb.appendChild(row);
+  if(!(vi===0&&coreSetIdx(state.core)>=0)){
+   var srow=document.createElement('div');srow.style.cssText='display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch';
+   VSETS.forEach(function(vs2,vsi){var b=chip((vs2[1]?'👍 ':'')+vs2[0],state.vsel[vi]===vsi,function(){state.vsel[vi]=vsi;save();render();});
+    b.style.minHeight='32px';b.style.padding='3px 9px';b.style.fontSize='13px';b.style.flex='0 0 auto';srow.appendChild(b);});
+   row.appendChild(srow);
+  }
+  vb.appendChild(row);
  });
  /* 동반자 */
  var bb=document.getElementById('simBuddy');bb.innerHTML='';
@@ -7026,9 +7063,14 @@ function render(){
  var bonusLines=[];
  SETS.forEach(function(s){var c=setCount[s.set]||0;if(c>=s.bonus[0]){bonusLines.push(s.set+' '+c+'부위 — '+s.bonus[1]);var bm=s.bonus[1].match(/^(.+)\+1$/);if(bm){if(!(bm[1] in totals)){totals[bm[1]]=0;order.push(bm[1]);}totals[bm[1]]+=1;}}});
  var vcount={};state.vsel.forEach(function(v){vcount[v]=(vcount[v]||0)+1;});
- var vlines=[];Object.keys(vcount).forEach(function(k){var vs=VSETS[k],c=vcount[k];
-  if(c>=4)vlines.push('👍 '.slice(0,vs[1]?3:0)+vs[0]+' '+c+'세트 — '+vs[2]+' · '+vs[3]);
-  else if(c>=2)vlines.push(vs[0]+' '+c+'세트 — '+vs[2]);});
+ var veff={};Object.keys(vcount).forEach(function(k){veff[k]=vcount[k];});
+ var csIdx=coreSetIdx(state.core);
+ if(csIdx>=0&&state.vsel[0]===csIdx)veff[csIdx]=(veff[csIdx]||0)+1;
+ var vlines=[];Object.keys(veff).forEach(function(k){var vs=VSETS[k],c=veff[k],phys=vcount[k]||0;
+  var cnt=phys+'장'+(c>phys?' · 코어 보너스 포함 '+c+'세트 효과':' · '+c+'세트');
+  if(c>=4)vlines.push('👍 '.slice(0,vs[1]?3:0)+vs[0]+' '+cnt+' — '+vs[2]+' · '+vs[3]);
+  else if(c>=2)vlines.push(vs[0]+' '+cnt+' — '+vs[2]);
+  else vlines.push(vs[0]+' '+cnt+' — 세트 효과 없음');});
  var osum={'속성':0,'회심':0,'오의':0};
  VCOST.forEach(function(cost,vi){[0,1].forEach(function(oi){var o=state.vopt[vi][oi];osum[o]+=(state.voptVal[vi][oi]!=null?state.voptVal[vi][oi]:(VOPT[cost][o]||0));});});
  order.sort(function(a,b){return totals[b]-totals[a];});
@@ -7056,7 +7098,7 @@ function render(){
   m=x.match(/보너스 \+([\d.]+)%/);if(m)buddyElemPct+=+m[1];
  });
  var setElemPct=0,setAff=0;
- Object.keys(vcount).forEach(function(k){var vs=VSETS[k],c=vcount[k];
+ Object.keys(veff).forEach(function(k){var vs=VSETS[k],c=veff[k];
   if(c>=2&&(vs[0]==='무예'||vs[0]==='공명'))setAff+=5;
   if(c>=2&&vs[2].indexOf(elemName+'속성')===0)setElemPct+=5;});
  var coreElemPct=(state.core===0&&elemName==='용')?7:(state.core===1?2:0);
@@ -7083,7 +7125,7 @@ function render(){
 document.addEventListener('click',function(e){
 
 },true);
-function preset(sel){state.sel=sel;state.weapon='용';state.wpn=0;state.wpnCustom=[null,null,null];state.rarity=15;state.open=-1;state.core=0;state.vsel=[0,0,0,0,1];state.vopt=[['오의','속성'],['속성','오의'],['회심','오의'],['회심','오의'],['회심','오의']];state.voptVal=[[null,null],[null,null],[null,null],[null,null],[null,null]];state.buddy=0;save();render();}
+function preset(sel){state.sel=sel;state.weapon='용';state.wpn=0;state.wpnCustom=[null,null,null];state.rarity=15;state.open=-1;state.core=0;state.vsel=[0,0,0,1,1];state.vopt=[['오의','속성'],['속성','오의'],['회심','오의'],['회심','오의'],['회심','오의']];state.voptVal=[[null,null],[null,null],[null,null],[null,null],[null,null]];state.buddy=0;save();render();}
 var p1=document.getElementById('simPreset1');
 if(p1)p1.addEventListener('click',function(){preset([[0,0],[0,1],[1,2],[1,3],[0,4]]);});
 var presetBtn=document.getElementById('simPresetYumia');
@@ -7110,9 +7152,8 @@ window.MHO_SIM={setWeaponType:setWeaponType,apply:function(opt){
    SETS.forEach(function(st,si){var pc=st.pieces[i];if(pc&&(normName(pc.n)===want||(pc.al&&pc.al.some(function(a){return normName(a)===want}))))found=[si,i];});
    if(!found){missing.push(name);found=['name',name];}
    return found;});}
- if(opt.core){CORES.forEach(function(c,ci){if(opt.core.indexOf(c[0])>=0)state.core=ci;});}
- if(opt.set){var hits=[];VSETS.forEach(function(v,vi){if(opt.set.indexOf(v[0])>=0)hits.push(vi);});
-   if(hits.length)state.vsel=[hits[0],hits[0],hits[0],hits[0],hits[1]!=null?hits[1]:hits[0]];}
+ if(opt.core){var best=-1,bestPos=1e9;CORES.forEach(function(c,ci){var pos=opt.core.indexOf(c[0]);if(pos>=0&&pos<bestPos){bestPos=pos;best=ci;}});if(best>=0)state.core=best;}
+ if(opt.set)state.vsel=visageSlotsFor(opt.set,state.core);
  if(opt.buddy){BUDDIES.forEach(function(b,bi){if(b[0]===opt.buddy)state.buddy=bi;});}
  if(state.wpnType){var pk=-1;
   if(opt.weaponName){var wn=String(opt.weaponName).replace(/\s*\(.*?\)\s*/g,'').trim();
@@ -7166,7 +7207,7 @@ function buildsOf(c){
  var elSet=(typeof EL_SET!=='undefined'&&EL_SET[c.element])||('삽화의 '+c.element+' 4세트');
  var elemental={weapon:dg.weapon,apex:dg.apex,armor:elArmor||dg.armor,
   skills:c.element+'속성 대미지 UP Lv7 · 앵화룡의 폭주 · 불굴의 의지 Lv3 · 회심격【속성】 Lv3',
-  core:dg.core,coreEffect:dg.coreEffect,set:elSet+' + 삽화의 무예 2세트',
+  core:dg.core,coreEffect:dg.coreEffect,set:(dg.core&&dg.core.indexOf('크샬다오라')>=0)?('강룡의 폭풍 위엄 2세트 + '+elSet):(elSet+' + 삽화의 무예 2세트'),
   options:c.element+'속성 대미지 · 회심률',
   note:'융광종 상대 속성 특화예요. 속성 UP Lv7은 융광종 상대 보너스가 커서(mhobuilds 12/27 확인) 융광종전에서만 추천해요. 방어구는 무기×속성 교복(디시) 기준이고 캐릭터 전용 실측은 미확인일 수 있어요.'};
  if(/속성 대미지 UP Lv7/.test(dg.skills)&&c.role!=='지원'){
