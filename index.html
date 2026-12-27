@@ -2355,7 +2355,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.28.183</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.28.184</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2963,9 +2963,9 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.28.183"></script>
-<script src="app.js?v=2026.12.28.183"></script>
-<script src="runner.js?v=2026.12.28.183"></script>
+<script src="data.js?v=2026.12.28.184"></script>
+<script src="app.js?v=2026.12.28.184"></script>
+<script src="runner.js?v=2026.12.28.184"></script>
 <script>
 (function(){
   var appSheet=document.getElementById('appSheet');
@@ -3073,7 +3073,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.28.183", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.28.184", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -3217,7 +3217,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
    if(img)setHeroImg(img,PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
    else if(PAL_FRAME[id]!=null){var fi=PAL_FRAME[id];
     if(window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null));
-    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.28.183";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
+    else{var sc=document.createElement("script");sc.src="season1-frames.js?v=2026.12.28.184";sc.onload=function(){if(curPal===id&&window.S1_FRAMES&&window.S1_FRAMES[fi])setHeroImg(window.S1_FRAMES[fi],PAL_RUNNER[id]||(typeof MON_IMG!=="undefined"?MON_IMG[mon]:null))};document.head.appendChild(sc);}}
    document.querySelectorAll(".pal-opt").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-pal")===id)});}
   var grid=document.getElementById("palGrid");
   if(grid){grid.innerHTML=PALETTES.map(function(x){return '<button class="pal-opt" data-pal="'+x[0]+'"><span class="dots">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</span>'+x[1]+'</button>'}).join("");
@@ -5240,7 +5240,7 @@ lastY=y;tick=false})},{passive:true});})();
  function loadFieldImg(pal,fade){
   var key=fileFor(pal);
   if(imgCache[key]){applyImg(key,imgCache[key],fade);return}
-  fetch('fields/'+key+'.b64.txt?v=2026.12.28.183').then(function(r){return r.text()}).then(function(t){
+  fetch('fields/'+key+'.b64.txt?v=2026.12.28.184').then(function(r){return r.text()}).then(function(t){
    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    imgCache[key]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
@@ -5998,7 +5998,7 @@ lastY=y;tick=false})},{passive:true});})();
 <script>
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
- var NOTES=[
+ var NOTES=[{v:"2026.12.28.184",d:"12월 28일",items:["디시 새 정보글 4건(용회암 채집 정보·일섭 연속조사 상위 구성·수인족 구출 팁·환경생물 금관작 리젠)과 데이터마이닝 1건(시즌1 삽화 오의 융정화 무시 옵션, 비공식)을 넣었어요","휘광의 결정 교환이 12/25 21:00부터 트랄리에게서 시작된 것과 시즌0 한정 삽화 채색·리롤 재화 전부 반환(레벨업 제외)으로 낡은 표기를 고쳤어요","융광종 토벌 도스쟈그라스는 12/28 04:59 종료로 정리했어요(보상 교환은 1/1 04:59까지)"]},
    {v:"2026.12.28.183",d:"12월 28일",items:["디시 새 정보글 7건(시즌1 삽화 메인옵 캡처·아케니아 각인/코어 패시브/운용 순서·협동 포인트 노가다·상시 300뽑·생태포획 금관작)과 데이터마이닝 1건(시즌1 유미아 신규 용속 삽화 세트, 비공식·미확인)을 넣었어요","유미아 세팅 설명에 데이터마이닝 신규 용속세트 후보를 출처·확인 날짜와 함께 미확인으로 덧붙였어요"]},
    {v:"2026.12.28.183",d:"12월 28일",items:["삽화 옵션 가이드를 자동세팅 화면에 바로 넣었어요 — 코스트별 Lv1 상옵·최상옵이 Lv10에서 얼마가 되는지(약 2배), 딜러는 속성+속성·회심 각인은 회심 우선·서폿은 오의 우선 기준을 딱 보여줘요","최종 스탯 아래에 삽화 Lv10 기준 스탯(속성 피해·회심률·오의 충전·예상 딜 지수)을 같이 보여줘요"]},
    {v:"2026.12.28.181",d:"12월 28일",items:["동반자 추천을 캐릭터 포지션에 맞게 고쳤어요 — 지원형 스티리아는 이스타브(지원), 전 캐릭터 자동채우기가 타입 맞는 동반자를 채워요. 👍도 그 캐릭터 추천 동반자에만 붙어요","최종 스킬 아래에 세트효과 활성화를 칩으로 보여줘요 — 앵화룡의 폭주(융광활성) 같은 장비 세트효과와 삽화 세트효과가 켜졌는지 한눈에 보여요"]},
