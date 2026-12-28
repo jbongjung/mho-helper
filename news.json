@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-28T06:34:45+09:00",
+ "checked_at": "2026-12-28T10:41:46+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -53,17 +53,17 @@
   },
   "mho_planner": {
    "status": 200,
-   "bytes": 580209,
-   "hash": "6b277dc1013f1f7d"
+   "bytes": 579858,
+   "hash": "89148a32946a4260"
   },
   "dc_recommend": {
    "status": 200,
    "new_candidates": 0,
    "pages": 10,
    "leak_pages": 15,
-   "total": 95,
+   "total": 103,
    "leak_new": 0,
-   "leak_total": 32,
+   "leak_total": 31,
    "leak_errors": []
   }
  },
@@ -810,6 +810,41 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 43384,
+   "title": "용회암 관련 긁어모은 정보들",
+   "date": "2026-12-28",
+   "recommend": "3",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43384",
+   "category": "정보",
+   "summary": "용회암 채집 정보 정리 글. 리젠 시간은 다른 채집물과 달리 24시간이고, 화산 분화 폭발은 헌터 주변에서 터지니 넓은 필드 중앙의 안 터지는 안전지대에서 기다리는 게 효율적이라고 해요. 폭발로 생기는 용회암은 10개짜리도 있다고 합니다. 기본 정보는 원문 이미지에서 확인하세요. (2026-12-28 본문 확인)",
+   "body": [
+    {
+     "t": "용회암 채집 정보 정리 글. 리젠 시간은 다른 채집물과 달리 24시간이고, 화산 분화 폭발은 헌터 주변에서 터지니 넓은 필드 중앙의 안 터지는 안전지대에서 기다리는 게 효율적이라고 해요. 폭발로 생기는 용회암은 10개짜리도 있다고 합니다. 기본 정보는 원문 이미지에서 확인하세요. (2026-12-28 본문 확인)"
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": 43428,
+   "title": "아무리봐도 유미아는 걍 2돌부터 쓰라고 만든거같음",
+   "date": "2026-12-28",
+   "recommend": "1",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43428",
+   "category": "일반",
+   "summary": "유미아 돌파 평가 글. 핵심인 오의 후 스킬3 난사는 모션이 길고 중간에 끊기 어려운데 슈퍼아머가 없어, 슈퍼아머 돌파와 지속시간 증가 돌파가 사실상 필요해 2돌부터 쓰라는 설계로 보인다는 의견이에요. 스킬3 점프 뒤에도 슈퍼아머가 없는 건 실험해봤다고 합니다. (2026-12-28 본문 확인)",
+   "points": [
+    "유미아 스킬3 슈퍼아머 없음 (실험 제보)",
+    "슈퍼아머+지속시간 돌파로 2돌 권장 의견"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 08:49 점검, 본문 확인)",
+   "body": [
+    {
+     "t": "유미아 돌파 평가 글. 핵심인 오의 후 스킬3 난사는 모션이 길고 중간에 끊기 어려운데 슈퍼아머가 없어, 슈퍼아머 돌파와 지속시간 증가 돌파가 사실상 필요해 2돌부터 쓰라는 설계로 보인다는 의견이에요. 스킬3 점프 뒤에도 슈퍼아머가 없는 건 실험해봤다고 합니다. (2026-12-28 본문 확인)"
+    }
+   ],
+   "images": []
+  },
+  {
    "no": 43437,
    "title": "레우스 아종 덧입기 교환안되네",
    "date": "2026-12-28",
@@ -837,26 +872,6 @@
    "body": [
     {
      "t": "융광종 치치야크 조사노트 진행이 안 된다는 제보 글. 본문 확인이 막혀 제목만 확인했으니 진행 불가 조건·버그는 미확인으로 두고, 같은 증상이면 원문에서 확인하세요. (2026-12-28 제목만 확인·미확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 43428,
-   "title": "아무리봐도 유미아는 걍 2돌부터 쓰라고 만든거같음",
-   "date": "2026-12-28",
-   "recommend": "1",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43428",
-   "category": "일반",
-   "summary": "유미아 돌파 평가 글. 핵심인 오의 후 스킬3 난사는 모션이 길고 중간에 끊기 어려운데 슈퍼아머가 없어, 슈퍼아머 돌파와 지속시간 증가 돌파가 사실상 필요해 2돌부터 쓰라는 설계로 보인다는 의견이에요. 스킬3 점프 뒤에도 슈퍼아머가 없는 건 실험해봤다고 합니다. (2026-12-28 본문 확인)",
-   "points": [
-    "유미아 스킬3 슈퍼아머 없음 (실험 제보)",
-    "슈퍼아머+지속시간 돌파로 2돌 권장 의견"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 08:49 점검, 본문 확인)",
-   "body": [
-    {
-     "t": "유미아 돌파 평가 글. 핵심인 오의 후 스킬3 난사는 모션이 길고 중간에 끊기 어려운데 슈퍼아머가 없어, 슈퍼아머 돌파와 지속시간 증가 돌파가 사실상 필요해 2돌부터 쓰라는 설계로 보인다는 의견이에요. 스킬3 점프 뒤에도 슈퍼아머가 없는 건 실험해봤다고 합니다. (2026-12-28 본문 확인)"
     }
    ],
    "images": []
@@ -897,21 +912,6 @@
    "images": []
   },
   {
-   "no": 43384,
-   "title": "용회암 관련 긁어모은 정보들",
-   "date": "2026-12-28",
-   "recommend": "3",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43384",
-   "category": "정보",
-   "summary": "용회암 채집 정보 정리 글. 리젠 시간은 다른 채집물과 달리 24시간이고, 화산 분화 폭발은 헌터 주변에서 터지니 넓은 필드 중앙의 안 터지는 안전지대에서 기다리는 게 효율적이라고 해요. 폭발로 생기는 용회암은 10개짜리도 있다고 합니다. 기본 정보는 원문 이미지에서 확인하세요. (2026-12-28 본문 확인)",
-   "body": [
-    {
-     "t": "용회암 채집 정보 정리 글. 리젠 시간은 다른 채집물과 달리 24시간이고, 화산 분화 폭발은 헌터 주변에서 터지니 넓은 필드 중앙의 안 터지는 안전지대에서 기다리는 게 효율적이라고 해요. 폭발로 생기는 용회암은 10개짜리도 있다고 합니다. 기본 정보는 원문 이미지에서 확인하세요. (2026-12-28 본문 확인)"
-    }
-   ],
-   "images": []
-  },
-  {
    "no": 43364,
    "title": "수인족 구출 주인공으로도 되네",
    "date": "2026-12-28",
@@ -927,10 +927,134 @@
    "images": []
   },
   {
+   "no": 43125,
+   "title": "선인장먹는 디아블로스",
+   "date": "2026-12-27",
+   "recommend": "23",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43125",
+   "category": "정보",
+   "summary": "선인장 먹는 디아블로스 사진 업적 위치 정보 글. 찍은 위치와 관측한 선인장 위치를 사진으로 보여주며, 그 위치에 소환해두고 기다리면 선인장을 먹는다고 해요. 정확한 좌표는 원문 사진에서 확인하세요. (2026-12-27 본문 확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2499394e0c0f4fd1e1092f5232f577faaa\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787aa4dcdd9f271edafd5887ab38fbddee11f89a1e1efaa2c977741b1b883eb2c4992"
+    },
+    {
+     "t": "찍은 위치"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787aa4dc98fa675edafd4d820b363d59e65784e16121cfc14a0b47bea898080466373"
+    },
+    {
+     "t": "관측한 선인장 위치"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787ab4d988bf62eedafd18b7ab3069823b513e21e89b310fa0b8d1d128b330dd6c7ec"
+    },
+    {
+     "t": "선인장 먹는 디아블로스의 상상도\n대충 저 위치에 소환해놓고 기다리다보면 쳡쳡먹음\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787aa4dcdd9f271edafd5887ab38fbddee11f89a1e1efaa2c977741b1b883eb2c4992",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787aa4dc98fa675edafd4d820b363d59e65784e16121cfc14a0b47bea898080466373",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787ab4d988bf62eedafd18b7ab3069823b513e21e89b310fa0b8d1d128b330dd6c7ec"
+   ]
+  },
+  {
+   "no": 42878,
+   "title": "플레티넘 훈장 용암 호수편",
+   "date": "2026-12-27",
+   "recommend": "14",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42878",
+   "category": "공략",
+   "summary": "용암 호수 플레티넘 훈장 공략 개념글. 본문이 Cloudflare 차단으로 열리지 않아 훈장 조건·위치는 미확인이라 원문에서 확인하세요.",
+   "points": [
+    "용암 호수 플레티넘 훈장 공략 (조건·위치 미확인)"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 공략 글 (2026-12-27 04:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
+   "body": [
+    {
+     "t": "용암 호수 플레티넘 훈장 공략 개념글. 본문이 Cloudflare 차단으로 열리지 않아 훈장 조건·위치는 미확인이라 원문에서 확인하세요."
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": 43078,
+   "title": "장비 세팅 A to Z 핵심요약",
+   "date": "2026-12-27",
+   "recommend": "10",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43078",
+   "category": "정보",
+   "summary": "장비 세팅 A to Z 핵심요약(출처 42821 대미지 계산식). 최종 데미지=깡공×통합 피증(속댐+주뎀+받뎀)×각인 속성 특화(35%)×치명타×깨달음×아이루. 방어구·삽화·각인·버프 피증은 한 주머니에 몰려 200~300% 쌓이니 추가 10%의 실제 상승폭은 작고, 삽화 옵션은 치명타(차지액스 강속성병 폭발 제외), 깨달음 스킬 대미지+%와 동반자 파티 전원 대미지+%가 배율이 높아 동반자 풀돌을 권해요. (2026-12-27 본문 확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24983c430c0f5c19fd96ff2a76cc531506\">\n출처\nhttps://m.dcinside.com/board/mhmobile/42821?headid=20"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7e06ecde354942ad23d5305a934e0470db79c03902eb3b7da167ec9a0b77"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7803b5de354d11a2238c3300934eab7b5340dd5095e3765929a4b15b3c1d"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7a03b5de354e10a923d533559c4e292e257c5e77fef6e125281a86c37106"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7403b4de354b12fc23d635079d4e1546b55f3a5267fc18e1007fc2081837"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc2f02efde354b41f8238d63079f4e6dded555e77c046b5cdb6c36cf3ae9e1"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9a4492b59e795e781b7d27a1ebdb241b446633dee81892b3e38c947cf4e5825ab5c1"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9a44c5e6ce7a5e781f2c23a1eb88771f445c01791e49a3eb18ab5d546b3a25e0d5"
+    },
+    {
+     "t": "최종 데미지 = [1. 깡공] × [2. 통합 피증(속댐+주뎀+받뎀)]\n× [3. 각인 속성 특화] × [4. 치명타] × [5. 깨달음]\n× [6. 아이루]\n1. 프로필에 찍힌 물리 공격력과 속성 공격력\n* 끼고있는 무기의 영향이 큰거로 보임 ㅇㅇ\n2. 방어구·삽화·각인·버프의 피증이 전부 계산식 2번항목의 한 주머니에 몰려서 200% ~ 300%씩 금방 쌓이기 때문에, 여기에 10%를 더 얹어도 실제 딜 상승폭은 생각보다 작다.\n3. 캐릭마다 있는 속성 특화 각인(35%)이 대미지 오르는 배율이 매우 높다.\n* 프레야가 ㅈㄴ쌘 이유\n☆\n4. 삽화 옵션중에서는 치명타가 대미지 오르는 배율이 매우 높다.\n* 차지액스의 강속성병 폭발은 치명타가 안 터져서 제외\n☆☆☆\n5. 깨달음에 있는 '스킬 대미지 +n%' 옵션은 최종값을 퍼센트로 올려줘서 대미지 오르는 배율이 매우 높다.\n☆☆\n6. 동반자 패시브에 붙은 '파티 전원 대미지 +n%'옵션은 최종값을 퍼센트로 올려줘서 대미지 오르는 배율이 매우 높다.\n* 동반자 반드시 풀돌해라(자기랑 관계없는 동반자라도 풀돌이면 껴라)\n7. 게임 BM때문에 속뎀이 대미지 지분이 크다.\nㅈㄴ 피곤하노 자야겠다\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7e06ecde354942ad23d5305a934e0470db79c03902eb3b7da167ec9a0b77",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7803b5de354d11a2238c3300934eab7b5340dd5095e3765929a4b15b3c1d",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7a03b5de354e10a923d533559c4e292e257c5e77fef6e125281a86c37106",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7403b4de354b12fc23d635079d4e1546b55f3a5267fc18e1007fc2081837",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc2f02efde354b41f8238d63079f4e6dded555e77c046b5cdb6c36cf3ae9e1",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9a4492b59e795e781b7d27a1ebdb241b446633dee81892b3e38c947cf4e5825ab5c1",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9a44c5e6ce7a5e781f2c23a1eb88771f445c01791e49a3eb18ab5d546b3a25e0d5"
+   ]
+  },
+  {
+   "no": 42971,
+   "title": "익스 찡오 챌린지 유미아 초반 팁",
+   "date": "2026-12-27",
+   "recommend": "7",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42971",
+   "category": "정보",
+   "summary": "익스트림 진오우거 챌린지 유미아 초반 공략. 조우 직후 낙석으로 눕히고 223으로 오의를 켜고, 포효를 저스트 회피로 받아 프레야 연계기와 스택을 쌓는 흐름이에요. 오의 중에는 지원가 연계기 쿨타임과 부위 파괴 게이지를 보고 막타 타이밍을 잡으라고 해요.",
+   "points": [
+    "조우 직후 낙석→223으로 오의 켜기",
+    "포효 저스트 회피로 프레야 연계기·스택 쌓기",
+    "오의 막타는 지원가 연계기 쿨·부파 게이지 보고 결정"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-27 12:49 점검, 본문 확인)",
+   "body": [
+    {
+     "t": "익스트림 진오우거 챌린지 유미아 초반 공략. 조우 직후 낙석으로 눕히고 223으로 오의를 켜고, 포효를 저스트 회피로 받아 프레야 연계기와 스택을 쌓는 흐름이에요. 오의 중에는 지원가 연계기 쿨타임과 부위 파괴 게이지를 보고 막타 타이밍을 잡으라고 해요."
+    }
+   ],
+   "images": []
+  },
+  {
    "no": 43335,
    "title": "스포) 시즌1 삽화 메인옵들.jpg",
    "date": "2026-12-27",
-   "recommend": "0",
+   "recommend": "5",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43335",
    "category": "정보",
    "summary": "시즌1 삽화 메인옵션을 캡처로 정리한 정보 글. 본문이 이미지라 메인옵션 세부 수치는 텍스트로 확인되지 않아 미확인으로 두고, 원문 이미지에서 확인하세요. 스포일러가 포함될 수 있어요.",
@@ -941,6 +1065,38 @@
    "body": [
     {
      "t": "시즌1 삽화 메인옵션을 캡처로 정리한 정보 글. 본문이 이미지라 메인옵션 세부 수치는 텍스트로 확인되지 않아 미확인으로 두고, 원문 이미지에서 확인하세요. 스포일러가 포함될 수 있어요."
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": 43128,
+   "title": "화산 볼가노스 마그마 마시는거 사진찍기 업적",
+   "date": "2026-12-27",
+   "recommend": "3",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43128",
+   "category": "공략",
+   "summary": "볼가노스가 마그마 마시는 장면 사진찍기 업적 공략. 해안가 쪽 개체를 맑음 낮에 친구 스폰으로 띄우니 바로 마셨다고 해요. 정확한 스폰 위치는 원문 사진에서 확인하세요. (2026-12-27 본문 확인)",
+   "body": [
+    {
+     "t": "여기 스폰된애 맑음 낮에 했음. 다른위치에 있는애들로 처먹는거 보려고 세시간 쑈하다가 갤붕이가 해안가 있는애로 했다길래 친구스폰으로 띄워서 봣더니 바로 처먹음"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fd4d9cd9a326edafd5dd75b39a8dae2879e5ed15ac96c441c1751dd4df6f2f25e1"
+   ]
+  },
+  {
+   "no": 43156,
+   "title": "1분대 단기전애는 케레스랑 유미아 최상팟으로했을때 풀돌 별차이없고",
+   "date": "2026-12-27",
+   "recommend": "1",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43156",
+   "category": "일반",
+   "summary": "케레스·유미아 최상 파티 풀돌 비교 글. 2분 이상 장기전은 유미아가 압도적이지만 1분대 단기전은 딜러 간 순수 딜량 차이가 1~5% 정도라는 주장이라, 조건·수치는 미검증으로 보고 원문에서 확인하세요. (2026-12-27 본문 확인)",
+   "body": [
+    {
+     "t": "2분이상 장기전으로 넘어가면 유미아가 압도적으로 이기는데 1분 대 단기전에서는 어떤 딜러드 거의 차이가 없네 1~5프로 정도차이"
     }
    ],
    "images": []
@@ -1151,75 +1307,6 @@
    "images": []
   },
   {
-   "no": 43156,
-   "title": "1분대 단기전애는 케레스랑 유미아 최상팟으로했을때 풀돌 별차이없고",
-   "date": "2026-12-27",
-   "recommend": "1",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43156",
-   "category": "일반",
-   "summary": "케레스·유미아 최상 파티 풀돌 비교 글. 2분 이상 장기전은 유미아가 압도적이지만 1분대 단기전은 딜러 간 순수 딜량 차이가 1~5% 정도라는 주장이라, 조건·수치는 미검증으로 보고 원문에서 확인하세요. (2026-12-27 본문 확인)",
-   "body": [
-    {
-     "t": "2분이상 장기전으로 넘어가면 유미아가 압도적으로 이기는데 1분 대 단기전에서는 어떤 딜러드 거의 차이가 없네 1~5프로 정도차이"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 43128,
-   "title": "화산 볼가노스 마그마 마시는거 사진찍기 업적",
-   "date": "2026-12-27",
-   "recommend": "3",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43128",
-   "category": "공략",
-   "summary": "볼가노스가 마그마 마시는 장면 사진찍기 업적 공략. 해안가 쪽 개체를 맑음 낮에 친구 스폰으로 띄우니 바로 마셨다고 해요. 정확한 스폰 위치는 원문 사진에서 확인하세요. (2026-12-27 본문 확인)",
-   "body": [
-    {
-     "t": "여기 스폰된애 맑음 낮에 했음. 다른위치에 있는애들로 처먹는거 보려고 세시간 쑈하다가 갤붕이가 해안가 있는애로 했다길래 친구스폰으로 띄워서 봣더니 바로 처먹음"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fd4d9cd9a326edafd5dd75b39a8dae2879e5ed15ac96c441c1751dd4df6f2f25e1"
-   ]
-  },
-  {
-   "no": 43125,
-   "title": "선인장먹는 디아블로스",
-   "date": "2026-12-27",
-   "recommend": "21",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43125",
-   "category": "정보",
-   "summary": "선인장 먹는 디아블로스 사진 업적 위치 정보 글. 찍은 위치와 관측한 선인장 위치를 사진으로 보여주며, 그 위치에 소환해두고 기다리면 선인장을 먹는다고 해요. 정확한 좌표는 원문 사진에서 확인하세요. (2026-12-27 본문 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2499394e0c0f4fd1e1092f5232f577faaa\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787aa4dcdd9f271edafd5887ab38fbddee11f89a1e1efaa2c977741b1b883eb2c4992"
-    },
-    {
-     "t": "찍은 위치"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787aa4dc98fa675edafd4d820b363d59e65784e16121cfc14a0b47bea898080466373"
-    },
-    {
-     "t": "관측한 선인장 위치"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787ab4d988bf62eedafd18b7ab3069823b513e21e89b310fa0b8d1d128b330dd6c7ec"
-    },
-    {
-     "t": "선인장 먹는 디아블로스의 상상도\n대충 저 위치에 소환해놓고 기다리다보면 쳡쳡먹음\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787aa4dcdd9f271edafd5887ab38fbddee11f89a1e1efaa2c977741b1b883eb2c4992",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787aa4dc98fa675edafd4d820b363d59e65784e16121cfc14a0b47bea898080466373",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787ab4d988bf62eedafd18b7ab3069823b513e21e89b310fa0b8d1d128b330dd6c7ec"
-   ]
-  },
-  {
    "no": 43088,
    "title": "환경생물 금관작 희귀개체 80m 안 리젠",
    "date": "2026-12-27",
@@ -1233,53 +1320,6 @@
     }
    ],
    "images": []
-  },
-  {
-   "no": 43078,
-   "title": "장비 세팅 A to Z 핵심요약",
-   "date": "2026-12-27",
-   "recommend": "10",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43078",
-   "category": "정보",
-   "summary": "장비 세팅 A to Z 핵심요약(출처 42821 대미지 계산식). 최종 데미지=깡공×통합 피증(속댐+주뎀+받뎀)×각인 속성 특화(35%)×치명타×깨달음×아이루. 방어구·삽화·각인·버프 피증은 한 주머니에 몰려 200~300% 쌓이니 추가 10%의 실제 상승폭은 작고, 삽화 옵션은 치명타(차지액스 강속성병 폭발 제외), 깨달음 스킬 대미지+%와 동반자 파티 전원 대미지+%가 배율이 높아 동반자 풀돌을 권해요. (2026-12-27 본문 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24983c430c0f5c19fd96ff2a76cc531506\">\n출처\nhttps://m.dcinside.com/board/mhmobile/42821?headid=20"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7e06ecde354942ad23d5305a934e0470db79c03902eb3b7da167ec9a0b77"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7803b5de354d11a2238c3300934eab7b5340dd5095e3765929a4b15b3c1d"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7a03b5de354e10a923d533559c4e292e257c5e77fef6e125281a86c37106"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7403b4de354b12fc23d635079d4e1546b55f3a5267fc18e1007fc2081837"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc2f02efde354b41f8238d63079f4e6dded555e77c046b5cdb6c36cf3ae9e1"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9a4492b59e795e781b7d27a1ebdb241b446633dee81892b3e38c947cf4e5825ab5c1"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9a44c5e6ce7a5e781f2c23a1eb88771f445c01791e49a3eb18ab5d546b3a25e0d5"
-    },
-    {
-     "t": "최종 데미지 = [1. 깡공] × [2. 통합 피증(속댐+주뎀+받뎀)]\n× [3. 각인 속성 특화] × [4. 치명타] × [5. 깨달음]\n× [6. 아이루]\n1. 프로필에 찍힌 물리 공격력과 속성 공격력\n* 끼고있는 무기의 영향이 큰거로 보임 ㅇㅇ\n2. 방어구·삽화·각인·버프의 피증이 전부 계산식 2번항목의 한 주머니에 몰려서 200% ~ 300%씩 금방 쌓이기 때문에, 여기에 10%를 더 얹어도 실제 딜 상승폭은 생각보다 작다.\n3. 캐릭마다 있는 속성 특화 각인(35%)이 대미지 오르는 배율이 매우 높다.\n* 프레야가 ㅈㄴ쌘 이유\n☆\n4. 삽화 옵션중에서는 치명타가 대미지 오르는 배율이 매우 높다.\n* 차지액스의 강속성병 폭발은 치명타가 안 터져서 제외\n☆☆☆\n5. 깨달음에 있는 '스킬 대미지 +n%' 옵션은 최종값을 퍼센트로 올려줘서 대미지 오르는 배율이 매우 높다.\n☆☆\n6. 동반자 패시브에 붙은 '파티 전원 대미지 +n%'옵션은 최종값을 퍼센트로 올려줘서 대미지 오르는 배율이 매우 높다.\n* 동반자 반드시 풀돌해라(자기랑 관계없는 동반자라도 풀돌이면 껴라)\n7. 게임 BM때문에 속뎀이 대미지 지분이 크다.\nㅈㄴ 피곤하노 자야겠다\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7e06ecde354942ad23d5305a934e0470db79c03902eb3b7da167ec9a0b77",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7803b5de354d11a2238c3300934eab7b5340dd5095e3765929a4b15b3c1d",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7a03b5de354e10a923d533559c4e292e257c5e77fef6e125281a86c37106",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc7403b4de354b12fc23d635079d4e1546b55f3a5267fc18e1007fc2081837",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc2f02efde354b41f8238d63079f4e6dded555e77c046b5cdb6c36cf3ae9e1",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9a4492b59e795e781b7d27a1ebdb241b446633dee81892b3e38c947cf4e5825ab5c1",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9a44c5e6ce7a5e781f2c23a1eb88771f445c01791e49a3eb18ab5d546b3a25e0d5"
-   ]
   },
   {
    "no": 43031,
@@ -1393,27 +1433,6 @@
    "body": [
     {
      "t": "3돌 케레스의 장비 없는 훈련장 DPS 참고 글. 본문이 차단돼 수치와 조건은 미확인이라 세팅 판단 전에 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42971,
-   "title": "익스 찡오 챌린지 유미아 초반 팁",
-   "date": "2026-12-27",
-   "recommend": "6",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42971",
-   "category": "정보",
-   "summary": "익스트림 진오우거 챌린지 유미아 초반 공략. 조우 직후 낙석으로 눕히고 223으로 오의를 켜고, 포효를 저스트 회피로 받아 프레야 연계기와 스택을 쌓는 흐름이에요. 오의 중에는 지원가 연계기 쿨타임과 부위 파괴 게이지를 보고 막타 타이밍을 잡으라고 해요.",
-   "points": [
-    "조우 직후 낙석→223으로 오의 켜기",
-    "포효 저스트 회피로 프레야 연계기·스택 쌓기",
-    "오의 막타는 지원가 연계기 쿨·부파 게이지 보고 결정"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-27 12:49 점검, 본문 확인)",
-   "body": [
-    {
-     "t": "익스트림 진오우거 챌린지 유미아 초반 공략. 조우 직후 낙석으로 눕히고 223으로 오의를 켜고, 포효를 저스트 회피로 받아 프레야 연계기와 스택을 쌓는 흐름이에요. 오의 중에는 지원가 연계기 쿨타임과 부위 파괴 게이지를 보고 막타 타이밍을 잡으라고 해요."
     }
    ],
    "images": []
@@ -1612,25 +1631,6 @@
    "images": []
   },
   {
-   "no": 42878,
-   "title": "플레티넘 훈장 용암 호수편",
-   "date": "2026-12-27",
-   "recommend": "14",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42878",
-   "category": "공략",
-   "summary": "용암 호수 플레티넘 훈장 공략 개념글. 본문이 Cloudflare 차단으로 열리지 않아 훈장 조건·위치는 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "용암 호수 플레티넘 훈장 공략 (조건·위치 미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 공략 글 (2026-12-27 04:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "용암 호수 플레티넘 훈장 공략 개념글. 본문이 Cloudflare 차단으로 열리지 않아 훈장 조건·위치는 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
    "no": 42874,
    "title": "유미아 소소한 장점",
    "date": "2026-12-27",
@@ -1708,26 +1708,6 @@
    "images": []
   },
   {
-   "no": 42832,
-   "title": "그러고 보니 유미아도 치명 챙길 필요가 없나 싶기도 하고",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42832",
-   "category": "일반",
-   "summary": "유미아 세팅에서 치명(회심)을 챙길 필요가 있는지 논의하는 글. 대미지 계산식 글(42821) 기준 차지액스 강속성병 폭발은 치명타가 안 터지므로, 병 폭발 비중이 크면 회심 투자가 희석될 수 있어요. 본문이 차단돼 세부 결론은 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "유미아 회심 투자 필요성 논의 (본문 미확인)",
-    "병 폭발은 치명타 미적용이라는 계산식 글과 함께 보기"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-27 00:49 점검, 본문 미확인·제목만 확인)",
-   "body": [
-    {
-     "t": "유미아 세팅에서 치명(회심)을 챙길 필요가 있는지 논의하는 글. 대미지 계산식 글(42821) 기준 차지액스 강속성병 폭발은 치명타가 안 터지므로, 병 폭발 비중이 크면 회심 투자가 희석될 수 있어요. 본문이 차단돼 세부 결론은 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
    "no": 42821,
    "title": "( 재정독 필수 )대미지 계산식 일괄 정리 푼다. ( 갤길 DC 자료 )",
    "date": "2026-12-26",
@@ -1745,6 +1725,48 @@
    "body": [
     {
      "t": "대미지 계산식을 6개 축(깡공×속성 피증×공통 피증(주댐증+받댐증)×치명타 기대값×깨달음 스킬 대미지×동반자 파티 패시브)의 곱연산으로 정리한 정보 개념글. 핵심은 한 축 몰빵보다 골고루 나누는 게 강하고, 방어구 속성 대미지 UP·회심격[속성]은 이미 프로필 수치에 합산돼 있어 중복으로 더하면 안 된다는 것(융광종 상대일 때만 방어구 속강 특효 차액 +42% 추가). 차지액스 강속성병 폭발은 치명타가 안 터져 치명타 축을 건너뛴다고 해요. 시즌 바뀌기 전 테스트 기준이라 시즌1에서 일부 달라질 수 있다고 글쓴이가 밝혔어요."
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": 42633,
+   "title": "익스트림 진오우거 시련46 5분 9초 유미아 플레이 영상 및 간단 공략",
+   "date": "2026-12-26",
+   "recommend": "12",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42633",
+   "category": "정보",
+   "summary": "익스트림 진오우거 시련46을 유미아 파티로 5분 9초에 잡은 영상·간단 공략. 초반 낙석 뒤 223으로 오의를 켜고 포효를 저스트 회피/가드 후 3스로 잇기, 프레야 오의 전 저회로 병 채우기, 아케니아 오의는 프레야 오의 후 3스 연타 때(동료 생존 우선이면 쿨마다), 스티리아 오의는 도끼 모드에서만, 오의 마지막 타격 맞추기가 핵심이에요.",
+   "body": [
+    {
+     "t": "용량 문제로 유튜브 링크로 올림 (수익x)\n팁\n1. 초반 낙석 이후 223 쓰면 오의가 on 된다. 바로 오의 후 첫 포효 저회 후 3, 그 다음 포효도 저회나 가드 후 3스를 날려주자.\n2. 첫 패턴은 땅 두 번 찍고 꼬리로 내려 찍기 후 꼬리 돌리기인데, 조우 후 콤보를 맞춰놨으면 프레야 오의가 곧 on 될 거임. 여기서 핵심은 프레야 오의를 쓰기전에 저회를 해서 병을 채운 후 프레야 오의를 갈겨야 함.\n3. 아케니아 오의는 프레야 오의 후 3스 연타할 때 써주는게 베스트지만 동료들 살리려면 쿨마다 써줄 수 밖에 없음.\n4. 스티리아 오의는 꼭 도끼모드에서만 사용\n5. 프레야 오의는 패턴 끊기나 검모드 현자타임 때 써서 빠르게 오의 게이지를 채우는 것도 좋다.\n6. 오의 후 오의는 마지막 공격을 꼭 맞춰주는게 좋다. 거의 6만딜임.\n7. 도끼모드 일 때 패턴을 다 저회해서 병을 채워주는 것이 좋고, 저회를 2번 이상+병이 3개 이상일 때 프레야 오의를 갈겨줘야 현자타임을 줄일 수 있다."
+    }
+   ],
+   "images": [],
+   "points": [
+    "낙석 뒤 223→오의, 포효 저회/가드 후 3스",
+    "프레야 오의 전 저회로 병 채우기",
+    "아케니아 오의 타이밍·스티리아 오의는 도끼 모드",
+    "오의 막타 맞추기 (약 6만 딜 제보)"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 개념글 (2026-12-26 수집기 본문 확인)"
+  },
+  {
+   "no": 42832,
+   "title": "그러고 보니 유미아도 치명 챙길 필요가 없나 싶기도 하고",
+   "date": "2026-12-26",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42832",
+   "category": "일반",
+   "summary": "유미아 세팅에서 치명(회심)을 챙길 필요가 있는지 논의하는 글. 대미지 계산식 글(42821) 기준 차지액스 강속성병 폭발은 치명타가 안 터지므로, 병 폭발 비중이 크면 회심 투자가 희석될 수 있어요. 본문이 차단돼 세부 결론은 미확인이라 원문에서 확인하세요.",
+   "points": [
+    "유미아 회심 투자 필요성 논의 (본문 미확인)",
+    "병 폭발은 치명타 미적용이라는 계산식 글과 함께 보기"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-27 00:49 점검, 본문 미확인·제목만 확인)",
+   "body": [
+    {
+     "t": "유미아 세팅에서 치명(회심)을 챙길 필요가 있는지 논의하는 글. 대미지 계산식 글(42821) 기준 차지액스 강속성병 폭발은 치명타가 안 터지므로, 병 폭발 비중이 크면 회심 투자가 희석될 수 있어요. 본문이 차단돼 세부 결론은 미확인이라 원문에서 확인하세요."
     }
    ],
    "images": []
@@ -1977,28 +1999,6 @@
     }
    ],
    "images": []
-  },
-  {
-   "no": 42633,
-   "title": "익스트림 진오우거 시련46 5분 9초 유미아 플레이 영상 및 간단 공략",
-   "date": "2026-12-26",
-   "recommend": "12",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42633",
-   "category": "정보",
-   "summary": "익스트림 진오우거 시련46을 유미아 파티로 5분 9초에 잡은 영상·간단 공략. 초반 낙석 뒤 223으로 오의를 켜고 포효를 저스트 회피/가드 후 3스로 잇기, 프레야 오의 전 저회로 병 채우기, 아케니아 오의는 프레야 오의 후 3스 연타 때(동료 생존 우선이면 쿨마다), 스티리아 오의는 도끼 모드에서만, 오의 마지막 타격 맞추기가 핵심이에요.",
-   "body": [
-    {
-     "t": "용량 문제로 유튜브 링크로 올림 (수익x)\n팁\n1. 초반 낙석 이후 223 쓰면 오의가 on 된다. 바로 오의 후 첫 포효 저회 후 3, 그 다음 포효도 저회나 가드 후 3스를 날려주자.\n2. 첫 패턴은 땅 두 번 찍고 꼬리로 내려 찍기 후 꼬리 돌리기인데, 조우 후 콤보를 맞춰놨으면 프레야 오의가 곧 on 될 거임. 여기서 핵심은 프레야 오의를 쓰기전에 저회를 해서 병을 채운 후 프레야 오의를 갈겨야 함.\n3. 아케니아 오의는 프레야 오의 후 3스 연타할 때 써주는게 베스트지만 동료들 살리려면 쿨마다 써줄 수 밖에 없음.\n4. 스티리아 오의는 꼭 도끼모드에서만 사용\n5. 프레야 오의는 패턴 끊기나 검모드 현자타임 때 써서 빠르게 오의 게이지를 채우는 것도 좋다.\n6. 오의 후 오의는 마지막 공격을 꼭 맞춰주는게 좋다. 거의 6만딜임.\n7. 도끼모드 일 때 패턴을 다 저회해서 병을 채워주는 것이 좋고, 저회를 2번 이상+병이 3개 이상일 때 프레야 오의를 갈겨줘야 현자타임을 줄일 수 있다."
-    }
-   ],
-   "images": [],
-   "points": [
-    "낙석 뒤 223→오의, 포효 저회/가드 후 3스",
-    "프레야 오의 전 저회로 병 채우기",
-    "아케니아 오의 타이밍·스티리아 오의는 도끼 모드",
-    "오의 막타 맞추기 (약 6만 딜 제보)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 개념글 (2026-12-26 수집기 본문 확인)"
   },
   {
    "no": 42609,
@@ -2798,6 +2798,26 @@
    ]
   },
   {
+   "no": 41369,
+   "title": "유미아 vs 케레스 2편 익스융광도스기르오스",
+   "date": "2026-12-25",
+   "recommend": "15",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41369",
+   "category": "정보",
+   "summary": "시즌1 개막일 유미아 vs 케레스 비교 2편. 둘 다 풀돌, 동료는 스티리아·브릭스·프레야로 익스 융광종 도스기르오스를 토벌했는데 케레스가 약 15% 빨리 잡았다는 유저 실측이에요. 유미아 숙련도 차이도 감안해야 하고, 공식 평가가 아니에요.",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269b3d420c0c08342be4d8c48040bc9da5\">\n세팅은 이전 글 참고해주셈\n이번엔 둘 다 풀돌 상태로 익스 융광종 도스기르오스 토벌 영상을 쪄봤다.\n동료 모험가는 스티리아, 브릭스, 프레야로 진행\n1. 케레스\n2. 유미아\n총평\n케레스가 15% 정도 빨리 토벌했다.\n유미아가 익숙하지 않아서 그런 문제도 있겠지만\n그것도 감안해도 케레스가 전혀 밀리지 않는다\n티~미 이시발련들아\n- dc official App\n<script"
+    }
+   ],
+   "images": [],
+   "points": [
+    "풀돌 실측: 케레스가 약 15% 빠름 (유저 1인 측정)",
+    "유미아 숙련도 변수 있음 — 확정 티어 아님"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)"
+  },
+  {
    "no": "41725",
    "title": "용암호수 목재 42/14",
    "date": "2026-12-25",
@@ -2827,36 +2847,18 @@
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e038ebeba9bc01de69759ad6aaadd7bdc334e04ff28a65d252ce121e1c9f25",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0c91423a5876a29cb8886c111260e039eabca9bc07d46e75c0260f58e7e232c2c2618c9249dade3a73ea93c23a"
    ]
-  },
-  {
-   "no": 41369,
-   "title": "유미아 vs 케레스 2편 익스융광도스기르오스",
-   "date": "2026-12-25",
-   "recommend": "15",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41369",
-   "category": "정보",
-   "summary": "시즌1 개막일 유미아 vs 케레스 비교 2편. 둘 다 풀돌, 동료는 스티리아·브릭스·프레야로 익스 융광종 도스기르오스를 토벌했는데 케레스가 약 15% 빨리 잡았다는 유저 실측이에요. 유미아 숙련도 차이도 감안해야 하고, 공식 평가가 아니에요.",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269b3d420c0c08342be4d8c48040bc9da5\">\n세팅은 이전 글 참고해주셈\n이번엔 둘 다 풀돌 상태로 익스 융광종 도스기르오스 토벌 영상을 쪄봤다.\n동료 모험가는 스티리아, 브릭스, 프레야로 진행\n1. 케레스\n2. 유미아\n총평\n케레스가 15% 정도 빨리 토벌했다.\n유미아가 익숙하지 않아서 그런 문제도 있겠지만\n그것도 감안해도 케레스가 전혀 밀리지 않는다\n티~미 이시발련들아\n- dc official App\n<script"
-    }
-   ],
-   "images": [],
-   "points": [
-    "풀돌 실측: 케레스가 약 15% 빠름 (유저 1인 측정)",
-    "유미아 숙련도 변수 있음 — 확정 티어 아님"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)"
   }
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [],
+ "changed_sources": [
+  "mho_planner"
+ ],
  "dc_leaks": [
   {
    "no": 43363,
    "title": "스포) 시즌1 삽화옵션보니까 존나 음흉하네",
    "date": "2026-12-28",
-   "recommend": "0",
+   "recommend": "2",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43363",
    "category": "일반",
    "unofficial": true,
@@ -2912,6 +2914,27 @@
    "images": [],
    "unofficial": true,
    "spoiler": false
+  },
+  {
+   "no": 42421,
+   "title": "스포) 데이터마이닝",
+   "date": "2026-12-26",
+   "recommend": "11",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42421",
+   "category": "일반",
+   "summary": "데이터마이닝 정보 공유 글. 비공식 정보이며 스포일러가 포함될 수 있어요. 본문이 차단돼 세부 내용은 미확인이고 공식 발표와 다를 수 있어요.",
+   "points": [
+    "데이터마이닝 공유 (비공식·스포일러, 본문 미확인)"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
+   "body": [
+    {
+     "t": "데이터마이닝 정보 공유 글. 비공식 정보이며 스포일러가 포함될 수 있어요. 본문이 차단돼 세부 내용은 미확인이고 공식 발표와 다를 수 있어요."
+    }
+   ],
+   "images": [],
+   "unofficial": true,
+   "spoiler": true
   },
   {
    "no": 42766,
@@ -2970,27 +2993,6 @@
    "body": [
     {
      "t": "얼음 랜스 신규 캐릭터 관련 비공식 글. 스포일러가 포함될 수 있고 본문이 차단돼 세부 내용은 미확인이며 공식 발표와 다를 수 있어요."
-    }
-   ],
-   "images": [],
-   "unofficial": true,
-   "spoiler": true
-  },
-  {
-   "no": 42421,
-   "title": "스포) 데이터마이닝",
-   "date": "2026-12-26",
-   "recommend": "11",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42421",
-   "category": "일반",
-   "summary": "데이터마이닝 정보 공유 글. 비공식 정보이며 스포일러가 포함될 수 있어요. 본문이 차단돼 세부 내용은 미확인이고 공식 발표와 다를 수 있어요.",
-   "points": [
-    "데이터마이닝 공유 (비공식·스포일러, 본문 미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "데이터마이닝 정보 공유 글. 비공식 정보이며 스포일러가 포함될 수 있어요. 본문이 차단돼 세부 내용은 미확인이고 공식 발표와 다를 수 있어요."
     }
    ],
    "images": [],
@@ -3110,6 +3112,36 @@
    "images": []
   },
   {
+   "no": 40414,
+   "title": "모험가 소개 - 유미아",
+   "date": "2026-12-23",
+   "recommend": "8",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40414",
+   "category": "소식",
+   "unofficial": false,
+   "spoiler": false,
+   "summary": "공식 모험가 소개 유미아 글이 올라왔어요. 유미아는 용속성 차지액스 SSR로 12/25 05:00~2027-01-22 11:59 특별 모집 ‘무언의 문’에서 등장해요. 소개 이미지·세부 내용은 원문에서 확인하세요.",
+   "points": [
+    "유미아 공식 소개 공개 (12/23)",
+    "용속성 차지액스 SSR, 모집 12/25~01/22 11:59"
+   ],
+   "source": "디시인사이드 몬헌아웃랜더스 갤러리 소식 (2026-12-23 확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279c3a4f0c0c0e137f580277ddc9d68f269b\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+    },
+    {
+     "t": "- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+   ]
+  },
+  {
    "no": 40533,
    "title": "S1 유출 서폿전용 코어삽화옵들...jpg",
    "date": "2026-12-23",
@@ -3204,36 +3236,6 @@
     }
    ],
    "images": []
-  },
-  {
-   "no": 40414,
-   "title": "모험가 소개 - 유미아",
-   "date": "2026-12-23",
-   "recommend": "8",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=40414",
-   "category": "소식",
-   "unofficial": false,
-   "spoiler": false,
-   "summary": "공식 모험가 소개 유미아 글이 올라왔어요. 유미아는 용속성 차지액스 SSR로 12/25 05:00~2027-01-22 11:59 특별 모집 ‘무언의 문’에서 등장해요. 소개 이미지·세부 내용은 원문에서 확인하세요.",
-   "points": [
-    "유미아 공식 소개 공개 (12/23)",
-    "용속성 차지액스 SSR, 모집 12/25~01/22 11:59"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 소식 (2026-12-23 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279c3a4f0c0c0e137f580277ddc9d68f269b\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-    },
-    {
-     "t": "- dc official App\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-   ]
   },
   {
    "no": 40389,
@@ -3383,23 +3385,6 @@
    ]
   },
   {
-   "no": 38774,
-   "title": "신캐 모션들 정보 보고 느낀점....txt",
-   "date": "2026-12-20",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38774",
-   "category": "일반",
-   "unofficial": true,
-   "spoiler": false,
-   "summary": "신캐 모션 정보를 보고 쓴 커뮤니티 평가 글(비공식 정보 기반). 유미아는 3스 중 스텝에 회피 판정이 있는지가 성능을 가르고, 없으면 말뚝딜이라 쓰기 어렵다는 의견이에요. 비트라나는 공중 회피 1회 제한과 체공 중 슈퍼아머 부재로 리스크가 크다는 평가라, 실제 출시 사양과 다를 수 있어요.",
-   "images": [],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2f9f3c4f0c0fbc196246ad2e7d1f02071223b6\">\n넬기녀)\n3스도중 1스 스텝에 회피판정 있으면 ㅆㅅㅌㅊ\n아니면 ㅆㅎㅌㅊ 느낌 강하게 듦\n역경직 ㅈ되는 갈갈이모션중에 스텝이 가능하고 이어서 다시 갈갈이를 병떨어질 때까지(아마도) 무한반복 가능하다??\n딜은 지릴거같은데 회피판정 없으면 말뚝딜만 센거라 쓰기 어려워보임\n크샬녀)\n공중에서 회피 왜 한번으로 제한함?? 깨달음으로 팔아먹으려고 그러나\n공중에서 연타 들어오면 회피 토큰 떨어졌을 때 가드하고 다시 땅으로 내려가기밖에 선택지가 없음\n근숭이라서 원거리무기처럼 첫 회피로 공격범위에서 벗어난 후 계속 패는것도 어려움\n나와봐야 알겠지만 지금까지는 체공에 슈퍼아머 모션이 따로 없는듯한데 리스크도 좀 큰듯\n<script"
-    }
-   ]
-  },
-  {
    "no": 38720,
    "title": "사이트에 신캐 모션 정보 대충 나옴(본문은 넬기녀 모션)",
    "date": "2026-12-20",
@@ -3423,19 +3408,19 @@
    ]
   },
   {
-   "no": 38402,
-   "title": "유출에 시즌2 불헤보 캐릭 이름이'라이언'이던데",
-   "date": "2026-12-19",
+   "no": 38774,
+   "title": "신캐 모션들 정보 보고 느낀점....txt",
+   "date": "2026-12-20",
    "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38402",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38774",
    "category": "일반",
    "unofficial": true,
    "spoiler": false,
-   "summary": "시즌2 불 속성 헤비보우건 캐릭터 이름이 '라이언'이라는 비공식 유출 주장 글. 공식 확인은 없으니 실제 이름·출시 여부는 공식 발표와 다를 수 있어요.",
+   "summary": "신캐 모션 정보를 보고 쓴 커뮤니티 평가 글(비공식 정보 기반). 유미아는 3스 중 스텝에 회피 판정이 있는지가 성능을 가르고, 없으면 말뚝딜이라 쓰기 어렵다는 의견이에요. 비트라나는 공중 회피 1회 제한과 체공 중 슈퍼아머 부재로 리스크가 크다는 평가라, 실제 출시 사양과 다를 수 있어요.",
    "images": [],
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2f9c3b490c0fb98e32ca4e667e90026331f15b\">\n그러면 백퍼센트 남캐겠지?\n헤보라서 어떻게나와도 최소평타이상일텐데\n약간 아쉽노...\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2f9f3c4f0c0fbc196246ad2e7d1f02071223b6\">\n넬기녀)\n3스도중 1스 스텝에 회피판정 있으면 ㅆㅅㅌㅊ\n아니면 ㅆㅎㅌㅊ 느낌 강하게 듦\n역경직 ㅈ되는 갈갈이모션중에 스텝이 가능하고 이어서 다시 갈갈이를 병떨어질 때까지(아마도) 무한반복 가능하다??\n딜은 지릴거같은데 회피판정 없으면 말뚝딜만 센거라 쓰기 어려워보임\n크샬녀)\n공중에서 회피 왜 한번으로 제한함?? 깨달음으로 팔아먹으려고 그러나\n공중에서 연타 들어오면 회피 토큰 떨어졌을 때 가드하고 다시 땅으로 내려가기밖에 선택지가 없음\n근숭이라서 원거리무기처럼 첫 회피로 공격범위에서 벗어난 후 계속 패는것도 어려움\n나와봐야 알겠지만 지금까지는 체공에 슈퍼아머 모션이 따로 없는듯한데 리스크도 좀 큰듯\n<script"
     }
    ]
   },
@@ -3462,6 +3447,159 @@
     },
     {
      "t": "- Adventurer Equipment\n1. S1 introduces Seasonal Equipment Rarity 15-17, allowing adventurers to further enhance their equipment.\nThese rarities are season-limited and will revert to Rarity 14 after the season ends. Zenny will be refunded based on the reverted equipment's rarity and quantity. Weapons, armor, and Apex Weapons are all eligible.\n2. Adjusted weapon upgrading for Rarity 12-14 weapons. Following this adjustment, Radiant Crystals will no longer be consumed when upgrading these weapons. Adventurers who upgraded these weapons in Season 0 will receive a zenny refund shortly after Season 1 begins. The amount refunded will be based on the number of Rarity 12-14 weapons owned (excluding Apex Weapons).\nZenny Refund Rules: · Zenny x120,000 for each Rarity 12 weapon owned before Season 1 begins; · Zenny x270,000 for each Rarity 13 weapon owned before Season 1 begins; · Zenny x470,000 for each Rarity 14 weapon owned before Season 1 begins; The total zenny refund is capped at 1,000,000.\n- 모험가 장비\n1. S1에서는 시즌 장비 희귀도 15-17이 도입되어 모험가들이 장비를 더욱 강화할 수 있게 됩니다.\n이 희귀도 시즌 한정이며, 시즌이 끝나면 희귀도 14로 돌아갑니다. 제니는 장비의 희귀도와 수량에 따라 환불될 예정입니다. 무기, 방어구, 그리고 지배자 무기 모두 환불대상입니다.\n2. 희귀도 12-14 무기에 대한 무기 업그레이드를 조정했습니다. 이 조정이 적용된 후에는 무기를 업그레이드할 때 휘광을 더 이상 소모하지 않습니다. 시즌 0에서 이 무기들을 업그레이드한 모험가들은 시즌 1이 시작된 직후 제니가 환불될 예정입니다. 환불 금액은 보유한 희귀도 12~14 무기 수(지배자 무기 제외)에 따라 달라집니다.\n젠니 환불 규칙: · 시즌 1 시작 전 소유한 희귀도 12 무기 1개당 제니 120,000\n· 시즌 1 시작 전 소유한 희귀도 13 무기 1개당 제니 270,000\n· 시즌 1 시작 전 소유한 희귀도 14 무기 1개당 제니 470,000\n총 제니 환급액은 1,000,000로 상한이 정해져 있습니다.\n- dc official App\n<script"
+    }
+   ]
+  },
+  {
+   "no": 38402,
+   "title": "유출에 시즌2 불헤보 캐릭 이름이'라이언'이던데",
+   "date": "2026-12-19",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=38402",
+   "category": "일반",
+   "unofficial": true,
+   "spoiler": false,
+   "summary": "시즌2 불 속성 헤비보우건 캐릭터 이름이 '라이언'이라는 비공식 유출 주장 글. 공식 확인은 없으니 실제 이름·출시 여부는 공식 발표와 다를 수 있어요.",
+   "images": [],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2f9c3b490c0fb98e32ca4e667e90026331f15b\">\n그러면 백퍼센트 남캐겠지?\n헤보라서 어떻게나와도 최소평타이상일텐데\n약간 아쉽노...\n<script"
+    }
+   ]
+  },
+  {
+   "no": 37940,
+   "title": "시즌1 작일의 하늘,창광의 밤 pv",
+   "date": "2026-12-18",
+   "recommend": "10",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37940",
+   "category": "소식",
+   "unofficial": false,
+   "spoiler": false,
+   "summary": "시즌1 공식 PV 글. 시즌1 트레일러 영상을 원문에서 확인할 수 있어요.",
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+   ],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a20913f4b0c0f809c21567baaf599a6af3917ba\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+    },
+    {
+     "t": "- dc official App\n<script"
+    }
+   ]
+  },
+  {
+   "no": 37533,
+   "title": "시즌1 데이터마이닝",
+   "date": "2026-12-18",
+   "recommend": "8",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37533",
+   "category": "일반",
+   "unofficial": true,
+   "summary": "시즌1 데이터마이닝 이미지 글(비공식). 자세한 해석은 아래 S1 데이터 마이닝 해석본 글을 보세요.",
+   "spoiler": false,
+   "images": [
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be583a64df946d3e855f604bb31cfc676d56eef5dd91bcf6c87f3878585aa5799ee02ca7b04015ce815a6c4ccc"
+   ],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209d38480c0f3646cf76b4d4aed4814208ba8c\">"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be583a64df946d3e855f604bb31cfc676d56eef5dd91bcf6c87f3878585aa5799ee02ca7b04015ce815a6c4ccc"
+    },
+    {
+     "t": "크롬 번역기 돌린거라 양해 좀\nhttps://www.reddit.com/r/MHOutlanders/comments/1ynbh7w/s1_info/?share_id=S0wL5eG_2cZ6JFenZROD2&utm_content=2&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1\n원문\n- dc official App\n<script"
+    }
+   ]
+  },
+  {
+   "no": 37552,
+   "title": "S1 데이터 마이닝 (해석본)",
+   "date": "2026-12-18",
+   "recommend": "7",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37552",
+   "category": "일반",
+   "unofficial": true,
+   "summary": "Reddit 데이터마이닝 해석본(비공식). 12/24 시즌 업데이트와 신규 SSR 유미아(용속성 차지액스), 1/22 비트라나(빙속성 랜스), 장비 강화 15~17, 신규 지역 Molten Lake, Apex Mad King, Season Journey가 핵심이에요. 공식 발표 전이라 일정·이름이 바뀔 수 있어요.",
+   "points": [
+    "12/24 시즌 업데이트 시작, 신규 SSR 어썰트 유미아(Yumia·용속성 차지액스·네르기간테 테마) 출시",
+    "1/22 신규 SSR 어썰트 비트라나(Vitlana·빙속성 랜스·크샬다오라 테마), 궁극기 후 파티 빙속성 피해 버프",
+    "장비 강화 단계 15~17 추가, 시즌 진행 방식이 Season Journey로 변경",
+    "신규 지역 Molten Lake와 신규 몬스터 다수, 신규 Apex 챌린지 Mad King 등장",
+    "비공식 데이터마이닝이라 일정·이름·수치는 공식 발표와 다를 수 있어요"
+   ],
+   "source": "Reddit r/MHOutlanders 데이터마이닝",
+   "spoiler": false,
+   "images": [],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209d3e490c0fd54b7bbbe4fcdd02ca8812d777\">\n출처\nhttps://www.reddit.com/r/MHOutlanders/comments/1ynbh7w/s1_info/?share_id=S0wL5eG_2cZ6JFenZROD2&utm_content=2&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1\nMonster Hunter Outlanders – 시즌 1 후반 및 시즌 2 업데이트 정보 정리\nReddit 데이터마이닝 정보 기반 · 비공식 정보 포함 · 2026년 12월 18일 기준\n아래는 원문의 내용을 자연스럽게 번역하고, 실제 게임 플레이에 영향을 주는 요소를 중심으로 재분류한 내용이야.\n먼저 핵심만 요약하면 다음과 같아.\n12월 24일 시즌 업데이트 및 신규 시즌 콘텐츠 시작\n신규 SSR 어썰트 캐릭터 유미아(Yumia) 출시\n1월 22일 신규 SSR 어썰트 캐릭터 비틀라나(Vitlana) 출시\n신규 장비 강화 단계 15~17 추가\n신규 지역 Molten Lake 및 신규 몬스터 다수 추가\n신규 Apex 챌린지 Mad King 등장\n시즌 진행 방식이 Season Journey로 변경\n1. 시즌 일정 (Season)\n시즌 1\n12월 24일 시작\n12/24 ~ 2/18\nUTC 기준 12월 24일 20:00 ~ 2월 18일 19:59\n시즌 후반부 시작\n1월 22일\n시즌 2 명칭\nPetal Dance & Dream of Lightning\n2. 신규 SSR 어드벤처\n두 캐릭터 모두 SSR 등급의 Assault 클래스.\n뽑기 천장 시스템은 기존과 동일해.\n구분\n조건\nSR 확정\n10회 이내\nSSR 확정\n90회 이내\n픽업 SSR 확정\n120회 이내\n2-1. Yumia (유미아) – Dragon Charge Blade\niYato (@iYatoOfficial) on X\nYumia\n12/24 ~ 1/22 픽업\n무기: 차지액스 (Charge Blade)\n속성: 용속성 (Dragon)\n테마: 네르기간테 (Nergigante)\n클래스: Assault\n핵심 특징: 궁극기를 빠르게 발동하고, 궁극기 상태에서 지속적으로 높은 피해를 입히는 딜러.\n전투 시작 시 궁극기 게이지 80 중 40을 보유.\n궁극기를 비교적 빠르게 사용할 수 있음.\n궁극기 발동 후 33초 동안 궁극기 강화 상태 유지.\n마스터리 (Masteries)\n효과\n증가량\n궁극기 피해량\n+30%\n궁극기 상태 피해량\n+37%\n병 폭발 피해량 (Phial Explosion)\n+75%\n보유 병 1개당 피해량\n+10%\n병 관련 피해 증가 최대치\n+60%\n카운터 및 가드 누적 효과\n최대 +51%\nCore Passive: 용속성 수치(Dragon %)에 비례하여 효과 증가.\n최대 +22.5%까지 증가.\n해석: 차지액스의 병(Phial)을 축적하고, 궁극기 상태에서 병 폭발과 공격을 집중시키는 구조로 추정돼. 용속성 세팅의 효율이 중요할 것으로 보여.\n2-2. Vitlana (비틀라나) – Ice Lance\nモンスターハンターアウトランダーズ\nVitlana\n1/22 ~ 2/18 픽업\n무기: 랜스 (Lance)\n속성: 빙속성 (Ice)\n테마: 크샬다오라 (Kushala Daora)\n클래스: Assault\n핵심 특징: 궁극기 사용 후 파티 전체의 빙속성 피해를 크게 증가시키는 캐릭터.\n새로운 자원인 Storm Energy를 사용하며, Wind Smash와 Queen Landing 스킬에서 소모함.\n마스터리 (Masteries)\n효과\n증가량\n궁극기 이후 파티 전체 빙속성 피해\n+66%\n빙속성 피해 버프 지속시간\n15초\nQueen Landing 피해량\n+75%\nWind Smash 피해량\n+50%\nWind Smash 적중 시 빙속성 수치\n+25%\n빙속성 수치 증가 지속시간\n40초\nCore Passive: Midori와 유사하게 Affinity(회심률)에 비례하여 효과 증가.\n단, 빙속성 기반으로 적용되는 구조.\n해석 및 주목할 점\nVitlana는 단순한 빙속성 딜러보다는 파티 전체의 빙속성 피해를 증가시키는 역할까지 수행할 가능성이 있어.\n특히 궁극기 사용 후 파티 전체에 빙속성 피해 +66%를 제공한다는 점이 중요해.\n빙속성 파티를 구성한다면 상당히 중요한 캐릭터가 될 수 있어.\n2-3. 신규 전용 Buddy\n유미아와 비틀라나 각각 전용 SSR Buddy가 추가됨.\n각 시즌 전반부와 후반부의 배틀패스 최상위 보상으로 제공 예정.\n2-4. Ryan (라이언)\n滅日：歴戦テオテスカトル＠兵器置き場 - ふんのモンハン日記\nRyan\n무기: 헤비보우건 (Heavy Bowgun)\n속성: 화속성 (Fire)\n테마: 테오-테스카토르 (Teostra)\n등급 / 클래스 / 스탯: 미공개\n현재 게임 데이터에 스킬 세트가 확인되었지만, 등급이나 세부 능력치는 아직 공개되지 않았어.\n시즌 1 마지막 날 티저가 공개될 예정이므로 시즌 2 신규 캐릭터일 가능성이 높음.\n3. 기존 캐릭터 복각 및 픽업\n캐릭터\n일정 및 변경 사항\nFreya\n1월 22일까지 픽업\nArkaya\n1월 22일까지 확률 UP\nStylia\n시즌 전환 시 픽업 종료\n4. 신규 시스템 및 장비 강화\n4-1. Season Journey\n기존 시즌 임무(Season Tasks)를 대체하는 신규 성장 시스템.\n총 6개 챕터\n11개 레벨\n총 50개 임무\n전투 특성 선택 시스템 추가\nSeason Journey 레벨 2~6에서 각각 3개 중 1개의 전투 특성을 선택할 수 있어.\n즉, 총 5개의 전투 특성을 선택하게 됨.\n또한 Season Journey 진행을 통해 신규 장비 강화 단계가 해금돼.\n4-2. 장비 강화 레벨 15~17 추가\n중요 업데이트\nSeason Journey 레벨\n해금되는 장비 레벨\nLv.2\nLv.15\nLv.4\nLv.16\nLv.6\nLv.17\n무기 강화 효과\n강화 단계마다 대략 다음 수치가 증가함.\n공격력 (Attack): 약 +130\n속성 공격력 (Element): 약 +65\n강화 재료\n신규 시즌 무기 또는 방어구 Jade\n신규 몬스터의 Dragon Jade\n추가 변경 사항\n일반 무기 레벨 12~14 강화 시 Radiant Crystal이 더 이상 필요하지 않음.\n단, Apex 무기는 기존과 동일하게 레벨 14까지 Radiant Crystal 사용.\n즉, 일반 무기 강화에 필요한 Radiant Crystal 부담이 줄어드는 업데이트야.\n4-3. 신규 지역 – Molten Lake\nHow to unlock Talismans - Monster Hunter Wilds | Shacknews\n『MHW：アイスボーン』エンドコンテンツ“導きの地”を紹介！ 追加された溶岩地帯では貴重な素材の入手が可能に | ゲーム・エンタメ最新情報のファミ通.com\nMonster Hunter Rise details two new monsters, five returning monsters, the Lava Caverns, and Sandy Plains | RPG Site9\n신규 지역 Molten Lake 추가 (비공식 명칭).\n신규 Crystallisation 메커니즘 도입.\n신규 상태이상 2종 추가.\n지역 활동 48개.\n지역 도전 과제 15개.\nCrystallisation의 세부 작동 방식과 신규 상태이상의 구체적인 효과는 아직 미공개야.\n4-4. 그 외 신규 콘텐츠\n신규 레이드 로비\n복귀 유저 이벤트\n모든 어드벤처 캐릭터의 스파 목욕가운 의상\nLynian 호위 미션\nMonster Medal 전시 기능\n5. 신규 몬스터\n일반 신규 몬스터\nDodogama - Monster Hunter World: Iceborne | Monster Hunter Tools\n도도가마루 (Dodogama)\nLavasioth | Wiki Monster Hunter | Fandom\n라바소스 (Lavasioth)\nMonster Hunter World Iceborne Monsters Wish List, HD Png Download , Transparent Png Image - PNGitem\n진오우거 (Zinogre)\n怪物猎人OL苍火龙厉害吗_苍火龙图鉴介绍_3DM网游\n창화룡 (Azure Rathalos)\nTeostra | Monster hunter art, Monster hunter world, Monster hunter\n테오-테스카토르 (Teostra)\nHow the Monster Hunter community gaslit itself for over a decade | RPG Site\n이블조 (Deviljho)\nMonster Hunter World Lava Nugget Farming Guide – GameSkinny\n우라간킨 (Uragaan)\n신규 Radiant 몬스터\n다음 5종의 Radiant 버전 추가 예정.\n창화룡 (Azure Rathalos)\n라바소스 (Lavasioth)\n도도가마루 (Dodogama)\n바르노스 (Barnos)\n가스토돈 (Gastodon)\n6. Apex Challenge – Mad King\nMonster Hunter Outlanders to Launch on October 29 - Inven Global\nMad King\n신규 Apex Challenge\n기존 Ruger Aidal의 신규 변형 개체\n12월 24일 20:00 UTC 오픈\n신규 S1 Apex Ticket 사용\n속성별 약점\n이번 Apex는 빙속성과 용속성에 동일한 약점 수치를 가지고 있어.\n속성\n약점 수치 (Head 기준)\n빙속성 (Ice)\n55\n용속성 (Dragon)\n55\n수속성 (Water)\n42\n뇌속성 (Thunder)\n38\n화속성 (Fire)\n36\n중요\n이번 Apex에서는 화속성이 가장 불리한 속성.\n기존 S0 Apex에서는 화속성과 빙속성이 유리했지만, 이번에는 빙속성과 용속성 중심으로 파티를 구성하는 것이 유리할 것으로 예상돼.\n난이도 변경\n난이도\nS0\n신규 S1\n1단계\n11\n11\n2단계\n12\n16\n3단계\n15\n18\n2~3단계의 전투력이 크게 상승했어.\n7. 이벤트 일정\n아래 일정은 원문 기준 UTC+8 서버 시간. 한국 시간은 +1시간.\n주요 레이드\n이벤트\n진행 기간 (UTC+8)\nDeviljho Raid\n1/8 ~ 1/21\nTeostra Raid\n1/29 ~ 2/14\n- 테오-테스카토르 레이드는 네르기간테 사냥 이후 해금.\nMonster Challenge (Master)\n2주 간격으로 총 4회 진행.\n12월 25일\n1월 8일\n1월 22일\n2월 5일\n각 일정부터 2주 단위로 진행되는 구조야.\n숨겨진 이벤트 슬롯\n12월 25일 ~ 1월 1일\n1월 21일 ~ 1월 22일\n2월 14일 ~ 2월 19일\n아직 이벤트 내용은 공개되지 않았어.\nRadiant Weekends\n주말마다 특정 몬스터를 대상으로 보상 +50% 이벤트 진행.\n순서\n대상 몬스터\n1\nGreat Girros\n2\nRathian\n3\nOdogaron\n4\nRadobaan\n5\nLegiana\n6\nBlack Diablos\n7\nPaolumu\n8\nJyuratodus\n9\nRathalos\n10\nDiablos\n각 주말에는 지정된 어드벤처 캐릭터 3명에게 추가 보상 혜택이 제공돼.\n기타 시즌 이벤트\nLunar New Year (음력 설날)\n헤비보우건, 해머, 차지액스 스킨\nBuddy 스킨\n럭키백\n정확한 일정은 미공개.\n크리스마스\n- 아바타 프레임만 제공 예정.\n신년\n- 별도 신년 이벤트 보상은 데이터에서 확인되지 않음.\n8. 신규 스킨 및 의상\n출시일\n추가 콘텐츠\n12/24\nYumia 의상\n12/24\nMad King Apex 방어구 및 무기\n12/24\n진오우거 및 이블조 레이어드 세트\n12/24\nPyro 및 Raya 의상\n12/24\n진오우거 인형\n1/8\n이블조 인형\n1/22\nVitlana 의상\n1/29\n음력 설날 무기 및 Palico 의상\n1/29\n테오-테스카토르 인형\n9. 전체 핵심 정리 및 주목할 사항\n개인적으로 이번 업데이트에서 중요하게 봐야 할 부분은 다음 5가지야.\n01\nVitlana의 파티 버프 능력\n궁극기 이후 파티 전체 빙속성 피해 +66%. 빙속성 파티 구성에 상당히 중요한 캐릭터가 될 가능성이 있음.\n02\nYumia의 높은 순간 및 지속 딜링 능력\n병 폭발 피해 +75%, 궁극기 상태 피해 +37%. 용속성 딜러로서 성능이 기대되는 캐릭터.\n03\n장비 강화 15~17 해금\n무기 공격력과 속성 수치가 추가로 상승하므로 기존 장비 성장 구조에 변화가 생김.\n04\nMad King Apex의 속성 메타 변화\n기존 화속성 중심 전략에서 빙속성 및 용속성 중심으로 전환될 가능성이 높음.\n05\nSeason Journey의 전투 특성 선택\n단순한 시즌 미션이 아니라 전투 특성 5개를 직접 선택하는 성장 시스템이 추가됨.\n참고 및 주의사항\n이 자료는 공식 패치노트가 아니라 Reddit에 올라온 데이터마이닝 정보야. 특히 Yumia와 Vitlana의 실제 성능은 레벨별 스탯, Insight, 궁극기 계수 등이 공개되어야 정확하게 판단할 수 있어.\n또한 캐릭터 이름과 신규 지역 명칭도 비공식 명칭이므로 추후 변경될 수 있어.\n<script"
+    }
+   ]
+  },
+  {
+   "no": 37508,
+   "title": "스포) 캐릭 컷신",
+   "date": "2026-12-18",
+   "recommend": "7",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37508",
+   "category": "일반",
+   "unofficial": true,
+   "spoiler": true,
+   "summary": "스포일러 주의. 신규 캐릭터 컷신 이미지 글(비공식). 원문에서 이미지를 확인하세요.",
+   "images": [
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1d2e0ea97afc6d26962b8cc4ac1508b7aa672edd4975623b146deee5fb46",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7b0ea97af83d26cc7b8d90ac440d1bdd9b348db233ca5a3c5b4cf09882",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a790ea97dfb3e26cd2f8a90acca8d822258700645cf6dcc04a3ba0f092c",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7f0ea97ff83b26cc7880cdac92d4d04c75c262e6b27253e606e768eb32",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7d0ea97eae3e26cd218c97ac68f575b7184370aae867d77c943877e2b4",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a730ea978ae3426cc288dccacdcbb1d3c0557c880014309e4d8408cc3e9",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a2a0ea97bff6d26957b8195acab3e287a34aaa152d51986b097d106e005",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a2f0ea97bfe3f269628ddc5ac63dde220d0c20de77254e157d1cf6314ad"
+   ],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209d3b430c0f723843145786102016c10e46ca\">"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1d2e0ea97afc6d26962b8cc4ac1508b7aa672edd4975623b146deee5fb46"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7b0ea97af83d26cc7b8d90ac440d1bdd9b348db233ca5a3c5b4cf09882"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a790ea97dfb3e26cd2f8a90acca8d822258700645cf6dcc04a3ba0f092c"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7f0ea97ff83b26cc7880cdac92d4d04c75c262e6b27253e606e768eb32"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7d0ea97eae3e26cd218c97ac68f575b7184370aae867d77c943877e2b4"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a730ea978ae3426cc288dccacdcbb1d3c0557c880014309e4d8408cc3e9"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a2a0ea97bff6d26957b8195acab3e287a34aaa152d51986b097d106e005"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a2f0ea97bfe3f269628ddc5ac63dde220d0c20de77254e157d1cf6314ad"
+    },
+    {
+     "t": "넬기 차액\n크샬 랜스인듯\n- dc official App\n<script"
     }
    ]
   },
@@ -3529,143 +3667,7 @@
      "t": "- dc official App\n<script"
     }
    ]
-  },
-  {
-   "no": 37940,
-   "title": "시즌1 작일의 하늘,창광의 밤 pv",
-   "date": "2026-12-18",
-   "recommend": "10",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37940",
-   "category": "소식",
-   "unofficial": false,
-   "spoiler": false,
-   "summary": "시즌1 공식 PV 글. 시즌1 트레일러 영상을 원문에서 확인할 수 있어요.",
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a20913f4b0c0f809c21567baaf599a6af3917ba\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-    },
-    {
-     "t": "- dc official App\n<script"
-    }
-   ]
-  },
-  {
-   "no": 37552,
-   "title": "S1 데이터 마이닝 (해석본)",
-   "date": "2026-12-18",
-   "recommend": "7",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37552",
-   "category": "일반",
-   "unofficial": true,
-   "summary": "Reddit 데이터마이닝 해석본(비공식). 12/24 시즌 업데이트와 신규 SSR 유미아(용속성 차지액스), 1/22 비트라나(빙속성 랜스), 장비 강화 15~17, 신규 지역 Molten Lake, Apex Mad King, Season Journey가 핵심이에요. 공식 발표 전이라 일정·이름이 바뀔 수 있어요.",
-   "points": [
-    "12/24 시즌 업데이트 시작, 신규 SSR 어썰트 유미아(Yumia·용속성 차지액스·네르기간테 테마) 출시",
-    "1/22 신규 SSR 어썰트 비트라나(Vitlana·빙속성 랜스·크샬다오라 테마), 궁극기 후 파티 빙속성 피해 버프",
-    "장비 강화 단계 15~17 추가, 시즌 진행 방식이 Season Journey로 변경",
-    "신규 지역 Molten Lake와 신규 몬스터 다수, 신규 Apex 챌린지 Mad King 등장",
-    "비공식 데이터마이닝이라 일정·이름·수치는 공식 발표와 다를 수 있어요"
-   ],
-   "source": "Reddit r/MHOutlanders 데이터마이닝",
-   "spoiler": false,
-   "images": [],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209d3e490c0fd54b7bbbe4fcdd02ca8812d777\">\n출처\nhttps://www.reddit.com/r/MHOutlanders/comments/1ynbh7w/s1_info/?share_id=S0wL5eG_2cZ6JFenZROD2&utm_content=2&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1\nMonster Hunter Outlanders – 시즌 1 후반 및 시즌 2 업데이트 정보 정리\nReddit 데이터마이닝 정보 기반 · 비공식 정보 포함 · 2026년 12월 18일 기준\n아래는 원문의 내용을 자연스럽게 번역하고, 실제 게임 플레이에 영향을 주는 요소를 중심으로 재분류한 내용이야.\n먼저 핵심만 요약하면 다음과 같아.\n12월 24일 시즌 업데이트 및 신규 시즌 콘텐츠 시작\n신규 SSR 어썰트 캐릭터 유미아(Yumia) 출시\n1월 22일 신규 SSR 어썰트 캐릭터 비틀라나(Vitlana) 출시\n신규 장비 강화 단계 15~17 추가\n신규 지역 Molten Lake 및 신규 몬스터 다수 추가\n신규 Apex 챌린지 Mad King 등장\n시즌 진행 방식이 Season Journey로 변경\n1. 시즌 일정 (Season)\n시즌 1\n12월 24일 시작\n12/24 ~ 2/18\nUTC 기준 12월 24일 20:00 ~ 2월 18일 19:59\n시즌 후반부 시작\n1월 22일\n시즌 2 명칭\nPetal Dance & Dream of Lightning\n2. 신규 SSR 어드벤처\n두 캐릭터 모두 SSR 등급의 Assault 클래스.\n뽑기 천장 시스템은 기존과 동일해.\n구분\n조건\nSR 확정\n10회 이내\nSSR 확정\n90회 이내\n픽업 SSR 확정\n120회 이내\n2-1. Yumia (유미아) – Dragon Charge Blade\niYato (@iYatoOfficial) on X\nYumia\n12/24 ~ 1/22 픽업\n무기: 차지액스 (Charge Blade)\n속성: 용속성 (Dragon)\n테마: 네르기간테 (Nergigante)\n클래스: Assault\n핵심 특징: 궁극기를 빠르게 발동하고, 궁극기 상태에서 지속적으로 높은 피해를 입히는 딜러.\n전투 시작 시 궁극기 게이지 80 중 40을 보유.\n궁극기를 비교적 빠르게 사용할 수 있음.\n궁극기 발동 후 33초 동안 궁극기 강화 상태 유지.\n마스터리 (Masteries)\n효과\n증가량\n궁극기 피해량\n+30%\n궁극기 상태 피해량\n+37%\n병 폭발 피해량 (Phial Explosion)\n+75%\n보유 병 1개당 피해량\n+10%\n병 관련 피해 증가 최대치\n+60%\n카운터 및 가드 누적 효과\n최대 +51%\nCore Passive: 용속성 수치(Dragon %)에 비례하여 효과 증가.\n최대 +22.5%까지 증가.\n해석: 차지액스의 병(Phial)을 축적하고, 궁극기 상태에서 병 폭발과 공격을 집중시키는 구조로 추정돼. 용속성 세팅의 효율이 중요할 것으로 보여.\n2-2. Vitlana (비틀라나) – Ice Lance\nモンスターハンターアウトランダーズ\nVitlana\n1/22 ~ 2/18 픽업\n무기: 랜스 (Lance)\n속성: 빙속성 (Ice)\n테마: 크샬다오라 (Kushala Daora)\n클래스: Assault\n핵심 특징: 궁극기 사용 후 파티 전체의 빙속성 피해를 크게 증가시키는 캐릭터.\n새로운 자원인 Storm Energy를 사용하며, Wind Smash와 Queen Landing 스킬에서 소모함.\n마스터리 (Masteries)\n효과\n증가량\n궁극기 이후 파티 전체 빙속성 피해\n+66%\n빙속성 피해 버프 지속시간\n15초\nQueen Landing 피해량\n+75%\nWind Smash 피해량\n+50%\nWind Smash 적중 시 빙속성 수치\n+25%\n빙속성 수치 증가 지속시간\n40초\nCore Passive: Midori와 유사하게 Affinity(회심률)에 비례하여 효과 증가.\n단, 빙속성 기반으로 적용되는 구조.\n해석 및 주목할 점\nVitlana는 단순한 빙속성 딜러보다는 파티 전체의 빙속성 피해를 증가시키는 역할까지 수행할 가능성이 있어.\n특히 궁극기 사용 후 파티 전체에 빙속성 피해 +66%를 제공한다는 점이 중요해.\n빙속성 파티를 구성한다면 상당히 중요한 캐릭터가 될 수 있어.\n2-3. 신규 전용 Buddy\n유미아와 비틀라나 각각 전용 SSR Buddy가 추가됨.\n각 시즌 전반부와 후반부의 배틀패스 최상위 보상으로 제공 예정.\n2-4. Ryan (라이언)\n滅日：歴戦テオテスカトル＠兵器置き場 - ふんのモンハン日記\nRyan\n무기: 헤비보우건 (Heavy Bowgun)\n속성: 화속성 (Fire)\n테마: 테오-테스카토르 (Teostra)\n등급 / 클래스 / 스탯: 미공개\n현재 게임 데이터에 스킬 세트가 확인되었지만, 등급이나 세부 능력치는 아직 공개되지 않았어.\n시즌 1 마지막 날 티저가 공개될 예정이므로 시즌 2 신규 캐릭터일 가능성이 높음.\n3. 기존 캐릭터 복각 및 픽업\n캐릭터\n일정 및 변경 사항\nFreya\n1월 22일까지 픽업\nArkaya\n1월 22일까지 확률 UP\nStylia\n시즌 전환 시 픽업 종료\n4. 신규 시스템 및 장비 강화\n4-1. Season Journey\n기존 시즌 임무(Season Tasks)를 대체하는 신규 성장 시스템.\n총 6개 챕터\n11개 레벨\n총 50개 임무\n전투 특성 선택 시스템 추가\nSeason Journey 레벨 2~6에서 각각 3개 중 1개의 전투 특성을 선택할 수 있어.\n즉, 총 5개의 전투 특성을 선택하게 됨.\n또한 Season Journey 진행을 통해 신규 장비 강화 단계가 해금돼.\n4-2. 장비 강화 레벨 15~17 추가\n중요 업데이트\nSeason Journey 레벨\n해금되는 장비 레벨\nLv.2\nLv.15\nLv.4\nLv.16\nLv.6\nLv.17\n무기 강화 효과\n강화 단계마다 대략 다음 수치가 증가함.\n공격력 (Attack): 약 +130\n속성 공격력 (Element): 약 +65\n강화 재료\n신규 시즌 무기 또는 방어구 Jade\n신규 몬스터의 Dragon Jade\n추가 변경 사항\n일반 무기 레벨 12~14 강화 시 Radiant Crystal이 더 이상 필요하지 않음.\n단, Apex 무기는 기존과 동일하게 레벨 14까지 Radiant Crystal 사용.\n즉, 일반 무기 강화에 필요한 Radiant Crystal 부담이 줄어드는 업데이트야.\n4-3. 신규 지역 – Molten Lake\nHow to unlock Talismans - Monster Hunter Wilds | Shacknews\n『MHW：アイスボーン』エンドコンテンツ“導きの地”を紹介！ 追加された溶岩地帯では貴重な素材の入手が可能に | ゲーム・エンタメ最新情報のファミ通.com\nMonster Hunter Rise details two new monsters, five returning monsters, the Lava Caverns, and Sandy Plains | RPG Site9\n신규 지역 Molten Lake 추가 (비공식 명칭).\n신규 Crystallisation 메커니즘 도입.\n신규 상태이상 2종 추가.\n지역 활동 48개.\n지역 도전 과제 15개.\nCrystallisation의 세부 작동 방식과 신규 상태이상의 구체적인 효과는 아직 미공개야.\n4-4. 그 외 신규 콘텐츠\n신규 레이드 로비\n복귀 유저 이벤트\n모든 어드벤처 캐릭터의 스파 목욕가운 의상\nLynian 호위 미션\nMonster Medal 전시 기능\n5. 신규 몬스터\n일반 신규 몬스터\nDodogama - Monster Hunter World: Iceborne | Monster Hunter Tools\n도도가마루 (Dodogama)\nLavasioth | Wiki Monster Hunter | Fandom\n라바소스 (Lavasioth)\nMonster Hunter World Iceborne Monsters Wish List, HD Png Download , Transparent Png Image - PNGitem\n진오우거 (Zinogre)\n怪物猎人OL苍火龙厉害吗_苍火龙图鉴介绍_3DM网游\n창화룡 (Azure Rathalos)\nTeostra | Monster hunter art, Monster hunter world, Monster hunter\n테오-테스카토르 (Teostra)\nHow the Monster Hunter community gaslit itself for over a decade | RPG Site\n이블조 (Deviljho)\nMonster Hunter World Lava Nugget Farming Guide – GameSkinny\n우라간킨 (Uragaan)\n신규 Radiant 몬스터\n다음 5종의 Radiant 버전 추가 예정.\n창화룡 (Azure Rathalos)\n라바소스 (Lavasioth)\n도도가마루 (Dodogama)\n바르노스 (Barnos)\n가스토돈 (Gastodon)\n6. Apex Challenge – Mad King\nMonster Hunter Outlanders to Launch on October 29 - Inven Global\nMad King\n신규 Apex Challenge\n기존 Ruger Aidal의 신규 변형 개체\n12월 24일 20:00 UTC 오픈\n신규 S1 Apex Ticket 사용\n속성별 약점\n이번 Apex는 빙속성과 용속성에 동일한 약점 수치를 가지고 있어.\n속성\n약점 수치 (Head 기준)\n빙속성 (Ice)\n55\n용속성 (Dragon)\n55\n수속성 (Water)\n42\n뇌속성 (Thunder)\n38\n화속성 (Fire)\n36\n중요\n이번 Apex에서는 화속성이 가장 불리한 속성.\n기존 S0 Apex에서는 화속성과 빙속성이 유리했지만, 이번에는 빙속성과 용속성 중심으로 파티를 구성하는 것이 유리할 것으로 예상돼.\n난이도 변경\n난이도\nS0\n신규 S1\n1단계\n11\n11\n2단계\n12\n16\n3단계\n15\n18\n2~3단계의 전투력이 크게 상승했어.\n7. 이벤트 일정\n아래 일정은 원문 기준 UTC+8 서버 시간. 한국 시간은 +1시간.\n주요 레이드\n이벤트\n진행 기간 (UTC+8)\nDeviljho Raid\n1/8 ~ 1/21\nTeostra Raid\n1/29 ~ 2/14\n- 테오-테스카토르 레이드는 네르기간테 사냥 이후 해금.\nMonster Challenge (Master)\n2주 간격으로 총 4회 진행.\n12월 25일\n1월 8일\n1월 22일\n2월 5일\n각 일정부터 2주 단위로 진행되는 구조야.\n숨겨진 이벤트 슬롯\n12월 25일 ~ 1월 1일\n1월 21일 ~ 1월 22일\n2월 14일 ~ 2월 19일\n아직 이벤트 내용은 공개되지 않았어.\nRadiant Weekends\n주말마다 특정 몬스터를 대상으로 보상 +50% 이벤트 진행.\n순서\n대상 몬스터\n1\nGreat Girros\n2\nRathian\n3\nOdogaron\n4\nRadobaan\n5\nLegiana\n6\nBlack Diablos\n7\nPaolumu\n8\nJyuratodus\n9\nRathalos\n10\nDiablos\n각 주말에는 지정된 어드벤처 캐릭터 3명에게 추가 보상 혜택이 제공돼.\n기타 시즌 이벤트\nLunar New Year (음력 설날)\n헤비보우건, 해머, 차지액스 스킨\nBuddy 스킨\n럭키백\n정확한 일정은 미공개.\n크리스마스\n- 아바타 프레임만 제공 예정.\n신년\n- 별도 신년 이벤트 보상은 데이터에서 확인되지 않음.\n8. 신규 스킨 및 의상\n출시일\n추가 콘텐츠\n12/24\nYumia 의상\n12/24\nMad King Apex 방어구 및 무기\n12/24\n진오우거 및 이블조 레이어드 세트\n12/24\nPyro 및 Raya 의상\n12/24\n진오우거 인형\n1/8\n이블조 인형\n1/22\nVitlana 의상\n1/29\n음력 설날 무기 및 Palico 의상\n1/29\n테오-테스카토르 인형\n9. 전체 핵심 정리 및 주목할 사항\n개인적으로 이번 업데이트에서 중요하게 봐야 할 부분은 다음 5가지야.\n01\nVitlana의 파티 버프 능력\n궁극기 이후 파티 전체 빙속성 피해 +66%. 빙속성 파티 구성에 상당히 중요한 캐릭터가 될 가능성이 있음.\n02\nYumia의 높은 순간 및 지속 딜링 능력\n병 폭발 피해 +75%, 궁극기 상태 피해 +37%. 용속성 딜러로서 성능이 기대되는 캐릭터.\n03\n장비 강화 15~17 해금\n무기 공격력과 속성 수치가 추가로 상승하므로 기존 장비 성장 구조에 변화가 생김.\n04\nMad King Apex의 속성 메타 변화\n기존 화속성 중심 전략에서 빙속성 및 용속성 중심으로 전환될 가능성이 높음.\n05\nSeason Journey의 전투 특성 선택\n단순한 시즌 미션이 아니라 전투 특성 5개를 직접 선택하는 성장 시스템이 추가됨.\n참고 및 주의사항\n이 자료는 공식 패치노트가 아니라 Reddit에 올라온 데이터마이닝 정보야. 특히 Yumia와 Vitlana의 실제 성능은 레벨별 스탯, Insight, 궁극기 계수 등이 공개되어야 정확하게 판단할 수 있어.\n또한 캐릭터 이름과 신규 지역 명칭도 비공식 명칭이므로 추후 변경될 수 있어.\n<script"
-    }
-   ]
-  },
-  {
-   "no": 37533,
-   "title": "시즌1 데이터마이닝",
-   "date": "2026-12-18",
-   "recommend": "8",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37533",
-   "category": "일반",
-   "unofficial": true,
-   "summary": "시즌1 데이터마이닝 이미지 글(비공식). 자세한 해석은 아래 S1 데이터 마이닝 해석본 글을 보세요.",
-   "spoiler": false,
-   "images": [
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be583a64df946d3e855f604bb31cfc676d56eef5dd91bcf6c87f3878585aa5799ee02ca7b04015ce815a6c4ccc"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209d38480c0f3646cf76b4d4aed4814208ba8c\">"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be583a64df946d3e855f604bb31cfc676d56eef5dd91bcf6c87f3878585aa5799ee02ca7b04015ce815a6c4ccc"
-    },
-    {
-     "t": "크롬 번역기 돌린거라 양해 좀\nhttps://www.reddit.com/r/MHOutlanders/comments/1ynbh7w/s1_info/?share_id=S0wL5eG_2cZ6JFenZROD2&utm_content=2&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1\n원문\n- dc official App\n<script"
-    }
-   ]
-  },
-  {
-   "no": 37508,
-   "title": "스포) 캐릭 컷신",
-   "date": "2026-12-18",
-   "recommend": "7",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=37508",
-   "category": "일반",
-   "unofficial": true,
-   "spoiler": true,
-   "summary": "스포일러 주의. 신규 캐릭터 컷신 이미지 글(비공식). 원문에서 이미지를 확인하세요.",
-   "images": [
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1d2e0ea97afc6d26962b8cc4ac1508b7aa672edd4975623b146deee5fb46",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7b0ea97af83d26cc7b8d90ac440d1bdd9b348db233ca5a3c5b4cf09882",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a790ea97dfb3e26cd2f8a90acca8d822258700645cf6dcc04a3ba0f092c",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7f0ea97ff83b26cc7880cdac92d4d04c75c262e6b27253e606e768eb32",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7d0ea97eae3e26cd218c97ac68f575b7184370aae867d77c943877e2b4",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a730ea978ae3426cc288dccacdcbb1d3c0557c880014309e4d8408cc3e9",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a2a0ea97bff6d26957b8195acab3e287a34aaa152d51986b097d106e005",
-    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a2f0ea97bfe3f269628ddc5ac63dde220d0c20de77254e157d1cf6314ad"
-   ],
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209d3b430c0f723843145786102016c10e46ca\">"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1d2e0ea97afc6d26962b8cc4ac1508b7aa672edd4975623b146deee5fb46"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7b0ea97af83d26cc7b8d90ac440d1bdd9b348db233ca5a3c5b4cf09882"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a790ea97dfb3e26cd2f8a90acca8d822258700645cf6dcc04a3ba0f092c"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7f0ea97ff83b26cc7880cdac92d4d04c75c262e6b27253e606e768eb32"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a7d0ea97eae3e26cd218c97ac68f575b7184370aae867d77c943877e2b4"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a730ea978ae3426cc288dccacdcbb1d3c0557c880014309e4d8408cc3e9"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a2a0ea97bff6d26957b8195acab3e287a34aaa152d51986b097d106e005"
-    },
-    {
-     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce59c228fa48dfc31d7fce1be1f6e67b29c696a80b1e66b1a2f0ea97bfe3f269628ddc5ac63dde220d0c20de77254e157d1cf6314ad"
-    },
-    {
-     "t": "넬기 차액\n크샬 랜스인듯\n- dc official App\n<script"
-    }
-   ]
   }
  ],
- "last_attempt_at": "2026-12-28T06:34:45+09:00"
+ "last_attempt_at": "2026-12-28T10:41:46+09:00"
 }
