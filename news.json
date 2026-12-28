@@ -810,6 +810,47 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 43862,
+   "title": "부패의 심연 목재 33개 가능하네",
+   "date": "2026-12-29",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43862",
+   "category": "정보",
+   "summary": "부패의 심연 목재를 한 번에 33개까지 모을 수 있다는 채집 정보 글. 본문 텍스트가 추출되지 않아 루트와 조건은 미확인이라 원문에서 확인하세요. (2026-12-29 제목만 확인, 미확인)",
+   "body": [],
+   "images": []
+  },
+  {
+   "no": 43797,
+   "title": "S1 시즌부터 동료들 마비나 수면무기 안터지는데",
+   "date": "2026-12-28",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43797",
+   "category": "질질문",
+   "summary": "시즌1부터 동료들의 마비·수면 무기가 시작하자마자 안 터진다는 제보/질문 글. 이전에는 시작하면 마비·수면이 걸렸는데 이제는 안 걸린다는 내용으로, 패치인지 버그인지 공식 확인 전이라 미확인으로 둬요. (2026-12-29 본문 확인·공식 미확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249f324c0c0d5dbd04ee2d1ee765ae79\">\n패치된거야? 이전엔 시작하면 마비 수면 걸렸는데 이젠 안그러네..?\n<script"
+    }
+   ],
+   "images": []
+  },
+  {
+   "no": 43515,
+   "title": "신규 삽화 캐야되는데 그리기 20스택 이거 패치됨?",
+   "date": "2026-12-28",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43515",
+   "category": "일반",
+   "summary": "신규 삽화를 캐야 하는데 그리기 20스택이 패치됐는지 묻는 글. 삽화 선택 옵션이 뜨는 순간 횟수가 소모되는 방식이 그대로인지 확인하는 내용으로, 패치 여부는 미확인이라 원문 댓글을 확인하세요. (2026-12-29 본문 확인·미확인)",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249d3a4e0c0d9b14312c62e0fc2ac8b0\">\n삽화 선택 옵션 뜨는 순간 횟수 소모 되는 거 그대론가\n<script"
+    }
+   ],
+   "images": []
+  },
+  {
    "no": 43670,
    "title": "한번 버전당 사료를 계산해보자",
    "date": "2026-12-28",
@@ -836,7 +877,7 @@
    "recommend": "5",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43811",
    "category": "정보",
-   "summary": "새로 수집된 개념글 공략 후보 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+   "summary": "쿠폰 코드 THAIARRIVES1225를 공유한 글. 본문은 '쿠폰' 한 줄뿐이라 보상과 한국 서버 적용 여부는 미확인이고, GameWith 쿠폰 목록(2026-12-25 기준)에도 아직 없어요. 입력해 보고 되면 원문에 알려주세요. (2026-12-29 본문 확인·보상 미확인)",
    "body": [
     {
      "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24903a4a0c0d215ebc4eee7801b42604\">\n쿠폰\n<script"
@@ -3246,40 +3287,6 @@
    "body": [
     {
      "t": "시즌1 삽화 옵션에 오의 시 융정화를 무시하는 옵션이 있다는 비공식 글(스포일러). 픽업 캐릭터를 밀어주려고 넣은 옵션이라는 의견으로, 앞서 정리한 데이터마이닝 유미아 삽화(융그윽룡베타 용속성 +15%, 오의는 융정화 무시)와 같은 내용이에요. 공식 발표와 다를 수 있어요. (2026-12-28 본문 확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 43797,
-   "title": "S1 시즌부터 동료들 마비나 수면무기 안터지는데",
-   "date": "2026-12-28",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43797",
-   "category": "질질문",
-   "unofficial": true,
-   "spoiler": false,
-   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249f324c0c0d5dbd04ee2d1ee765ae79\">\n패치된거야? 이전엔 시작하면 마비 수면 걸렸는데 이젠 안그러네..?\n<script"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 43515,
-   "title": "신규 삽화 캐야되는데 그리기 20스택 이거 패치됨?",
-   "date": "2026-12-28",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43515",
-   "category": "일반",
-   "unofficial": true,
-   "spoiler": false,
-   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249d3a4e0c0d9b14312c62e0fc2ac8b0\">\n삽화 선택 옵션 뜨는 순간 횟수 소모 되는 거 그대론가\n<script"
     }
    ],
    "images": []
