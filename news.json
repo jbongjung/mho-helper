@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-29T17:48:41+09:00",
+ "checked_at": "2026-12-30T02:30:09+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -23,8 +23,8 @@
   },
   "gamewith_monsters": {
    "status": 200,
-   "bytes": 576516,
-   "hash": "11346e7b1c05dfe1"
+   "bytes": 576756,
+   "hash": "9be68ef73f9bc5d9"
   },
   "gamewith_adventurers": {
    "status": 200,
@@ -33,12 +33,12 @@
   },
   "gamewith_best_builds": {
    "status": 200,
-   "bytes": 533735,
-   "hash": "71686d779d08d391"
+   "bytes": 533534,
+   "hash": "812b8ff468b118ef"
   },
   "gamewith_hero_build": {
    "status": 200,
-   "bytes": 279314,
+   "bytes": 279348,
    "hash": "00db2445ffbd0c16"
   },
   "gamewith_gacha": {
@@ -61,9 +61,10 @@
    "new_candidates": 0,
    "pages": 10,
    "leak_pages": 15,
-   "total": 159,
-   "leak_new": 0,
-   "leak_total": 31,
+   "total": 175,
+   "leak_new": 1,
+   "leak_total": 33,
+   "images_filled": 49,
    "leak_errors": []
   }
  },
@@ -810,21 +811,6 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
-   "no": 44398,
-   "title": "이번 협동교환 제스처 씹 상타치 개 혜자임",
-   "date": "2026-12-30",
-   "recommend": "0",
-   "category": "일반",
-   "summary": "협동 교환으로 얻을 수 있는 제스처 보상이 좋다는 평가 글. 댄스에서는 쓸 수 없다는 댓글도 있어, 교환 전에 쓸 곳을 확인하세요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44398",
-   "body": [
-    {
-     "t": "협동 교환으로 얻을 수 있는 제스처 보상이 좋다는 평가 글. 댄스에서는 쓸 수 없다는 댓글도 있어, 교환 전에 쓸 곳을 확인하세요. (2026-12-30 본문 확인)"
-    }
-   ],
-   "images": []
-  },
-  {
    "no": 44395,
    "title": "뭐야 돈 표기방식 언제바뀌었냐",
    "date": "2026-12-30",
@@ -834,120 +820,142 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44395",
    "body": [
     {
-     "t": "재화 표기가 K·M 같은 영문 단위에서 한글 단위 표기로 바뀐 것을 발견한 글. 댓글에서는 재접속 후 적용된다는 반응이 있어요. (2026-12-30 본문 확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 44383,
-   "title": "모집 스페셜 네가르 교환할까",
-   "date": "2026-12-29",
-   "recommend": "0",
-   "category": "일반",
-   "summary": "모집 스페셜로 동반자 네가르를 교환할지 고민하는 글. 댓글에서 네가르 활용처와 교환 대안이 논의돼 동반자 선택 참고가 돼요. 확정 추천은 아니에요. (2026-12-29 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44383",
-   "body": [
-    {
-     "t": "모집 스페셜로 동반자 네가르를 교환할지 고민하는 글. 댓글에서 네가르 활용처와 교환 대안이 논의돼 동반자 선택 참고가 돼요. 확정 추천은 아니에요. (2026-12-29 본문 확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 44378,
-   "title": "유미아 장비세팅 실험중인데",
-   "date": "2026-12-29",
-   "recommend": "0",
-   "category": "일반",
-   "summary": "유미아 세팅 두 가지를 삽화 빼고 비교 실험 중이라는 글. 연격·리로드 조합과 용속 조합 사이에 큰 차이를 못 느꼈다는 체감이라, 확정 수치보다 실험 중 의견으로 보세요. (2026-12-29 본문 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44378",
-   "body": [
-    {
-     "t": "유미아 세팅 두 가지를 삽화 빼고 비교 실험 중이라는 글. 연격·리로드 조합과 용속 조합 사이에 큰 차이를 못 느꼈다는 체감이라, 확정 수치보다 실험 중 의견으로 보세요. (2026-12-29 본문 확인·미확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 44355,
-   "title": "프레야 오의로 융흑디아 땅파고드간거 강제로 끌어냄",
-   "date": "2026-12-29",
-   "recommend": "0",
-   "category": "일반",
-   "summary": "프레야 오의로 땅속으로 파고든 융광종 흑디아블로스를 강제로 끌어낼 수 있었다는 사례 글. 본문이 이미지 위주라 조건은 미확인이라 원문에서 확인하세요. (2026-12-29 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44355",
-   "body": [
-    {
-     "t": "프레야 오의로 땅속으로 파고든 융광종 흑디아블로스를 강제로 끌어낼 수 있었다는 사례 글. 본문이 이미지 위주라 조건은 미확인이라 원문에서 확인하세요. (2026-12-29 제목만 확인·미확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 44337,
-   "title": "유미아 세팅을 솔플용 공방용",
-   "date": "2026-12-29",
-   "recommend": "0",
-   "category": "일반",
-   "summary": "유미아 장비 세팅을 솔로용과 공방용으로 나눠 운용한다는 짧은 세팅 공유 글. 공방에서는 오의 충전 계열, 솔플에서는 회심 쪽을 따로 맞춘다는 취지예요. (2026-12-29 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44337",
-   "body": [
-    {
-     "t": "유미아 장비 세팅을 솔로용과 공방용으로 나눠 운용한다는 짧은 세팅 공유 글. 공방에서는 오의 충전 계열, 솔플에서는 회심 쪽을 따로 맞춘다는 취지예요. (2026-12-29 본문 확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 44316,
-   "title": "주간챌린지 현상금",
-   "date": "2026-12-29",
-   "recommend": "0",
-   "category": "일반",
-   "summary": "주간 챌린지 현상금 진행 글. 댓글에는 실패해도 티켓이 돌아온다는 경험담과 캐릭터 운용 팁이 섞여 있어, 규칙은 게임 안에서 다시 확인하세요. (2026-12-29 본문 확인·일부 미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44316",
-   "body": [
-    {
-     "t": "주간 챌린지 현상금 진행 글. 댓글에는 실패해도 티켓이 돌아온다는 경험담과 캐릭터 운용 팁이 섞여 있어, 규칙은 게임 안에서 다시 확인하세요. (2026-12-29 본문 확인·일부 미확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 44311,
-   "title": "땅 파는 몹 너프",
-   "date": "2026-12-29",
-   "recommend": "0",
-   "category": "일반",
-   "summary": "12월 28일 18시 무점검 업데이트 공지를 옮긴 글. 오의로 일부 몬스터의 광폭화·잠복 행동을 중단시킬 수 있게 됐고, 구역 과제에서 은관 몬스터 포획이 필수가 아니게 됐으며, 전투 중 끊김 개선이 포함됐어요. (2026-12-29 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44311",
-   "body": [
-    {
-     "t": "12월 28일 18시 무점검 업데이트 공지를 옮긴 글. 오의로 일부 몬스터의 광폭화·잠복 행동을 중단시킬 수 있게 됐고, 구역 과제에서 은관 몬스터 포획이 필수가 아니게 됐으며, 전투 중 끊김 개선이 포함됐어요. (2026-12-29 본문 확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 44305,
-   "title": "이런게 있었나 싶은 프레야 스킬",
-   "date": "2026-12-29",
-   "recommend": "0",
-   "category": "정보",
-   "summary": "프레야 스킬 팁. 납도 중 저가에 성공하면 즉발 극단룡이 나가고, 치혼 중 저가를 쓰면 공격력이 오른다는 내용이에요. 카드 사진이 그 스킬 설명이에요. (2026-12-29 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44305",
-   "body": [
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065bb539fbb2fc0354b8106ab38446e705e3cf962a852ef11666c507cf0b09216e1396110"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b324e0c0f239f78f9b6dacb798e0946b297\">"
     },
     {
-     "t": "프레야 스킬 중 잘 알려지지 않은 것을 짚은 정보 글. 본문이 이미지 위주라 어떤 스킬인지와 조건은 미확인이라, 원문에서 확인하세요. (2026-12-29 제목만 확인·미확인)"
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c2192f3411609a6dc54b41c71f5774b9cd2667809cdbd142fb58063a90b4968648c497d4588e2d8e"
+    },
+    {
+     "t": "K로 뜨던거 한글로 뜨네\n<script"
     }
    ],
    "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065bb539fbb2fc0354b8106ab38446e705e3cf962a852ef11666c507cf0b09216e1396110"
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c2192f3411609a6dc54b41c71f5774b9cd2667809cdbd142fb58063a90b4968648c497d4588e2d8e"
    ]
+  },
+  {
+   "no": 44398,
+   "title": "이번 협동교환 제스처 씹 상타치 개 혜자임",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "협동 교환으로 얻을 수 있는 제스처 보상이 좋다는 평가 글. 댄스에서는 쓸 수 없다는 댓글도 있어, 교환 전에 쓸 곳을 확인하세요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44398",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b32430c0f040f3b868a15a708d1e5430aa8\">\n낼 열두시가 기대되네\n지리노\n- dc official App\n<script"
+    }
+   ],
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44117,
+   "title": "S1 속성별 빌드 세팅 참고글",
+   "date": "2026-12-29",
+   "recommend": "21",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44117",
+   "category": "정보",
+   "summary": "시즌1 속성별 세팅 참고 글. 용속성은 차액+주인공+미도리+케레스, 빙속성은 헤보+주인공+아케니아(또는 스탈린)+프레야/미도리, 뇌속성은 유미아+차액+주인공+아케니아, 화속성은 케레스+주인공+아케니아+미도리, 수속성은 스티리아+주인공+아케니아+미도리, 무속성은 라파엘+주인공+아케니아+미도리 구성을 제시해요. 삽화는 7점 이상, 2·3코스트 메인딜 6점 이상을 권하고 속성별 목표 스탯도 정리했어요. 작성자도 정답이 아닌 참고용이라고 밝혔으니 기존 추천 세팅과 비교해 보세요. (2026-12-29 본문 확인)",
+   "body": [
+    {
+     "t": "시즌1 속성별 세팅 참고 글. 용속성은 차액+주인공+미도리+케레스, 빙속성은 헤보+주인공+아케니아(또는 스탈린)+프레야/미도리, 뇌속성은 유미아+차액+주인공+아케니아, 화속성은 케레스+주인공+아케니아+미도리, 수속성은 스티리아+주인공+아케니아+미도리, 무속성은 라파엘+주인공+아케니아+미도리 구성을 제시해요. 삽화는 7점 이상, 2·3코스트 메인딜 6점 이상을 권하고 속성별 목표 스탯도 정리했어요. 작성자도 정답이 아닌 참고용이라고 밝혔으니 기존 추천 세팅과 비교해 보세요. (2026-12-29 본문 확인)"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fba33c09ccc7eb47c00d948edc3ad72f69b4d8b5124045b9155796d3186457332a3acf8524978f8c4b109a",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065ba05cebb29c1624c8106af3e176edbd18ecead3ff414821f957b931b31e9c0f677f7a4"
+   ]
+  },
+  {
+   "no": 43991,
+   "title": "서폿동료 셋팅법",
+   "date": "2026-12-29",
+   "recommend": "20",
+   "category": "공략",
+   "summary": "서폿 동료 세팅 공략 글. 각인+삽화+채색이 핵심이고, 스티리아는 얼음속성 데미지 100%(아군 속성뎀 +30%), 아케니아는 속성뎀 120% 이후 오의 충전 효율을 챙기라는 구성이에요. 안쟈나프 메인+은혜 4셋으로 데미지 버프 10%를 받는 구성도 제시해요. (2026-12-29 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43991",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2491324a0c0fe088d4221d24a286a5f5780ad4\">\n본캐스팩은 기본이고\n동료 각인 + 삽화+채색이  포인트임..\n당연한이야기지만 요약해드림\n스티리아로 예를 들자면"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9a19f7c71ec881f88b7ea804d53a3451f003e4310be092dab5071f6a5e03c477cb0236"
+    },
+    {
+     "t": "각인에 코어 읽어보면\n얼음속성 데미지 1%당 아군 속성뎀 0.3% 추가써져있음\n최대 30%라고 하니 100%까지 맞추고\n나머지 오차효 땡기면됨 무조건 오의충전땡기기 x\n얼음속성공격력 1000 초과되는 수차는 또 100당 1.5% 추가"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9a19f7c71e9c89aa8b7ead56823a356619eb0bd4d1562b85a25560856e3fb1605dc0f5"
+    },
+    {
+     "t": "본인 스티리아 속성뎀 100% > 30%추가\n속성공격력 1241 > 대략 3%"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d16e734a81aa5997eaae62ef58b140d749f86da6301e9c558e1f178bd90dc275279ff7c383397c8db0a2581"
+    },
+    {
+     "t": "이 수치가 나오는거임\n삽화 껴줄때도"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9a19f7c71e988aab8b7ea806d23a6c0609ca0d17bf622d1ac2dc728cd368244924a005"
+    },
+    {
+     "t": "메인 안쟈냐프 버프데미지 3.5% 추가 +\n은혜4셋 6.5% 해서 데미지 10% 버프받는거임\n아케니아"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9a19f7c71fca88fc8b7eac52853a6fb9625b57cce76107e03151a0c54d08cdc9de8520"
+    },
+    {
+     "t": "삽화는 융광쥬라토도스+ 오의충전땡기고"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d16e734a81aa5997eaae62ef58a4a5a719f86dc6501e9d7b6d779b357b4999ccc5765d28b734b9e1c0d84fe"
+    },
+    {
+     "t": "마찬가지로 속성뎀 120% + 용속성공격력 챙겨주면\n회심률 15.34 뒷자리 날리고 15% 추가 상승\n90%맞추고 부족한30%는 스티리아오의 후 아케오의로 커버가능하지만\n스티리아 오의통 120 아케 95인 관계로\n쿨마다 맞추려면 몇초정도 로스가 남, 속편히 120% 맞추는게\n고점에 더 도움됨\n기본 8% 회심상승 더하면 서폿하나로 회심률 23%상승 30초 지속\n서폿 재화아깝다고 투자안하는데 해주면 분명 도움이된다\n특히 안쟈나 은혜 방어셋은 앞으로 나올 서폿에도 분명히 사용가능할꺼니\n한셋정도는 공들여 만들어보자\n요약\n1. 서폿 셋팅해주면 버프량이 꽤 늘어난다\n2. 속성뎀+ 속성공격력 맞춰줘야한다\n3. 오차효는 속성뎀 맞추고 나머지스텟만 투자하자\n++추가\n스티리아 속뎀 100% 이후 오차효\n아케니아 속댐 120% 이후 오차효\n아래댓글에 마비나 수면무기 물어보던데\n브릭스경우에는 대검에 타수많아서 수면 마비가 잘 걸리는데\n스티리아 아케니아는 본속성 무기 껴주는게 더 도움될꺼임\n마비는 걸릴수록 지속시간도 너무 짧아져서 수면추천하고\n페페가있다면 더더욱 마비는 아니라고봄\n- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9a19f7c71ec881f88b7ea804d53a3451f003e4310be092dab5071f6a5e03c477cb0236",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9a19f7c71e9c89aa8b7ead56823a356619eb0bd4d1562b85a25560856e3fb1605dc0f5",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d16e734a81aa5997eaae62ef58b140d749f86da6301e9c558e1f178bd90dc275279ff7c383397c8db0a2581",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9a19f7c71e988aab8b7ea806d23a6c0609ca0d17bf622d1ac2dc728cd368244924a005",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9a19f7c71fca88fc8b7eac52853a6fb9625b57cce76107e03151a0c54d08cdc9de8520",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d16e734a81aa5997eaae62ef58a4a5a719f86dc6501e9d7b6d779b357b4999ccc5765d28b734b9e1c0d84fe"
+   ]
+  },
+  {
+   "no": 44181,
+   "title": "현재기준 17레어 대비용 속성세팅 기록 (융앵2 기반)",
+   "date": "2026-12-29",
+   "recommend": "8",
+   "category": "정보",
+   "summary": "레어도 17 추가 스킬 활성 대비 속성 세팅 기록(융앵2 기반). 각 속성에 격류 계열 스킬이 붙는 것을 전제로 용속·수속·빙속은 현재 세팅 그대로, 화속은 다리만 라바그리브로, 뇌속은 허리만 진오우코일로 바꾸면 된다는 구성이에요. 용속은 융리오하트 머리·상의+타로스암+디아네로코일+본그리브로 용속7·멸망6·회심격3, 뇌속은 뇌속7·번개6·회심격1·통찰2가 목표예요. 1월 1일에 더 좋은 방어구가 나오면 갱신하겠다는 글이라 참고용으로 보세요. (2026-12-29 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44181",
+   "body": [
+    {
+     "t": "레어도 17 추가 스킬 활성 대비 속성 세팅 기록(융앵2 기반). 각 속성에 격류 계열 스킬이 붙는 것을 전제로 용속·수속·빙속은 현재 세팅 그대로, 화속은 다리만 라바그리브로, 뇌속은 허리만 진오우코일로 바꾸면 된다는 구성이에요. 용속은 융리오하트 머리·상의+타로스암+디아네로코일+본그리브로 용속7·멸망6·회심격3, 뇌속은 뇌속7·번개6·회심격1·통찰2가 목표예요. 1월 1일에 더 좋은 방어구가 나오면 갱신하겠다는 글이라 참고용으로 보세요. (2026-12-29 본문 확인)"
+    }
+   ],
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44237,
+   "title": "근데 아랜이 보이는 스탠스 보면 미도리도 현역일지도 모름",
+   "date": "2026-12-29",
+   "recommend": "6",
+   "category": "일반",
+   "summary": "개념글로 올라간 미도리 현역론 의견 글. 연계기를 강조하면서 이번 시즌 돌격 캐릭터를 많이 내고 퀘스트 조합을 돌격/교란/지원으로 맞추는 흐름을 보면, 불헤보 메인에 미도리·프레야를 붙이는 구상을 염두에 둔 것 아니냐는 추측이에요. 공식 발표가 아닌 유저 의견이라 미도리 투자는 신중히 보세요. (2026-12-29 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44237",
+   "body": [
+    {
+     "t": "개념글로 올라간 미도리 현역론 의견 글. 연계기를 강조하면서 이번 시즌 돌격 캐릭터를 많이 내고 퀘스트 조합을 돌격/교란/지원으로 맞추는 흐름을 보면, 불헤보 메인에 미도리·프레야를 붙이는 구상을 염두에 둔 것 아니냐는 추측이에요. 공식 발표가 아닌 유저 의견이라 미도리 투자는 신중히 보세요. (2026-12-29 본문 확인)"
+    }
+   ],
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 44294,
@@ -971,6 +979,177 @@
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcd15abc749cbdcf78b7ea905823a344d484ba75ce42a694199174a96d30fd21c1bd8ec",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcd15abc749c8dcae8b7ea852d73a6f85f872a602a7d71fe0c3adddc29bcd97c3c70e91"
+   ]
+  },
+  {
+   "no": 43903,
+   "title": "유미아 삽화 세팅",
+   "date": "2026-12-29",
+   "recommend": "3",
+   "category": "정보",
+   "summary": "유미아 삽화 세팅 정보 글. 17강 방어구·용7 기준 속성 피해가 이미 충분해 삽화에서는 속성 피해보다 회심·오의 충전을 챙기라는 의견이에요. 코어 루가 베타(오충/오충), 4코 이블조(회심/회심), 3코 진오우거나 창화룡(오충/오충), 1코 무예·공명(회심/회심) 극옵 기준 회심 33%·오충 24%, 깨달음 오충 5%를 더하면 29%라는 계산이에요. (2026-12-29 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43903",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24913b480c0f52418583f04f1a63efa1fb4c2a\">\n유미아는 삽화에서 속뎀을 챙길 필요가 없다.\n17강 방어구 기준 용7 일때 속뎀 58%\n신규 삽화 불굴 옵션에 루가베타 메인이면 속뎀 50%\n벌써 속뎀 108% 얻음.\n여기에 동반자 속뎀증, 각인 속뎀증\n속뎀 200퍼는 쉽게 챙긴다.\n따라서 삽화에선 회심이나 오충을 챙기는게 좋은데\n오충 30퍼 기준 무한 오의가 가능하므로\n코어 삽화 : 루가 베타 오충 오충\n4코 삽화 : 이블조 회회\n3코 삽화 : 찡오나 창화룡 오충 오충\n1코 삽화 2개(무예나 공명) : 회회\n이렇게 맞추면 극옵 기준 회심 33% 오충 24%가 챙겨짐.\n깨달음에서 오충 5퍼 챙겨주면 오충 29%\n지배자 무기는 유미아 전용각인에 회심 4개 전설로 달아주면\n회심 32%가 챙겨진다.\n여기에 기본 회심 15%가 있으므로\n회심률 80%. 여기에 스티버프 받은 아케니아 연계기+오의 받으면\n회심 100%가 됨.\n- dc official App\n<script"
+    }
+   ],
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 43927,
+   "title": "지금 빨개벗고 창화룡이랑 고양이 테스트해봤는데",
+   "date": "2026-12-29",
+   "recommend": "2",
+   "category": "일반",
+   "summary": "장비를 벗고 창화룡 삽화와 동반자(고양이) 효과를 테스트했다는 글. 본문 텍스트가 추출되지 않아 적용 여부와 수치는 미확인이라, 창화룡 삽화 미적용 제보(43888)와 함께 원문에서 확인하세요. 공식 확인 전 커뮤니티 제보예요. (2026-12-29 제목만 확인, 미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43927",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2491394c0c0f98fafda120e9bb4cc60eb56b59\">\n기본 48.5\n고양이 병소모시 32%\n창화룡 병 리로드시 10%\n1. 검모드 2스리로드 58.5\n2. 검모드 저가리로드 58.5\n3. 검모드 리로드후 3스 90.5\n흰병 적용 정상임\n버프 전부 꺼진상태에서\n4. 오의 검은병 리로드 48.5\n5. 도끼모드 스3 80.5\n6. 도끼모드 스3 + 스1저회 80.5\n검은병 소모는 동반자 작동시키는데\n검은병 리필은 창화룡 작동안시킴\n7. 도끼모드 종료 흰병리로드 48.5\n8. 도끼모드 종료 + 검모드 스3연계 80.5\n도끼모드 종료로 창화룡 작동안함\n<script"
+    }
+   ],
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 43896,
+   "title": "유미아 무한오의 세팅하는법.",
+   "date": "2026-12-29",
+   "recommend": "1",
+   "category": "정보",
+   "summary": "유미아 무한 오의 세팅 정보 글. 오의 충전 30% 기준, 오의 막타 풀히트 뒤 3스킬로 병 6개를 터뜨리고 지원가 연계기를 받으면 게이지가 약 78까지 차서 무한 오의가 가능하다는 실측이에요. 루가 베타로 오충 11%, 3코 극옵으로 13%를 챙기고 나머지는 깨달음·지배자 옵션으로 채우는 구성이에요. (2026-12-29 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43896",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2490324d0c0f85a93aef4aeab1665501eab732\">\n현재 46찡오 상대로\n오의 막타 풀히트 후 3스 6병 터트리고 2지원가 연계받으면\n오충 11퍼 기준 게이지 60정도참.\n오충 없으면 54정도 차는거임\n근데 오충 30퍼면\n게이지 78까지 참.\n남은 2는 크리터지거나 평타 한대면 채워짐\n그럼 무한오의 가능\n운영법은 2개임\n1. 지원가 연계기 쿨마다 오의 싸이클 돌리기\n2. 도끼모드 게이지 최대한 쓰기(스증 3스택 효과보기 위함)\n1번 운영법은 도끼모드 지속시간 증가 깨달음이 필요 없음.\n2번 운영법은 스증 3스택 깨달음 없으면 운용하면 안됨.\n그럼 오의 30퍼는 어떻게 땡기나요?\n이번 루가베타로 11% 챙길 수 있고\n3코 오의 44 극옵 맞추면 13퍼 챙길 수 있음\n그럼 24퍼임\n여기에 깨달음으로 5퍼 채워주거나 지배자 옵션에서 챙겨주면 됨.\n- dc official App\n<script"
+    }
+   ],
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44383,
+   "title": "모집 스페셜 네가르 교환할까",
+   "date": "2026-12-29",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "모집 스페셜로 동반자 네가르를 교환할지 고민하는 글. 댓글에서 네가르 활용처와 교환 대안이 논의돼 동반자 선택 참고가 돼요. 확정 추천은 아니에요. (2026-12-29 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44383",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b33480c0f45673e48b401e2b20c9c8b79c7\">\n지금 명함만 있는 상태인데\n<script"
+    }
+   ],
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44378,
+   "title": "유미아 장비세팅 실험중인데",
+   "date": "2026-12-29",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "유미아 세팅 두 가지를 삽화 빼고 비교 실험 중이라는 글. 연격·리로드 조합과 용속 조합 사이에 큰 차이를 못 느꼈다는 체감이라, 확정 수치보다 실험 중 의견으로 보세요. (2026-12-29 본문 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44378",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b3c430c0faf3d12a1c40deff4f686bb2672\">\n용광 기르오스헬름 / 용광가론메일 / 리오하트암 / 쿠루루코일 / 용광리오하트 끼면 연격강화 7 리로드 5 되서 범용 느낌으로 써보고 더미도 쳐봤는데\n용광앵화 2 용속 7이랑 별 차이 안남\n용속은 이블조 나오지도 않아서 아직 고점이 아닌데 별차이 안나서 걍 일반이든 용광이든 앵화용속 끼고 팰듯\n실험할때 삽화 다빼고 역회심 무기 들어서 최대한 변수 없이 순수 딜량만 보려고 했음\n<script"
+    }
+   ],
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44355,
+   "title": "프레야 오의로 융흑디아 땅파고드간거 강제로 끌어냄",
+   "date": "2026-12-29",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "프레야 오의로 땅속으로 파고든 융광종 흑디아블로스를 강제로 끌어낼 수 있었다는 사례 글. 본문이 이미지 위주라 조건은 미확인이라 원문에서 확인하세요. (2026-12-29 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44355",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b3e4e0c0f87d4149a64bb83957bfc97e7de\">\n이거지\n<script"
+    }
+   ],
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44337,
+   "title": "유미아 세팅을 솔플용 공방용",
+   "date": "2026-12-29",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "유미아 장비 세팅을 솔로용과 공방용으로 나눠 운용한다는 짧은 세팅 공유 글. 공방에서는 오의 충전 계열, 솔플에서는 회심 쪽을 따로 맞춘다는 취지예요. (2026-12-29 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44337",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b384c0c0f2d86e3bc41b2c7ed5db9d1ba99\">\n따로 해야할 것같음\n공방용은 오충효세팅 솔플은 회심세팅\n<script"
+    }
+   ],
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44316,
+   "title": "주간챌린지 현상금",
+   "date": "2026-12-29",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "주간 챌린지 현상금 진행 글. 댓글에는 실패해도 티켓이 돌아온다는 경험담과 캐릭터 운용 팁이 섞여 있어, 규칙은 게임 안에서 다시 확인하세요. (2026-12-29 본문 확인·일부 미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44316",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b3a4d0c0f69a5c3becb89eb26c66fcf2c54\">\n왜케힘들지 ㅡㅡ태도 대검 둘다\n너무힘들대 박치기 개화나서하기싫다\n아쉬워서 스트레스받으며 하근중\n포기하지않는 내가싫다\n- dc official App\n<script"
+    }
+   ],
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44311,
+   "title": "땅 파는 몹 너프",
+   "date": "2026-12-29",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "12월 28일 18시 무점검 업데이트 공지를 옮긴 글. 오의로 일부 몬스터의 광폭화·잠복 행동을 중단시킬 수 있게 됐고, 구역 과제에서 은관 몬스터 포획이 필수가 아니게 됐으며, 전투 중 끊김 개선이 포함됐어요. (2026-12-29 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44311",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b3a4a0c0f3009af10182425c3d5be64f436\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+    },
+    {
+     "t": "1) 무점검 데이터 패치 안내\n- 업데이트 일시: 2026년 12월 28일(월) 18:00 (UTC+9)\n- 업데이트 대상: 전 서버\n2) 패치 내용\n플레이 환경 개선\n- 일부 몬스터가 광폭 상태이거나 땅속에 잠복한 상태에서도 모험가의 오의로 해당 행동을 중단시킬 수 있도록 개선했습니다.\n(대상 몬스터: '디아블로스', '디아블로스 아종', '라도발킨', '융광종 디아블로스', '융광종 디아블로스 아종', '융광종 라도발킨', '융광종 볼보로스')\n- 구역 과제 '지정된 지역에서 지정 대형 몬스터의 모든 특수 체형 사냥'의 달성 조건을 조정했습니다. 이제 은관 몬스터를 포획하지 않아도 해당 과제를 완료할 수 있습니다.\n- 일부 기기에서 특정 상황에 게임이 끊기는 현상을 개선했습니다.\n- 일부 설명 문구를 보다 정확하게 수정했습니다.\n- dc official App\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+   ]
+  },
+  {
+   "no": 44305,
+   "title": "이런게 있었나 싶은 프레야 스킬",
+   "date": "2026-12-29",
+   "recommend": "0",
+   "category": "정보",
+   "summary": "프레야 스킬 팁. 납도 중 저가에 성공하면 즉발 극단룡이 나가고, 치혼 중 저가를 쓰면 공격력이 오른다는 내용이에요. 카드 사진이 그 스킬 설명이에요. (2026-12-29 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44305",
+   "body": [
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065bb539fbb2fc0354b8106ab38446e705e3cf962a852ef11666c507cf0b09216e1396110"
+    },
+    {
+     "t": "프레야 스킬 중 잘 알려지지 않은 것을 짚은 정보 글. 본문이 이미지 위주라 어떤 스킬인지와 조건은 미확인이라, 원문에서 확인하세요. (2026-12-29 제목만 확인·미확인)"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065bb539fbb2fc0354b8106ab38446e705e3cf962a852ef11666c507cf0b09216e1396110"
    ]
   },
   {
@@ -1014,22 +1193,6 @@
    ]
   },
   {
-   "no": 44237,
-   "title": "근데 아랜이 보이는 스탠스 보면 미도리도 현역일지도 모름",
-   "date": "2026-12-29",
-   "recommend": "6",
-   "category": "일반",
-   "summary": "개념글로 올라간 미도리 현역론 의견 글. 연계기를 강조하면서 이번 시즌 돌격 캐릭터를 많이 내고 퀘스트 조합을 돌격/교란/지원으로 맞추는 흐름을 보면, 불헤보 메인에 미도리·프레야를 붙이는 구상을 염두에 둔 것 아니냐는 추측이에요. 공식 발표가 아닌 유저 의견이라 미도리 투자는 신중히 보세요. (2026-12-29 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44237",
-   "body": [
-    {
-     "t": "개념글로 올라간 미도리 현역론 의견 글. 연계기를 강조하면서 이번 시즌 돌격 캐릭터를 많이 내고 퀘스트 조합을 돌격/교란/지원으로 맞추는 흐름을 보면, 불헤보 메인에 미도리·프레야를 붙이는 구상을 염두에 둔 것 아니냐는 추측이에요. 공식 발표가 아닌 유저 의견이라 미도리 투자는 신중히 보세요. (2026-12-29 본문 확인)"
-    }
-   ],
-   "images": [],
-   "images_checked": true
-  },
-  {
    "no": 44206,
    "title": "28일 공지떴네",
    "date": "2026-12-29",
@@ -1066,100 +1229,6 @@
    ]
   },
   {
-   "no": 44181,
-   "title": "현재기준 17레어 대비용 속성세팅 기록 (융앵2 기반)",
-   "date": "2026-12-29",
-   "recommend": "4",
-   "category": "정보",
-   "summary": "레어도 17 추가 스킬 활성 대비 속성 세팅 기록(융앵2 기반). 각 속성에 격류 계열 스킬이 붙는 것을 전제로 용속·수속·빙속은 현재 세팅 그대로, 화속은 다리만 라바그리브로, 뇌속은 허리만 진오우코일로 바꾸면 된다는 구성이에요. 용속은 융리오하트 머리·상의+타로스암+디아네로코일+본그리브로 용속7·멸망6·회심격3, 뇌속은 뇌속7·번개6·회심격1·통찰2가 목표예요. 1월 1일에 더 좋은 방어구가 나오면 갱신하겠다는 글이라 참고용으로 보세요. (2026-12-29 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44181",
-   "body": [
-    {
-     "t": "레어도 17 추가 스킬 활성 대비 속성 세팅 기록(융앵2 기반). 각 속성에 격류 계열 스킬이 붙는 것을 전제로 용속·수속·빙속은 현재 세팅 그대로, 화속은 다리만 라바그리브로, 뇌속은 허리만 진오우코일로 바꾸면 된다는 구성이에요. 용속은 융리오하트 머리·상의+타로스암+디아네로코일+본그리브로 용속7·멸망6·회심격3, 뇌속은 뇌속7·번개6·회심격1·통찰2가 목표예요. 1월 1일에 더 좋은 방어구가 나오면 갱신하겠다는 글이라 참고용으로 보세요. (2026-12-29 본문 확인)"
-    }
-   ],
-   "images": [],
-   "images_checked": true
-  },
-  {
-   "no": 43991,
-   "title": "서폿동료 셋팅법",
-   "date": "2026-12-29",
-   "recommend": "19",
-   "category": "공략",
-   "summary": "서폿 동료 세팅 공략 글. 각인+삽화+채색이 핵심이고, 스티리아는 얼음속성 데미지 100%(아군 속성뎀 +30%), 아케니아는 속성뎀 120% 이후 오의 충전 효율을 챙기라는 구성이에요. 안쟈나프 메인+은혜 4셋으로 데미지 버프 10%를 받는 구성도 제시해요. (2026-12-29 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43991",
-   "body": [
-    {
-     "t": "서폿 동료 세팅 공략 글. 각인+삽화+채색이 핵심이고, 스티리아는 얼음속성 데미지 100%(아군 속성뎀 +30%), 아케니아는 속성뎀 120% 이후 오의 충전 효율을 챙기라는 구성이에요. 안쟈나프 메인+은혜 4셋으로 데미지 버프 10%를 받는 구성도 제시해요. (2026-12-29 본문 확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 44117,
-   "title": "S1 속성별 빌드 세팅 참고글",
-   "date": "2026-12-29",
-   "recommend": "18",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44117",
-   "category": "정보",
-   "summary": "시즌1 속성별 세팅 참고 글. 용속성은 차액+주인공+미도리+케레스, 빙속성은 헤보+주인공+아케니아(또는 스탈린)+프레야/미도리, 뇌속성은 유미아+차액+주인공+아케니아, 화속성은 케레스+주인공+아케니아+미도리, 수속성은 스티리아+주인공+아케니아+미도리, 무속성은 라파엘+주인공+아케니아+미도리 구성을 제시해요. 삽화는 7점 이상, 2·3코스트 메인딜 6점 이상을 권하고 속성별 목표 스탯도 정리했어요. 작성자도 정답이 아닌 참고용이라고 밝혔으니 기존 추천 세팅과 비교해 보세요. (2026-12-29 본문 확인)",
-   "body": [
-    {
-     "t": "시즌1 속성별 세팅 참고 글. 용속성은 차액+주인공+미도리+케레스, 빙속성은 헤보+주인공+아케니아(또는 스탈린)+프레야/미도리, 뇌속성은 유미아+차액+주인공+아케니아, 화속성은 케레스+주인공+아케니아+미도리, 수속성은 스티리아+주인공+아케니아+미도리, 무속성은 라파엘+주인공+아케니아+미도리 구성을 제시해요. 삽화는 7점 이상, 2·3코스트 메인딜 6점 이상을 권하고 속성별 목표 스탯도 정리했어요. 작성자도 정답이 아닌 참고용이라고 밝혔으니 기존 추천 세팅과 비교해 보세요. (2026-12-29 본문 확인)"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fba33c09ccc7eb47c00d948edc3ad72f69b4d8b5124045b9155796d3186457332a3acf8524978f8c4b109a",
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065ba05cebb29c1624c8106af3e176edbd18ecead3ff414821f957b931b31e9c0f677f7a4"
-   ]
-  },
-  {
-   "no": 43903,
-   "title": "유미아 삽화 세팅",
-   "date": "2026-12-29",
-   "recommend": "3",
-   "category": "정보",
-   "summary": "유미아 삽화 세팅 정보 글. 17강 방어구·용7 기준 속성 피해가 이미 충분해 삽화에서는 속성 피해보다 회심·오의 충전을 챙기라는 의견이에요. 코어 루가 베타(오충/오충), 4코 이블조(회심/회심), 3코 진오우거나 창화룡(오충/오충), 1코 무예·공명(회심/회심) 극옵 기준 회심 33%·오충 24%, 깨달음 오충 5%를 더하면 29%라는 계산이에요. (2026-12-29 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43903",
-   "body": [
-    {
-     "t": "유미아 삽화 세팅 정보 글. 17강 방어구·용7 기준 속성 피해가 이미 충분해 삽화에서는 속성 피해보다 회심·오의 충전을 챙기라는 의견이에요. 코어 루가 베타(오충/오충), 4코 이블조(회심/회심), 3코 진오우거나 창화룡(오충/오충), 1코 무예·공명(회심/회심) 극옵 기준 회심 33%·오충 24%, 깨달음 오충 5%를 더하면 29%라는 계산이에요. (2026-12-29 본문 확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 43927,
-   "title": "지금 빨개벗고 창화룡이랑 고양이 테스트해봤는데",
-   "date": "2026-12-29",
-   "recommend": "2",
-   "category": "일반",
-   "summary": "장비를 벗고 창화룡 삽화와 동반자(고양이) 효과를 테스트했다는 글. 본문 텍스트가 추출되지 않아 적용 여부와 수치는 미확인이라, 창화룡 삽화 미적용 제보(43888)와 함께 원문에서 확인하세요. 공식 확인 전 커뮤니티 제보예요. (2026-12-29 제목만 확인, 미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43927",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2491394c0c0c0447b0be0ee1515991bdc501\">\n기본 48.5\n고양이 병소모시 32%\n창화룡 병 리로드시 10%\n1. 검모드 2스리로드 58.5\n2. 검모드 저가리로드 58.5\n3. 검모드 리로드후 3스 90.5\n흰병 적용 정상임\n버프 전부 꺼진상태에서\n4. 오의 검은병 리로드 48.5\n5. 도끼모드 스3 80.5\n6. 도끼모드 스3 + 스1저회 80.5\n검은병 소모는 동반자 작동시키는데\n검은병 리필은 창화룡 작동안시킴\n7. 도끼모드 종료 흰병리로드 48.5\n8. 도끼모드 종료 + 검모드 스3연계 80.5\n도끼모드 종료로 창화룡 작동안함\n<script"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 43896,
-   "title": "유미아 무한오의 세팅하는법.",
-   "date": "2026-12-29",
-   "recommend": "1",
-   "category": "정보",
-   "summary": "유미아 무한 오의 세팅 정보 글. 오의 충전 30% 기준, 오의 막타 풀히트 뒤 3스킬로 병 6개를 터뜨리고 지원가 연계기를 받으면 게이지가 약 78까지 차서 무한 오의가 가능하다는 실측이에요. 루가 베타로 오충 11%, 3코 극옵으로 13%를 챙기고 나머지는 깨달음·지배자 옵션으로 채우는 구성이에요. (2026-12-29 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43896",
-   "body": [
-    {
-     "t": "유미아 무한 오의 세팅 정보 글. 오의 충전 30% 기준, 오의 막타 풀히트 뒤 3스킬로 병 6개를 터뜨리고 지원가 연계기를 받으면 게이지가 약 78까지 차서 무한 오의가 가능하다는 실측이에요. 루가 베타로 오충 11%, 3코 극옵으로 13%를 챙기고 나머지는 깨달음·지배자 옵션으로 채우는 구성이에요. (2026-12-29 본문 확인)"
-    }
-   ],
-   "images": []
-  },
-  {
    "no": 44135,
    "title": "필드 싹싹할때 돌진 둘 데려가봐라",
    "date": "2026-12-29",
@@ -1169,10 +1238,11 @@
    "summary": "필드 파밍 때 돌격(돌진) 동반자 2명을 데려가면 이동이 편하다는 팁 글. 작성자는 프레야·미도리 조합을 쓴다고 해요. (2026-12-29 본문 확인)",
    "body": [
     {
-     "t": "필드 파밍 때 돌격(돌진) 동반자 2명을 데려가면 이동이 편하다는 팁 글. 작성자는 프레야·미도리 조합을 쓴다고 해요. (2026-12-29 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2399384e0c0fc4b8aa00e1ac26532b20c29200\">\n케레스에 배수진 껴서 메인하고\n스티 유미아 미도리 데려가니까\n진짜 걍 다 믹서기에 갈듯 사라짐\n케레스가 3스로 빙빙 돌릴때마다\n오의 펑펑 차서\n스티 오의켜고 돌진캐 오의 두방 갈기면\n이미 죽어있음\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 44134,
@@ -1184,10 +1254,22 @@
    "summary": "유탄 차지액스로 익스트림 흑디아블로스 솔플에 성공했다는 기록 글. 본문은 확인하지 못해 편성과 수치는 미확인이라, 원문에서 확인하세요. (2026-12-29 제목만 확인, 미확인)",
    "body": [
     {
-     "t": "유탄 차지액스로 익스트림 흑디아블로스 솔플에 성공했다는 기록 글. 본문은 확인하지 못해 편성과 수치는 미확인이라, 원문에서 확인하세요. (2026-12-29 제목만 확인, 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2399384f0c0f4c5c6d9f24002fe3510aa5cec7\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcc4ea1c74fce8ff98b7ea802d63a6fa69cb4ef0e8dfea6dbd84185db7d1e366e6bbe6c"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcc4ea1c74fcddffb8b7ea855803a6c0108c43d5737918fb25d5a4ac951359dc8c0d8fb"
+    },
+    {
+     "t": "혹시라도 따라할 럼들을 위한 장비셋\n폭파딜이 체력비례로 들어가는것 같음\n<script"
     }
    ],
-   "images": []
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcc4ea1c74fce8ff98b7ea802d63a6fa69cb4ef0e8dfea6dbd84185db7d1e366e6bbe6c",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcc4ea1c74fcddffb8b7ea855803a6c0108c43d5737918fb25d5a4ac951359dc8c0d8fb"
+   ]
   },
   {
    "no": 44133,
@@ -1199,10 +1281,11 @@
    "summary": "생태학 9레벨과 돌격 동반자 4명으로 필드를 미는 구성이 좋다는 팁 글. 본문은 확인하지 못해 세부 조건은 미확인이라, 원문에서 확인하세요. (2026-12-29 제목만 확인, 미확인)",
    "body": [
     {
-     "t": "생태학 9레벨과 돌격 동반자 4명으로 필드를 미는 구성이 좋다는 팁 글. 본문은 확인하지 못해 세부 조건은 미확인이라, 원문에서 확인하세요. (2026-12-29 제목만 확인, 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239938480c0f1aebb5845d6ff064d2b3178927\">\n4명이 돌아가면서 1몹 1오의 하고 부파되면 우르르 줘패서 잡는시간보다 갈무리 기다리는 시간이 더 기노...\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 44108,
@@ -1214,10 +1297,18 @@
    "summary": "익스트림 46 진오우거 3분 34초 공략 기록 글. 시작 거리가 180m면 재시도, 150m면 진행하고, 슬링어 유인 뒤 낙석과 수면 오프닝 순서를 제시해요. 영상 링크도 있어요. (2026-12-29 본문 확인)",
    "body": [
     {
-     "t": "익스트림 46 진오우거 3분 34초 공략 기록 글. 시작 거리가 180m면 재시도, 150m면 진행하고, 슬링어 유인 뒤 낙석과 수면 오프닝 순서를 제시해요. 영상 링크도 있어요. (2026-12-29 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d23993b430c0fba4ca433a70bf4a2e4aa72dbee\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcc1bf6c71dca80f98b7eac07d73a6fad460a3f7680e9c8d881c62089f31b12ca8cdf54"
+    },
+    {
+     "t": "용량 500m 이슈로 유튜브로 올림 양해바람\nhttps://www.youtube.com/watch?v=O6tMrEuSMUU\n처음 시작할때 진오우거 180m 면 리트,\n150m 부근이면 진행.\n슬링어로 불러오고 낙석치고 수면넣고 패는게 오프닝\n- dc official App\n<script"
     }
    ],
-   "images": []
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcc1bf6c71dca80f98b7eac07d73a6fad460a3f7680e9c8d881c62089f31b12ca8cdf54"
+   ]
   },
   {
    "no": 44085,
@@ -1301,10 +1392,18 @@
    "summary": "깨달음 수치 표기와 실제 적용이 다르다는 의혹 글. 표기 36%인데 실제는 20% 수준으로 보인다는 주장이고 문의를 넣었다고 해요. 공식 확인된 버그가 아니라 유저 주장 단계라 수치는 미확인이에요. (2026-12-29 본문 확인)",
    "body": [
     {
-     "t": "깨달음 수치 표기와 실제 적용이 다르다는 의혹 글. 표기 36%인데 실제는 20% 수준으로 보인다는 주장이고 문의를 넣었다고 해요. 공식 확인된 버그가 아니라 유저 주장 단계라 수치는 미확인이에요. (2026-12-29 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d23983e4c0c0f85102bea4c184a530d29820230\">\nhttps://m.dcinside.com/board/mhmobile/43954"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e708a81aa271b55e59490ab361c3c77ce3ce61b12effb9602c35d8f8e73e5d14cd96d888eb"
+    },
+    {
+     "t": "깨달음 2배 증가 뭐냐???\n뭐 이딴 존나 어이없는 버그가 있노?\n당장 고치라고 문의 넣고 옴 ㄱㄷ\n<script"
     }
    ],
-   "images": []
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e708a81aa271b55e59490ab361c3c77ce3ce61b12effb9602c35d8f8e73e5d14cd96d888eb"
+   ]
   },
   {
    "no": 44047,
@@ -1316,10 +1415,11 @@
    "summary": "랭킹창에 표시되는 삽화 정보가 큰 의미 없다는 의견 글. 본문은 확인하지 못해 근거는 미확인이라, 랭킹 세팅을 볼 때 참고만 하세요. (2026-12-29 제목만 확인, 미확인)",
    "body": [
     {
-     "t": "랭킹창에 표시되는 삽화 정보가 큰 의미 없다는 의견 글. 본문은 확인하지 못해 근거는 미확인이라, 랭킹 세팅을 볼 때 참고만 하세요. (2026-12-29 제목만 확인, 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d23983f4c0c0fe88d1efcad092ba3bd3e1bb9c9\">\n핵 많은 건 맞는데\n맨날 삽화 이딴거 끼고 이 랭킹? 이새끼 핵인가?\n하지는 마셈\n랭킹창 삽화 좆대로 나오는 버그있고 겜 나올때부터 있었음\n니~미\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 44018,
@@ -1331,10 +1431,22 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44018",
    "body": [
     {
-     "t": "루가 베타 삽화 옵션이 오의(필살기 판정 공격) 데미지 관련이라는 점을 이미지와 함께 주장하는 글. 유미아 삽화 세팅에서 오충과 함께 따져볼 지점이라, 적용 범위는 원문에서 확인하세요. (2026-12-29 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d23983a430c0fd492ebf1b99e7a0ad6a962a2bc\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fe4af5abc4584e8f306dd066137214a5b95d9f8e5b0ab2ec342938d9dc12ac76178c60"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fe4af5abc45a1480306dd33613724fa0ba5b9f9a7acda47aac3216c85c133ce612f368"
+    },
+    {
+     "t": "애초에 저게 찐으로 필살기 판정 공격의 융정화 무시 옵션이었어도 그걸로 스티리아가 도태될 껀덕지는 하나도 없는데 근들갑 대체 뭐고\n<script"
     }
    ],
-   "images": []
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fe4af5abc4584e8f306dd066137214a5b95d9f8e5b0ab2ec342938d9dc12ac76178c60",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fe4af5abc45a1480306dd33613724fa0ba5b9f9a7acda47aac3216c85c133ce612f368"
+   ]
   },
   {
    "no": 44043,
@@ -1378,10 +1490,11 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43994",
    "body": [
     {
-     "t": "진오우거(찡오) IN50 조합을 다룬 글. 본문은 확인하지 못해 편성과 수치는 미확인이라, 랭킹 세팅 참고용으로 원문에서 확인하세요. (2026-12-29 제목만 확인, 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2491324f0c0f43a4b7a0c9f6c2cfcbfca7e74f\">\n보통 프레야 유미아 스티 아케고\nIN50 보니 유미아 자리에 미도리, 페페, 헤이즈, 주인공 섞던데\n미도리는 알겠는데 나머지는 왜 섞는거임?\nIN50 할정도면 1~2돌 유미아 뽑는건 쉬울텐데\n페페나 헤이즈 주인공이\n1~2돌 유미아 보다 좋나??\n그렇게 따지면 케레스 넣는건 어떻까\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 44001,
@@ -1409,10 +1522,11 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43996",
    "body": [
     {
-     "t": "시즌0 삽화는 코어 옵션만 비활성화되니 메인 삽화만 안 쓰면 되는지를 묻는 글. 시즌 전환 삽화 운용 질문이라, 결론은 원문 댓글과 공식 안내에서 확인하세요. (2026-12-29 제목만 확인, 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2491324d0c0f988de6b6ced92eafab9f7938ca\">\n채색옵션은 유효하니깐\n코어삽화말고 서브칸에 넣어서 쓰면돼지?\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 44026,
@@ -1424,10 +1538,11 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44026",
    "body": [
     {
-     "t": "스티리아 동료의 모든 속성 버프가 강하다는 평가 글. 서폿동료 셋팅법(43991)과 함께 봐야 하고, 본문 수치는 확인하지 못해 미확인으로 둬요. (2026-12-29 제목만 확인, 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2398394d0c0fb0efc2c0531de42ee72cd5c028\">\n동료들 오충세팅 맞춰도 속뎀 보너스 싹받노\n모든속성이라 유일무이할듯\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43972,
@@ -1439,10 +1554,11 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43972",
    "body": [
     {
-     "t": "긴 퀘스트 조건이 완화된 것 같다는 체감 제보 글. 공식 패치 공지가 아닌 유저 관찰이라 실제 완화 여부와 수치는 미확인이며, 같은 주제 글(43970)도 올라왔어요. (2026-12-29 본문 확인, 공식 확인 전)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24913c490c0f3d3d5cb62f773db8eba07c5bec\">\n전에 재수없으면 40번 가까이 했는데\n패치후로 20회 안넘어가는듯\n- dc official App\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43968,
@@ -1454,10 +1570,11 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43968",
    "body": [
     {
-     "t": "진오우거(찡오) 랭킹 상위권 세팅이 장전 강화로 쏠려 있다는 메타 관찰 글. 랭킹 표본 기준이라 전체 메타로 단정할 수는 없지만, 진오우거 상대 세팅을 짤 때 참고하세요. (2026-12-29 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24913d430c0f8f3d5a9fe215164a1f3479ac61\">\n장비 만들기 귀찮아서 걍 용7 하던 게 이득이엇던 거임\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43960,
@@ -1469,10 +1586,18 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43960",
    "body": [
     {
-     "t": "유미아에게 리오레우스 아종 삽화 버프가 뜨는 현상을 이미지와 함께 제기한 글. 앞서 검은병에는 안 터진다는 제보(43716)와 갈려서, 적용 조건과 버그 여부는 미확인으로 둬요. (2026-12-29 본문 확인, 공식 확인 전)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24913d4b0c0f4779f5eec0ffe7da339942dd45\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fd4ff67e458e386b042d50d3d54ad026b6102dc9a9e1d7cabcc2377acd488253044733"
+    },
+    {
+     "t": "동반자버프는 훈련장이라 확인 못해봄\n<script"
     }
    ],
-   "images": []
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fd4ff67e458e386b042d50d3d54ad026b6102dc9a9e1d7cabcc2377acd488253044733"
+   ]
   },
   {
    "no": 43939,
@@ -1484,10 +1609,18 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43939",
    "body": [
     {
-     "t": "일본 서버 진오우거 랭킹의 비정상 기록을 핵으로 의심하는 제보 글. 확정 판정은 아니고 랭킹 신뢰도 관련 커뮤니티 제보라 미확인으로 표시해요. (2026-12-29 본문 확인, 공식 확인 전)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249138420c0faa4398283f306b0779f7a73b98\">\n실질적 1등은 대단하구만"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fd18a7f7485e3a6f4e3227f527ee4cf90ef3374684d735df2b0a0890bbecfc8060ab33"
+    },
+    {
+     "t": "<script"
     }
    ],
-   "images": []
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fd18a7f7485e3a6f4e3227f527ee4cf90ef3374684d735df2b0a0890bbecfc8060ab33"
+   ]
   },
   {
    "no": 43933,
@@ -1499,10 +1632,11 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43933",
    "body": [
     {
-     "t": "유미아 관련 버그를 이미지와 함께 제기한 글. 레우스 아종 삽화 버프 현상(43960)과 함께 봐야 하고, 재현 조건은 공식 확인 전이라 미확인으로 둬요. (2026-12-29 본문 확인, 공식 확인 전)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249138480c0fb4da0412ac680f3ad8638ca90c\">\n다른 갤넘이 테스트 해봤을때 동반자는 적용된다고 하는것 보니\n충전 취급만 못받는거 아닌가? 소비에는 문제 없고\n스킬 설명에 보면 충전이 아니라 획득 한다고 되어 있어서 충전 개념이 아니라 적용 안되는거라 하기엔\n삽화가 유미아 전용으로 내놓은것 같아선 찐빠난게 맞는것 같긴 한데....\n리로드 강화는 테스트 안해봤고 창화룡은 확실히 적용 안되더라...\n그리고 깨달음 정말 무리(지속시간 증가) 검은병 보유 수에 따라 주는 대미지 증가같은 경우에는\n병 보유수 차이랑 무관하게 그냥 적용이 안되는지라 어디부터 어디까지 찐빠 난건지 모르겠네 ㅋㅋㅋㅋㅋㅋㅋ\n아무튼 장비야 어짜피 당장도 연격강화 쓰고 있으면 크게 차이 없고\n삽화도 창화룡 대신 융광가론 메인으로 바꿔서 쓰면 되는데\n정말무리 깨달음은 답도 없네\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43928,
@@ -1514,10 +1648,11 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43928",
    "body": [
     {
-     "t": "코어 패시브가 속성 데미지인 캐릭터의 적용 방식을 묻는 글. 세팅·동반자 메커니즘 확인이 필요한 주제로, 결론은 원문 댓글에서 확인하세요. (2026-12-29 본문 확인, 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249139430c0fd5178344c8a18bcbb83ac14f66\">\n삽화에서 속뎀 1도 안 챙겨도 되는거 아니냐\n서폿들은 아니더라도 딜러들은 장비셋 효과에 각인 효과에 동반자효과, 삽화 메인 옵션, 4세트 속성 삽화 세트효과(물속 제외)에서 그냥 코어패시브 다 채워질 것 같은데\n회심이나 오충만 챙기면 안 되는거노?\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43915,
@@ -1529,10 +1664,11 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43915",
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24913a4e0c0c4e9658e6d914abdb6de35980\">\n빠르게 픽스하고 사료도 받고 상향도 받았으면 좋겠구나 야호\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24913a4e0c0f1530b519bf938dbbf138306191\">\n빠르게 픽스하고 사료도 받고 상향도 받았으면 좋겠구나 야호\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43888,
@@ -1544,10 +1680,11 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43888",
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249033430c0cce359624802deb7c463b78e3\">\n창화 삽화도 검모드 때는 켜지고 도끼모드 때는 뭔 짓 해도 안켜지는거 보니까\n도끼모드 병 << 이새끼가 병 취급을 못받는거같은데?\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249033430c0f81c5ea1f7e2846cf99092d91a2\">\n창화 삽화도 검모드 때는 켜지고 도끼모드 때는 뭔 짓 해도 안켜지는거 보니까\n도끼모드 병 << 이새끼가 병 취급을 못받는거같은데?\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43877,
@@ -1653,7 +1790,7 @@
    "no": 43811,
    "title": "THAIARRIVES1225",
    "date": "2026-12-28",
-   "recommend": "5",
+   "recommend": "6",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43811",
    "category": "정보",
    "summary": "쿠폰 코드 THAIARRIVES1225를 공유한 글. 본문은 '쿠폰' 한 줄뿐이라 보상과 한국 서버 적용 여부는 미확인이고, GameWith 쿠폰 목록(2026-12-25 기준)에도 아직 없어요. 입력해 보고 되면 원문에 알려주세요. (2026-12-29 본문 확인·보상 미확인)",
@@ -2917,7 +3054,7 @@
    "no": 42821,
    "title": "( 재정독 필수 )대미지 계산식 일괄 정리 푼다. ( 갤길 DC 자료 )",
    "date": "2026-12-26",
-   "recommend": "23",
+   "recommend": "24",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42821",
    "category": "정보",
    "summary": "대미지 계산식을 6개 축(깡공×속성 피증×공통 피증(주댐증+받댐증)×치명타 기대값×깨달음 스킬 대미지×동반자 파티 패시브)의 곱연산으로 정리한 정보 개념글. 핵심은 한 축 몰빵보다 골고루 나누는 게 강하고, 방어구 속성 대미지 UP·회심격[속성]은 이미 프로필 수치에 합산돼 있어 중복으로 더하면 안 된다는 것(융광종 상대일 때만 방어구 속강 특효 차액 +42% 추가). 차지액스 강속성병 폭발은 치명타가 안 터져 치명타 축을 건너뛴다고 해요. 시즌 바뀌기 전 테스트 기준이라 시즌1에서 일부 달라질 수 있다고 글쓴이가 밝혔어요.",
@@ -4057,13 +4194,8 @@
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
  "changed_sources": [
-  "gamewith_latest",
   "gamewith_monsters",
-  "gamewith_adventurers",
-  "gamewith_best_builds",
-  "gamewith_hero_build",
-  "gamewith_gacha",
-  "gamewith_visage"
+  "gamewith_best_builds"
  ],
  "dc_leaks": [
   {
@@ -4078,10 +4210,36 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44340",
    "body": [
     {
-     "t": "테오스트라 헤비보우건 화속성 남성 캐릭터라는 유출 정보의 출처를 묻는 글(비공식·스포일러). 댓글에서도 돌격형·페스티벌 여부는 확인되지 않았다고 정리돼, 확정 정보로 쓰면 안 돼요. 공식 발표와 다를 수 있어요. (2026-12-29 본문 확인·미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b3f4b0c0f5a2f21f4c53b3a0a07d1b586f2\">\n어디서나온거임\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44202,
+   "title": "분해시 긴퀘신규 무기 재료 없으면 안돌려주는건가",
+   "date": "2026-12-29",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44202",
+   "category": "질질문",
+   "unofficial": true,
+   "spoiler": false,
+   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e708a919f3959affa119be6821a9fb0670379c6b3ce50cf692ce90719c46a8b30ffd8af3b7"
+   ],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239a3b490c0f983d9f87eebfd8aec31946820c\">\n안보임"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e708a919f3959affa119be6821a9fb0670379c6b3ce50cf692ce90719c46a8b30ffd8af3b7"
+    },
+    {
+     "t": "<script"
+    }
+   ]
   },
   {
    "no": 43363,
@@ -4095,10 +4253,11 @@
    "summary": "시즌1 삽화 옵션에 오의 시 융정화를 무시하는 옵션이 있다는 비공식 글(스포일러). 픽업 캐릭터를 밀어주려고 넣은 옵션이라는 의견으로, 앞서 정리한 데이터마이닝 유미아 삽화(융그윽룡베타 용속성 +15%, 오의는 융정화 무시)와 같은 내용이에요. 공식 발표와 다를 수 있어요. (2026-12-28 본문 확인)",
    "body": [
     {
-     "t": "시즌1 삽화 옵션에 오의 시 융정화를 무시하는 옵션이 있다는 비공식 글(스포일러). 픽업 캐릭터를 밀어주려고 넣은 옵션이라는 의견으로, 앞서 정리한 데이터마이닝 유미아 삽화(융그윽룡베타 용속성 +15%, 오의는 융정화 무시)와 같은 내용이에요. 공식 발표와 다를 수 있어요. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249b3d480c0f442207aa06ec7de86c7f64d782\">\n개병신같은 융정화 만들어놓고서는\n픽업캐릭터 밀어주려고 삽화로 오의 융정화 무시 넣어놨네\n가챠게임 픽업캐릭 밀어주기 이해는 하는데 융정화랑 삽화 옵션보니까 좀 좆같노\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43323,
@@ -4116,12 +4275,13 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 00:49 점검, 본문 확인)",
    "body": [
     {
-     "t": "데이터마이닝 기준 시즌1 유미아 신규 용속성 삽화 세트 정리 글(비공식). 4코스트는 이블죠·융볼가, 3코스트는 진오우거·융그윽룡베타·창화·융창화이고 딜 관련 메인옵션은 2개뿐이라고 해요. 융그윽룡베타는 용속성 +15%(오의는 융정화 무시), 창화는 병 재장전·충전 시 30초간 용속성 +10%라 시즌1 중에는 융그윽룡베타, 시즌이 끝나면 창화를 쓰고 남은 2세트는 입맛대로라는 의견이에요. 번외로 무예 2세트를 채용하면 도끼모드 연격 때문에 융오도+서브 신규 용세트 4개도 가능하다고 해요. 비공식 데이터마이닝이라 공식 발표와 다를 수 있어요. (2026-12-27 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249b39480c0faf2392ca7787ab295a5d27f7b7\">\n신규용속세트\n4코 - 이블죠 / 융볼가\n3코 - 찡오 / 융그윽룡베타 / 창화 / 융창화\n여기서 딜 관련 메인옵은 2개가 끝임\n융그윽룡베타 - 용속15% 오의는 융정화 무시\n창화 - 병 재장전or충전 시 30초간 용속 10%\n시즌1 중엔 융극룡 베타 시즌 끝나면 창화\n하고 남은 2셋 입맛대로 쓰면 될 듯\n번외로 무예 2셋 채용할거면 도끼모드가 연격터져서\n융오도 + 서브 신규용셋 4개도 가능하긴 함..\n<script"
     }
    ],
    "images": [],
    "unofficial": true,
-   "spoiler": false
+   "spoiler": false,
+   "images_checked": true
   },
   {
    "no": 42923,
@@ -4137,12 +4297,13 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-27 08:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
    "body": [
     {
-     "t": "융루가 삽화 데이터마이닝을 보고 성능이 사기급이라는 비공식 글. 스포일러가 포함될 수 있고 본문이 차단돼 삽화 옵션과 수치는 미확인이며 공식 발표와 다를 수 있어요."
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259139480c0fd3351c0c8a624745a2a38f60ba\">\n융루가 베타 - 신규용속셋\n메인옵 - 용속피해 15% 오의는 융정화 무시\nㅇㅈㄹ;;\n<script"
     }
    ],
    "images": [],
    "unofficial": true,
-   "spoiler": false
+   "spoiler": false,
+   "images_checked": true
   },
   {
    "no": 42421,
@@ -4158,10 +4319,57 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
    "body": [
     {
-     "t": "데이터마이닝 정보 공유 글. 비공식 정보이며 스포일러가 포함될 수 있어요. 본문이 차단돼 세부 내용은 미확인이고 공식 발표와 다를 수 있어요."
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259c394a0c0fbe27f2de290d499faf9a97b3d8\">"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b507816a708c478e9f1ec5df10bafb3da4516013689c0416c640c4d9be743e5b0c217d"
+    },
+    {
+     "t": "시즌2 키린"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b507816a708d47dc9f1ec58e15baa2273a4b8b0f360ad22837c80e8bd5bffdbdfd9cde"
+    },
+    {
+     "t": "무기 덧입기"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec50c87de004b5262457d72b6c23ac14184b0e3237a3ebf8720e20e098168a2ea1944a7df3eb9607b1b909"
+    },
+    {
+     "t": "스킨"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b507816a70db15d89f1ec38b45bafb1d6232505eabf86617a08825665e07135457a5ec"
+    },
+    {
+     "t": "그윽룡 본모습 덧입기"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b507816a70d844dd9f1ec0db10baa28dd03d0113dd03372b327a0bee50680c3f4ca6fd"
+    },
+    {
+     "t": "건랜스"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b507816a70de158b9f1ec0d945baa25c5f4bdfc5ff329d129e25f0888ce2e3357cb432"
+    },
+    {
+     "t": "안쟈아종, 키린, 나나, 융광블조\n- dc official App\n<script"
     }
    ],
-   "images": [],
+   "images": [
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b507816a708c478e9f1ec5df10bafb3da4516013689c0416c640c4d9be743e5b0c217d",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b507816a708d47dc9f1ec58e15baa2273a4b8b0f360ad22837c80e8bd5bffdbdfd9cde",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec50c87de004b5262457d72b6c23ac14184b0e3237a3ebf8720e20e098168a2ea1944a7df3eb9607b1b909",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b507816a70db15d89f1ec38b45bafb1d6232505eabf86617a08825665e07135457a5ec",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b507816a70d844dd9f1ec0db10baa28dd03d0113dd03372b327a0bee50680c3f4ca6fd",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b507816a70de158b9f1ec0d945baa25c5f4bdfc5ff329d129e25f0888ce2e3357cb432"
+   ],
    "unofficial": true,
    "spoiler": true
   },
@@ -4179,10 +4387,18 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-27 00:49 점검, 본문 미확인·제목만 확인)",
    "body": [
     {
-     "t": "시즌2에 키린이 나온다는 유출 관련 비공식 글. 스포일러가 포함될 수 있고 본문이 차단돼 세부 내용은 미확인이며 공식 발표와 다를 수 있어요. 앞서 올라온 ‘시즌2 키린이 나올라나’(42546) 추측 글과 같은 주제예요."
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259f3d4d0c0f944b6b5d5d5037da0b93084e2c\">\n키린 접대 픽업에\n어쨋든 뇌속케릭터는 안나온단 이야기네??"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37204a8c034e966da9a5df4ebf319f0e20fde3b90564c8a2e527ce07ed67b440667751088de42781891ef7f4885d11c6e521255630002289"
+    },
+    {
+     "t": "4달은 더 쓰겠구만\n선택권은 잘못되지않았다!!\n<script"
     }
    ],
-   "images": [],
+   "images": [
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37204a8c034e966da9a5df4ebf319f0e20fde3b90564c8a2e527ce07ed67b440667751088de42781891ef7f4885d11c6e521255630002289"
+   ],
    "unofficial": true,
    "spoiler": false
   },
@@ -4200,10 +4416,18 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 16:49 점검, 개념글 10p·일반 15p 목록 확인, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
    "body": [
     {
-     "t": "시즌2에 키린이 나올지 추측하는 비공식 글. 스포일러가 포함될 수 있고 본문이 차단돼 세부 내용은 미확인이며 공식 발표와 다를 수 있어요."
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259d3f4d0c0fb932154647b3823369ddf795b4\">"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b400d96a7c8c17de9f1ec2d515baa1633b18551ec6cc140d1cc328f21ab7b6fb11b896"
+    },
+    {
+     "t": "물속성 신캐가 온다\n<script"
     }
    ],
-   "images": [],
+   "images": [
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b400d96a7c8c17de9f1ec2d515baa1633b18551ec6cc140d1cc328f21ab7b6fb11b896"
+   ],
    "unofficial": true,
    "spoiler": true
   },
@@ -4221,10 +4445,18 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 16:49 점검, 개념글 10p·일반 15p 목록 확인, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
    "body": [
     {
-     "t": "얼음 랜스 신규 캐릭터 관련 비공식 글. 스포일러가 포함될 수 있고 본문이 차단돼 세부 내용은 미확인이며 공식 발표와 다를 수 있어요."
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259c3f490c0f4c5a2b1fa710a5753754d4adb4\">"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec50c87de004b5262459852b6a2efd19184b0a3665a3df7bed49a8858b2f02bae8506072ed2b11d1a2b020"
+    },
+    {
+     "t": "탱커가 장난이야?\n<script"
     }
    ],
-   "images": [],
+   "images": [
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec50c87de004b5262459852b6a2efd19184b0a3665a3df7bed49a8858b2f02bae8506072ed2b11d1a2b020"
+   ],
    "unofficial": true,
    "spoiler": true
   },
@@ -4240,10 +4472,11 @@
    "summary": "시즌1 모험가 한계돌파가 특정 무기 성능을 올리는 구조라는 데이터마이닝성 주장 글. 비공식 정보이며 공식 발표와 다를 수 있고, 본문이 차단돼 세부 내용은 미확인으로 표시해요.",
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2691384e0c0cd21baf11a7098633f5d039\">\nㅅㅂ 당연히 전체 한돌인줄 알고 광클했다가 대검 올렸다;\n유미아 별로래서 차액이랑 헤보 올려야했는데 개망함\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2691384e0c0fc221398aacf0fd3819c287b652\">\nㅅㅂ 당연히 전체 한돌인줄 알고 광클했다가 대검 올렸다;\n유미아 별로래서 차액이랑 헤보 올려야했는데 개망함\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 41486,
@@ -4291,10 +4524,11 @@
    "summary": "시즌1 한정 신규 방어구 스킬 캡처 글(비공식 인게임 확인). 레어도 15 이상 방어구에 시즌 한정 스킬이 붙는다는 글(40797)과 같은 내용으로, 스킬 목록·수치는 본문 캡처를 확인하세요. 시즌 종료 후 레어도 14로 돌아가는 시즌1 한정 장비 규칙과 함께 봐야 해요. 공식 발표와 다를 수 있어요.",
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d27903e430c0f3691959d444de8cafed413c80e\">\nhttps://mhobuilds.com/season-1/new-skills/\nSeason 1 New Armor Skills - Monster Hunter Outlanders\nAll 37 new armor skills in Monster Hunter Outlanders Season 1: what each one does at every level and which armor pieces carry it.\nmhobuilds.com\n15성 16성 17성으로 올리면 기존 방어구에 추가적으로 부여되는 스킬들임\n마랭장비마냥 증댐스킬 덕지덕지 도배하고 다니게 될듯\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d27903e430c0f3293959d454ce8cffaca0fcf01\">\nhttps://mhobuilds.com/season-1/new-skills/\nSeason 1 New Armor Skills - Monster Hunter Outlanders\nAll 37 new armor skills in Monster Hunter Outlanders Season 1: what each one does at every level and which armor pieces carry it.\nmhobuilds.com\n15성 16성 17성으로 올리면 기존 방어구에 추가적으로 부여되는 스킬들임\n마랭장비마냥 증댐스킬 덕지덕지 도배하고 다니게 될듯\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 40775,
@@ -4313,10 +4547,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-24 확인)",
    "body": [
     {
-     "t": "비공식 추측 글. 시즌 캘린더의 ‘??? 습격’ 몬스터가 데이터마이닝 사이트에도 없다고 지적한 글이에요. 댓글에서는 타마미츠네·블랙디오스·라기아크루스 등 추측과, ‘습격’ 표기가 신규 몹이 아닐 수 있다는 의견이 갈려요. 확정 정보가 아니니 공식 발표와 다를 수 있어요."
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279f3c4e0c0f8581de2f8715cba45c9c11598a\">\n넬기 둥지나 필드에 풀어주는거 생색내는건가\n아님 페스티벌 캐릭터 수속으로 내야해서 타마미츠네 급하게 추가하는건지\n아니면 그냥 원래 화산에 사는 몹중에 하나 추가하면서 조삼모사 하는건지 뭐지ㅋㅋㅋ\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 40771,
@@ -4335,10 +4570,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-24 확인)",
    "body": [
     {
-     "t": "안 쓰는 지배자 무기 보상 Q&A. 댓글 요지는 보상 화면에서 휘광의 결정으로 반환되며 지배자 무기 1개당 30개라는 거예요. 분해하면 더 받는지는 불확실하다는 의견이라, 분해 전에 게임 내 보상 화면에서 먼저 확인하세요. 공식 확인 전 커뮤니티 정보예요."
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279f3c4a0c0f0d980f1617efbb58b316e3fd2b\">\n개궁금\n- dc official App\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 40414,
@@ -4439,10 +4675,22 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-24 확인)",
    "body": [
     {
-     "t": "비공식 캡처 글. 융광종 비룡도 스크린샷으로 제작무기 스펙을 비교해, 융광 제작무기와 일반 제작무기 스펙이 다르다고 주장해요. 캡처 수치는 사냥력 2,566, 공격력 1,150, 회심 0%, 불 속성 320, 흰 예리도, 깨달음 강화 4/5예요. 정식 개방 후 인게임 수치와 다를 수 있어요."
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279d3b4c0c0fc1342737dd53065d0a8ef5238a\">"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37254ae6279ff72d81989f3402f180777f487fc7a65db2bd925e260a3270ecf0a792b158ecd376f1effa8aaae2b3433cd7e4882f58d4be18"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37254ae6279ff72d81989f3402f180777f487fc7a65db2bc920c295c3670ecf3a3c0b1ae094c8cf94283062467240d624297cd44c5d7d428"
+    },
+    {
+     "t": "무기마다 다른건가\n<script"
     }
    ],
-   "images": []
+   "images": [
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37254ae6279ff72d81989f3402f180777f487fc7a65db2bd925e260a3270ecf0a792b158ecd376f1effa8aaae2b3433cd7e4882f58d4be18",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37254ae6279ff72d81989f3402f180777f487fc7a65db2bc920c295c3670ecf3a3c0b1ae094c8cf94283062467240d624297cd44c5d7d428"
+   ]
   },
   {
    "no": 40502,
@@ -4461,10 +4709,26 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-24 확인)",
    "body": [
     {
-     "t": "비공식 유출 삽화 이미지 2종 글. 풍뢰 계열 속성·저항 관련 옵션으로 보이며, 댓글에서는 볼가노스 화속 저항·타마미츠네 수속 저항 같은 속성 저항 세팅 논의가 이어져요. 유출 이미지 기반이라 정식 옵션·이름은 공식 발표와 다를 수 있어요."
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d279d3b490c0f055db89b912a1377c4e652d7fe\">"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf560edc67941f3e995ebe07cc05fad2256ccc7e7761ecefc574a84ee5efe24da0b8e73"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf560edc67940fce595ebe22a955ff5dce7ba98bcde96cb25bac8f1ce1b8a46b59e6d24"
+    },
+    {
+     "img": "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf560edc67940a8e995ebe57ec05ff50081c2fea70b96ddddfc316238a0e7cec1c1fbb4"
+    },
+    {
+     "t": "- dc official App\n<script"
     }
    ],
-   "images": []
+   "images": [
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf560edc67941f3e995ebe07cc05fad2256ccc7e7761ecefc574a84ee5efe24da0b8e73",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf560edc67940fce595ebe22a955ff5dce7ba98bcde96cb25bac8f1ce1b8a46b59e6d24",
+    "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf560edc67940a8e995ebe57ec05ff50081c2fea70b96ddddfc316238a0e7cec1c1fbb4"
+   ]
   },
   {
    "no": 40389,
@@ -4568,10 +4832,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 추가 공지 해석본 40445 (2026-12-23 확인)",
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d27983b420c0cec8e85f4041a3f8f904630b2\">\n- 글리산도 끼기만하면 속성뎀 22.5% 올라가던거 패치내역 언급도없이 삭제함\n- 확산 범위 증가라는데 패치 전이랑 차이 없음\n- 3스킬 대시 중, 적 적중 전에만 궁으로 캔슬 가능. 뭐 3스킬 공격하면서 궁 버프 킨다던가 공중사격 후 폼잡는거 후딜 캔슬 이딴거 없음\n- 앙코르 1스킬 저회 시 지연 공명이 원래 공명 화살 박힌 갯수에 따라 3스킬 착지 이후 순차적으로 터지던걸 걍 한번엔 터지도록 바뀜.\n원래도 착지 후에 이상한 인사 자세 나와야 지연공명 터지던건데, 이거 인사자세 중에 쳐맞으면 지연공명 안터지는 개병신쓰레기 돌파였음. 첫번째 지연공명 터진 이후에 쳐맞아도 알아서 6발째까지 터짐.\n스킬 3연발 맞자마자 지연공명 터지는걸로 바꾼 게 아니라서 그냥 여전히 쓰레기다. 원래도 첫번째 지연공명 터지면 이후에 쳐맞아서 날아가던 말던 알아서 터지던거라 한번에 터지던 순차적으로 터지던 걍 똑같음.\n결론\n가챠겜에서 캐릭터 다 팔아먹고\n너프\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d27983b420c0ff2d4a7f2d4f3091ebb0d121f37\">\n- 글리산도 끼기만하면 속성뎀 22.5% 올라가던거 패치내역 언급도없이 삭제함\n- 확산 범위 증가라는데 패치 전이랑 차이 없음\n- 3스킬 대시 중, 적 적중 전에만 궁으로 캔슬 가능. 뭐 3스킬 공격하면서 궁 버프 킨다던가 공중사격 후 폼잡는거 후딜 캔슬 이딴거 없음\n- 앙코르 1스킬 저회 시 지연 공명이 원래 공명 화살 박힌 갯수에 따라 3스킬 착지 이후 순차적으로 터지던걸 걍 한번엔 터지도록 바뀜.\n원래도 착지 후에 이상한 인사 자세 나와야 지연공명 터지던건데, 이거 인사자세 중에 쳐맞으면 지연공명 안터지는 개병신쓰레기 돌파였음. 첫번째 지연공명 터진 이후에 쳐맞아도 알아서 6발째까지 터짐.\n스킬 3연발 맞자마자 지연공명 터지는걸로 바꾼 게 아니라서 그냥 여전히 쓰레기다. 원래도 첫번째 지연공명 터지면 이후에 쳐맞아서 날아가던 말던 알아서 터지던거라 한번에 터지던 순차적으로 터지던 걍 똑같음.\n결론\n가챠겜에서 캐릭터 다 팔아먹고\n너프\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 39988,
@@ -4649,9 +4914,10 @@
    "images": [],
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2f9f3c4f0c0fbc196246ad2e7d1f02071223b6\">\n넬기녀)\n3스도중 1스 스텝에 회피판정 있으면 ㅆㅅㅌㅊ\n아니면 ㅆㅎㅌㅊ 느낌 강하게 듦\n역경직 ㅈ되는 갈갈이모션중에 스텝이 가능하고 이어서 다시 갈갈이를 병떨어질 때까지(아마도) 무한반복 가능하다??\n딜은 지릴거같은데 회피판정 없으면 말뚝딜만 센거라 쓰기 어려워보임\n크샬녀)\n공중에서 회피 왜 한번으로 제한함?? 깨달음으로 팔아먹으려고 그러나\n공중에서 연타 들어오면 회피 토큰 떨어졌을 때 가드하고 다시 땅으로 내려가기밖에 선택지가 없음\n근숭이라서 원거리무기처럼 첫 회피로 공격범위에서 벗어난 후 계속 패는것도 어려움\n나와봐야 알겠지만 지금까지는 체공에 슈퍼아머 모션이 따로 없는듯한데 리스크도 좀 큰듯\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2f9f3c4f0c0fbb1f6246a432611e03190e26b9\">\n넬기녀)\n3스도중 1스 스텝에 회피판정 있으면 ㅆㅅㅌㅊ\n아니면 ㅆㅎㅌㅊ 느낌 강하게 듦\n역경직 ㅈ되는 갈갈이모션중에 스텝이 가능하고 이어서 다시 갈갈이를 병떨어질 때까지(아마도) 무한반복 가능하다??\n딜은 지릴거같은데 회피판정 없으면 말뚝딜만 센거라 쓰기 어려워보임\n크샬녀)\n공중에서 회피 왜 한번으로 제한함?? 깨달음으로 팔아먹으려고 그러나\n공중에서 연타 들어오면 회피 토큰 떨어졌을 때 가드하고 다시 땅으로 내려가기밖에 선택지가 없음\n근숭이라서 원거리무기처럼 첫 회피로 공격범위에서 벗어난 후 계속 패는것도 어려움\n나와봐야 알겠지만 지금까지는 체공에 슈퍼아머 모션이 따로 없는듯한데 리스크도 좀 큰듯\n<script"
     }
-   ]
+   ],
+   "images_checked": true
   },
   {
    "no": 38179,
@@ -4692,9 +4958,10 @@
    "images": [],
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2f9c3b490c0fb98e32ca4e667e90026331f15b\">\n그러면 백퍼센트 남캐겠지?\n헤보라서 어떻게나와도 최소평타이상일텐데\n약간 아쉽노...\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a2f9c3b490c0fbe8832ca477a6291037d2df454\">\n그러면 백퍼센트 남캐겠지?\n헤보라서 어떻게나와도 최소평타이상일텐데\n약간 아쉽노...\n<script"
     }
-   ]
+   ],
+   "images_checked": true
   },
   {
    "no": 37940,
@@ -4771,9 +5038,10 @@
    "images": [],
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209d3e490c0fd54b7bbbe4fcdd02ca8812d777\">\n출처\nhttps://www.reddit.com/r/MHOutlanders/comments/1ynbh7w/s1_info/?share_id=S0wL5eG_2cZ6JFenZROD2&utm_content=2&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1\nMonster Hunter Outlanders – 시즌 1 후반 및 시즌 2 업데이트 정보 정리\nReddit 데이터마이닝 정보 기반 · 비공식 정보 포함 · 2026년 12월 18일 기준\n아래는 원문의 내용을 자연스럽게 번역하고, 실제 게임 플레이에 영향을 주는 요소를 중심으로 재분류한 내용이야.\n먼저 핵심만 요약하면 다음과 같아.\n12월 24일 시즌 업데이트 및 신규 시즌 콘텐츠 시작\n신규 SSR 어썰트 캐릭터 유미아(Yumia) 출시\n1월 22일 신규 SSR 어썰트 캐릭터 비틀라나(Vitlana) 출시\n신규 장비 강화 단계 15~17 추가\n신규 지역 Molten Lake 및 신규 몬스터 다수 추가\n신규 Apex 챌린지 Mad King 등장\n시즌 진행 방식이 Season Journey로 변경\n1. 시즌 일정 (Season)\n시즌 1\n12월 24일 시작\n12/24 ~ 2/18\nUTC 기준 12월 24일 20:00 ~ 2월 18일 19:59\n시즌 후반부 시작\n1월 22일\n시즌 2 명칭\nPetal Dance & Dream of Lightning\n2. 신규 SSR 어드벤처\n두 캐릭터 모두 SSR 등급의 Assault 클래스.\n뽑기 천장 시스템은 기존과 동일해.\n구분\n조건\nSR 확정\n10회 이내\nSSR 확정\n90회 이내\n픽업 SSR 확정\n120회 이내\n2-1. Yumia (유미아) – Dragon Charge Blade\niYato (@iYatoOfficial) on X\nYumia\n12/24 ~ 1/22 픽업\n무기: 차지액스 (Charge Blade)\n속성: 용속성 (Dragon)\n테마: 네르기간테 (Nergigante)\n클래스: Assault\n핵심 특징: 궁극기를 빠르게 발동하고, 궁극기 상태에서 지속적으로 높은 피해를 입히는 딜러.\n전투 시작 시 궁극기 게이지 80 중 40을 보유.\n궁극기를 비교적 빠르게 사용할 수 있음.\n궁극기 발동 후 33초 동안 궁극기 강화 상태 유지.\n마스터리 (Masteries)\n효과\n증가량\n궁극기 피해량\n+30%\n궁극기 상태 피해량\n+37%\n병 폭발 피해량 (Phial Explosion)\n+75%\n보유 병 1개당 피해량\n+10%\n병 관련 피해 증가 최대치\n+60%\n카운터 및 가드 누적 효과\n최대 +51%\nCore Passive: 용속성 수치(Dragon %)에 비례하여 효과 증가.\n최대 +22.5%까지 증가.\n해석: 차지액스의 병(Phial)을 축적하고, 궁극기 상태에서 병 폭발과 공격을 집중시키는 구조로 추정돼. 용속성 세팅의 효율이 중요할 것으로 보여.\n2-2. Vitlana (비틀라나) – Ice Lance\nモンスターハンターアウトランダーズ\nVitlana\n1/22 ~ 2/18 픽업\n무기: 랜스 (Lance)\n속성: 빙속성 (Ice)\n테마: 크샬다오라 (Kushala Daora)\n클래스: Assault\n핵심 특징: 궁극기 사용 후 파티 전체의 빙속성 피해를 크게 증가시키는 캐릭터.\n새로운 자원인 Storm Energy를 사용하며, Wind Smash와 Queen Landing 스킬에서 소모함.\n마스터리 (Masteries)\n효과\n증가량\n궁극기 이후 파티 전체 빙속성 피해\n+66%\n빙속성 피해 버프 지속시간\n15초\nQueen Landing 피해량\n+75%\nWind Smash 피해량\n+50%\nWind Smash 적중 시 빙속성 수치\n+25%\n빙속성 수치 증가 지속시간\n40초\nCore Passive: Midori와 유사하게 Affinity(회심률)에 비례하여 효과 증가.\n단, 빙속성 기반으로 적용되는 구조.\n해석 및 주목할 점\nVitlana는 단순한 빙속성 딜러보다는 파티 전체의 빙속성 피해를 증가시키는 역할까지 수행할 가능성이 있어.\n특히 궁극기 사용 후 파티 전체에 빙속성 피해 +66%를 제공한다는 점이 중요해.\n빙속성 파티를 구성한다면 상당히 중요한 캐릭터가 될 수 있어.\n2-3. 신규 전용 Buddy\n유미아와 비틀라나 각각 전용 SSR Buddy가 추가됨.\n각 시즌 전반부와 후반부의 배틀패스 최상위 보상으로 제공 예정.\n2-4. Ryan (라이언)\n滅日：歴戦テオテスカトル＠兵器置き場 - ふんのモンハン日記\nRyan\n무기: 헤비보우건 (Heavy Bowgun)\n속성: 화속성 (Fire)\n테마: 테오-테스카토르 (Teostra)\n등급 / 클래스 / 스탯: 미공개\n현재 게임 데이터에 스킬 세트가 확인되었지만, 등급이나 세부 능력치는 아직 공개되지 않았어.\n시즌 1 마지막 날 티저가 공개될 예정이므로 시즌 2 신규 캐릭터일 가능성이 높음.\n3. 기존 캐릭터 복각 및 픽업\n캐릭터\n일정 및 변경 사항\nFreya\n1월 22일까지 픽업\nArkaya\n1월 22일까지 확률 UP\nStylia\n시즌 전환 시 픽업 종료\n4. 신규 시스템 및 장비 강화\n4-1. Season Journey\n기존 시즌 임무(Season Tasks)를 대체하는 신규 성장 시스템.\n총 6개 챕터\n11개 레벨\n총 50개 임무\n전투 특성 선택 시스템 추가\nSeason Journey 레벨 2~6에서 각각 3개 중 1개의 전투 특성을 선택할 수 있어.\n즉, 총 5개의 전투 특성을 선택하게 됨.\n또한 Season Journey 진행을 통해 신규 장비 강화 단계가 해금돼.\n4-2. 장비 강화 레벨 15~17 추가\n중요 업데이트\nSeason Journey 레벨\n해금되는 장비 레벨\nLv.2\nLv.15\nLv.4\nLv.16\nLv.6\nLv.17\n무기 강화 효과\n강화 단계마다 대략 다음 수치가 증가함.\n공격력 (Attack): 약 +130\n속성 공격력 (Element): 약 +65\n강화 재료\n신규 시즌 무기 또는 방어구 Jade\n신규 몬스터의 Dragon Jade\n추가 변경 사항\n일반 무기 레벨 12~14 강화 시 Radiant Crystal이 더 이상 필요하지 않음.\n단, Apex 무기는 기존과 동일하게 레벨 14까지 Radiant Crystal 사용.\n즉, 일반 무기 강화에 필요한 Radiant Crystal 부담이 줄어드는 업데이트야.\n4-3. 신규 지역 – Molten Lake\nHow to unlock Talismans - Monster Hunter Wilds | Shacknews\n『MHW：アイスボーン』エンドコンテンツ“導きの地”を紹介！ 追加された溶岩地帯では貴重な素材の入手が可能に | ゲーム・エンタメ最新情報のファミ通.com\nMonster Hunter Rise details two new monsters, five returning monsters, the Lava Caverns, and Sandy Plains | RPG Site9\n신규 지역 Molten Lake 추가 (비공식 명칭).\n신규 Crystallisation 메커니즘 도입.\n신규 상태이상 2종 추가.\n지역 활동 48개.\n지역 도전 과제 15개.\nCrystallisation의 세부 작동 방식과 신규 상태이상의 구체적인 효과는 아직 미공개야.\n4-4. 그 외 신규 콘텐츠\n신규 레이드 로비\n복귀 유저 이벤트\n모든 어드벤처 캐릭터의 스파 목욕가운 의상\nLynian 호위 미션\nMonster Medal 전시 기능\n5. 신규 몬스터\n일반 신규 몬스터\nDodogama - Monster Hunter World: Iceborne | Monster Hunter Tools\n도도가마루 (Dodogama)\nLavasioth | Wiki Monster Hunter | Fandom\n라바소스 (Lavasioth)\nMonster Hunter World Iceborne Monsters Wish List, HD Png Download , Transparent Png Image - PNGitem\n진오우거 (Zinogre)\n怪物猎人OL苍火龙厉害吗_苍火龙图鉴介绍_3DM网游\n창화룡 (Azure Rathalos)\nTeostra | Monster hunter art, Monster hunter world, Monster hunter\n테오-테스카토르 (Teostra)\nHow the Monster Hunter community gaslit itself for over a decade | RPG Site\n이블조 (Deviljho)\nMonster Hunter World Lava Nugget Farming Guide – GameSkinny\n우라간킨 (Uragaan)\n신규 Radiant 몬스터\n다음 5종의 Radiant 버전 추가 예정.\n창화룡 (Azure Rathalos)\n라바소스 (Lavasioth)\n도도가마루 (Dodogama)\n바르노스 (Barnos)\n가스토돈 (Gastodon)\n6. Apex Challenge – Mad King\nMonster Hunter Outlanders to Launch on October 29 - Inven Global\nMad King\n신규 Apex Challenge\n기존 Ruger Aidal의 신규 변형 개체\n12월 24일 20:00 UTC 오픈\n신규 S1 Apex Ticket 사용\n속성별 약점\n이번 Apex는 빙속성과 용속성에 동일한 약점 수치를 가지고 있어.\n속성\n약점 수치 (Head 기준)\n빙속성 (Ice)\n55\n용속성 (Dragon)\n55\n수속성 (Water)\n42\n뇌속성 (Thunder)\n38\n화속성 (Fire)\n36\n중요\n이번 Apex에서는 화속성이 가장 불리한 속성.\n기존 S0 Apex에서는 화속성과 빙속성이 유리했지만, 이번에는 빙속성과 용속성 중심으로 파티를 구성하는 것이 유리할 것으로 예상돼.\n난이도 변경\n난이도\nS0\n신규 S1\n1단계\n11\n11\n2단계\n12\n16\n3단계\n15\n18\n2~3단계의 전투력이 크게 상승했어.\n7. 이벤트 일정\n아래 일정은 원문 기준 UTC+8 서버 시간. 한국 시간은 +1시간.\n주요 레이드\n이벤트\n진행 기간 (UTC+8)\nDeviljho Raid\n1/8 ~ 1/21\nTeostra Raid\n1/29 ~ 2/14\n- 테오-테스카토르 레이드는 네르기간테 사냥 이후 해금.\nMonster Challenge (Master)\n2주 간격으로 총 4회 진행.\n12월 25일\n1월 8일\n1월 22일\n2월 5일\n각 일정부터 2주 단위로 진행되는 구조야.\n숨겨진 이벤트 슬롯\n12월 25일 ~ 1월 1일\n1월 21일 ~ 1월 22일\n2월 14일 ~ 2월 19일\n아직 이벤트 내용은 공개되지 않았어.\nRadiant Weekends\n주말마다 특정 몬스터를 대상으로 보상 +50% 이벤트 진행.\n순서\n대상 몬스터\n1\nGreat Girros\n2\nRathian\n3\nOdogaron\n4\nRadobaan\n5\nLegiana\n6\nBlack Diablos\n7\nPaolumu\n8\nJyuratodus\n9\nRathalos\n10\nDiablos\n각 주말에는 지정된 어드벤처 캐릭터 3명에게 추가 보상 혜택이 제공돼.\n기타 시즌 이벤트\nLunar New Year (음력 설날)\n헤비보우건, 해머, 차지액스 스킨\nBuddy 스킨\n럭키백\n정확한 일정은 미공개.\n크리스마스\n- 아바타 프레임만 제공 예정.\n신년\n- 별도 신년 이벤트 보상은 데이터에서 확인되지 않음.\n8. 신규 스킨 및 의상\n출시일\n추가 콘텐츠\n12/24\nYumia 의상\n12/24\nMad King Apex 방어구 및 무기\n12/24\n진오우거 및 이블조 레이어드 세트\n12/24\nPyro 및 Raya 의상\n12/24\n진오우거 인형\n1/8\n이블조 인형\n1/22\nVitlana 의상\n1/29\n음력 설날 무기 및 Palico 의상\n1/29\n테오-테스카토르 인형\n9. 전체 핵심 정리 및 주목할 사항\n개인적으로 이번 업데이트에서 중요하게 봐야 할 부분은 다음 5가지야.\n01\nVitlana의 파티 버프 능력\n궁극기 이후 파티 전체 빙속성 피해 +66%. 빙속성 파티 구성에 상당히 중요한 캐릭터가 될 가능성이 있음.\n02\nYumia의 높은 순간 및 지속 딜링 능력\n병 폭발 피해 +75%, 궁극기 상태 피해 +37%. 용속성 딜러로서 성능이 기대되는 캐릭터.\n03\n장비 강화 15~17 해금\n무기 공격력과 속성 수치가 추가로 상승하므로 기존 장비 성장 구조에 변화가 생김.\n04\nMad King Apex의 속성 메타 변화\n기존 화속성 중심 전략에서 빙속성 및 용속성 중심으로 전환될 가능성이 높음.\n05\nSeason Journey의 전투 특성 선택\n단순한 시즌 미션이 아니라 전투 특성 5개를 직접 선택하는 성장 시스템이 추가됨.\n참고 및 주의사항\n이 자료는 공식 패치노트가 아니라 Reddit에 올라온 데이터마이닝 정보야. 특히 Yumia와 Vitlana의 실제 성능은 레벨별 스탯, Insight, 궁극기 계수 등이 공개되어야 정확하게 판단할 수 있어.\n또한 캐릭터 이름과 신규 지역 명칭도 비공식 명칭이므로 추후 변경될 수 있어.\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863a209d3e490c0fd24d7bbbede0c20ac9960dd272\">\n출처\nhttps://www.reddit.com/r/MHOutlanders/comments/1ynbh7w/s1_info/?share_id=S0wL5eG_2cZ6JFenZROD2&utm_content=2&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1\nMonster Hunter Outlanders – 시즌 1 후반 및 시즌 2 업데이트 정보 정리\nReddit 데이터마이닝 정보 기반 · 비공식 정보 포함 · 2026년 12월 18일 기준\n아래는 원문의 내용을 자연스럽게 번역하고, 실제 게임 플레이에 영향을 주는 요소를 중심으로 재분류한 내용이야.\n먼저 핵심만 요약하면 다음과 같아.\n12월 24일 시즌 업데이트 및 신규 시즌 콘텐츠 시작\n신규 SSR 어썰트 캐릭터 유미아(Yumia) 출시\n1월 22일 신규 SSR 어썰트 캐릭터 비틀라나(Vitlana) 출시\n신규 장비 강화 단계 15~17 추가\n신규 지역 Molten Lake 및 신규 몬스터 다수 추가\n신규 Apex 챌린지 Mad King 등장\n시즌 진행 방식이 Season Journey로 변경\n1. 시즌 일정 (Season)\n시즌 1\n12월 24일 시작\n12/24 ~ 2/18\nUTC 기준 12월 24일 20:00 ~ 2월 18일 19:59\n시즌 후반부 시작\n1월 22일\n시즌 2 명칭\nPetal Dance & Dream of Lightning\n2. 신규 SSR 어드벤처\n두 캐릭터 모두 SSR 등급의 Assault 클래스.\n뽑기 천장 시스템은 기존과 동일해.\n구분\n조건\nSR 확정\n10회 이내\nSSR 확정\n90회 이내\n픽업 SSR 확정\n120회 이내\n2-1. Yumia (유미아) – Dragon Charge Blade\niYato (@iYatoOfficial) on X\nYumia\n12/24 ~ 1/22 픽업\n무기: 차지액스 (Charge Blade)\n속성: 용속성 (Dragon)\n테마: 네르기간테 (Nergigante)\n클래스: Assault\n핵심 특징: 궁극기를 빠르게 발동하고, 궁극기 상태에서 지속적으로 높은 피해를 입히는 딜러.\n전투 시작 시 궁극기 게이지 80 중 40을 보유.\n궁극기를 비교적 빠르게 사용할 수 있음.\n궁극기 발동 후 33초 동안 궁극기 강화 상태 유지.\n마스터리 (Masteries)\n효과\n증가량\n궁극기 피해량\n+30%\n궁극기 상태 피해량\n+37%\n병 폭발 피해량 (Phial Explosion)\n+75%\n보유 병 1개당 피해량\n+10%\n병 관련 피해 증가 최대치\n+60%\n카운터 및 가드 누적 효과\n최대 +51%\nCore Passive: 용속성 수치(Dragon %)에 비례하여 효과 증가.\n최대 +22.5%까지 증가.\n해석: 차지액스의 병(Phial)을 축적하고, 궁극기 상태에서 병 폭발과 공격을 집중시키는 구조로 추정돼. 용속성 세팅의 효율이 중요할 것으로 보여.\n2-2. Vitlana (비틀라나) – Ice Lance\nモンスターハンターアウトランダーズ\nVitlana\n1/22 ~ 2/18 픽업\n무기: 랜스 (Lance)\n속성: 빙속성 (Ice)\n테마: 크샬다오라 (Kushala Daora)\n클래스: Assault\n핵심 특징: 궁극기 사용 후 파티 전체의 빙속성 피해를 크게 증가시키는 캐릭터.\n새로운 자원인 Storm Energy를 사용하며, Wind Smash와 Queen Landing 스킬에서 소모함.\n마스터리 (Masteries)\n효과\n증가량\n궁극기 이후 파티 전체 빙속성 피해\n+66%\n빙속성 피해 버프 지속시간\n15초\nQueen Landing 피해량\n+75%\nWind Smash 피해량\n+50%\nWind Smash 적중 시 빙속성 수치\n+25%\n빙속성 수치 증가 지속시간\n40초\nCore Passive: Midori와 유사하게 Affinity(회심률)에 비례하여 효과 증가.\n단, 빙속성 기반으로 적용되는 구조.\n해석 및 주목할 점\nVitlana는 단순한 빙속성 딜러보다는 파티 전체의 빙속성 피해를 증가시키는 역할까지 수행할 가능성이 있어.\n특히 궁극기 사용 후 파티 전체에 빙속성 피해 +66%를 제공한다는 점이 중요해.\n빙속성 파티를 구성한다면 상당히 중요한 캐릭터가 될 수 있어.\n2-3. 신규 전용 Buddy\n유미아와 비틀라나 각각 전용 SSR Buddy가 추가됨.\n각 시즌 전반부와 후반부의 배틀패스 최상위 보상으로 제공 예정.\n2-4. Ryan (라이언)\n滅日：歴戦テオテスカトル＠兵器置き場 - ふんのモンハン日記\nRyan\n무기: 헤비보우건 (Heavy Bowgun)\n속성: 화속성 (Fire)\n테마: 테오-테스카토르 (Teostra)\n등급 / 클래스 / 스탯: 미공개\n현재 게임 데이터에 스킬 세트가 확인되었지만, 등급이나 세부 능력치는 아직 공개되지 않았어.\n시즌 1 마지막 날 티저가 공개될 예정이므로 시즌 2 신규 캐릭터일 가능성이 높음.\n3. 기존 캐릭터 복각 및 픽업\n캐릭터\n일정 및 변경 사항\nFreya\n1월 22일까지 픽업\nArkaya\n1월 22일까지 확률 UP\nStylia\n시즌 전환 시 픽업 종료\n4. 신규 시스템 및 장비 강화\n4-1. Season Journey\n기존 시즌 임무(Season Tasks)를 대체하는 신규 성장 시스템.\n총 6개 챕터\n11개 레벨\n총 50개 임무\n전투 특성 선택 시스템 추가\nSeason Journey 레벨 2~6에서 각각 3개 중 1개의 전투 특성을 선택할 수 있어.\n즉, 총 5개의 전투 특성을 선택하게 됨.\n또한 Season Journey 진행을 통해 신규 장비 강화 단계가 해금돼.\n4-2. 장비 강화 레벨 15~17 추가\n중요 업데이트\nSeason Journey 레벨\n해금되는 장비 레벨\nLv.2\nLv.15\nLv.4\nLv.16\nLv.6\nLv.17\n무기 강화 효과\n강화 단계마다 대략 다음 수치가 증가함.\n공격력 (Attack): 약 +130\n속성 공격력 (Element): 약 +65\n강화 재료\n신규 시즌 무기 또는 방어구 Jade\n신규 몬스터의 Dragon Jade\n추가 변경 사항\n일반 무기 레벨 12~14 강화 시 Radiant Crystal이 더 이상 필요하지 않음.\n단, Apex 무기는 기존과 동일하게 레벨 14까지 Radiant Crystal 사용.\n즉, 일반 무기 강화에 필요한 Radiant Crystal 부담이 줄어드는 업데이트야.\n4-3. 신규 지역 – Molten Lake\nHow to unlock Talismans - Monster Hunter Wilds | Shacknews\n『MHW：アイスボーン』エンドコンテンツ“導きの地”を紹介！ 追加された溶岩地帯では貴重な素材の入手が可能に | ゲーム・エンタメ最新情報のファミ通.com\nMonster Hunter Rise details two new monsters, five returning monsters, the Lava Caverns, and Sandy Plains | RPG Site9\n신규 지역 Molten Lake 추가 (비공식 명칭).\n신규 Crystallisation 메커니즘 도입.\n신규 상태이상 2종 추가.\n지역 활동 48개.\n지역 도전 과제 15개.\nCrystallisation의 세부 작동 방식과 신규 상태이상의 구체적인 효과는 아직 미공개야.\n4-4. 그 외 신규 콘텐츠\n신규 레이드 로비\n복귀 유저 이벤트\n모든 어드벤처 캐릭터의 스파 목욕가운 의상\nLynian 호위 미션\nMonster Medal 전시 기능\n5. 신규 몬스터\n일반 신규 몬스터\nDodogama - Monster Hunter World: Iceborne | Monster Hunter Tools\n도도가마루 (Dodogama)\nLavasioth | Wiki Monster Hunter | Fandom\n라바소스 (Lavasioth)\nMonster Hunter World Iceborne Monsters Wish List, HD Png Download , Transparent Png Image - PNGitem\n진오우거 (Zinogre)\n怪物猎人OL苍火龙厉害吗_苍火龙图鉴介绍_3DM网游\n창화룡 (Azure Rathalos)\nTeostra | Monster hunter art, Monster hunter world, Monster hunter\n테오-테스카토르 (Teostra)\nHow the Monster Hunter community gaslit itself for over a decade | RPG Site\n이블조 (Deviljho)\nMonster Hunter World Lava Nugget Farming Guide – GameSkinny\n우라간킨 (Uragaan)\n신규 Radiant 몬스터\n다음 5종의 Radiant 버전 추가 예정.\n창화룡 (Azure Rathalos)\n라바소스 (Lavasioth)\n도도가마루 (Dodogama)\n바르노스 (Barnos)\n가스토돈 (Gastodon)\n6. Apex Challenge – Mad King\nMonster Hunter Outlanders to Launch on October 29 - Inven Global\nMad King\n신규 Apex Challenge\n기존 Ruger Aidal의 신규 변형 개체\n12월 24일 20:00 UTC 오픈\n신규 S1 Apex Ticket 사용\n속성별 약점\n이번 Apex는 빙속성과 용속성에 동일한 약점 수치를 가지고 있어.\n속성\n약점 수치 (Head 기준)\n빙속성 (Ice)\n55\n용속성 (Dragon)\n55\n수속성 (Water)\n42\n뇌속성 (Thunder)\n38\n화속성 (Fire)\n36\n중요\n이번 Apex에서는 화속성이 가장 불리한 속성.\n기존 S0 Apex에서는 화속성과 빙속성이 유리했지만, 이번에는 빙속성과 용속성 중심으로 파티를 구성하는 것이 유리할 것으로 예상돼.\n난이도 변경\n난이도\nS0\n신규 S1\n1단계\n11\n11\n2단계\n12\n16\n3단계\n15\n18\n2~3단계의 전투력이 크게 상승했어.\n7. 이벤트 일정\n아래 일정은 원문 기준 UTC+8 서버 시간. 한국 시간은 +1시간.\n주요 레이드\n이벤트\n진행 기간 (UTC+8)\nDeviljho Raid\n1/8 ~ 1/21\nTeostra Raid\n1/29 ~ 2/14\n- 테오-테스카토르 레이드는 네르기간테 사냥 이후 해금.\nMonster Challenge (Master)\n2주 간격으로 총 4회 진행.\n12월 25일\n1월 8일\n1월 22일\n2월 5일\n각 일정부터 2주 단위로 진행되는 구조야.\n숨겨진 이벤트 슬롯\n12월 25일 ~ 1월 1일\n1월 21일 ~ 1월 22일\n2월 14일 ~ 2월 19일\n아직 이벤트 내용은 공개되지 않았어.\nRadiant Weekends\n주말마다 특정 몬스터를 대상으로 보상 +50% 이벤트 진행.\n순서\n대상 몬스터\n1\nGreat Girros\n2\nRathian\n3\nOdogaron\n4\nRadobaan\n5\nLegiana\n6\nBlack Diablos\n7\nPaolumu\n8\nJyuratodus\n9\nRathalos\n10\nDiablos\n각 주말에는 지정된 어드벤처 캐릭터 3명에게 추가 보상 혜택이 제공돼.\n기타 시즌 이벤트\nLunar New Year (음력 설날)\n헤비보우건, 해머, 차지액스 스킨\nBuddy 스킨\n럭키백\n정확한 일정은 미공개.\n크리스마스\n- 아바타 프레임만 제공 예정.\n신년\n- 별도 신년 이벤트 보상은 데이터에서 확인되지 않음.\n8. 신규 스킨 및 의상\n출시일\n추가 콘텐츠\n12/24\nYumia 의상\n12/24\nMad King Apex 방어구 및 무기\n12/24\n진오우거 및 이블조 레이어드 세트\n12/24\nPyro 및 Raya 의상\n12/24\n진오우거 인형\n1/8\n이블조 인형\n1/22\nVitlana 의상\n1/29\n음력 설날 무기 및 Palico 의상\n1/29\n테오-테스카토르 인형\n9. 전체 핵심 정리 및 주목할 사항\n개인적으로 이번 업데이트에서 중요하게 봐야 할 부분은 다음 5가지야.\n01\nVitlana의 파티 버프 능력\n궁극기 이후 파티 전체 빙속성 피해 +66%. 빙속성 파티 구성에 상당히 중요한 캐릭터가 될 가능성이 있음.\n02\nYumia의 높은 순간 및 지속 딜링 능력\n병 폭발 피해 +75%, 궁극기 상태 피해 +37%. 용속성 딜러로서 성능이 기대되는 캐릭터.\n03\n장비 강화 15~17 해금\n무기 공격력과 속성 수치가 추가로 상승하므로 기존 장비 성장 구조에 변화가 생김.\n04\nMad King Apex의 속성 메타 변화\n기존 화속성 중심 전략에서 빙속성 및 용속성 중심으로 전환될 가능성이 높음.\n05\nSeason Journey의 전투 특성 선택\n단순한 시즌 미션이 아니라 전투 특성 5개를 직접 선택하는 성장 시스템이 추가됨.\n참고 및 주의사항\n이 자료는 공식 패치노트가 아니라 Reddit에 올라온 데이터마이닝 정보야. 특히 Yumia와 Vitlana의 실제 성능은 레벨별 스탯, Insight, 궁극기 계수 등이 공개되어야 정확하게 판단할 수 있어.\n또한 캐릭터 이름과 신규 지역 명칭도 비공식 명칭이므로 추후 변경될 수 있어.\n<script"
     }
-   ]
+   ],
+   "images_checked": true
   },
   {
    "no": 37508,
@@ -4898,5 +5166,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-29T17:48:41+09:00"
+ "last_attempt_at": "2026-12-30T02:30:09+09:00"
 }
