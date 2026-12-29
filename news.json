@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T02:30:09+09:00",
+ "checked_at": "2026-12-30T07:49:58+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -63,8 +63,8 @@
    "leak_pages": 15,
    "total": 175,
    "leak_new": 1,
-   "leak_total": 33,
-   "images_filled": 49,
+   "leak_total": 34,
+   "images_filled": 31,
    "leak_errors": []
   }
  },
@@ -853,7 +853,7 @@
    "no": 44117,
    "title": "S1 속성별 빌드 세팅 참고글",
    "date": "2026-12-29",
-   "recommend": "21",
+   "recommend": "22",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44117",
    "category": "정보",
    "summary": "시즌1 속성별 세팅 참고 글. 용속성은 차액+주인공+미도리+케레스, 빙속성은 헤보+주인공+아케니아(또는 스탈린)+프레야/미도리, 뇌속성은 유미아+차액+주인공+아케니아, 화속성은 케레스+주인공+아케니아+미도리, 수속성은 스티리아+주인공+아케니아+미도리, 무속성은 라파엘+주인공+아케니아+미도리 구성을 제시해요. 삽화는 7점 이상, 2·3코스트 메인딜 6점 이상을 권하고 속성별 목표 스탯도 정리했어요. 작성자도 정답이 아닌 참고용이라고 밝혔으니 기존 추천 세팅과 비교해 보세요. (2026-12-29 본문 확인)",
@@ -1719,10 +1719,11 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43875",
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24903c4e0c0c22688a24f7da96e974b96b56\">\n난 내가 못해서 찡오클탐 느린 줄 알았는데\n연격으로 바꾸니까 ㅈㄴ쎄네그냥 여태 모래주머니 달고 있었노\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24903c4e0c0f88304474f3e75ef7bc06cf8a\">\n난 내가 못해서 찡오클탐 느린 줄 알았는데\n연격으로 바꾸니까 ㅈㄴ쎄네그냥 여태 모래주머니 달고 있었노\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43862,
@@ -1762,14 +1763,15 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-28 16:49 점검, 본문 확인)",
    "body": [
     {
-     "t": "한 버전(6주) 루타코인 수급 계산 글. 작성자 계산으로 일일퀘스트·주간퀘스트·긴퀘스트·출석·탐험 등 기본 지급 합계 25,812에 이벤트 2회 9,600을 더해 35,412, 시즌패스 4,800·월간패키지 14,000까지 더하면 약 54,212이고 버전 기념 지급까지 합치면 6만 이상이라는 주장이에요. 댓글에서 시즌패스·월간패키지 포함 여부가 지적됐으니 공식 수치가 아닌 커뮤니티 계산으로 참고만 하세요. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249e3c4b0c0f0f45b38801020fb3521705f9\">\n일단 한버전은 56일=8주\n일퀘사료 50X56=2800코인\n주간퀘 사료 100X8=800코인\n거몬격 1200X4=4800코인\n현상금 챌린지 픽업 10뽑 상시 10뽑\n신몹 조사노트 한마리당 200코인 대충 8마리정도 나온다 치면 1600코인\n신캐체험이벤트, 기간한정 랭킹 사냥이벤트 하나당 700코인\n전후반 각각 한개씩 나온다 치면 2800코인\n전후반 출석 이벤트로 픽업 10뽑씩 총 20뽑\n화로에서 680코인+상시 5뽑+픽업 5뽑\n월정액으로 하루 100코인에 구매시 300코인과 상시 5뽑 지급이니 56일간 6200코인과 상시 10뽑\n가챠 페이백 상점에서 달에 상시 10뽑 픽업 10뽑 총 각각 20뽑\n추가)시즌코인 상점에서 픽업 20뽑 챙길수 있음\n합계 19680코인=123뽑, 픽업가챠권 75뽑, 상시가챠권 45뽑\n총합 픽업 198뽑과 상시 45뽑을 돌릴수 있음\n그리고 sr과 ssr 페이백 재화도 따져본다면 대충 30뽑에 2뽑이라 가정했을때 16뽑정도 더 나옴\n즉 픽업 214뽑과 상시 45뽑은 고정으로 가져갈수 있다\n여기에 버전별 추가 이벤트까지 생각해보면 왠만해선 월정액 패스로 픽업캐 두개 명함+공짜 돌파 1돌씩은 가능해보임\n고민해야할건 페스티벌 가챠가 나올때 어캐 써먹어야할지 인듯\n틀렸으면 알려주셈 대충 계산함...\n<script"
     }
    ],
    "images": [],
    "points": [
     "기본 지급 합계 25,812 (작성자 계산)",
     "이벤트 포함 35,412, 패스·월간 포함 약 54,212 주장"
-   ]
+   ],
+   "images_checked": true
   },
   {
    "no": 43384,
@@ -1781,10 +1783,25 @@
    "summary": "용회암 채집 정보 정리 글. 리젠 시간은 다른 채집물과 달리 24시간이고, 화산 분화 폭발은 헌터 주변에서 터지니 넓은 필드 중앙의 안 터지는 안전지대에서 기다리는 게 효율적이라고 해요. 폭발로 생기는 용회암은 10개짜리도 있다고 합니다. 기본 정보는 원문 이미지에서 확인하세요. (2026-12-28 본문 확인)",
    "body": [
     {
-     "t": "용회암 채집 정보 정리 글. 리젠 시간은 다른 채집물과 달리 24시간이고, 화산 분화 폭발은 헌터 주변에서 터지니 넓은 필드 중앙의 안 터지는 안전지대에서 기다리는 게 효율적이라고 해요. 폭발로 생기는 용회암은 10개짜리도 있다고 합니다. 기본 정보는 원문 이미지에서 확인하세요. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249b334f0c0f40c7b737bf0a1de99d9b98cb\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb4bafcc02faca0b5331d04e9fc1807177400bece7fde2b8c629c9460cb574d22de3205214cb8ee503087c"
+    },
+    {
+     "t": "기본적인 정보는 이거고\n1. 리젠 시간은 다른 채집물과 다르게 24시간 젠\n2. 화산분화 폭발은 헌터 주변에서 터지므로 괜히 돌아다니지 말고 넓은 필드 중앙에 안 터지는 안전지대 찾아서 잠수타는게 좀 더 효율적임"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237dab03e70f75942f64a779c004e92b39500f79fba2f655dd8f04cce70e397aae5d3e62d26"
+    },
+    {
+     "t": "3. 추가로 폭발로 생성되는 용회암은 10개짜리도 존재한다함\n<script"
     }
    ],
-   "images": []
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb4bafcc02faca0b5331d04e9fc1807177400bece7fde2b8c629c9460cb574d22de3205214cb8ee503087c",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237dab03e70f75942f64a779c004e92b39500f79fba2f655dd8f04cce70e397aae5d3e62d26"
+   ]
   },
   {
    "no": 43811,
@@ -1796,10 +1813,11 @@
    "summary": "쿠폰 코드 THAIARRIVES1225를 공유한 글. 본문은 '쿠폰' 한 줄뿐이라 보상과 한국 서버 적용 여부는 미확인이고, GameWith 쿠폰 목록(2026-12-25 기준)에도 아직 없어요. 입력해 보고 되면 원문에 알려주세요. (2026-12-29 본문 확인·보상 미확인)",
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24903a4a0c0d215ebc4eee7801b42604\">\n쿠폰\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d24903a4a0c0fd67fb91c00c85651f3453df6\">\n쿠폰\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43428,
@@ -1816,10 +1834,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 08:49 점검, 본문 확인)",
    "body": [
     {
-     "t": "유미아 돌파 평가 글. 핵심인 오의 후 스킬3 난사는 모션이 길고 중간에 끊기 어려운데 슈퍼아머가 없어, 슈퍼아머 돌파와 지속시간 증가 돌파가 사실상 필요해 2돌부터 쓰라는 설계로 보인다는 의견이에요. 스킬3 점프 뒤에도 슈퍼아머가 없는 건 실험해봤다고 합니다. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249c39430c0f080bcdbd622279fa6f82c3a4\">\n일단 슈아 돌파가 필수같은게\n유미아 핵심은 결국 오의키고 3스 난사인데 3스는 중간에 끊지도 못하면서 모션이 뒤지게 길어서\n슈아 없으면 주인공차액 극고출 각보는거마냥 각재면서 3스 쓰라는건데\n아무리 생각해도 유미아는 그렇게 쓰라고 만든거 같지는 않단말이지\n그리고 지속시간 증가 돌파도 존나 필요하니까 결국 2돌 밑은 쓰지말라고 만든듯\n그리고 3스 점프 이후든 아니든 슈아 없는건 맞는거같음 실험해봄\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43797,
@@ -1831,10 +1850,11 @@
    "summary": "시즌1부터 동료들의 마비·수면 무기가 시작하자마자 안 터진다는 제보/질문 글. 이전에는 시작하면 마비·수면이 걸렸는데 이제는 안 걸린다는 내용으로, 패치인지 버그인지 공식 확인 전이라 미확인으로 둬요. (2026-12-29 본문 확인·공식 미확인)",
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249f324c0c0d5dbd04ee2d1ee765ae79\">\n패치된거야? 이전엔 시작하면 마비 수면 걸렸는데 이젠 안그러네..?\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249f324c0c0fdf173bae6cf9670c3b135d2d\">\n패치된거야? 이전엔 시작하면 마비 수면 걸렸는데 이젠 안그러네..?\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43515,
@@ -1846,10 +1866,11 @@
    "summary": "신규 삽화를 캐야 하는데 그리기 20스택이 패치됐는지 묻는 글. 삽화 선택 옵션이 뜨는 순간 횟수가 소모되는 방식이 그대로인지 확인하는 내용으로, 패치 여부는 미확인이라 원문 댓글을 확인하세요. (2026-12-29 본문 확인·미확인)",
    "body": [
     {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249d3a4e0c0d9b14312c62e0fc2ac8b0\">\n삽화 선택 옵션 뜨는 순간 횟수 소모 되는 거 그대론가\n<script"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249d3a4e0c0f34e2a8a95a7c62eee7ebf6e8\">\n삽화 선택 옵션 뜨는 순간 횟수 소모 되는 거 그대론가\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43770,
@@ -1862,10 +1883,18 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 20:49 점검)",
    "body": [
     {
-     "t": "유미아 검모드 콤보는 2323이 아니라 22323 반복이 좋다는 제목의 글. 본문 텍스트가 추출되지 않아 제목만 확인했고, 근거·수치는 미확인이라 원문에서 확인하세요. (2026-12-28 제목만 확인, 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249f3c4b0c0fe33b23ff348058d03c76571b\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69c228ffbf77d7c505b8b5d3e0e9d55c59c89afb3594f4fc031012da3b2b6c424416fff260b5cd0226ae97a2a06acf3878f77ba"
+    },
+    {
+     "t": "B가 2323이고 C가 22323인데\n병폭파 다 맞는다는 가정하에 C가 DPS랑 오의충전 훨씬 좋은듯?\n대충 본 거라 궁금한 사람은 직접 확인해보셈ㅇㅇ\n<script"
     }
    ],
-   "images": [],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69c228ffbf77d7c505b8b5d3e0e9d55c59c89afb3594f4fc031012da3b2b6c424416fff260b5cd0226ae97a2a06acf3878f77ba"
+   ],
    "points": [
     "검모드 22323 반복 주장 (제목만 확인, 미확인)"
    ]
@@ -1881,10 +1910,18 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 20:49 점검)",
    "body": [
     {
-     "t": "편성 화면 우상단 '세트1'을 누르면 서포트 캐릭터 장비도 바꿀 수 있다는 팁 글. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249f3d420c0fd2adc03ee83338174ff109f5\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69c228ffbf77d7c505b8b5d795a9e3897cedfa5239c75304fc43c110594625c1974316791f36bc154e281ad0509bf2d9758c341b5106ca4"
+    },
+    {
+     "t": "우상단에 세트1 저거누름됨ㄷㄷㄷㄷㄷ\n<script"
     }
    ],
-   "images": [],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69c228ffbf77d7c505b8b5d795a9e3897cedfa5239c75304fc43c110594625c1974316791f36bc154e281ad0509bf2d9758c341b5106ca4"
+   ],
    "points": [
     "편성 우상단 '세트1'에서 서폿 장비 변경 가능"
    ]
@@ -1900,10 +1937,53 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 공략 글 (2026-12-28 20:49 점검)",
    "body": [
     {
-     "t": "현상금 미도리 공략. 현상금 깨달음급 증강은 캐릭터별 9개, 그중 돌파로 못 올리는 현상금용 3개가 강하고 미도리는 그중 2개만 먹으면 된다는 주장(증강 이름은 이미지라 미확인). 스킬3 1타로 빨간 코팅을 한 번에 털고, 스킬3 1타 카운터 성공 시 코팅 리필+열파 추가, 제비반격까지 먹으면 카운터에도 열파가 붙어 실드가 안 끊긴다는 운영. 코팅 채우고 기다리다 스킬3 카운터→스킬3→스킬3 반복이라 저회·코팅 채우기 운영이 필요 없어진다고 해요. 이번 주 증원은 2·4라운드 선택을 빼고 3·5라운드에 3개씩 고르며 쿠키 복사 증원은 1라운드에서만 뜨는 것 같다는 제보(미확인). (2026-12-28 본문 확인, 증강 이름은 이미지 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249f3e4c0c0f5d20aa1b6eb30297c3718498\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb3378f70b18a543779c021cc6b30c69bb6c8b9cb8806827b00cfe78d1ad27dcea3b8e"
+    },
+    {
+     "t": "현상금 깨달음급 증강은 캐릭터별로 9개가 있는데\n이중 3개는 돌파로 못올리는 현상금용 증강이고 씹 OP급 밸류인게 많음\n미도리도 이중에서 2개만 먹으면 날먹 확정이다\n단풍 뭐시기 싹다 필요없음"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb337af70c42a045779c064c95b3e5203c0aba900422419d5f140c911f219f7ebb1fc7"
+    },
+    {
+     "t": "스3 1타에 빨코 한번에 털어내기\n스3 1타 카운터 성공하면 빨코 리필 + 열파 추가\n개쩌는 시너지\n코팅 하나 채우고 니가와 하다가 스3 카운터 스3 스3 하고 또 니가와\n저회하고 코팅채우고 번거로운 운영이 필요없어짐"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb332af75a4ea04b779c031394b3eae3e0c7b18ba138ce2a695159ae427ff08a92d7e3"
+    },
+    {
+     "t": "이거랑 같이 먹으면 좋은 증강인데 미도리가 열파맛집이라\n제비반격 먹으면 스3 1타 카운터에도 열파가 붙어서 걍 실드가 끊어지지않음"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb332cf70b4cf741779c044cc9b390e5eef2c753ad505b3d29ccc4a51505f6d1c1ec57"
+    },
+    {
+     "t": "이거까지 먹었으면 나머지 전부 극한 올인해도 매우 안정적으로 깨기 가능함\n이 조합이 파오후 융레기 나오는 주간에는 얼음땡 진짜 기가막히게 잘깨먹었음\n같은종류 증강 6개 먹는 시즌퀘 달성하기에도 제일 편했던거같음"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb307af75f18a24b779c041ec3b3e298b90980c535f8ec4ebb85f20c30f2b2146550ef"
+    },
+    {
+     "t": "이번주 증원 좀 JOAT 인거같음"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb332ff7024bf416779c054ec5b379a39c366fec8ec00de2f7d629f9518feb1bd1c70f"
+    },
+    {
+     "t": "2라운드 4라운드 증원선택 빼고 3라운드 5라운드 3개씩 고르는건데\n쿠키 복사 증원이 1라운드에서밖에 안뜨는거같음\n혹시 이번주 첫선택 말고 3라운드 5라운드에서 이변 먹은사람 있으면 얘기해주셈\n<script"
     }
    ],
-   "images": [],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb3378f70b18a543779c021cc6b30c69bb6c8b9cb8806827b00cfe78d1ad27dcea3b8e",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb337af70c42a045779c064c95b3e5203c0aba900422419d5f140c911f219f7ebb1fc7",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb332af75a4ea04b779c031394b3eae3e0c7b18ba138ce2a695159ae427ff08a92d7e3",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb332cf70b4cf741779c044cc9b390e5eef2c753ad505b3d29ccc4a51505f6d1c1ec57",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb307af75f18a24b779c041ec3b3e298b90980c535f8ec4ebb85f20c30f2b2146550ef",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daeb332ff7024bf416779c054ec5b379a39c366fec8ec00de2f7d629f9518feb1bd1c70f"
+   ],
    "points": [
     "현상금용 증강 2개 핵심 (이름 이미지 미확인)",
     "스3 카운터→스3→스3, 제비반격 시너지"
@@ -1920,13 +2000,14 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 20:49 점검)",
    "body": [
     {
-     "t": "일본 X 제보를 옮긴 글로, 리오레우스 아종 삽화 효과가 유미아 검은병에는 안 터지는 것 같고 버그인 듯하다는 내용. 공식 확인 전 제보라 미확인이며, 유미아 삽화 추천 글과 함께 주의해서 보세요. (2026-12-28 본문 확인, 공식 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249f3a4d0c0f6b2a58575f1d42e462f997a6\">\n일본인 x에서 봄ㅇㅇ 버그인듯\n<script"
     }
    ],
    "images": [],
    "points": [
     "리오레우스 아종 삽화, 유미아 검은병 미발동 제보 (미확인)"
-   ]
+   ],
+   "images_checked": true
   },
   {
    "no": 43664,
@@ -1939,10 +2020,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 16:49 점검, 본문 확인·일부 미확인)",
    "body": [
     {
-     "t": "익스퍼트 불뱀장어에서 락온이 되지 않는 버그 제보 글. 재현 조건은 본문에서 확정할 수 없어 미확인으로 두고, 같은 증상이면 원문에서 확인하세요. (2026-12-28 본문 확인·조건 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249e3d4f0c0f0ad0c92d777b355da9d57866\">\n해머들고 깝치다 한번 눕고 다시갔는데\n락온 안됨 ㅋㅋㅋㅋㅋ\n공중에 해머질하다 자괴감들어서 나옴 ㅅㅂ\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43662,
@@ -1955,14 +2037,15 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 16:49 점검, 본문 확인)",
    "body": [
     {
-     "t": "새 시즌 1코스트 삽화는 연금 대상에 들어가지 않는데 3·4코스트는 된다는 제보 글. 댓글에서도 대상에 안 들어간다는 반응이 있어 버그 가능성이 제기됐어요. 공식 확인 전 제보예요. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249e3d490c0f91cd5018f9bed7385e5c081e\">\n새시즌 삽화들 중 3코 4코 짜리는 잘만 되는데 뭐임 버근가\n<script"
     }
    ],
    "images": [],
    "points": [
     "새 시즌 1코스트 삽화 연금 대상 제외 제보",
     "3·4코스트는 가능, 버그 가능성 (공식 확인 전)"
-   ]
+   ],
+   "images_checked": true
   },
   {
    "no": 43651,
@@ -1975,10 +2058,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 16:49 점검, 본문 확인)",
    "body": [
     {
-     "t": "무·소과금은 한 캐릭터를 건너뛰고 다음 픽업을 뽑는 운용이 맞다는 재화 운용 주장 글. 근거 수치는 확정 인용하지 않으며 커뮤니티 의견으로 참고만 하세요. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249e3e4a0c0f132fbceff51002f92d50b1d5\">\n들어갈 픽업 선택을 잘 해야 되긴 하는데\n이러면 월패스만으로도 유지 가능하고\n뽑자마자 1돌 한달동안 해서 2돌 만들고 뽑은 캐릭들만큼은 풀성능의 80퍼쯤 뽑아내기 가능\n대신 문제가 하나 있지\n프레야처럼 낑겨나오는 고성능 페스캐릭 < 이새끼 주기가 관건임\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43636,
@@ -1991,10 +2075,18 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 16:49 점검, 본문 확인·일부 미확인)",
    "body": [
     {
-     "t": "유튜브발 정보라며 브릭스가 무예 4세트 효과를 받게 돼 오래 쓸 수 있다는 삽화·세팅 주장 글. 본문이 이미지 중심이라 세부 삽화 구성과 수치는 미확인으로 두고 원문에서 확인하세요. (2026-12-28 본문 확인·세부 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249e384d0c0f096acebe6547dd3996d4fca3\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daea3f7cf7084df617779c004994b34b4a33cea6df33e84b99db9cca66da84120509ed3a"
+    },
+    {
+     "t": "유튜브발 정보\n이제 무예4셋 받음\n브황은 평생현역이다\n<script"
     }
    ],
-   "images": [],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daea3f7cf7084df617779c004994b34b4a33cea6df33e84b99db9cca66da84120509ed3a"
+   ],
    "points": [
     "브릭스 무예 4세트 효과 주장 (세부 미확인)"
    ]
@@ -2010,10 +2102,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 16:49 점검, 본문 확인·일부 미확인)",
    "body": [
     {
-     "t": "패치 후 긴 퀘스트의 달라진 점을 다룬 글. 세부 변경 항목은 본문에서 확정 인용할 수 없어 제목 확인 수준으로 두고 원문에서 확인하세요. (2026-12-28 제목 확인·미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249e394c0c0fcd4224397f4b544183fd6601\">\n시즌0\n군도에 없는 수룡종\n사막에 없는 어룡종\n퀘못하고 1시간걸림\n시즌1\n둥지퀘로 도배되고\n1시간걸림\n끝\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43622,
@@ -2026,10 +2119,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 16:49 점검, 본문 확인·일부 미확인)",
    "body": [
     {
-     "t": "헤비보우건 강력탄 장전 속도가 빨라졌다는 체감·패치 변화 글. 정확한 속도 수치는 미확인으로 두고 참고만 하세요. (2026-12-28 본문 확인·수치 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249e39490c0f0f8976a0142ed49306631e06\">\n존나 빨라지다보니 8발 다 쓰다보면 마지막에 한발 자동장전 되는 건 비호감임\n뭐 자동 장전 안하고 수동으로 바꿔주면 그만이긴 하다만\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43618,
@@ -2042,10 +2136,18 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 16:49 점검, 본문 확인·일부 미확인)",
    "body": [
     {
-     "t": "헤비보우건 15강 무기들을 분석한 글. 분석 표·이미지 중심이라 개별 무기 수치와 순위는 미확인으로 두고 원문 표에서 확인하세요. 같은 작성자의 43613번 분석 글도 있어요. (2026-12-28 본문 확인·세부 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249e3a430c0f6b96221e14c8f6dc8c798d65\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daea302ff75842f110779c041897b328caf3be27fe6c8662a5ddce1fb66b81ddc5964ac4"
+    },
+    {
+     "t": "정리하다보니 웃긴건 워터캐논 or 융광종 워터캐논 중 융광있는게 사냥력, 속공, 물공이 조금 더 높음.\n저거 노란색은 융광이냐 일반이냐에 그차이인데 성능이 같아서 노란색으로 칠해놓은거임.\n카가치의사자인 경우는 탄수가 굉장히 많고 회심율도 올려줘서 나도 지금도 이용하고 있는 무기 중 하나인데, 왕포가 사냥력, 물공, 속공이 높음\n물론 참렬 3발 밖에 못써서 그 딜로스에 대한 부분은 얼마나 클지 나도 잘 몰루..\n불속은 플람 류로 쓰면 좋을것 같은데 회심 -2.85%가 얼마나 좌지우지 할진 모르겠음..\n판단은 알아서 정리 하길 바람\n<script"
     }
    ],
-   "images": [],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372e4aaceaa6252338cadcc73bfcbb26c0cd5237daea302ff75842f110779c041897b328caf3be27fe6c8662a5ddce1fb66b81ddc5964ac4"
+   ],
    "points": [
     "헤비보우건 15강 무기 분석 (표는 원문 확인)"
    ]
@@ -2061,14 +2163,15 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 16:49 점검, 본문 확인)",
    "body": [
     {
-     "t": "둥지 약점 표시와 실제 체감 차이 질문 글. 융광 쿠쿠르는 절단 약점 표시지만 해머가 쉽고 융광 도스쟈그라스는 타격 표시와 달리 검 추천이 있다는 내용에, 댓글에서는 융광은 속성 데미지 비율이 높아 속성만 맞으면 무기 유형 차이가 작고 약점 표시는 육질 차이를 보여줄 뿐 잡기 쉬움을 보장하지 않는다고 설명해요. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249e3b480c0f774c414900ecdef7d51b3a41\">\n전에 일퀘용 제일 쉬운 근접무기 물어본적이 있는데\n예를 들어 융광 쿠쿠르는 둥지 정보에는  절단 무기 약점으로 표기되어있는데\n해머로 패서 잡는게 쉽다더라구\n반대로 융광 도스자그라스는 타격 무기 약점 으로 표기되어있는데\n검으로 잡으라고 하고\n실제로는 어떤 무기를 쓰는게 제일 쉬운거야?\n<script"
     }
    ],
    "images": [],
    "points": [
     "융광은 속성 비율이 높아 무기 유형 차이 작음",
     "약점 표시는 육질 차이, 쉬움 보장 아님"
-   ]
+   ],
+   "images_checked": true
   },
   {
    "no": 43530,
@@ -2081,10 +2184,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 12:49 점검, 본문 확인)",
    "body": [
     {
-     "t": "무과금 뽑기 의견 글. 랭커나 풀돌 가능한 유저에게는 좋아 보이지만, 무과금·정액제는 천장 티켓 120장을 모으기 어려워 굳이 뽑지 않아도 된다는 의견이에요. 공식 정보가 아닌 커뮤니티 의견이라 참고로만 보세요. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249d384b0c0f5782e678a4144aacb904b9f9\">\n랭커 노리는 사람이나 풀돌 할수있는 사람은\n넬기녀 좋아보이는데\n무과금이나 정액제 유저는\n신캐 나올때마다 천장 티켓 120장 못모아서\n굳이 안뽑아도 될듯\n명함뽑아도 돌파 올리는데 몇달걸리는데\n그 사이에 나오는 한정캐릭만 여러개라\n좋은애 나온거 뽑으면 될듯\n결론은 안뽑으면 두고두고 후회할 캐릭은 아닌듯\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43527,
@@ -2097,10 +2201,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 12:49 점검, 본문 확인·세부 미확인)",
    "body": [
     {
-     "t": "리오레우스 아종이 유미아용 삽화를 준다는 제보 글. 오늘 개방된 리오레우스 아종 관련이고, 삽화 세부 옵션은 본문이 이미지라 텍스트로 확인되지 않아 미확인으로 두고 원문 이미지에서 확인하세요. (2026-12-28 본문 확인·세부 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249d394c0c0fb748ea4bf60c83752d8834ce\">\n마구마구잡아잇~~~\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43507,
@@ -2118,10 +2223,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-28 12:49 점검, 본문 확인)",
    "body": [
     {
-     "t": "유미아 삽화 추천 정보 글. 메인 삽화는 루가 베타 속속/오오, 서브는 이블조 회회·창화룡 속속/오오·무예 회회 2세트를 권하고, 시즌이 끝나면 메인만 창화룡으로 교체하라는 추천이에요. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249d3b4c0c0fd5ed0bca473cbb1700b311f6\">\n메인 삽화\n루가 베타 속속이나 오오\n서브 삽화\n이블조 회회\n창화룡 속속이나 오오\n무예 회회 2셋\n이렇게 쓰다가\n시즌 끝나면 메인삽화만 창화룡으로 바꿔주면 됨.\n- dc official App\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43492,
@@ -2134,10 +2240,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 12:49 점검, 본문 확인)",
    "body": [
     {
-     "t": "동반자 타입 의견 글. 교란·지원 동반자는 2돌에서 끊기고 가르침 딜이 돌격에 몰려 있어 돌격형만 나온다는 의견이에요. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249c32490c0f9788057a6984610e2f3ad711\">\n교란 지원하면 2돌따리에서 끊기니까 가르침 딜에 몰빵되어있는 돌격에 랭킹을 인질로 잡은거네\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43491,
@@ -2150,10 +2257,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 12:49 점검, 본문 확인)",
    "body": [
     {
-     "t": "내염장비 팁 글. 용암지대에서 내염장비를 끼고 필드를 돈 뒤 긴 퀘스트나 다른 지역으로 갈 때는 내염장비를 갈아끼라는 팁이에요. 내구도 소모를 주의하라고 합니다. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249c324a0c0f7e3c08ab8602bc63e52643c8\">\n용암지대에서 내염장비 끼고 필드 돈 이후\n긴퀘나 타 지역 갈 때는 내염장비 갈아끼기..\n둥지사냥 열심히 돌고 나왔더니 내 내염 속옷이 다 빵꾸 났다 안카요....\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43486,
@@ -2166,10 +2274,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 12:49 점검, 본문 확인·영상 미확인)",
    "body": [
     {
-     "t": "잠수함 패치와 패치 미적용을 분석한 유튜브 영상 링크를 공유한 글. 영상 세부 내용은 확인하지 못해 미확인으로 두고, 원문 링크에서 확인하세요. 공식 패치 공지는 아닙니다. (2026-12-28 본문 확인·영상 미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249c334d0c0fe158d28fd592631ea2969bd9\">\n일단 봐두는게 유익함\n- dc official App\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43440,
@@ -2182,10 +2291,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 12:49 점검, 제목만 확인·미확인)",
    "body": [
     {
-     "t": "몬스터 아이콘에 S가 붙은 몹이 융정화 몹이라는 팁 글. 본문 확인이 막혀 제목만 확인했으니 세부 조건은 미확인으로 두고 원문에서 확인하세요. (2026-12-28 제목만 확인·미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249c3f4b0c0f3cc86c63ee0a86e2780e679c\">\n처음에 뭔 S붙어있길래 s랭으로 잡은적?있다는건가?\n아니면 또 ㅈ버근가 했는데\n시즌몹이라고 S 붙여놓은거였노\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43437,
@@ -2198,10 +2308,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 08:49 점검, 제목만 확인·미확인)",
    "body": [
     {
-     "t": "리오레우스 아종 덧입기 교환이 안 된다는 제보 글. 본문 확인이 막혀 제목만 확인했으니 교환 불가 버그인지는 미확인으로 두고, 같은 증상이면 원문에서 확인하세요. (2026-12-28 제목만 확인·미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249c384c0c0fdd384511e6fa020f37a4a3dc\">\n랭크 더올려야하나 지금 57인데\n- dc official App\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43435,
@@ -2214,10 +2325,18 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 08:49 점검, 제목만 확인·미확인)",
    "body": [
     {
-     "t": "융광종 치치야크 조사노트 진행이 안 된다는 제보 글. 본문 확인이 막혀 제목만 확인했으니 진행 불가 조건·버그는 미확인으로 두고, 같은 증상이면 원문에서 확인하세요. (2026-12-28 제목만 확인·미확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249c384e0c0f16c8933f185c09109c99ad6f\">\n.융광종 치치야크 도데체 어디서 나옴"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69c228ffbf77d7c505b8b5d3e0e9d55c5c6dba545c15e8f2acc6f701205a2344a8286e3d9d1ebb4b5cead0d5094e9275272cba2"
+    },
+    {
+     "t": "<script"
     }
    ],
-   "images": []
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69c228ffbf77d7c505b8b5d3e0e9d55c5c6dba545c15e8f2acc6f701205a2344a8286e3d9d1ebb4b5cead0d5094e9275272cba2"
+   ]
   },
   {
    "no": 43414,
@@ -2234,10 +2353,11 @@
    "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-28 08:49 점검, 본문 확인)",
    "body": [
     {
-     "t": "리오레우스 아종 삽화 평가 글. 오의 중에는 효과가 안 떠서, 오의 전에 띄우고 들어가면 30초 중 오의 구간 70~80% 정도는 적용되지만 막타에는 안 붙을 확률이 높아 애매하다는 내용이에요. 시즌1 뒤 갈아탈 대안도 융광 오도가론·디아블로스 아종이 4코스트 회심이라 마땅치 않다고 합니다. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249c3a4f0c0f4a50250e152b7aee0ac911e9\">\n오의중에는 뭔짓을해도 안뜸\n오의쓰기전에 일단 띄우고 들어가면 30초동안이니까 오의중에 얼추 7-80퍼정도는 적용되긴한데 막타에는 안묻을확률높아서 애매하네\n시즌1때는 루가삽화쓴다쳐도 시즌1끝나면 어케 갈아탈거 찾긴해야겠다\n근데 시불 갈아탈만한게 융광오도 디아아종 다 4코따리라 회심이넼ㅋㅋ\n<script"
     }
    ],
-   "images": []
+   "images": [],
+   "images_checked": true
   },
   {
    "no": 43386,
@@ -2249,10 +2369,18 @@
    "summary": "일본 서버 연속조사 상위 100위 구성 제보 글. 이번 주 용속성 기준 케레스 60·아케니아 20·유미아 20이고 유미아가 10위 안에 든 적은 없다는 내용이에요. 서버·주차가 달라 한국 서버 메타와 다를 수 있어 참고로만 보세요. (2026-12-28 본문 확인)",
    "body": [
     {
-     "t": "일본 서버 연속조사 상위 100위 구성 제보 글. 이번 주 용속성 기준 케레스 60·아케니아 20·유미아 20이고 유미아가 10위 안에 든 적은 없다는 내용이에요. 서버·주차가 달라 한국 서버 메타와 다를 수 있어 참고로만 보세요. (2026-12-28 본문 확인)"
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d249b334d0c0ff1813927964160eb857953ee\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69c228ffbf77d7c505b8b5d3e0e9d55c5c786f3fe3cc67cbd8d7192766a4503f7e6f0a90b52c1deebc657cd346886807af5259a"
+    },
+    {
+     "t": "100위 기준\n케레스 60\n아케니아 20\n유미아 20\n이번주 용속 기준\n유미아 10위 들어간적 없음\n<script"
     }
    ],
-   "images": []
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69c228ffbf77d7c505b8b5d3e0e9d55c5c786f3fe3cc67cbd8d7192766a4503f7e6f0a90b52c1deebc657cd346886807af5259a"
+   ]
   },
   {
    "no": 43364,
@@ -4193,11 +4321,33 @@
   }
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [
-  "gamewith_monsters",
-  "gamewith_best_builds"
- ],
+ "changed_sources": [],
  "dc_leaks": [
+  {
+   "no": 44431,
+   "title": "신규 동반자 질문!!!!!!!",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44431",
+   "category": "일반",
+   "unofficial": true,
+   "spoiler": false,
+   "summary": "새로 수집된 데이터 마이닝 글 — 요약은 다음 Muse 4시간 점검에서 추가됩니다.",
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ec6f8ade911b7e3495e4dc4a22810bbc5f9f09d81f64264d0aef774f7c765029baa108d6b5f90be1"
+   ],
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239c384a0c0f3028989b43529a101f71882c\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ec6f8ade911b7e3495e4dc4a22810bbc5f9f09d81f64264d0aef774f7c765029baa108d6b5f90be1"
+    },
+    {
+     "t": "저거 코어 패시브 돌파 할때마다 멤버 전원이 주는 뎀지 올라 가는거 이거 차액 착용시에만 발동임???? 아니면 그냥 상시 패시브 같은거임??\n<script"
+    }
+   ]
+  },
   {
    "no": 44340,
    "title": "테오헤보 불돌격남캐라는 정보는 어디서 봄?",
@@ -5166,5 +5316,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-30T02:30:09+09:00"
+ "last_attempt_at": "2026-12-30T07:49:58+09:00"
 }
