@@ -2334,6 +2334,34 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 .uni-flash{animation:uniFlash .7s ease both}
 @media(prefers-reduced-motion:reduce){.uni-pop,.uni-flash{animation:none}}
 </style>
+<style>
+/* v.194 신규 정보 카드뉴스 */
+.cardnews-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.cardnews-count{font-weight:900;color:var(--accent);white-space:nowrap}
+.cardnews-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:4px 2px 16px;scrollbar-width:none}
+.cardnews-rail::-webkit-scrollbar{display:none}
+.news-card{flex:0 0 min(86%,430px);scroll-snap-align:start;display:flex;flex-direction:column;min-height:390px;padding:20px;border-radius:24px;background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 18%,var(--card)),var(--card) 58%);border:1px solid color-mix(in srgb,var(--accent) 38%,var(--sep));box-shadow:var(--edge),0 16px 34px rgba(0,0,0,.16)}
+.news-card .nc-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.news-card h3{font-size:24px;line-height:1.28;margin:16px 0 12px;letter-spacing:-.02em}
+.news-card .nc-summary{font-size:16.5px;line-height:1.65;margin:0;color:var(--text)}
+.news-card .nc-points{margin:14px 0 0;padding-left:20px;line-height:1.6;font-size:15.5px}
+.news-card .nc-points li+li{margin-top:6px}
+.news-card .nc-source{margin-top:auto;padding-top:18px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.news-card .nc-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.news-card .nc-actions button,.news-card .nc-actions a{min-height:46px;display:flex;align-items:center;justify-content:center;padding:9px 6px;border-radius:13px;border:1.5px solid var(--sep);background:var(--card2);color:var(--text);font-weight:850;font-size:14px;text-decoration:none;cursor:pointer}
+.news-card .nc-actions .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.cardnews-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cardnews-nav button{min-width:92px;min-height:46px;border-radius:14px;border:1.5px solid var(--sep);background:var(--card2);color:var(--text);font-weight:850;cursor:pointer}
+.cardnews-nav button:disabled{opacity:.35;cursor:default}
+.cardnews-dots{display:flex;gap:6px;justify-content:center;flex:1;overflow:hidden}
+.cardnews-dots i{width:7px;height:7px;border-radius:99px;background:var(--sep);flex:0 0 auto}
+.cardnews-dots i.on{width:22px;background:var(--accent)}
+#cardNewsAlert{display:none;margin:0 0 12px;padding:14px 16px;border-radius:18px;background:var(--accent);color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.2);cursor:pointer}
+#cardNewsAlert b{display:block;font-size:16px}#cardNewsAlert span{display:block;margin-top:3px;font-size:14px;opacity:.92}
+.seg .new-badge{display:inline-flex;min-width:20px;height:20px;align-items:center;justify-content:center;margin-left:5px;padding:0 6px;border-radius:99px;background:#e0322a;color:#fff;font-size:12px;font-weight:900;vertical-align:1px}
+@media(max-width:380px){.news-card{min-height:420px;padding:17px}.news-card h3{font-size:22px}.news-card .nc-actions{grid-template-columns:1fr 1fr}.news-card .nc-actions .primary{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.cardnews-rail{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <header>
@@ -2355,12 +2383,13 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.29.193</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.29.194</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
 </header>
 <main>
+<div id="cardNewsAlert" role="button" tabindex="0" aria-label="새 카드뉴스 보기"></div>
 <div id="urgent"></div>
 
 <section class="tab on" id="tab-today">
@@ -2417,9 +2446,16 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 
 <section class="tab" id="tab-dc">
 <div class="seg" data-seg="dc">
-<button data-sub="season" class="on">시즌정보</button><button data-sub="guide">정보공략</button><button data-sub="qna">길드 QnA</button>
+<button data-sub="cards" class="on">카드뉴스<span class="new-badge" id="cardNewsBadge" hidden></span></button><button data-sub="season">시즌정보</button><button data-sub="guide">정보공략</button><button data-sub="qna">길드 QnA</button>
 </div>
-<div class="sub on" id="sub-dc-season">
+<div class="sub on" id="sub-dc-cards">
+<div class="cardnews-head"><div><p class="sec-title">새 정보 카드뉴스</p>
+<p class="sec-note">원문 하나씩 안 읽어도 돼요 · 옆으로 휙휙 넘기며 핵심만 확인</p></div><span class="cardnews-count" id="cardNewsCount"></span></div>
+<div class="cardnews-rail" id="cardNewsRail" aria-label="새 정보 카드뉴스"></div>
+<div class="cardnews-nav"><button type="button" id="cardNewsPrev">‹ 이전</button><div class="cardnews-dots" id="cardNewsDots" aria-hidden="true"></div><button type="button" id="cardNewsNext">다음 ›</button></div>
+<p class="sec-note" style="margin-top:12px">안드로이드 앱은 새 소식을 약 4시간마다 확인해 푸시알람 하나로 묶어 보내요. 앱을 보고 있을 땐 최대 3건 요약만 떠서 알람이 몰리지 않아요.</p>
+</div>
+<div class="sub" id="sub-dc-season">
 <p class="sec-title">시즌정보</p>
 <p class="sec-note">데이터 마이닝·유출·신캐 소식 · 비공식 · 공식 발표 전 변경 가능</p>
 <div class="group" id="dcLeaks"></div>
@@ -2874,13 +2910,13 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 </div>
 <div id="appSettings" style="display:none">
 <b>알림·알람 설정</b> <span class="small" id="appVer"></span>
-<label class="switch-row">새 소식 팝업 알림<input type="checkbox" id="setNews"></label>
+<label class="switch-row">새 소식 푸시알람 · 카드뉴스<input type="checkbox" id="setNews"></label>
 <label class="switch-row">길드 QnA 새 질문·답변 알림<input type="checkbox" id="setQna"></label>
 <label class="switch-row">모험단 파티 알람 (매일 12·18시, 5분 전)<input type="checkbox" id="setCarnival"></label>
 <label class="switch-row">모험단 격투장 알람 (토 20:15, 5분 전)<input type="checkbox" id="setClash"></label>
 <p class="small" id="permStatus" style="margin:10px 0"></p>
 <p class="row"><button class="btn" id="permBtn">알람 울리게 허용하기</button><button class="btn ghost" id="testAlarmBtn">알람 테스트</button></p>
-<p class="small" style="margin-top:10px">새 소식 4시간마다 · QnA 5분마다 확인 (절전 정책으로 늦을 수 있어요) · 한국 서버 기준</p>
+<p class="small" style="margin-top:10px">새 소식은 약 4시간마다 확인해 푸시알람 하나로 묶고, 앱에서는 개념글 카드뉴스로 휙휙 볼 수 있어요 · QnA 5분마다 확인 (절전 정책으로 늦을 수 있어요)</p>
 </div>
 </div>
 </div>
@@ -2963,8 +2999,8 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.29.192"></script>
-<script src="app.js?v=2026.12.29.192"></script>
+<script src="data.js?v=2026.12.29.194"></script>
+<script src="app.js?v=2026.12.29.194"></script>
 <script src="runner.js?v=2026.12.29.192"></script>
 <script>
 (function(){
@@ -3073,7 +3109,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.29.193", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.29.194", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -5998,7 +6034,7 @@ lastY=y;tick=false})},{passive:true});})();
 <script>
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
- var NOTES=[{v:"2026.12.29.193",d:"12월 29일",items:["디시 새 글 11건(S1 속성별 빌드 세팅·익스트림 46 진오우거 3:34·삽화렌즈 애드온·필드 돌격 동반자 팁 본문 확인, 깨달음 표기 의혹·아케니아 툴팁 표기 의혹·유미아 오의 충전 초기화 제보, 생태9렙 필드·유탄차액 솔플·30찡오챌 삽화·랭킹창 삽화는 제목만 확인·미확인)을 넣었어요. 새 공식 공지·새 쿠폰은 없었고 수집기 checked_at은 10:15로 멈춰 있어요."]},{v:"2026.12.29.192",d:"12월 29일",items:["디시 새 글 8건(서폿동료 셋팅법·루가 베타 삽화 오의 데미지 본문 확인, 유미아 변신지속·차액 너프 롤백·찡오 IN50·필드 아룡종 긴급퀘·시즌0 삽화·스티리아 동료 버프는 제목만 확인·미확인)을 넣었어요. 수집기는 10:15에 다시 돌았고 새 공식 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.191",d:"12월 29일",items:["디시 새 글 6건(긴퀘 완화 체감·찡오 랭킹 장전 강화·유미아 삽화 버프/버그 제보 미확인)을 넣었어요. 공식 라운지 새 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.190",d:"12월 29일",items:["디시 새 글 7건(유미아 삽화 세팅·무한오의 세팅 본문 확인, 창화룡 삽화 미적용·유미아 병/리로드 강화 버그 제보·용속성 시즌1 교복은 제목만 확인·미확인)을 넣었어요. 공식 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.190",d:"12월 29일",items:["디시 새 글 정리: 쿠폰 THAIARRIVES1225(보상 미확인)·부패의 심연 목재 33개 채집(제목만 확인)·시즌1 마비/수면 무기 제보·삽화 그리기 스택 질문을 정보공략으로 옮겼어요."]},{v:"2026.12.28.188",d:"12월 28일",items:["디시 새 글 4건(현상금 미도리 날먹공략·편성에서 서폿 장비 바꾸기 팁·리오레우스 아종 삽화 유미아 검은병 미발동 제보·유미아 검모드 22323 주장)을 넣었어요. 제목만 확인한 글과 공식 확인 전 제보는 미확인으로 표시했어요."]},
+ var NOTES=[{v:"2026.12.29.194",d:"12월 29일",items:["신규 정보 카드뉴스를 개념글 첫 화면에 넣었어요 — 디시 새 글·데이터마이닝·이벤트·쿠폰 핵심 요약을 옆으로 휙휙 넘기며 보고, 공유·원문 열기도 카드에서 바로 돼요","안드로이드 새 소식 푸시알람은 기존처럼 약 4시간마다 확인해 하나로 묶어 보내고, 앱을 보고 있을 땐 최대 3건 요약만 떠요"]},{v:"2026.12.29.193",d:"12월 29일",items:["디시 새 글 11건(S1 속성별 빌드 세팅·익스트림 46 진오우거 3:34·삽화렌즈 애드온·필드 돌격 동반자 팁 본문 확인, 깨달음 표기 의혹·아케니아 툴팁 표기 의혹·유미아 오의 충전 초기화 제보, 생태9렙 필드·유탄차액 솔플·30찡오챌 삽화·랭킹창 삽화는 제목만 확인·미확인)을 넣었어요. 새 공식 공지·새 쿠폰은 없었고 수집기 checked_at은 10:15로 멈춰 있어요."]},{v:"2026.12.29.192",d:"12월 29일",items:["디시 새 글 8건(서폿동료 셋팅법·루가 베타 삽화 오의 데미지 본문 확인, 유미아 변신지속·차액 너프 롤백·찡오 IN50·필드 아룡종 긴급퀘·시즌0 삽화·스티리아 동료 버프는 제목만 확인·미확인)을 넣었어요. 수집기는 10:15에 다시 돌았고 새 공식 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.191",d:"12월 29일",items:["디시 새 글 6건(긴퀘 완화 체감·찡오 랭킹 장전 강화·유미아 삽화 버프/버그 제보 미확인)을 넣었어요. 공식 라운지 새 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.190",d:"12월 29일",items:["디시 새 글 7건(유미아 삽화 세팅·무한오의 세팅 본문 확인, 창화룡 삽화 미적용·유미아 병/리로드 강화 버그 제보·용속성 시즌1 교복은 제목만 확인·미확인)을 넣었어요. 공식 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.190",d:"12월 29일",items:["디시 새 글 정리: 쿠폰 THAIARRIVES1225(보상 미확인)·부패의 심연 목재 33개 채집(제목만 확인)·시즌1 마비/수면 무기 제보·삽화 그리기 스택 질문을 정보공략으로 옮겼어요."]},{v:"2026.12.28.188",d:"12월 28일",items:["디시 새 글 4건(현상금 미도리 날먹공략·편성에서 서폿 장비 바꾸기 팁·리오레우스 아종 삽화 유미아 검은병 미발동 제보·유미아 검모드 22323 주장)을 넣었어요. 제목만 확인한 글과 공식 확인 전 제보는 미확인으로 표시했어요."]},
    {v:"2026.12.28.187",d:"12월 28일",items:["디시 새 글 9건(버전당 루타코인 수급 계산·새 시즌 1코스트 삽화 연금 불가 제보·브릭스 무예 4세트 주장·헤비보우건 15강 무기 분석·강력탄 장전 속도·긴퀘 변경·불뱀장어 락온 버그·무소과금 뽑기 운용·둥지 약점 표시 설명)을 넣었어요. 세부 수치가 이미지 중심인 글은 미확인으로 표시했어요."]},
    {v:"2026.12.28.186",d:"12월 28일",items:["디시 새 글 7건(유미아 삽화 추천·리오레우스 아종 유미아 삽화 제보·내염장비 팁·동반자 돌격 의견·잠수함 패치 영상·무과금 뽑기 의견·융정화 S 아이콘 팁)을 넣었어요. 융광종 토벌 도스쟈그라스는 오늘 04:59 종료됐고 교환은 1월 1일 04:59까지예요."]},
    {v:"2026.12.28.185",d:"12월 28일",items:["디시 새 정보글 4건(용회암 채집 정보·일섭 연속조사 상위 구성·수인족 구출 팁·환경생물 금관작 리젠)과 데이터마이닝 1건(시즌1 삽화 오의 융정화 무시 옵션, 비공식)을 넣었어요","휘광의 결정 교환이 12/25 21:00부터 트랄리에게서 시작된 것과 시즌0 한정 삽화 채색·리롤 재화 전부 반환(레벨업 제외)으로 낡은 표기를 고쳤어요","융광종 토벌 도스쟈그라스는 12/28 04:59 종료로 정리했어요(보상 교환은 1/1 04:59까지)"]},
@@ -6280,6 +6316,7 @@ lastY=y;tick=false})},{passive:true});})();
     ['🗺️','시즌 로드맵',function(){go('events');sub('events','roadmap');scrollToId('sub-events-roadmap');}],
     ['🎟️','쿠폰 보기',function(){go('events');sub('events','coupons');scrollToId('sub-events-coupons');}]]},
   dc:{title:'개념글 빠른 기능',items:[
+    ['🗞️','카드뉴스',function(){go('dc');sub('dc','cards');scrollToId('sub-dc-cards');}],
     ['🌌','시즌정보',function(){go('dc');sub('dc','season');scrollToId('sub-dc-season');}],
     ['📖','정보공략',function(){go('dc');sub('dc','guide');scrollToId('sub-dc-guide');}],
     ['💬','길드 QnA',function(){var b=document.getElementById('guildQnaBar');if(b)b.click();}]]},

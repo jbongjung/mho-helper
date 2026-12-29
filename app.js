@@ -1073,6 +1073,103 @@ function renderDcPager(pagerId,key,total){
   if(seg)seg.scrollIntoView({behavior:"smooth",block:"start"});
  });
 }
+
+/* 신규 정보 카드뉴스: 원문을 하나씩 읽지 않아도 핵심 요약만 휙휙 넘겨 본다 */
+const CARD_SEEN_KEY="mho-cardnews-seen-v1",CARD_ALERT_KEY="mho-cardnews-alert-at";
+let cardNewsItems=[],cardNewsIndex=0;
+function cardText(v,max){const t=String(v||"").replace(/\s+/g," ").trim();return t.length>max?t.slice(0,max-1).trim()+"…":t}
+function cardPoints(x){
+ if(Array.isArray(x.points)&&x.points.length)return x.points.slice(0,3).map(v=>cardText(v,92));
+ return String(x.summary||x.detail||"").split(/(?<=[.。])\s+/).map(v=>v.trim()).filter(v=>v.length>8).slice(0,3).map(v=>cardText(v,92));
+}
+function buildCardNews(){
+ const byNo=new Map();
+ [...DC_POSTS,...DC_LEAKS].forEach(x=>{const id="dc:"+(x.no||x.url||x.title);if(!byNo.has(id))byNo.set(id,x)});
+ const posts=[...byNo.values()].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0))).slice(0,12)
+  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,summary:dcPending(x)?"요약 준비 중이에요. 원문에서 먼저 확인해 주세요.":cardText(x.summary,210),points:dcPending(x)?[]:cardPoints(x),source:x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":"")),url:x.url,raw:x,unverified:!!x.unofficial||/미확인/.test(x.summary||"")}));
+ const now=Date.now();
+ const events=(NEWS_EVENTS||[]).filter(e=>e&&e.title&&(!e.ends||new Date(e.ends)>now)).sort((a,b)=>new Date(b.starts||0)-new Date(a.starts||0)).slice(0,3)
+  .map(e=>({id:"event:"+e.title,kind:e.kind||"이벤트·공지",title:e.title,summary:cardText(e.detail||e.reward||"진행 중인 이벤트예요.",210),points:[e.reward?"보상: "+e.reward:"",e.ends?"종료: "+fmtDate(e.ends):""].filter(Boolean),source:"공식·공개 출처 정리"+(e.srcLang?" · "+e.srcLang:""),url:e.src||"",event:e}));
+ const coupons=(typeof COUPONS!=="undefined"?COUPONS:[]).filter(c=>c[2]!=="invalid").slice(0,2)
+  .map(c=>({id:"coupon:"+c[0],kind:"쿠폰",title:c[0],summary:cardText(c[1],210),points:["이벤트 센터 → 코드 교환에서 입력","보상·한국 서버 적용은 카드 문구를 확인"],source:"쿠폰 목록 · 미확인 표기는 직접 확인 필요",url:"",coupon:c[0],unverified:/미확인/.test(c[1])}));
+ return [...posts,...events,...coupons];
+}
+function cardSeenIds(){try{const v=JSON.parse(localStorage.getItem(CARD_SEEN_KEY)||"null");return Array.isArray(v)?v:null}catch(e){return null}}
+function renderCardNews(){
+ const rail=$("cardNewsRail");if(!rail)return;
+ cardNewsItems=buildCardNews();
+ let seen=cardSeenIds();const firstSeen=seen===null;
+ if(firstSeen){seen=cardNewsItems.map(x=>x.id);try{localStorage.setItem(CARD_SEEN_KEY,JSON.stringify(seen.slice(-300)))}catch(e){}}
+ const seenSet=new Set(seen),unseen=cardNewsItems.filter(x=>!seenSet.has(x.id));
+ const badge=$("cardNewsBadge");if(badge){badge.hidden=!unseen.length;badge.textContent=unseen.length>9?"9+":String(unseen.length)}
+ rail.innerHTML=cardNewsItems.length?cardNewsItems.map((x,i)=>'<article class="news-card" data-card-index="'+i+'">'
+  +'<div class="nc-top"><span class="chip hot">'+esc(x.kind)+'</span>'+(!seenSet.has(x.id)?'<span class="chip hot">NEW</span>':'')+(x.unverified?'<span class="chip">미확인 포함</span>':'')+'<span class="chip">'+(i+1)+' / '+cardNewsItems.length+'</span></div>'
+  +'<h3>'+esc(x.title)+'</h3><p class="nc-summary">'+esc(x.summary)+'</p>'
+  +(x.points.length?'<ul class="nc-points">'+x.points.map(v=>'<li>'+esc(v)+'</li>').join("")+'</ul>':'')
+  +'<div class="nc-source">출처 · '+esc(x.source)+'</div>'
+  +'<div class="nc-actions"><button type="button" class="primary" data-card-share="'+i+'">공유</button>'
+  +(x.raw?'<button type="button" data-card-detail="'+i+'">요약 자세히</button>':x.event?'<button type="button" data-card-event="'+i+'">이벤트 보기</button>':'<button type="button" data-card-copy="'+i+'">쿠폰 복사</button>')
+  +(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">원문 ›</a>':'<button type="button" data-card-read="'+i+'">읽음 표시</button>')
+  +'</div></article>').join(""):'<article class="news-card"><h3>새 카드가 아직 없어요</h3><p class="nc-summary">새 글이나 공지가 들어오면 핵심 요약 카드로 여기에 떠요.</p></article>';
+ const dots=$("cardNewsDots");if(dots)dots.innerHTML=cardNewsItems.map((_,i)=>'<i class="'+(i===cardNewsIndex?"on":"")+'"></i>').join("");
+ const count=$("cardNewsCount");if(count)count.textContent=cardNewsItems.length?((cardNewsIndex+1)+" / "+cardNewsItems.length+(unseen.length?" · 새 카드 "+unseen.length+"개":"")):"";
+ const prev=$("cardNewsPrev"),next=$("cardNewsNext");
+ if(prev)prev.disabled=cardNewsIndex<=0;if(next)next.disabled=cardNewsIndex>=cardNewsItems.length-1;
+ rail.querySelectorAll("[data-card-share]").forEach(b=>b.onclick=()=>shareCardNews(cardNewsItems[+b.dataset.cardShare],b));
+ rail.querySelectorAll("[data-card-detail]").forEach(b=>b.onclick=()=>{const x=cardNewsItems[+b.dataset.cardDetail];markCardSeen(x.id,false);openDc([x.raw],0)});
+ rail.querySelectorAll("[data-card-event]").forEach(b=>b.onclick=()=>{markCardSeen(cardNewsItems[+b.dataset.cardEvent].id,false);goTab("events")});
+ rail.querySelectorAll("[data-card-copy]").forEach(b=>b.onclick=()=>copyCardText(cardNewsItems[+b.dataset.cardCopy].coupon,b,"복사됨 ✓"));
+ rail.querySelectorAll("[data-card-read]").forEach(b=>b.onclick=()=>markCardSeen(cardNewsItems[+b.dataset.cardRead].id));
+ /* 브라우저·아이폰은 네이티브 푸시가 없어 앱 안에서 한 번만 묶어 알린다.
+    안드로이드 앱은 기존 푸시·최대 3건 팝업과 겹치지 않게 이 배너를 띄우지 않는다. */
+ const alertBox=$("cardNewsAlert");
+ if(alertBox&&!window.MhoNative&&!firstSeen&&unseen.length){
+  let last=0;try{last=+localStorage.getItem(CARD_ALERT_KEY)||0}catch(e){}
+  if(Date.now()-last>=30*60*1000){
+   const show=unseen.slice(0,3);
+   alertBox.innerHTML='<b>새 카드뉴스 '+unseen.length+'개</b><span>'+esc(show.map(x=>x.title).join(" · "))+(unseen.length>3?" 외 "+(unseen.length-3)+"건":"")+' · 눌러서 휙휙 보기</span>';
+   alertBox.style.display="block";
+   try{localStorage.setItem(CARD_ALERT_KEY,String(Date.now()))}catch(e){}
+   const open=()=>{alertBox.style.display="none";goTab("dc");const btn=document.querySelector('.seg[data-seg="dc"] button[data-sub="cards"]');if(btn)btn.click();setTimeout(()=>$("sub-dc-cards").scrollIntoView({behavior:"smooth",block:"start"}),60)};
+   alertBox.onclick=open;alertBox.onkeydown=e=>{if(e.key==="Enter")open()};
+  }
+ }
+}
+function markCardSeen(id,rerender=true){
+ let seen=cardSeenIds()||[];if(!seen.includes(id))seen.push(id);
+ try{localStorage.setItem(CARD_SEEN_KEY,JSON.stringify(seen.slice(-300)))}catch(e){}
+ if(rerender)renderCardNews();
+}
+function copyCardText(text,btn,doneText){
+ const orig=btn?btn.textContent:"";const done=ok=>{if(btn){btn.textContent=ok?doneText:"복사 실패";setTimeout(()=>btn.textContent=orig,1600)}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>done(true)).catch(()=>done(dcCopyFallback(text)));
+ else done(dcCopyFallback(text));
+}
+async function shareCardNews(x,btn){
+ if(!x)return;markCardSeen(x.id,false);
+ const text="몬헌 DR 카드뉴스\n"+x.title+"\n"+x.summary+(x.url?"\n"+x.url:"");
+ if(navigator.share){try{await navigator.share({title:x.title,text,url:x.url||location.href});return}catch(e){if(e&&e.name==="AbortError")return}}
+ copyCardText(text,btn,"공유문 복사됨 ✓");
+}
+function moveCardNews(dir){
+ const rail=$("cardNewsRail");if(!rail||!cardNewsItems.length)return;
+ cardNewsIndex=Math.min(cardNewsItems.length-1,Math.max(0,cardNewsIndex+dir));
+ const card=rail.children[cardNewsIndex];if(card)rail.scrollTo({left:card.offsetLeft-rail.offsetLeft,behavior:"smooth"});
+ renderCardNewsDots();
+}
+function renderCardNewsDots(){
+ const dots=$("cardNewsDots");if(dots)[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cardNewsIndex));
+ const count=$("cardNewsCount");if(count&&cardNewsItems.length)count.textContent=(cardNewsIndex+1)+" / "+cardNewsItems.length;
+ const prev=$("cardNewsPrev"),next=$("cardNewsNext");
+ if(prev)prev.disabled=cardNewsIndex<=0;if(next)next.disabled=cardNewsIndex>=cardNewsItems.length-1;
+}
+document.addEventListener("DOMContentLoaded",()=>{
+ const rail=$("cardNewsRail"),prev=$("cardNewsPrev"),next=$("cardNewsNext");
+ if(prev)prev.onclick=()=>moveCardNews(-1);if(next)next.onclick=()=>moveCardNews(1);
+ if(rail){let ticking=false;rail.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const cards=[...rail.children];if(!cards.length)return;let best=0,bestDist=1e9;cards.forEach((c,i)=>{const d=Math.abs((c.offsetLeft-rail.offsetLeft)-rail.scrollLeft);if(d<bestDist){bestDist=d;best=i}});cardNewsIndex=best;renderCardNewsDots()})},{passive:true})}
+ if(location.hash==="#cards"){goTab("dc");const btn=document.querySelector('.seg[data-seg="dc"] button[data-sub="cards"]');if(btn)btn.click()}
+});
+
 function renderDcPosts(){
  const {season,guide}=dcLists();
  const sPages=Math.max(1,Math.ceil(season.length/DC_PAGE_SIZE)),gPages=Math.max(1,Math.ceil(guide.length/DC_PAGE_SIZE));
@@ -1082,6 +1179,7 @@ function renderDcPosts(){
  renderDcList("dcPosts",guide.slice(dcPage.guide*DC_PAGE_SIZE,(dcPage.guide+1)*DC_PAGE_SIZE),"data-dc");
  renderDcPager("dcSeasonPager","season",season.length);
  renderDcPager("dcGuidePager","guide",guide.length);
+ renderCardNews();
 }
 function dcMobileUrl(u){
  const m=String(u||"").match(/[?&]no=(\d+)/);
@@ -1131,7 +1229,7 @@ fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).
  const changed=(n.changed_sources&&n.changed_sources.length)?" · 변경 "+n.changed_sources.length+"곳":"";
  const fa=$("freshAuto");if(fa)fa.textContent=String(n.checked_at||"").replace("T"," ").slice(5,16)+" KST"+(ageH>12?" · 오래됨":"");
  $("newsFresh").textContent=String(n.checked_at||"").replace("T"," ").slice(0,16)+" KST"+stale+changed;
- renderEvents()}).catch(()=>{});renderBudget();renderPacks();renderSpend();renderChars();renderVisage();renderHero();
+ renderEvents();renderCardNews()}).catch(()=>{});renderBudget();renderPacks();renderSpend();renderChars();renderVisage();renderHero();
 setInterval(()=>{renderTasks();renderEvents()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderTasks();renderEvents()}});
 
