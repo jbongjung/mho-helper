@@ -123,22 +123,42 @@ def fetch_post_body(no):
     return blocks, imgs[:16]
 
 
-def enrich_images(posts, budget=24):
-    """본문 블록이 없는 글만 한 번에 budget건까지 채운다(실패하면 다음 점검 재시도)."""
+def enrich_images(posts, budget=30):
+    """사진이 비어 있는 글을 최신순으로 budget건까지 채운다.
+
+    점검에서 요약만 넣은 글은 body에 요약 한 블록이 들어 있어, 예전처럼
+    body가 있으면 건너뛰면 원문 사진이 영원히 안 들어온다(카드뉴스 사진 없음).
+    사진이 없으면 body 유무와 상관없이 원문을 다시 읽는다. 실제로 사진이
+    없는 글은 images_checked를 남겨 매번 다시 긁지 않고, 실패하면 다음
+    점검에서 재시도한다."""
+    def needs(x):
+        if not x.get("no") or x.get("images"):
+            return False
+        if any("img" in b for b in (x.get("body") or [])):
+            return False
+        return not x.get("images_checked")
+    cands = sorted((x for x in posts if needs(x)),
+                   key=lambda x: (x.get("date") or "", int(x["no"])),
+                   reverse=True)
     filled = 0
-    for x in posts:
+    for x in cands:
         if filled >= budget:
             break
-        if x.get("body") or not x.get("no"):
-            continue
         try:
             blocks, imgs = fetch_post_body(int(x["no"]))
-            if blocks: x["body"] = blocks
-            if imgs: x["images"] = imgs
-            elif "images" not in x: x["images"] = []
-            filled += 1
         except Exception:
             continue
+        if imgs:
+            x["images"] = imgs
+            x.pop("images_checked", None)
+        else:
+            x.setdefault("images", [])
+            x["images_checked"] = True
+        # 요약 한 블록뿐이면 실제 본문 블록으로 바꾼다(요약은 summary에 남음)
+        old = x.get("body") or []
+        if blocks and len(old) <= 1:
+            x["body"] = blocks
+        filled += 1
     return filled
 
 
