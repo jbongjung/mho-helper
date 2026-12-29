@@ -1090,7 +1090,10 @@ function cardCore(x){
 function buildCardNews(){
  const byNo=new Map();
  [...DC_POSTS,...DC_LEAKS].forEach(x=>{const id="dc:"+(x.no||x.url||x.title);if(!byNo.has(id))byNo.set(id,x)});
- const posts=[...byNo.values()].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0))).slice(0,12)
+ /* 사진이 카드에 바로 붙는 글만 카드뉴스에 올린다. 사진 없는 글(글만 있는 글·아직 못 가져온 글)은
+    정보공략/시즌정보 목록에는 그대로 있고, 사진이 수집된 뒤에야 카드로 뜬다. */
+ const posts=[...byNo.values()].filter(x=>(Array.isArray(x.images)?x.images:[]).some(dcImgOk))
+  .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0))).slice(0,12)
   .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,summary:dcPending(x)?"요약 준비 중":cardCore(x).text,titleOnly:cardCore(x).titleOnly,points:[],source:x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":"")),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),unverified:!!x.unofficial||/미확인/.test(x.summary||"")}));
  const now=Date.now();
  const events=(NEWS_EVENTS||[]).filter(e=>e&&e.title&&(!e.ends||new Date(e.ends)>now)).sort((a,b)=>new Date(b.starts||0)-new Date(a.starts||0)).slice(0,3)
@@ -1112,7 +1115,7 @@ function renderCardNews(){
   +'<h3>'+esc(x.title)+'</h3>'
   +(x.images&&x.images.length?'<div class="nc-images"><img class="nc-main-img" src="'+esc(x.images[0])+'" alt="원문 스크린샷" loading="lazy" referrerpolicy="no-referrer" data-card-image="'+i+'" onerror="this.closest(\'.nc-images\').style.display=\'none\'">'
     +(x.images.length>1?'<div class="nc-thumbs">'+x.images.map((u,n)=>'<img src="'+esc(u)+'" alt="스크린샷 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
-    :(x.raw?'<p class="nc-noimg">사진 수집 전 · 원문에서 바로 확인</p>':''))
+    :'')
   +'<p class="nc-summary">'+esc(x.summary)+'</p>'
   +(x.points&&x.points.length?'<p class="nc-meta">'+esc(x.points.join(" · "))+'</p>':'')
   +'<div class="nc-source">'+esc(x.source)+'</div>'

@@ -93,6 +93,10 @@ def fetch_post_body(no):
         f"https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no={no}",
         ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
            "Chrome/120 Safari/537.36 mho-helper")
+    if 'class="write_div"' not in page:
+        # 차단·빈 페이지를 "사진 없는 글"로 확정하면 images_checked가 남아
+        # 카드뉴스 사진이 영원히 안 붙는다. 실패로 보고 다음 수집에서 재시도한다.
+        raise ValueError("write_div 없음(차단/빈 페이지)")
     body = page.split('class="write_div"', 1)[-1]
     body = body.split('id="img_numbering-tmpl"', 1)[0]
     body = re.sub(r"<script.*?</script>|<style.*?</style>", "", body, flags=re.S|re.I)
@@ -141,9 +145,11 @@ def enrich_images(posts, budget=30):
                    key=lambda x: (x.get("date") or "", int(x["no"])),
                    reverse=True)
     filled = 0
+    attempts = 0
     for x in cands:
-        if filled >= budget:
+        if filled >= budget or attempts >= budget + 15:
             break
+        attempts += 1
         try:
             blocks, imgs = fetch_post_body(int(x["no"]))
         except Exception:
@@ -333,13 +339,14 @@ def main():
         news["dc_leaks"] = leaks
     elif news.get("dc_leaks"):
         leaks = news["dc_leaks"]
-    enrich_images(posts)
-    enrich_images(leaks)
+    # 카드뉴스는 사진 있는 글만 뜨므로, 새 글 사진 채우기가 수집의 필수 단계다.
+    img_filled = enrich_images(posts) + enrich_images(leaks)
     status["dc_recommend"] = ({"status": "error", "error": dc_errors[0]}
                               if dc_errors and not posts
                               else {"status": 200, "new_candidates": new_count,
                                     "pages": 10, "leak_pages": 15, "total": len(posts),
                                     "leak_new": leak_new, "leak_total": len(leaks),
+                                    "images_filled": img_filled,
                                     "leak_errors": leak_errors[:1]})
     any_ok = any(v.get("status") == 200 for v in status.values())
     news["last_attempt_at"] = now.isoformat(timespec="seconds")
