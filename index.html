@@ -2362,6 +2362,16 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 @media(max-width:380px){.news-card{min-height:420px;padding:17px}.news-card h3{font-size:22px}.news-card .nc-actions{grid-template-columns:1fr 1fr}.news-card .nc-actions .primary{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.cardnews-rail{scroll-behavior:auto}}
 </style>
+<style>
+.news-card{min-height:470px}
+.news-card .nc-images{margin:14px -4px 2px}
+.news-card .nc-images figure{margin:0}
+.news-card .nc-images img{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:16px;background:rgba(0,0,0,.28);cursor:zoom-in}
+.news-card .nc-images figcaption{margin-top:6px;color:var(--muted);font-size:12.5px;text-align:center}
+.news-card .nc-thumbs{display:flex;gap:7px;overflow-x:auto;padding:8px 1px 2px;scrollbar-width:none}
+.news-card .nc-thumbs img{width:74px;height:58px;object-fit:cover;border-radius:10px;flex:0 0 auto;cursor:pointer}
+.news-card .nc-shot-note{margin-top:14px;padding:12px 13px;border-radius:14px;background:color-mix(in srgb,var(--accent) 12%,transparent);font-size:14.5px;line-height:1.55}
+</style>
 </head>
 <body>
 <header>
@@ -2383,7 +2393,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <div class="team-row team-dr"><span class="team-label">DR</span><span class="team-names">동균 · 춘엽 · 영국 · 재봉 · 현진</span></div>
 <div class="team-row team-drc"><span class="team-label">DRC</span><span class="team-names">성이 · 우림 · 재홍 · 태준</span></div>
 </div>
-<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.29.194</span></p>
+<p class="fresh-line"><span id="freshAuto">최신화 확인 중</span><span aria-hidden="true">·</span><span>시즌1 진행 중 · 유미아 모집 1/22 11:59까지</span><span aria-hidden="true">·</span><span>v2026.12.29.195</span></p>
 <p id="webDownload" style="margin-top:12px"><button class="btn" id="webDownloadBtn" style="width:100%">안드로이드 앱 다운로드</button></p>
 <p id="iosHome" style="display:none;margin-top:12px"><button class="btn" id="iosHomeBtn" style="width:100%">아이폰 홈 화면에 추가하기</button></p>
 <script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);var w=document.getElementById("webDownload");if(standalone&&w)w.style.display="none";if(ios&&!standalone&&!window.MhoNative){var e=document.getElementById("iosHome");if(e)e.style.display="block";if(w)w.style.display="none";}})();</script>
@@ -2999,8 +3009,8 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <button data-tab="monsters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>도감</button>
 </nav>
 <div id="dockMenu" role="menu" aria-hidden="true"></div>
-<script src="data.js?v=2026.12.29.194"></script>
-<script src="app.js?v=2026.12.29.194"></script>
+<script src="data.js?v=2026.12.29.195"></script>
+<script src="app.js?v=2026.12.29.195"></script>
 <script src="runner.js?v=2026.12.29.192"></script>
 <script>
 (function(){
@@ -3109,7 +3119,7 @@ details.uni-fold[open]>summary::after{transform:rotate(90deg)}
 <p class="row"><button class="btn" id="updateNow">지금 새로고침</button><button class="btn ghost" id="updateLater">나중에</button></p></div>
 <script>
 (function(){
- var SITE_VERSION="2026.12.29.194", dismissed=null, appUpdateShown=false, appCheckBusy=false;
+ var SITE_VERSION="2026.12.29.195", dismissed=null, appUpdateShown=false, appCheckBusy=false;
  try{dismissed=localStorage.getItem("mho-dismissed-version")}catch(e){}
  function installedAppCode(){
   if(!window.MhoNative)return 0;
@@ -6034,7 +6044,7 @@ lastY=y;tick=false})},{passive:true});})();
 <script>
 /* ===== 릴리즈노트: 새 버전 처음 열 때 한 번, 상단 아이콘에서 다시 보기 ===== */
 (function(){
- var NOTES=[{v:"2026.12.29.194",d:"12월 29일",items:["신규 정보 카드뉴스를 개념글 첫 화면에 넣었어요 — 디시 새 글·데이터마이닝·이벤트·쿠폰 핵심 요약을 옆으로 휙휙 넘기며 보고, 공유·원문 열기도 카드에서 바로 돼요","안드로이드 새 소식 푸시알람은 기존처럼 약 4시간마다 확인해 하나로 묶어 보내고, 앱을 보고 있을 땐 최대 3건 요약만 떠요"]},{v:"2026.12.29.193",d:"12월 29일",items:["디시 새 글 11건(S1 속성별 빌드 세팅·익스트림 46 진오우거 3:34·삽화렌즈 애드온·필드 돌격 동반자 팁 본문 확인, 깨달음 표기 의혹·아케니아 툴팁 표기 의혹·유미아 오의 충전 초기화 제보, 생태9렙 필드·유탄차액 솔플·30찡오챌 삽화·랭킹창 삽화는 제목만 확인·미확인)을 넣었어요. 새 공식 공지·새 쿠폰은 없었고 수집기 checked_at은 10:15로 멈춰 있어요."]},{v:"2026.12.29.192",d:"12월 29일",items:["디시 새 글 8건(서폿동료 셋팅법·루가 베타 삽화 오의 데미지 본문 확인, 유미아 변신지속·차액 너프 롤백·찡오 IN50·필드 아룡종 긴급퀘·시즌0 삽화·스티리아 동료 버프는 제목만 확인·미확인)을 넣었어요. 수집기는 10:15에 다시 돌았고 새 공식 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.191",d:"12월 29일",items:["디시 새 글 6건(긴퀘 완화 체감·찡오 랭킹 장전 강화·유미아 삽화 버프/버그 제보 미확인)을 넣었어요. 공식 라운지 새 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.190",d:"12월 29일",items:["디시 새 글 7건(유미아 삽화 세팅·무한오의 세팅 본문 확인, 창화룡 삽화 미적용·유미아 병/리로드 강화 버그 제보·용속성 시즌1 교복은 제목만 확인·미확인)을 넣었어요. 공식 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.190",d:"12월 29일",items:["디시 새 글 정리: 쿠폰 THAIARRIVES1225(보상 미확인)·부패의 심연 목재 33개 채집(제목만 확인)·시즌1 마비/수면 무기 제보·삽화 그리기 스택 질문을 정보공략으로 옮겼어요."]},{v:"2026.12.28.188",d:"12월 28일",items:["디시 새 글 4건(현상금 미도리 날먹공략·편성에서 서폿 장비 바꾸기 팁·리오레우스 아종 삽화 유미아 검은병 미발동 제보·유미아 검모드 22323 주장)을 넣었어요. 제목만 확인한 글과 공식 확인 전 제보는 미확인으로 표시했어요."]},
+ var NOTES=[{v:"2026.12.29.195",d:"12월 29일",items:["카드뉴스 요약을 덜 압축하고, 원문 스크린샷이 수집된 글은 카드 안에서 크게 보여줘요. 이미지가 수집 안 된 글은 원문 스크린샷 크게 보기 버튼으로 앱 안 원문에서 바로 확인할 수 있어요"]},{v:"2026.12.29.194",d:"12월 29일",items:["신규 정보 카드뉴스를 개념글 첫 화면에 넣었어요 — 디시 새 글·데이터마이닝·이벤트·쿠폰 핵심 요약을 옆으로 휙휙 넘기며 보고, 공유·원문 열기도 카드에서 바로 돼요","안드로이드 새 소식 푸시알람은 기존처럼 약 4시간마다 확인해 하나로 묶어 보내고, 앱을 보고 있을 땐 최대 3건 요약만 떠요"]},{v:"2026.12.29.193",d:"12월 29일",items:["디시 새 글 11건(S1 속성별 빌드 세팅·익스트림 46 진오우거 3:34·삽화렌즈 애드온·필드 돌격 동반자 팁 본문 확인, 깨달음 표기 의혹·아케니아 툴팁 표기 의혹·유미아 오의 충전 초기화 제보, 생태9렙 필드·유탄차액 솔플·30찡오챌 삽화·랭킹창 삽화는 제목만 확인·미확인)을 넣었어요. 새 공식 공지·새 쿠폰은 없었고 수집기 checked_at은 10:15로 멈춰 있어요."]},{v:"2026.12.29.192",d:"12월 29일",items:["디시 새 글 8건(서폿동료 셋팅법·루가 베타 삽화 오의 데미지 본문 확인, 유미아 변신지속·차액 너프 롤백·찡오 IN50·필드 아룡종 긴급퀘·시즌0 삽화·스티리아 동료 버프는 제목만 확인·미확인)을 넣었어요. 수집기는 10:15에 다시 돌았고 새 공식 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.191",d:"12월 29일",items:["디시 새 글 6건(긴퀘 완화 체감·찡오 랭킹 장전 강화·유미아 삽화 버프/버그 제보 미확인)을 넣었어요. 공식 라운지 새 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.190",d:"12월 29일",items:["디시 새 글 7건(유미아 삽화 세팅·무한오의 세팅 본문 확인, 창화룡 삽화 미적용·유미아 병/리로드 강화 버그 제보·용속성 시즌1 교복은 제목만 확인·미확인)을 넣었어요. 공식 공지·새 쿠폰은 없었어요."]},{v:"2026.12.29.190",d:"12월 29일",items:["디시 새 글 정리: 쿠폰 THAIARRIVES1225(보상 미확인)·부패의 심연 목재 33개 채집(제목만 확인)·시즌1 마비/수면 무기 제보·삽화 그리기 스택 질문을 정보공략으로 옮겼어요."]},{v:"2026.12.28.188",d:"12월 28일",items:["디시 새 글 4건(현상금 미도리 날먹공략·편성에서 서폿 장비 바꾸기 팁·리오레우스 아종 삽화 유미아 검은병 미발동 제보·유미아 검모드 22323 주장)을 넣었어요. 제목만 확인한 글과 공식 확인 전 제보는 미확인으로 표시했어요."]},
    {v:"2026.12.28.187",d:"12월 28일",items:["디시 새 글 9건(버전당 루타코인 수급 계산·새 시즌 1코스트 삽화 연금 불가 제보·브릭스 무예 4세트 주장·헤비보우건 15강 무기 분석·강력탄 장전 속도·긴퀘 변경·불뱀장어 락온 버그·무소과금 뽑기 운용·둥지 약점 표시 설명)을 넣었어요. 세부 수치가 이미지 중심인 글은 미확인으로 표시했어요."]},
    {v:"2026.12.28.186",d:"12월 28일",items:["디시 새 글 7건(유미아 삽화 추천·리오레우스 아종 유미아 삽화 제보·내염장비 팁·동반자 돌격 의견·잠수함 패치 영상·무과금 뽑기 의견·융정화 S 아이콘 팁)을 넣었어요. 융광종 토벌 도스쟈그라스는 오늘 04:59 종료됐고 교환은 1월 1일 04:59까지예요."]},
    {v:"2026.12.28.185",d:"12월 28일",items:["디시 새 정보글 4건(용회암 채집 정보·일섭 연속조사 상위 구성·수인족 구출 팁·환경생물 금관작 리젠)과 데이터마이닝 1건(시즌1 삽화 오의 융정화 무시 옵션, 비공식)을 넣었어요","휘광의 결정 교환이 12/25 21:00부터 트랄리에게서 시작된 것과 시즌0 한정 삽화 채색·리롤 재화 전부 반환(레벨업 제외)으로 낡은 표기를 고쳤어요","융광종 토벌 도스쟈그라스는 12/28 04:59 종료로 정리했어요(보상 교환은 1/1 04:59까지)"]},

@@ -1079,19 +1079,19 @@ const CARD_SEEN_KEY="mho-cardnews-seen-v1",CARD_ALERT_KEY="mho-cardnews-alert-at
 let cardNewsItems=[],cardNewsIndex=0;
 function cardText(v,max){const t=String(v||"").replace(/\s+/g," ").trim();return t.length>max?t.slice(0,max-1).trim()+"…":t}
 function cardPoints(x){
- if(Array.isArray(x.points)&&x.points.length)return x.points.slice(0,3).map(v=>cardText(v,92));
- return String(x.summary||x.detail||"").split(/(?<=[.。])\s+/).map(v=>v.trim()).filter(v=>v.length>8).slice(0,3).map(v=>cardText(v,92));
+ if(Array.isArray(x.points)&&x.points.length)return x.points.slice(0,3).map(v=>cardText(v,150));
+ return String(x.summary||x.detail||"").split(/(?<=[.。])\s+/).map(v=>v.trim()).filter(v=>v.length>8).slice(0,3).map(v=>cardText(v,150));
 }
 function buildCardNews(){
  const byNo=new Map();
  [...DC_POSTS,...DC_LEAKS].forEach(x=>{const id="dc:"+(x.no||x.url||x.title);if(!byNo.has(id))byNo.set(id,x)});
  const posts=[...byNo.values()].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0))).slice(0,12)
-  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,summary:dcPending(x)?"요약 준비 중이에요. 원문에서 먼저 확인해 주세요.":cardText(x.summary,210),points:dcPending(x)?[]:cardPoints(x),source:x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":"")),url:x.url,raw:x,unverified:!!x.unofficial||/미확인/.test(x.summary||"")}));
+  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,summary:dcPending(x)?"요약 준비 중이에요. 원문에서 먼저 확인해 주세요.":cardText(x.summary,380),points:dcPending(x)?[]:cardPoints(x),source:x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":"")),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),unverified:!!x.unofficial||/미확인/.test(x.summary||"")}));
  const now=Date.now();
  const events=(NEWS_EVENTS||[]).filter(e=>e&&e.title&&(!e.ends||new Date(e.ends)>now)).sort((a,b)=>new Date(b.starts||0)-new Date(a.starts||0)).slice(0,3)
-  .map(e=>({id:"event:"+e.title,kind:e.kind||"이벤트·공지",title:e.title,summary:cardText(e.detail||e.reward||"진행 중인 이벤트예요.",210),points:[e.reward?"보상: "+e.reward:"",e.ends?"종료: "+fmtDate(e.ends):""].filter(Boolean),source:"공식·공개 출처 정리"+(e.srcLang?" · "+e.srcLang:""),url:e.src||"",event:e}));
+  .map(e=>({id:"event:"+e.title,kind:e.kind||"이벤트·공지",title:e.title,summary:cardText(e.detail||e.reward||"진행 중인 이벤트예요.",380),points:[e.reward?"보상: "+e.reward:"",e.ends?"종료: "+fmtDate(e.ends):""].filter(Boolean),source:"공식·공개 출처 정리"+(e.srcLang?" · "+e.srcLang:""),url:e.src||"",event:e}));
  const coupons=(typeof COUPONS!=="undefined"?COUPONS:[]).filter(c=>c[2]!=="invalid").slice(0,2)
-  .map(c=>({id:"coupon:"+c[0],kind:"쿠폰",title:c[0],summary:cardText(c[1],210),points:["이벤트 센터 → 코드 교환에서 입력","보상·한국 서버 적용은 카드 문구를 확인"],source:"쿠폰 목록 · 미확인 표기는 직접 확인 필요",url:"",coupon:c[0],unverified:/미확인/.test(c[1])}));
+  .map(c=>({id:"coupon:"+c[0],kind:"쿠폰",title:c[0],summary:cardText(c[1],380),points:["이벤트 센터 → 코드 교환에서 입력","보상·한국 서버 적용은 카드 문구를 확인"],source:"쿠폰 목록 · 미확인 표기는 직접 확인 필요",url:"",coupon:c[0],unverified:/미확인/.test(c[1])}));
  return [...posts,...events,...coupons];
 }
 function cardSeenIds(){try{const v=JSON.parse(localStorage.getItem(CARD_SEEN_KEY)||"null");return Array.isArray(v)?v:null}catch(e){return null}}
@@ -1105,16 +1105,19 @@ function renderCardNews(){
  rail.innerHTML=cardNewsItems.length?cardNewsItems.map((x,i)=>'<article class="news-card" data-card-index="'+i+'">'
   +'<div class="nc-top"><span class="chip hot">'+esc(x.kind)+'</span>'+(!seenSet.has(x.id)?'<span class="chip hot">NEW</span>':'')+(x.unverified?'<span class="chip">미확인 포함</span>':'')+'<span class="chip">'+(i+1)+' / '+cardNewsItems.length+'</span></div>'
   +'<h3>'+esc(x.title)+'</h3><p class="nc-summary">'+esc(x.summary)+'</p>'
+  +(x.images&&x.images.length?'<div class="nc-images"><figure><img src="'+esc(x.images[0])+'" alt="원문 스크린샷 1" loading="lazy" referrerpolicy="no-referrer" data-card-image="'+i+'" onerror="this.closest(\'.nc-images\').style.display=\'none\'"><figcaption>원문 스크린샷 · 눌러서 원문에서 크게 보기'+(x.images.length>1?' · 총 '+x.images.length+'장':'')+'</figcaption></figure>'+(x.images.length>1?'<div class="nc-thumbs">'+x.images.map((u,n)=>'<img src="'+esc(u)+'" alt="원문 스크린샷 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" data-card-image="'+i+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
+    :(x.raw?'<div class="nc-shot-note">스크린샷으로 설명하는 글일 수 있어요. 아래 <b>원문 스크린샷 크게 보기</b>를 누르면 앱 안 원문에서 그림까지 바로 볼 수 있어요.</div>':''))
   +(x.points.length?'<ul class="nc-points">'+x.points.map(v=>'<li>'+esc(v)+'</li>').join("")+'</ul>':'')
   +'<div class="nc-source">출처 · '+esc(x.source)+'</div>'
   +'<div class="nc-actions"><button type="button" class="primary" data-card-share="'+i+'">공유</button>'
-  +(x.raw?'<button type="button" data-card-detail="'+i+'">요약 자세히</button>':x.event?'<button type="button" data-card-event="'+i+'">이벤트 보기</button>':'<button type="button" data-card-copy="'+i+'">쿠폰 복사</button>')
+  +(x.raw?'<button type="button" data-card-detail="'+i+'">원문 스크린샷 크게 보기</button>':x.event?'<button type="button" data-card-event="'+i+'">이벤트 보기</button>':'<button type="button" data-card-copy="'+i+'">쿠폰 복사</button>')
   +(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">원문 ›</a>':'<button type="button" data-card-read="'+i+'">읽음 표시</button>')
   +'</div></article>').join(""):'<article class="news-card"><h3>새 카드가 아직 없어요</h3><p class="nc-summary">새 글이나 공지가 들어오면 핵심 요약 카드로 여기에 떠요.</p></article>';
  const dots=$("cardNewsDots");if(dots)dots.innerHTML=cardNewsItems.map((_,i)=>'<i class="'+(i===cardNewsIndex?"on":"")+'"></i>').join("");
  const count=$("cardNewsCount");if(count)count.textContent=cardNewsItems.length?((cardNewsIndex+1)+" / "+cardNewsItems.length+(unseen.length?" · 새 카드 "+unseen.length+"개":"")):"";
  const prev=$("cardNewsPrev"),next=$("cardNewsNext");
  if(prev)prev.disabled=cardNewsIndex<=0;if(next)next.disabled=cardNewsIndex>=cardNewsItems.length-1;
+ rail.querySelectorAll("[data-card-image]").forEach(img=>img.onclick=()=>{const x=cardNewsItems[+img.dataset.cardImage];markCardSeen(x.id,false);openDc([x.raw],0)});
  rail.querySelectorAll("[data-card-share]").forEach(b=>b.onclick=()=>shareCardNews(cardNewsItems[+b.dataset.cardShare],b));
  rail.querySelectorAll("[data-card-detail]").forEach(b=>b.onclick=()=>{const x=cardNewsItems[+b.dataset.cardDetail];markCardSeen(x.id,false);openDc([x.raw],0)});
  rail.querySelectorAll("[data-card-event]").forEach(b=>b.onclick=()=>{markCardSeen(cardNewsItems[+b.dataset.cardEvent].id,false);goTab("events")});
