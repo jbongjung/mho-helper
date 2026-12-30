@@ -1103,6 +1103,26 @@ function buildCardNews(){
  return [...posts,...events,...coupons];
 }
 function cardSeenIds(){try{const v=JSON.parse(localStorage.getItem(CARD_SEEN_KEY)||"null");return Array.isArray(v)?v:null}catch(e){return null}}
+/* 배지 조건: 아직 안 본 새 카드 수. 카드를 화면에서 실제로 보면(탭 진입·넘기기) 그 카드만 읽음 처리돼
+   배지가 하나씩 줄고, 다 보면 사라진다. 예전엔 공유·원문 버튼을 눌러야만 사라졌다. */
+function cardNewsVisible(){const p=$("sub-dc-cards");return curTab==="dc"&&!!p&&p.classList.contains("on")&&document.visibilityState!=="hidden"}
+function updateCardBadge(){
+ const seen=new Set(cardSeenIds()||[]),unseen=cardNewsItems.filter(x=>!seen.has(x.id));
+ const badge=$("cardNewsBadge");if(badge){badge.hidden=!unseen.length;badge.textContent=unseen.length>9?"9+":String(unseen.length)}
+ const count=$("cardNewsCount");if(count&&cardNewsItems.length)count.textContent=(cardNewsIndex+1)+" / "+cardNewsItems.length+(unseen.length?" · 새 카드 "+unseen.length+"개":"");
+}
+function markVisibleCardSeen(){
+ if(!cardNewsVisible())return;
+ const x=cardNewsItems[cardNewsIndex];if(!x)return;
+ let seen=cardSeenIds()||[];if(seen.includes(x.id))return;
+ seen.push(x.id);try{localStorage.setItem(CARD_SEEN_KEY,JSON.stringify(seen.slice(-300)))}catch(e){}
+ updateCardBadge();
+}
+window.openCardNews=function(){
+ goTab("dc");
+ const btn=document.querySelector('.seg[data-seg="dc"] button[data-sub="cards"]');if(btn)btn.click();
+ setTimeout(()=>{const p=$("sub-dc-cards");if(p)p.scrollIntoView({behavior:"smooth",block:"start"});markVisibleCardSeen()},80);
+};
 function renderCardNews(){
  const rail=$("cardNewsRail");if(!rail)return;
  cardNewsItems=buildCardNews();
@@ -1148,6 +1168,7 @@ function renderCardNews(){
    alertBox.onclick=open;alertBox.onkeydown=e=>{if(e.key==="Enter")open()};
   }
  }
+ setTimeout(markVisibleCardSeen,60);
 }
 function markCardSeen(id,rerender=true){
  let seen=cardSeenIds()||[];if(!seen.includes(id))seen.push(id);
@@ -1169,19 +1190,23 @@ function moveCardNews(dir){
  const rail=$("cardNewsRail");if(!rail||!cardNewsItems.length)return;
  cardNewsIndex=Math.min(cardNewsItems.length-1,Math.max(0,cardNewsIndex+dir));
  const card=rail.children[cardNewsIndex];if(card)rail.scrollTo({left:card.offsetLeft-rail.offsetLeft,behavior:"smooth"});
- renderCardNewsDots();
+ renderCardNewsDots();setTimeout(markVisibleCardSeen,450);
 }
 function renderCardNewsDots(){
  const dots=$("cardNewsDots");if(dots)[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cardNewsIndex));
- const count=$("cardNewsCount");if(count&&cardNewsItems.length)count.textContent=(cardNewsIndex+1)+" / "+cardNewsItems.length;
+ updateCardBadge();
  const prev=$("cardNewsPrev"),next=$("cardNewsNext");
  if(prev)prev.disabled=cardNewsIndex<=0;if(next)next.disabled=cardNewsIndex>=cardNewsItems.length-1;
 }
 document.addEventListener("DOMContentLoaded",()=>{
  const rail=$("cardNewsRail"),prev=$("cardNewsPrev"),next=$("cardNewsNext");
  if(prev)prev.onclick=()=>moveCardNews(-1);if(next)next.onclick=()=>moveCardNews(1);
- if(rail){let ticking=false;rail.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const cards=[...rail.children];if(!cards.length)return;let best=0,bestDist=1e9;cards.forEach((c,i)=>{const d=Math.abs((c.offsetLeft-rail.offsetLeft)-rail.scrollLeft);if(d<bestDist){bestDist=d;best=i}});cardNewsIndex=best;renderCardNewsDots()})},{passive:true})}
- if(location.hash==="#cards"){goTab("dc");const btn=document.querySelector('.seg[data-seg="dc"] button[data-sub="cards"]');if(btn)btn.click()}
+ if(rail){let ticking=false,seenTimer=null;rail.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const cards=[...rail.children];if(!cards.length)return;let best=0,bestDist=1e9;cards.forEach((c,i)=>{const d=Math.abs((c.offsetLeft-rail.offsetLeft)-rail.scrollLeft);if(d<bestDist){bestDist=d;best=i}});cardNewsIndex=best;renderCardNewsDots();clearTimeout(seenTimer);seenTimer=setTimeout(markVisibleCardSeen,350)})},{passive:true})}
+ document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>setTimeout(markVisibleCardSeen,80)));
+ document.querySelectorAll('.seg[data-seg="dc"] button').forEach(b=>b.addEventListener("click",()=>setTimeout(markVisibleCardSeen,80)));
+ document.addEventListener("visibilitychange",()=>setTimeout(markVisibleCardSeen,80));
+ if(location.hash==="#cards")window.openCardNews();
+ window.addEventListener("hashchange",()=>{if(location.hash==="#cards")window.openCardNews()});
 });
 
 function renderDcPosts(){
