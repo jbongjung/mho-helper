@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T02:30:09+09:00",
+ "checked_at": "2026-12-30T17:33:49+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -8,8 +8,8 @@
   },
   "gamewith_latest": {
    "status": 200,
-   "bytes": 458723,
-   "hash": "30a74f74f3065f05"
+   "bytes": 468651,
+   "hash": "3f630c6640388d34"
   },
   "gamenavi_events": {
    "status": 200,
@@ -24,7 +24,7 @@
   "gamewith_monsters": {
    "status": 200,
    "bytes": 576756,
-   "hash": "9be68ef73f9bc5d9"
+   "hash": "1053b0f664f3d2c7"
   },
   "gamewith_adventurers": {
    "status": 200,
@@ -33,8 +33,8 @@
   },
   "gamewith_best_builds": {
    "status": 200,
-   "bytes": 533534,
-   "hash": "812b8ff468b118ef"
+   "bytes": 534113,
+   "hash": "48bac0097b226d72"
   },
   "gamewith_hero_build": {
    "status": 200,
@@ -56,16 +56,43 @@
    "bytes": 579858,
    "hash": "89148a32946a4260"
   },
+  "gamewith_tier": {
+   "status": 200,
+   "bytes": 360000,
+   "hash": "b48906afc7a8a1a5"
+  },
+  "gamewith_buddy_tier": {
+   "status": 200,
+   "bytes": 336301,
+   "hash": "7f0c151ad7d0b331"
+  },
+  "gamewith_coupons": {
+   "status": 200,
+   "bytes": 196249,
+   "hash": "d2848bff77b2e136"
+  },
+  "gamewith_dailies": {
+   "status": 200,
+   "bytes": 209526,
+   "hash": "15eae19351ac4f4d"
+  },
+  "gamewith_endemic": {
+   "status": 200,
+   "bytes": 390320,
+   "hash": "2d98051090c09aa4"
+  },
   "dc_recommend": {
    "status": 200,
    "new_candidates": 0,
    "pages": 10,
    "leak_pages": 15,
-   "total": 175,
-   "leak_new": 1,
-   "leak_total": 33,
-   "images_filled": 49,
-   "leak_errors": []
+   "total": 200,
+   "leak_new": 0,
+   "leak_total": 32,
+   "images_filled": 0,
+   "leak_errors": [
+    "HTTP Error 403: Forbidden"
+   ]
   }
  },
  "events": [
@@ -834,6 +861,102 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 44496,
+   "title": "유미아 세팅 가이드 v1",
+   "date": "2026-12-30",
+   "recommend": "13",
+   "category": "정보",
+   "summary": "유미아 세팅 가이드. 장비는 융광 상대 용속7·융광활성1·불굴3·회심격3(17강 시 멸망의 격류6)과 비융광 범용 연격강화7(리로드 강화가 도끼모드 검은병 충전에 안 먹는 문제 때문, 17강 시 집중-정신통일6) 두 벌을 권해요. 삽화는 4·3·3·1·1에 코어 루가 베타(용속성+15%), 4코 이블조 회심·회심, 3코 진오우거/창화룡, 1코 공명·무예 회심·회심, 채색은 용속성 공격력 우선. 오의 충전 삽화는 최소 30% 이상 맞춰야 효용이 나와 무리하지 말라는 분석이에요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44496",
+   "images": []
+  },
+  {
+   "no": 44504,
+   "title": "유미아 깨달음 가이드",
+   "date": "2026-12-30",
+   "recommend": "7",
+   "category": "정보",
+   "summary": "유미아 깨달음 우선순위 가이드(실험 기반 아님·참고용). 오의 충전 세팅은 지원 연계 쿨 40초와 오의 지속 최대 45초가 맞아 지속 증가보다 피해 증가(기운이 넘쳐 37% > 기운 파열 3스택 ≥ 기운 보충)를, 속성 피해 세팅·멀티는 오의 지속 증가(정말 무리)를 우선하라고 해요. 훈련장 수치로 오의 막타 58,000 vs 검은 표식 폭발 100,000을 제시해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44504",
+   "images": []
+  },
+  {
+   "no": 44436,
+   "title": "[애드온] 아이루 v1.0.0",
+   "date": "2026-12-30",
+   "recommend": "3",
+   "category": "일반",
+   "summary": "화면 OCR로 삽화 옵션 점수를 합산해 보여주는 삽화 감정소와, 목표 장비 소재를 계산하는 수렵 수첩이 합쳐진 안드로이드 애드온 아이루 v1.0.0(폴드·플립용 0.3.1B 별도) 배포 글. 게임 파일·서버·기기 조작은 하지 않는다고 밝히지만 공식 허용 프로그램은 아니어서 사용 책임은 본인에게 있어요. 다운로드 기한은 1/5까지로 적혀 있어요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44436",
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44593,
+   "title": "유미아 익스 흑디 세미 무한 오의",
+   "date": "2026-12-30",
+   "recommend": "2",
+   "category": "일반",
+   "summary": "유미아로 익스트림 흑디에서 세미 무한 오의를 쓰는 플레이 영상 기록 글. 오의 회전 세팅 참고용이에요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44593",
+   "images": []
+  },
+  {
+   "no": 44420,
+   "title": "긴퀘 빨리 끝내는 팁",
+   "date": "2026-12-30",
+   "recommend": "2",
+   "category": "일반",
+   "summary": "긴급 의뢰(긴퀘) 빨리 끝내는 팁. 필드 퀘스트부터 밀고 끝나면 바로 긴퀘를 구입해 반복하고, 둥지 퀘스트는 같은 퀘스트가 최소 2개 이상 겹칠 때만 깨는 방식이에요. 작성자는 평소보다 2배 빨리 끝났다고 해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44420",
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44597,
+   "title": "리오아종 스토리 진행 안된다는 사람들 이거 함 봐보셈",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "리오레우스 아종 스토리 진행이 안 된다는 사람들에게 확인해 보라고 스크린샷을 제시한 글. 진행 불가 상황과 관련된 화면을 보여줘요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44597",
+   "images": []
+  },
+  {
+   "no": 44421,
+   "title": "익스찡오 3분.",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "익스트림 진오우거 3분 클리어 기록 글. 본문이 이미지 위주라 편성과 순서는 미확인이라 원문에서 확인하세요. (2026-12-30 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44421",
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44395,
+   "title": "뭐야 돈 표기방식 언제바뀌었냐",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "재화 표기가 K·M 같은 영문 단위에서 한글 단위 표기로 바뀐 것을 발견한 글. 댓글에서는 재접속 후 적용된다는 반응이 있어요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44395",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b324e0c0f239f78f9b6dacb798e0946b297\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c2192f3411609a6dc54b41c71f5774b9cd2667809cdbd142fb58063a90b4968648c497d4588e2d8e"
+    },
+    {
+     "t": "K로 뜨던거 한글로 뜨네\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c2192f3411609a6dc54b41c71f5774b9cd2667809cdbd142fb58063a90b4968648c497d4588e2d8e"
+   ]
+  },
+  {
    "no": 44609,
    "title": "찡오 글섭 1위파티",
    "date": "2026-12-30",
@@ -854,26 +977,6 @@
    "category": "일반",
    "summary": "익스트림 진오우거에서 프레야가 유미아보다 클리어 타임이 더 빠르다는 비교 글. 세부 수치·세팅은 본문에 없어 미확인이라 참고만 하세요. (2026-12-30 본문 확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44598",
-   "images": []
-  },
-  {
-   "no": 44597,
-   "title": "리오아종 스토리 진행 안된다는 사람들 이거 함 봐보셈",
-   "date": "2026-12-30",
-   "recommend": "1",
-   "category": "일반",
-   "summary": "리오레우스 아종 스토리 진행이 안 된다는 사람들에게 확인해 보라고 스크린샷을 제시한 글. 진행 불가 상황과 관련된 화면을 보여줘요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44597",
-   "images": []
-  },
-  {
-   "no": 44593,
-   "title": "유미아 익스 흑디 세미 무한 오의",
-   "date": "2026-12-30",
-   "recommend": "2",
-   "category": "일반",
-   "summary": "유미아로 익스트림 흑디에서 세미 무한 오의를 쓰는 플레이 영상 기록 글. 오의 회전 세팅 참고용이에요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44593",
    "images": []
   },
   {
@@ -937,26 +1040,6 @@
    "category": "일반",
    "summary": "멀티에서 케레스+유미아+아케니아 조합이면 유미아 딜량이 케레스보다 훨씬 높고, 아케니아 없이 프레야를 넣으면 케레스 딜량이 더 높다는 실측 주장 글. 수치 캡처는 없어 방향성만 참고하세요. (2026-12-30 본문 확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44523",
-   "images": []
-  },
-  {
-   "no": 44504,
-   "title": "유미아 깨달음 가이드",
-   "date": "2026-12-30",
-   "recommend": "7",
-   "category": "정보",
-   "summary": "유미아 깨달음 우선순위 가이드(실험 기반 아님·참고용). 오의 충전 세팅은 지원 연계 쿨 40초와 오의 지속 최대 45초가 맞아 지속 증가보다 피해 증가(기운이 넘쳐 37% > 기운 파열 3스택 ≥ 기운 보충)를, 속성 피해 세팅·멀티는 오의 지속 증가(정말 무리)를 우선하라고 해요. 훈련장 수치로 오의 막타 58,000 vs 검은 표식 폭발 100,000을 제시해요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44504",
-   "images": []
-  },
-  {
-   "no": 44496,
-   "title": "유미아 세팅 가이드 v1",
-   "date": "2026-12-30",
-   "recommend": "13",
-   "category": "정보",
-   "summary": "유미아 세팅 가이드. 장비는 융광 상대 용속7·융광활성1·불굴3·회심격3(17강 시 멸망의 격류6)과 비융광 범용 연격강화7(리로드 강화가 도끼모드 검은병 충전에 안 먹는 문제 때문, 17강 시 집중-정신통일6) 두 벌을 권해요. 삽화는 4·3·3·1·1에 코어 루가 베타(용속성+15%), 4코 이블조 회심·회심, 3코 진오우거/창화룡, 1코 공명·무예 회심·회심, 채색은 용속성 공격력 우선. 오의 충전 삽화는 최소 30% 이상 맞춰야 효용이 나와 무리하지 말라는 분석이에요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44496",
    "images": []
   },
   {
@@ -1055,17 +1138,6 @@
    "images": []
   },
   {
-   "no": 44436,
-   "title": "[애드온] 아이루 v1.0.0",
-   "date": "2026-12-30",
-   "recommend": "3",
-   "category": "일반",
-   "summary": "화면 OCR로 삽화 옵션 점수를 합산해 보여주는 삽화 감정소와, 목표 장비 소재를 계산하는 수렵 수첩이 합쳐진 안드로이드 애드온 아이루 v1.0.0(폴드·플립용 0.3.1B 별도) 배포 글. 게임 파일·서버·기기 조작은 하지 않는다고 밝히지만 공식 허용 프로그램은 아니어서 사용 책임은 본인에게 있어요. 다운로드 기한은 1/5까지로 적혀 있어요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44436",
-   "images": [],
-   "images_checked": true
-  },
-  {
    "no": 44427,
    "title": "채집셋 공유",
    "date": "2026-12-30",
@@ -1073,28 +1145,6 @@
    "category": "일반",
    "summary": "채집용 세팅 공유 글. 본문이 이미지 위주라 구성 세부사항은 미확인이라 원문 스크린샷에서 확인하세요. (2026-12-30 제목만 확인·미확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44427",
-   "images": [],
-   "images_checked": true
-  },
-  {
-   "no": 44421,
-   "title": "익스찡오 3분.",
-   "date": "2026-12-30",
-   "recommend": "1",
-   "category": "일반",
-   "summary": "익스트림 진오우거 3분 클리어 기록 글. 본문이 이미지 위주라 편성과 순서는 미확인이라 원문에서 확인하세요. (2026-12-30 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44421",
-   "images": [],
-   "images_checked": true
-  },
-  {
-   "no": 44420,
-   "title": "긴퀘 빨리 끝내는 팁",
-   "date": "2026-12-30",
-   "recommend": "2",
-   "category": "일반",
-   "summary": "긴급 의뢰(긴퀘) 빨리 끝내는 팁. 필드 퀘스트부터 밀고 끝나면 바로 긴퀘를 구입해 반복하고, 둥지 퀘스트는 같은 퀘스트가 최소 2개 이상 겹칠 때만 깨는 방식이에요. 작성자는 평소보다 2배 빨리 끝났다고 해요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44420",
    "images": [],
    "images_checked": true
   },
@@ -1107,29 +1157,6 @@
    "summary": "용암 화산 전망대 10레벨에 필요한 용회암 개수가 72개라는 글. 전망대 올릴 계획이면 용회암 리젠 주기와 같이 챙기세요. (2026-12-30 본문 확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44417",
    "images": []
-  },
-  {
-   "no": 44395,
-   "title": "뭐야 돈 표기방식 언제바뀌었냐",
-   "date": "2026-12-30",
-   "recommend": "1",
-   "category": "일반",
-   "summary": "재화 표기가 K·M 같은 영문 단위에서 한글 단위 표기로 바뀐 것을 발견한 글. 댓글에서는 재접속 후 적용된다는 반응이 있어요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44395",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b324e0c0f239f78f9b6dacb798e0946b297\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c2192f3411609a6dc54b41c71f5774b9cd2667809cdbd142fb58063a90b4968648c497d4588e2d8e"
-    },
-    {
-     "t": "K로 뜨던거 한글로 뜨네\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c2192f3411609a6dc54b41c71f5774b9cd2667809cdbd142fb58063a90b4968648c497d4588e2d8e"
-   ]
   },
   {
    "no": 44398,
@@ -4461,6 +4488,7 @@
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
  "changed_sources": [
+  "gamewith_latest",
   "gamewith_monsters",
   "gamewith_best_builds"
  ],
@@ -5408,5 +5436,5 @@
    ]
   }
  ],
- "last_attempt_at": "2026-12-30T02:30:09+09:00"
+ "last_attempt_at": "2026-12-30T17:33:49+09:00"
 }
