@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T17:33:49+09:00",
+ "checked_at": "2026-12-30T21:00:20+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -860,6 +860,106 @@
  ],
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
+  {
+   "no": 44694,
+   "title": "잠행격추 타이밍 놓친거 섬광벌레로도 꺼내진다",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "잠행 격추 타이밍을 놓쳐도 섬광벌레로 꺼낼 수 있어요. 뿔이 들어가기 전에 쏘면 대경직, 늦게 쏘면 현기증 상태로 꺼내기만 된다고 해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44694",
+   "images": []
+  },
+  {
+   "no": 44684,
+   "title": "16등급이 1월11일에 열리네",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "장비 16등급은 2027-01-11, 17등급은 2027-01-18에 열린다고 해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44684",
+   "images": []
+  },
+  {
+   "no": 44669,
+   "title": "둥지사냥에서 긴급퀘 2개 깨짐",
+   "date": "2026-12-30",
+   "recommend": "11",
+   "category": "정보",
+   "summary": "볼가노스 둥지 퀘스트 ‘너무 숙성된 구운 생선’에 안쟈나프 긴급퀘 ‘분노의 심판’이 등장해, 안쟈나프를 먼저 잡으면 두 퀘스트를 동시에 완료할 수 있음을 실험으로 확인했어요. 효율은 미확인이라 참고만 하세요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44669",
+   "images": []
+  },
+  {
+   "no": 44661,
+   "title": "29일 무점검 패치 내용",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "12월 29일 21:00 무점검 패치 정리예요. 재화 단위 만/억 표시, 시즌 재능 강화(융정억제 확산 +4초, 유전/집중 쿨타임 35→25초 등), 오류 수정, S0 광요코인 1개당 제니 200 우편 반환이 포함됐어요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44661",
+   "images": []
+  },
+  {
+   "no": 44658,
+   "title": "스포) 찐 에알다 삽화 완전 정리",
+   "date": "2026-12-30",
+   "recommend": "5",
+   "category": "정보",
+   "summary": "에알다 삽화 정리예요(스포일러 주의). 베타 용속+20%는 필수, 알파는 크리티컬 샬/가드 무기에서 애매하고, 화·수·뇌 속성 코어는 약 2% 이득이라고 해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44658",
+   "images": []
+  },
+  {
+   "no": 44645,
+   "title": "다이빙하는법",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "정보",
+   "summary": "끝에 섰다가 앞으로 가면 다이빙이 된다는 영상 설명 글. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44645",
+   "images": []
+  },
+  {
+   "no": 44634,
+   "title": "유미아 서브로 쓸때 메인 삽화",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "정보",
+   "summary": "유미아를 서브로 쓸 때 메인 삽화를 이미지로 제시한 글(삽화 이름은 본문 텍스트로 미확인). 나머지는 새 용속+무예 섞기를 권해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44634",
+   "images": []
+  },
+  {
+   "no": 44632,
+   "title": "업적작 하는 게이들 주목",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "페페로 라도 노히트 업적 공략. 평타 원거리 유지, 쉴 때 2평3, 2스킬 3충전 후 에이비+오의+섬광벌레 반복을 권해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44632",
+   "images": []
+  },
+  {
+   "no": 44624,
+   "title": "창화룡 다음 안넘어가지는 게이들 봐라",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "창화룡 이후 진행이 안 넘어갈 때 퀘스트 추적을 변경하고 게임을 껐다 재접속하면 컷신을 스킵하고 다음 퀘스트로 넘어간다고 해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44624",
+   "images": []
+  },
+  {
+   "no": 44619,
+   "title": "이제 나비 ㅈㄴ빨리잡아지네",
+   "date": "2026-12-30",
+   "recommend": "7",
+   "category": "일반",
+   "summary": "시즌1 패치 후 글라이딩으로 날아가 나비를 빨리 잡는 영상을 보여준 글. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44619",
+   "images": []
+  },
   {
    "no": 44496,
    "title": "유미아 세팅 가이드 v1",
@@ -4288,215 +4388,6 @@
     }
    ],
    "images": []
-  },
-  {
-   "no": 42280,
-   "title": "일퀘 늘어남",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42280",
-   "category": "일반",
-   "summary": "일일 퀘스트가 늘어났다는 시즌1 변화 제보. 본문이 차단돼 늘어난 항목은 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "일일 퀘스트 증가 제보 (미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "일일 퀘스트가 늘어났다는 시즌1 변화 제보. 본문이 차단돼 늘어난 항목은 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42275,
-   "title": "어제 중요 이슈 요약",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42275",
-   "category": "개념글",
-   "summary": "시즌1 개막 전날·당일 중요 이슈를 정리한 개념글. 본문이 차단돼 세부 내용은 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "어제 중요 이슈 요약 개념글 (본문 미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 개념글 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "시즌1 개막 전날·당일 중요 이슈를 정리한 개념글. 본문이 차단돼 세부 내용은 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42273,
-   "title": "[공지] 시즌 0 삽화 리롤 사용 시 재화 반환 관련 안내",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42273",
-   "category": "소식",
-   "summary": "시즌0 삽화 리롤에 쓴 재화 반환 안내 소식 글. 12/24 업데이트로 시즌0 한정 고룡 삽화(루가 에알다·크샬다오라·네르기간테)의 채색·리롤에 쓴 붓·제니 전부가 반환 대상이 됐고, 레벨업 재화는 제외예요. 시즌1 개막 뒤 메일로 순차 지급됩니다. (GameWith 2026-12-27 확인)",
-   "points": [
-    "시즌0 한정 삽화 채색·리롤 붓/제니 전부 반환, 레벨업 제외, 메일 순차 지급"
-   ],
-   "source": "디시인사이드 소식 글 + GameWith 최신 업데이트 (2026-12-28 점검 확인)",
-   "body": [
-    {
-     "t": "시즌0 삽화 리롤에 쓴 재화 반환 안내 소식 글. 12/24 업데이트로 시즌0 한정 고룡 삽화(루가 에알다·크샬다오라·네르기간테)의 채색·리롤에 쓴 붓·제니 전부가 반환 대상이 됐고, 레벨업 재화는 제외예요. 시즌1 개막 뒤 메일로 순차 지급됩니다. (GameWith 2026-12-27 확인)"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": "42266",
-   "title": "익스 몇개 바뀐거",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42266",
-   "category": "일반",
-   "summary": "시즌1 익스트림 변경점 유저 실측 정리. 융광종 리오레우스는 맵이 일반 맵으로 바뀌고 메테오 패턴이 사라진 듯하며 체력이 줄었고, 디아블로스 아종은 체감이 약 20% 줄고 음폭탄이 많아져 쉬워졌다고 해요. 신규 도도가마루는 불 완전 내성·섬광으로 돌진 끊기, 볼가노스는 섬광을 쓰면 멀리 도망가 딜타임이 안 나오니 불로 몸을 녹이기, 진오우거는 원거리가 압도적으로 편하다는 내용이에요. 공식 수치가 아닌 유저 체감이에요.",
-   "points": [
-    "융광종 리오레우스 맵 변경·메테오 삭제 추정·체력 감소",
-    "디아블로스 아종 체력 약 20% 감소 체감, 음폭탄 증가",
-    "도도가마루 불 내성, 볼가노스 섬광 주의, 진오우거 원거리 추천"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 04:49 점검, 본문 확인·유저 실측)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259a3d4d0c0bb4add1a311162ff967621fb4\">\n1. 융광 리오레우스\n맵이 일반 리오레우스 맵으로 바뀜\n메테오 패턴도 사라진듯 함\n체력 줄어들음\n2.융광종 레이기에나\n낙석없이도 무난하게 깨는거보면\n체력 줄어든거 말고 다른 점은 없는듯\n3.융광종 라도발킨\n자주 안해봐서 차이점을 잘모르겠지만\n체력 조금 줄어든듯\n4. 디아블로스 아종\n체감상피가 20퍼 가까이 줄어서 낙석없이 해도 됨\n협동 10만만 나와도 클리어됨\n주변에 음폭탄 많아지고 음폭탄 무효도 안돼서 더 쉬워짐\n5. 융광종 디아블로스 아종\n바닥 균열생기면서 광격기 넣는 기술하나 생김\n체력 10퍼정도 줄인듯\n+새로나온 애들\n1.도도가마론\n직선으로 바닥훑으면서 돌진하는거랑\n불덩어리 뱉는 패턴밖에 특이한거 없음\n바닥 훑는 거리가 꽤 되기 때문에 멀티에서는 원거리들은 근거리들을 위해 섬광으로 끊어주자\n또 불덩어리 주변에 많이 뱉는 패턴도 근거리들을 위해서 섬광으로 끊어주자\n불속성 완전 내성에 체력도 많아서 시간 오래걸린다\n불덩이에 한번에 죽는거만 아니면 그렇게 어렵지 않다\n2.볼가노스\n왠만해서는 섬광을 쓰지말자\n섬광먹으면 뒤돌아서 엄청 멀리 가버린 다음에 땅으로 들어가서\n나왔다 불덩이 뱉고 들어가기를 3번 반복한다\n딜타임이 안나온다\n멀티에서는 불속성 친구 한명 데려가서 몸 녹여야한다\n솔플이면 미도리나 프레야 동료로\n이놈도 체력이 많지만 음폭탄도 있고 패턴이 그리 어렵지는 않아서\n시간만 잡아먹지 못깰정도는 아니다\n3.진오우거\n이거는 원거리가 압도적으로 편하다\n근거리는 패턴이 많아서 어렵다\n원거리하면 가끔 달려오는 건지 공격모션인지 헷갈리는 돌진모션만 조심\n랭킹하는 익스트림도 많이 해볼테니 익숙해지면 쉬울듯\n위에 두놈들보다 체력이 적어서 원거리로만 해도 1,2분 남기고 클리어 가능\n<script"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42244,
-   "title": "찡오 이벤트 교환",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42244",
-   "category": "일반",
-   "summary": "진오우거 이벤트 교환 관련 유저 글. 본문이 차단돼 교환 우선순위는 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "진오우거 이벤트 교환 (세부 미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "진오우거 이벤트 교환 관련 유저 글. 본문이 차단돼 교환 우선순위는 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": "42230",
-   "title": "긴퀘 쉬워진건 모르겠는데 보상 몇개 남았는지 보이는건 편해졌네",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42230",
-   "category": "정보",
-   "summary": "긴급 의뢰(긴퀘) 화면에서 보상 몇 개를 먹었고 몇 개 남았는지 표시되게 바뀌었다는 정보글. 중간에 끄고 돌아와도 남은 횟수를 셀 수 있어요.",
-   "points": [
-    "긴급 의뢰 보상 획득·잔여 개수 표시"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 04:49 점검, 본문 확인)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d259a384b0c0b31c524cc5cf76295287ed63d\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37204a8c034e966da9a5df4ebf319f0e20fde3b90633ceafe529950aed67b4446377517dfe71320ee4eab806599ee4893db09de5c9aa8a86"
-    },
-    {
-     "t": "하다가 중간에 끄고 딴거 하고 오면 몇번 더먹어야되는지 기억안나서 계속 돌았는데\n이제 몇개씩 먹었는지 보이네\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37204a8c034e966da9a5df4ebf319f0e20fde3b90633ceafe529950aed67b4446377517dfe71320ee4eab806599ee4893db09de5c9aa8a86"
-   ]
-  },
-  {
-   "no": "42181",
-   "title": "삽화 붓 관련 글",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42181",
-   "category": "일반",
-   "summary": "삽화 붓 관련 정보 글 무리 중 하나예요. 본문이 차단돼 제목만 확인했으니 세부 내용은 원문 확인이 필요해 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 00:49 점검, 제목만 확인·본문 차단)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2599334a0c0a8458085af071d97bedfcfb\">\n무~~~조건 시즌 삽화에 4속공이상 붙을 때까지 무한 리롤해서 속성별로 시즌삽화 5개 만들어놓고 남은 거를 다른 곳에 투자\n그러고 나서 시즌 말에 삽화에 쓰인 붓과 제니 일부 환불해준다 공지뜨면 리롤한 것도 돌려주냐고 무한 문의\n리터칭 한 건 안 돌려준다고 공지&답변 와도 징징대며 이미 써버린 붓 어떡하냐고 책임지라고 무한 문의, 0시즌 때는 돌려줬는데 초심 잃었냐며 무한 문의\n이러면 2시즌에 리터칭한 거까지 돌려줄거다 무조건 이렇게 하도록\n보라색 루가 2속뎀 5개 건지면 속성별로 4속공 띄워야징\n<script"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": "42142",
-   "title": "동반자 호감도 10 선물 주의",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42142",
-   "category": "일반",
-   "summary": "동반자 호감도 10 단계 선물 관련 주의 글. 본문이 차단돼 제목만 확인했으니 세부 내용은 원문 확인이 필요해 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 00:49 점검, 제목만 확인·본문 차단)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d25993f490c0afb391bcb5f2b24fc4b5986\">\n개씨발 뭔가했네\n<script"
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": "42112",
-   "title": "크리스마스 선물",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42112",
-   "category": "개념글",
-   "summary": "크리스마스 선물 관련 개념글. 본문이 차단돼 제목만 확인했으니 보상·수령 방법은 원문 확인이 필요해 미확인으로 표시해요.",
-   "points": [
-    "미확인 — 원문에서 세부 확인 필요"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 00:49 점검, 제목만 확인·본문 차단)",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d25993a490c0a9158965854a123a6b468d9\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f7cbbbbba4821cd8e0d599c1e8640750eecf125ce1aceb757810f83ea9dccc00d7b58a"
-    },
-    {
-     "t": "시발 3연속 픽뚫이라니 BM 줜나 맵다\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce691228f3fcefe04581b0a0cd616393527f7cbbbbba4821cd8e0d599c1e8640750eecf125ce1aceb757810f83ea9dccc00d7b58a"
-   ]
-  },
-  {
-   "no": 41369,
-   "title": "유미아 vs 케레스 2편 익스융광도스기르오스",
-   "date": "2026-12-25",
-   "recommend": "15",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=41369",
-   "category": "정보",
-   "summary": "시즌1 개막일 유미아 vs 케레스 비교 2편. 둘 다 풀돌, 동료는 스티리아·브릭스·프레야로 익스 융광종 도스기르오스를 토벌했는데 케레스가 약 15% 빨리 잡았다는 유저 실측이에요. 유미아 숙련도 차이도 감안해야 하고, 공식 평가가 아니에요.",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d269b3d420c0c08342be4d8c48040bc9da5\">\n세팅은 이전 글 참고해주셈\n이번엔 둘 다 풀돌 상태로 익스 융광종 도스기르오스 토벌 영상을 쪄봤다.\n동료 모험가는 스티리아, 브릭스, 프레야로 진행\n1. 케레스\n2. 유미아\n총평\n케레스가 15% 정도 빨리 토벌했다.\n유미아가 익숙하지 않아서 그런 문제도 있겠지만\n그것도 감안해도 케레스가 전혀 밀리지 않는다\n티~미 이시발련들아\n- dc official App\n<script"
-    }
-   ],
-   "images": [],
-   "points": [
-    "풀돌 실측: 케레스가 약 15% 빠름 (유저 1인 측정)",
-    "유미아 숙련도 변수 있음 — 확정 티어 아님"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 정보 글 (2026-12-25 시즌1 개막 후 확인)"
   }
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
