@@ -1107,55 +1107,84 @@ function cardCore(x){
    새로 뽑은 주소는 출처 없이도 움짤 파일이 바로 받아와졌다. 볼가노스·
    시즌 수련 그림은 움짤이 아니라 jpg였고 낡은 토큰 때문에 움짤로 오인됐다.
    그래서 로고가 뜨면 앱 1.38이 원문 페이지를 몰래 열어 새 그림 주소를
-   뽑아 주고, 웹은 그 주소로 바꿔 카드 안에서 움짤만 재생한다. */
+   뽑아 주고, 웹은 그 주소로 바꿔 카드 안에서 움짤만 재생한다.
+   2026-12-31 03:00 폰 확인: 움짤 자리에 사진(jpg)만 떴다. 추출 목록의
+   순서·개수가 저장 목록과 어긋나면 인덱스만으로는 jpg가 움짤 자리에
+   들어간다. 그래서 앱 1.39는 후보 파일 앞부분을 직접 확인해 실제
+   형식(gif/jpg/mp4)을 같이 넘기고, 웹은 움짤 자리에는 gif/mp4로
+   확인된 파일만 넣는다. jpg가 움짤 자리에 들어가는 일은 없다. */
 function dcIsLogoImg(img){return !!img&&img.naturalWidth===550&&img.naturalHeight===350}
-function dcNativeGifOk(){try{return !!(window.MhoNative&&typeof MhoNative.getVersionCode==="function"&&MhoNative.getVersionCode()>=39&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
+function dcNativeGifOk(){try{return !!(window.MhoNative&&typeof MhoNative.getVersionCode==="function"&&MhoNative.getVersionCode()>=40&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
 const dcFreshCache={},dcFreshPending={};
 function dcPostNo(x){return String((x&&x.raw&&x.raw.no)||(x&&x.no)||"")}
 function dcRequestFresh(x){
  const no=dcPostNo(x);if(!no||!dcNativeGifOk()||dcFreshCache[no]||dcFreshPending[no])return;
  dcFreshPending[no]=Date.now();
- try{MhoNative.resolveDcImages(no)}catch(e){delete dcFreshPending[no]}
- setTimeout(()=>{if(dcFreshPending[no]&&!dcFreshCache[no]){delete dcFreshPending[no];dcFreshCache[no]=[];dcApplyFresh(no,[])}},20000);
+ const expected=(x.images||[]).length;
+ try{MhoNative.resolveDcImages(no,expected)}catch(e){delete dcFreshPending[no]}
+ setTimeout(()=>{if(dcFreshPending[no]&&!dcFreshCache[no]){delete dcFreshPending[no];dcFreshCache[no]=[];dcApplyFresh(no,[])}},30000);
 }
-function dcFreshUrl(x,idx){
- const urls=dcFreshCache[dcPostNo(x)];
- if(!urls||!urls.length)return "";
- return urls[idx]||(urls.length===1?urls[0]:"");
+function dcFreshEntry(x,idx,ord){
+ const list=dcFreshCache[dcPostNo(x)];
+ if(!list||!list.length)return null;
+ const gifs=list.filter(e=>e.t==="gif"||e.t==="mp4");
+ const at=list[idx]||null;
+ /* 움짤 자리(ord>=0)에는 gif/mp4로 확인된 파일만. 인덱스 자리가
+    jpg면 추출 순서가 어긋난 것이므로 gif 목록에서 ord번째를 쓴다. */
+ if(ord!=null&&ord>=0){
+  if(at&&(at.t==="gif"||at.t==="mp4"))return at;
+  if(gifs[ord])return gifs[ord];
+  if(at&&!at.t&&list.length>idx)return at;
+  return null;
+ }
+ return at||(list.length===1?list[0]:null);
 }
-function dcApplyFresh(no,urls){
+function dcGifOrd(x,idx){
+ const g=(x.gifImages||x.gif_images||[]);
+ const u=(x.images||[])[idx];
+ const n=g.indexOf(u);
+ return n>=0?n:-1;
+}
+function dcFreshMediaHtml(entry,cls,extra){
+ if(entry.t==="mp4")return '<video class="'+cls+'" src="'+esc(entry.u)+'" autoplay muted loop playsinline preload="auto" '+extra+'></video>';
+ return '<img class="'+cls+'" src="'+esc(entry.u)+'" alt="원문 움짤" loading="eager" referrerpolicy="no-referrer" '+extra+'>';
+}
+function dcApplyFresh(no,list){
  document.querySelectorAll('[data-dc-gif-post="'+no+'"]').forEach(el=>{
   const idx=+el.dataset.dcGifIdx||0;
-  const u=urls[idx]||(urls.length===1?urls[0]:"");
-  if(u){
-   const img=document.createElement("img");
-   img.className=el.className.replace("nc-gif-note","nc-main-img").replace("dc-gif-note","")||"nc-main-img";
-   img.src=u;img.alt="원문 움짤";img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
-   img.dataset.dcGifPost=no;img.dataset.dcGifIdx=idx;img.dataset.dcFresh="1";
-   if(el.dataset.cardImage!=null)img.dataset.cardImage=el.dataset.cardImage;
-   if(el.dataset.cardImgIdx!=null)img.dataset.cardImgIdx=el.dataset.cardImgIdx;
-   img.addEventListener("load",()=>{if(dcIsLogoImg(img))img.outerHTML=dcGifNoteHtml()});
-   el.replaceWith(img);
-  }else if(el.tagName!=="IMG"){
+  const ord=el.dataset.dcGifOrd!=null?+el.dataset.dcGifOrd:-1;
+  const entry=dcFreshEntry({no},idx,ord>=0?ord:null);
+  if(entry){
+   const cls=el.className.replace("nc-gif-note","nc-main-img").replace("dc-gif-note","").trim()||"nc-main-img";
+   const holder=document.createElement("div");
+   holder.innerHTML=dcFreshMediaHtml(entry,cls,'data-dc-gif-post="'+esc(no)+'" data-dc-gif-idx="'+idx+'" data-dc-fresh="1"'
+     +(el.dataset.cardImage!=null?' data-card-image="'+el.dataset.cardImage+'"':"")
+     +(el.dataset.cardImgIdx!=null?' data-card-img-idx="'+el.dataset.cardImgIdx+'"':""));
+   const media=holder.firstChild;
+   if(media.tagName==="IMG")media.addEventListener("load",()=>{if(dcIsLogoImg(media))media.outerHTML=dcGifNoteHtml()});
+   el.replaceWith(media);
+  }else if(el.tagName!=="IMG"&&el.tagName!=="VIDEO"){
    el.outerHTML=dcGifNoteHtml();
   }
  });
 }
 window.__mhoDcImages=function(no,urls){
- no=String(no||"");urls=Array.isArray(urls)?urls.filter(dcImgOk):[];
- dcFreshCache[no]=urls;delete dcFreshPending[no];
- dcApplyFresh(no,urls);
+ no=String(no||"");
+ const list=(Array.isArray(urls)?urls:[]).map(e=>typeof e==="string"?{u:e,t:""}:{u:String((e&&e.u)||""),t:String((e&&e.t)||"")}).filter(e=>dcImgOk(e.u)&&e.t!=="logo");
+ dcFreshCache[no]=list;delete dcFreshPending[no];
+ dcApplyFresh(no,list);
 };
-function dcGifNoteHtml(){let cur="";try{if(window.MhoNative&&typeof MhoNative.getVersion==="function")cur=MhoNative.getVersion()}catch(e){}if(dcNativeGifOk())return '<div class="nc-gif-note">움짤을 못 받아왔어요<span>앱 '+(cur||"1.38")+' 최신인데도 새 그림 주소를 못 뽑았어요. 원문·사진에서 봐주세요</span></div>';return '<div class="nc-gif-note">움짤만 바로 재생돼요<span>앱 1.38로 업데이트하면 카드 안에서 움짤만 재생돼요'+(cur?' (지금 앱 '+cur+')':'')+'</span></div>'}
+function dcGifNoteHtml(){let cur="";try{if(window.MhoNative&&typeof MhoNative.getVersion==="function")cur=MhoNative.getVersion()}catch(e){}if(dcNativeGifOk())return '<div class="nc-gif-note">움짤을 못 받아왔어요<span>앱 '+(cur||"1.39")+' 최신인데도 새 그림 주소를 못 뽑았어요. 원문·사진에서 봐주세요</span></div>';return '<div class="nc-gif-note">움짤만 바로 재생돼요<span>앱 1.39로 업데이트하면 카드 안에서 움짤만 재생돼요'+(cur?' (지금 앱 '+cur+')':'')+'</span></div>'}
 function dcGifPlaceholderHtml(x,idx,cls){
  const no=dcPostNo(x);
- return '<div class="'+(cls||"nc-gif-note")+'" data-dc-gif-post="'+esc(no)+'" data-dc-gif-idx="'+idx+'">움짤 불러오는 중<span>새 그림 주소를 뽑고 있어요</span></div>';
+ return '<div class="'+(cls||"nc-gif-note")+'" data-dc-gif-post="'+esc(no)+'" data-dc-gif-idx="'+idx+'" data-dc-gif-ord="'+dcGifOrd(x,idx)+'">움짤 불러오는 중<span>새 그림 주소를 뽑고 있어요</span></div>';
 }
 function cardMainHtml(x,i,idx){
  const u=x.images[idx];
- const fresh=dcFreshUrl(x,idx);
- if(fresh)return '<img class="nc-main-img" src="'+esc(fresh)+'" alt="원문 움짤" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-image="'+i+'" data-card-img-idx="'+idx+'" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="'+idx+'" data-dc-fresh="1">';
- if((x.gifImages||[]).includes(u)&&dcNativeGifOk()){dcRequestFresh(x);return dcGifPlaceholderHtml(x,idx,"nc-gif-note")}
+ const ord=dcGifOrd(x,idx);
+ const fresh=dcFreshEntry(x,idx,ord>=0?ord:null);
+ if(fresh&&(ord<0||fresh.t==="gif"||fresh.t==="mp4"||!fresh.t))return dcFreshMediaHtml(fresh,"nc-main-img",'data-card-image="'+i+'" data-card-img-idx="'+idx+'" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="'+idx+'" data-dc-fresh="1"');
+ if((x.gifImages||[]).includes(u)&&dcNativeGifOk()){if(dcFreshCache[dcPostNo(x)])return dcGifNoteHtml();dcRequestFresh(x);return dcGifPlaceholderHtml(x,idx,"nc-gif-note")}
  return '<img class="nc-main-img" '+(i<3?'src="':'data-src="')+esc(u)+'" alt="원문 스크린샷" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-image="'+i+'" data-card-img-idx="'+idx+'" onerror="this.closest(\'.nc-images\').style.display=\'none\'">';
 }
 function bindCardMain(card,x,i){
@@ -1332,7 +1361,7 @@ function openDc(list,i){
  const x=(list||DC_POSTS)[i];if(!x)return;
  const dcImgs=(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,16);
  const gifImgs=Array.isArray(x.gif_images)?x.gif_images:[];
- const imgFig=(u,n)=>{const fresh=dcFreshUrl(x,n);if(fresh)return '<figure><img src="'+esc(fresh)+'" alt="원문 움짤 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="'+n+'" data-dc-fresh="1"><figcaption>움짤 '+(n+1)+'</figcaption></figure>';if(gifImgs.includes(u)&&dcNativeGifOk()){dcRequestFresh(x);return '<figure>'+dcGifPlaceholderHtml(x,n,"dc-gif-note")+'<figcaption>움짤 '+(n+1)+'</figcaption></figure>'}return '<figure><img src="'+esc(u)+'" alt="원문 그림 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" data-dc-img="'+esc(u)+'" data-dc-img-idx="'+n+'"><figcaption>그림 '+(n+1)+'</figcaption></figure>'};
+ const imgFig=(u,n)=>{const ord=gifImgs.indexOf(u);const fresh=dcFreshEntry(x,n,ord>=0?ord:null);if(fresh&&(ord<0||fresh.t==="gif"||fresh.t==="mp4"||!fresh.t))return '<figure>'+dcFreshMediaHtml(fresh,"",'data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="'+n+'" data-dc-fresh="1"')+'<figcaption>'+(ord>=0?"움짤 ":"그림 ")+(n+1)+'</figcaption></figure>';if(gifImgs.includes(u)&&dcNativeGifOk()){if(dcFreshCache[dcPostNo(x)])return '<figure>'+dcGifNoteHtml()+'<figcaption>움짤 '+(n+1)+'</figcaption></figure>';dcRequestFresh(x);return '<figure>'+dcGifPlaceholderHtml(x,n,"dc-gif-note")+'<figcaption>움짤 '+(n+1)+'</figcaption></figure>'}return '<figure><img src="'+esc(u)+'" alt="원문 그림 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" data-dc-img="'+esc(u)+'" data-dc-img-idx="'+n+'"><figcaption>그림 '+(n+1)+'</figcaption></figure>'};
  const imgsHtml=dcImgs.length?'<div class="dc-imgs">'+dcImgs.map(imgFig).join("")+'</div>':"";
  const bodyHtml='<iframe class="dc-frame" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  const pending=dcPending(x);
