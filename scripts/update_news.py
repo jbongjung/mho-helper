@@ -25,6 +25,12 @@ SOURCES = {
     "gamewith_gacha": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/gacha-rates-and-pity",
     "gamewith_visage": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/visage-guide",
     "mho_planner": "https://grasscat1204.github.io/MHO-calculator/",
+    # 고정 데이터(티어·동반자·쿠폰·숙제·환경생물)도 출처가 바뀌면 감지되게 (2026-12-30 전체 점검)
+    "gamewith_tier": "https://gamewith.ai/monster-hunter-outlanders/en/articles/adventurer-tier-list",
+    "gamewith_buddy_tier": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/buddy-tier-list",
+    "gamewith_coupons": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/redeem-codes",
+    "gamewith_dailies": "https://gamewith.ai/monster-hunter-outlanders/ko/articles/daily-and-weekly-checklist",
+    "gamewith_endemic": "https://gamewith.ai/monster-hunter-outlanders/ko/endemic-life",
 }
 DC_EXCLUDE = {41181, 28151, 37502, 37500, 37775, 37747, 38769, 38850, 39650}  # 37502·37500·37775는 질문성, 37747은 디자인 감상이라 제외  # 38769·38850·41181은 S1 질문성 글이라 제외, 28151은 정보 말머리지만 갤러리 운영 드라마 글이라 제외, 39650은 유출 여부 질문글이라 제외
 DC_KEYWORDS = ["공략", "정리", "가이드", "정보", "티어", "세팅", "빌드", "알아보자",

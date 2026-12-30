@@ -279,9 +279,9 @@ function renderEvents(){
   $("urgent").innerHTML='<div class="banner event-hero" role="button" tabindex="0" onclick="goEvent('+urgentIdx+')" onkeydown="if(event.key===\'Enter\')goEvent('+urgentIdx+')"'+(bg?' style="background-image:linear-gradient(90deg,rgba(12,6,4,.88) 30%,rgba(12,6,4,.35) 65%,rgba(12,6,4,.05)),url('+bg[0]+');background-position:0 0,'+bg[1]+';background-size:100% 100%,'+(bg[2]||'cover')+'"':"")+'><div><b>'+esc(urgent.title)+'</b><div class="banner-sub">'+sub+'</div></div></div>';}
  const pin=$("seasonPin");
  if(pin){
-  const meta=(typeof APP_META!=="undefined")?APP_META:{seasonEnds:"2026-12-25T04:59:00+09:00",seasonName:"시즌 0"};
+  const meta=(typeof APP_META!=="undefined")?APP_META:{seasonEnds:"2027-02-19T04:59:00+09:00",seasonName:"시즌1"};
   const ends=new Date(meta.seasonEnds);
-  if(ends>Date.now()){
+  if(ends>Date.now()&&ends-Date.now()<14*864e5){
    const soon=live.filter(e=>e.ends&&new Date(e.ends)<=ends);
    pin.innerHTML='<p class="sec-title">'+esc(meta.seasonName)+' 종료 전 챙길 것 · '+esc(ddayText(meta.seasonEnds))+'</p>'
     +'<div class="group season-pin">'
