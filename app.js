@@ -321,6 +321,20 @@ function renderEvents(){
    b.textContent=ok?"복사됨":"복사 실패";setTimeout(()=>b.textContent="복사",1200)});
 }
 
+
+// 뽑기 시뮬레이터 배너는 진행 중 모집 이벤트에서 자동으로 가져온다 (고정 목록이면 모집 교체 때 낡는다)
+function syncSimBanners(){
+ const sel=$("simBanner");if(!sel||!NEWS_EVENTS)return;
+ const now=Date.now(),seen=new Set(),opts=[];
+ NEWS_EVENTS.filter(e=>e&&e.kind==="모집"&&e.reward&&!e.ended&&(!e.ends||new Date(e.ends)>now)&&(()=>{const st=eventStart(e);return !st||new Date(st)<=now})())
+  .sort((x,y)=>new Date(x.ends||0)-new Date(y.ends||0))
+  .forEach(e=>{if(seen.has(e.reward))return;seen.add(e.reward);opts.push([e.reward,e.title])});
+ if(!opts.length)return;
+ const cur=sel.value;
+ sel.innerHTML=opts.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>').join("")+'<option value="">상시 모집</option>';
+ sel.value=opts.some(o=>o[0]===cur)?cur:opts[0][0];
+}
+
 // 과금
 function renderCalc(){
  const ruta=+$("calcRuta").value||0,ticket=+$("calcTicket").value||0,pity=Math.min(119,+$("calcPity").value||0);
@@ -1270,7 +1284,7 @@ fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).
  const changed=(n.changed_sources&&n.changed_sources.length)?" · 변경 "+n.changed_sources.length+"곳":"";
  const fa=$("freshAuto");if(fa)fa.textContent=String(n.checked_at||"").replace("T"," ").slice(5,16)+" KST"+(ageH>12?" · 오래됨":"");
  $("newsFresh").textContent=String(n.checked_at||"").replace("T"," ").slice(0,16)+" KST"+stale+changed;
- renderEvents();renderCardNews()}).catch(()=>{});renderBudget();renderPacks();renderSpend();renderChars();renderVisage();renderHero();
+ renderEvents();renderCardNews();syncSimBanners()}).catch(()=>{});renderBudget();renderPacks();renderSpend();renderChars();renderVisage();renderHero();
 setInterval(()=>{renderTasks();renderEvents()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderTasks();renderEvents()}});
 
