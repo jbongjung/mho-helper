@@ -1108,19 +1108,21 @@ function cardCore(x){
    움짤을 직접 받아와 카드에서 바로 재생하고, 그게 안 되는 환경
    (브라우저·옛 앱)에서는 로고 대신 안내만 보여준다. */
 function dcIsLogoImg(img){return !!img&&img.naturalWidth===550&&img.naturalHeight===350}
-function dcNativeGifOk(){try{return !!(window.MhoNative&&typeof MhoNative.getVersionCode==="function"&&MhoNative.getVersionCode()>=37)}catch(e){return false}}
+function dcNativeGifOk(){try{return !!(window.MhoNative&&typeof MhoNative.getVersionCode==="function"&&MhoNative.getVersionCode()>=38)}catch(e){return false}}
 /* 움짤은 원문 안내로 빼지 않는다. 앱이 디시 출처+쿠키를 붙여 직접 받아와
    카드에서 바로 재생하고(1.33부터 글 번호까지 넘겨 그 글 출처로 요청),
    그래도 로고가 오면(옛 앱·브라우저) 카드 안에 디시 원문을 그대로 띄워
    그 안에서 움짤이 재생되게 한다. */
 function dcGifSrc(x,u,idx){const no=(x&&x.raw&&x.raw.no)||(x&&x.no)||"";const sep=u.includes("?")?"&":"?";return u+sep+"mho=217"+(no?"&mho_post="+no+"&mho_idx="+(idx==null?0:idx):"")}
-/* 움짤만 떼어 재생: 디시 글 주소를 iframe으로 열되 앱 1.36이 그 문서 응답을
+/* 움짤만 떼어 재생: 디시 글 주소를 iframe으로 열되 앱 1.37이 그 문서 응답을
    움짤 그림 하나만 담은 HTML로 바꿔 준다. 문서 주소가 디시 글 주소라 그림
    요청에 디시 출처·쿠키가 자연히 붙어 원문 안에서와 같은 경로로 재생되고,
    광고·댓글·본문은 뜨지 않는다. 앱이 출처를 흉내 내 받아오는 방식은
    1.32~1.35 전부 로고만 돌아와 실패했다. */
-function dcGifFrameHtml(x,u,idx,cls,lazy){const no=(x&&x.raw&&x.raw.no)||(x&&x.no)||"";if(!no||!dcNativeGifOk())return dcGifNoteHtml();const src="https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no="+no+"&mho_gif=1&mho_img="+encodeURIComponent(u);return '<iframe class="'+(cls||"nc-gif-frame")+'" '+(lazy?'data-src="':'src="')+esc(src)+'" title="디시 움짤" loading="lazy" scrolling="no"></iframe>'}
-function dcGifNoteHtml(){let cur="";try{if(window.MhoNative&&typeof MhoNative.getVersion==="function")cur=MhoNative.getVersion()}catch(e){}if(dcNativeGifOk())return '<div class="nc-gif-note">움짤을 못 받아왔어요<span>앱 '+(cur||"1.36")+' 최신인데도 디시가 막았어요. 원문·사진에서 봐주세요</span></div>';return '<div class="nc-gif-note">움짤만 바로 재생돼요<span>앱 1.36으로 업데이트하면 카드 안에서 움짤만 재생돼요'+(cur?' (지금 앱 '+cur+')':'')+'</span></div>'}
+function dcGifFrameHtml(x,u,idx,cls,lazy){const no=(x&&x.raw&&x.raw.no)||(x&&x.no)||"";if(!no||!dcNativeGifOk())return dcGifNoteHtml();const src="https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no="+no+"&mho_gif=1&mho_idx="+(idx==null?0:idx)+"&mho_img="+encodeURIComponent(u);return '<iframe class="'+(cls||"nc-gif-frame")+'" '+(lazy?'data-src="':'src="')+esc(src)+'" title="디시 움짤" loading="lazy" scrolling="no"></iframe>'}
+function dcGifNoteHtml(){let cur="";try{if(window.MhoNative&&typeof MhoNative.getVersion==="function")cur=MhoNative.getVersion()}catch(e){}if(dcNativeGifOk())return '<div class="nc-gif-note">움짤을 못 받아왔어요<span>앱 '+(cur||"1.37")+' 최신인데도 디시가 막았어요. 원문·사진에서 봐주세요</span></div>';return '<div class="nc-gif-note">움짤만 바로 재생돼요<span>앱 1.37로 업데이트하면 카드 안에서 움짤만 재생돼요'+(cur?' (지금 앱 '+cur+')':'')+'</span></div>'}
+/* 움짤 프레임이 후보를 다 써도 로고만 오면 로고를 보여주지 않고 안내로 바꾼다. */
+window.addEventListener("message",e=>{if(e.data!=="mho-gif-failed")return;document.querySelectorAll("iframe.nc-gif-frame,iframe.dc-gif-frame").forEach(f=>{if(f.contentWindow===e.source)f.outerHTML=dcGifNoteHtml()})});
 function cardMainHtml(x,i,idx){
  const u=x.images[idx];
  if((x.gifImages||[]).includes(u))return dcGifFrameHtml(x,u,idx,"nc-gif-frame",i>=3);
