@@ -1,14 +1,14 @@
 {
- "checked_at": "2026-12-30T21:00:20+09:00",
+ "checked_at": "2026-12-31T02:15:42+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
-   "bytes": 233399,
+   "bytes": 233431,
    "hash": "3e10a92962ec9f6e"
   },
   "gamewith_latest": {
    "status": 200,
-   "bytes": 468651,
+   "bytes": 468671,
    "hash": "3f630c6640388d34"
   },
   "gamenavi_events": {
@@ -24,31 +24,31 @@
   "gamewith_monsters": {
    "status": 200,
    "bytes": 576756,
-   "hash": "1053b0f664f3d2c7"
+   "hash": "2e1f309af55abeae"
   },
   "gamewith_adventurers": {
    "status": 200,
-   "bytes": 270696,
+   "bytes": 270704,
    "hash": "fc7cce098ac11c02"
   },
   "gamewith_best_builds": {
    "status": 200,
    "bytes": 534113,
-   "hash": "48bac0097b226d72"
+   "hash": "6c0fc5ab23043e91"
   },
   "gamewith_hero_build": {
    "status": 200,
-   "bytes": 279348,
+   "bytes": 279356,
    "hash": "00db2445ffbd0c16"
   },
   "gamewith_gacha": {
    "status": 200,
-   "bytes": 195949,
+   "bytes": 195977,
    "hash": "b3b57b59320efac0"
   },
   "gamewith_visage": {
    "status": 200,
-   "bytes": 211745,
+   "bytes": 211849,
    "hash": "eb90fc1c905c23cd"
   },
   "mho_planner": {
@@ -58,27 +58,27 @@
   },
   "gamewith_tier": {
    "status": 200,
-   "bytes": 360000,
+   "bytes": 360739,
    "hash": "b48906afc7a8a1a5"
   },
   "gamewith_buddy_tier": {
    "status": 200,
-   "bytes": 336301,
+   "bytes": 336349,
    "hash": "7f0c151ad7d0b331"
   },
   "gamewith_coupons": {
    "status": 200,
-   "bytes": 196249,
+   "bytes": 196273,
    "hash": "d2848bff77b2e136"
   },
   "gamewith_dailies": {
    "status": 200,
-   "bytes": 209526,
+   "bytes": 209586,
    "hash": "15eae19351ac4f4d"
   },
   "gamewith_endemic": {
    "status": 200,
-   "bytes": 390320,
+   "bytes": 390328,
    "hash": "2d98051090c09aa4"
   },
   "dc_recommend": {
@@ -861,6 +861,164 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 44496,
+   "title": "유미아 세팅 가이드 v1",
+   "date": "2026-12-30",
+   "recommend": "13",
+   "category": "정보",
+   "summary": "유미아 세팅 가이드. 장비는 융광 상대 용속7·융광활성1·불굴3·회심격3(17강 시 멸망의 격류6)과 비융광 범용 연격강화7(리로드 강화가 도끼모드 검은병 충전에 안 먹는 문제 때문, 17강 시 집중-정신통일6) 두 벌을 권해요. 삽화는 4·3·3·1·1에 코어 루가 베타(용속성+15%), 4코 이블조 회심·회심, 3코 진오우거/창화룡, 1코 공명·무예 회심·회심, 채색은 용속성 공격력 우선. 오의 충전 삽화는 최소 30% 이상 맞춰야 효용이 나와 무리하지 말라는 분석이에요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44496",
+   "images": []
+  },
+  {
+   "no": 44669,
+   "title": "둥지사냥에서 긴급퀘 2개 깨짐",
+   "date": "2026-12-30",
+   "recommend": "11",
+   "category": "정보",
+   "summary": "볼가노스 둥지 퀘스트 ‘너무 숙성된 구운 생선’에 안쟈나프 긴급퀘 ‘분노의 심판’이 등장해, 안쟈나프를 먼저 잡으면 두 퀘스트를 동시에 완료할 수 있음을 실험으로 확인했어요. 효율은 미확인이라 참고만 하세요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44669",
+   "images": []
+  },
+  {
+   "no": 44619,
+   "title": "이제 나비 ㅈㄴ빨리잡아지네",
+   "date": "2026-12-30",
+   "recommend": "7",
+   "category": "일반",
+   "summary": "시즌1 패치 후 글라이딩으로 날아가 나비를 빨리 잡는 영상을 보여준 글. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44619",
+   "images": []
+  },
+  {
+   "no": 44504,
+   "title": "유미아 깨달음 가이드",
+   "date": "2026-12-30",
+   "recommend": "7",
+   "category": "정보",
+   "summary": "유미아 깨달음 우선순위 가이드(실험 기반 아님·참고용). 오의 충전 세팅은 지원 연계 쿨 40초와 오의 지속 최대 45초가 맞아 지속 증가보다 피해 증가(기운이 넘쳐 37% > 기운 파열 3스택 ≥ 기운 보충)를, 속성 피해 세팅·멀티는 오의 지속 증가(정말 무리)를 우선하라고 해요. 훈련장 수치로 오의 막타 58,000 vs 검은 표식 폭발 100,000을 제시해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44504",
+   "images": []
+  },
+  {
+   "no": 44658,
+   "title": "스포) 찐 에알다 삽화 완전 정리",
+   "date": "2026-12-30",
+   "recommend": "5",
+   "category": "정보",
+   "summary": "에알다 삽화 정리예요(스포일러 주의). 베타 용속+20%는 필수, 알파는 크리티컬 샬/가드 무기에서 애매하고, 화·수·뇌 속성 코어는 약 2% 이득이라고 해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44658",
+   "images": []
+  },
+  {
+   "no": 44436,
+   "title": "[애드온] 아이루 v1.0.0",
+   "date": "2026-12-30",
+   "recommend": "3",
+   "category": "일반",
+   "summary": "화면 OCR로 삽화 옵션 점수를 합산해 보여주는 삽화 감정소와, 목표 장비 소재를 계산하는 수렵 수첩이 합쳐진 안드로이드 애드온 아이루 v1.0.0(폴드·플립용 0.3.1B 별도) 배포 글. 게임 파일·서버·기기 조작은 하지 않는다고 밝히지만 공식 허용 프로그램은 아니어서 사용 책임은 본인에게 있어요. 다운로드 기한은 1/5까지로 적혀 있어요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44436",
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44593,
+   "title": "유미아 익스 흑디 세미 무한 오의",
+   "date": "2026-12-30",
+   "recommend": "2",
+   "category": "일반",
+   "summary": "유미아로 익스트림 흑디에서 세미 무한 오의를 쓰는 플레이 영상 기록 글. 오의 회전 세팅 참고용이에요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44593",
+   "images": []
+  },
+  {
+   "no": 44420,
+   "title": "긴퀘 빨리 끝내는 팁",
+   "date": "2026-12-30",
+   "recommend": "2",
+   "category": "일반",
+   "summary": "긴급 의뢰(긴퀘) 빨리 끝내는 팁. 필드 퀘스트부터 밀고 끝나면 바로 긴퀘를 구입해 반복하고, 둥지 퀘스트는 같은 퀘스트가 최소 2개 이상 겹칠 때만 깨는 방식이에요. 작성자는 평소보다 2배 빨리 끝났다고 해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44420",
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44684,
+   "title": "16등급이 1월11일에 열리네",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "장비 16등급은 2027-01-11, 17등급은 2027-01-18에 열린다고 해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44684",
+   "images": []
+  },
+  {
+   "no": 44634,
+   "title": "유미아 서브로 쓸때 메인 삽화",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "정보",
+   "summary": "유미아를 서브로 쓸 때 메인 삽화를 이미지로 제시한 글(삽화 이름은 본문 텍스트로 미확인). 나머지는 새 용속+무예 섞기를 권해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44634",
+   "images": []
+  },
+  {
+   "no": 44624,
+   "title": "창화룡 다음 안넘어가지는 게이들 봐라",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "창화룡 이후 진행이 안 넘어갈 때 퀘스트 추적을 변경하고 게임을 껐다 재접속하면 컷신을 스킵하고 다음 퀘스트로 넘어간다고 해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44624",
+   "images": []
+  },
+  {
+   "no": 44597,
+   "title": "리오아종 스토리 진행 안된다는 사람들 이거 함 봐보셈",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "리오레우스 아종 스토리 진행이 안 된다는 사람들에게 확인해 보라고 스크린샷을 제시한 글. 진행 불가 상황과 관련된 화면을 보여줘요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44597",
+   "images": []
+  },
+  {
+   "no": 44421,
+   "title": "익스찡오 3분.",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "익스트림 진오우거 3분 클리어 기록 글. 본문이 이미지 위주라 편성과 순서는 미확인이라 원문에서 확인하세요. (2026-12-30 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44421",
+   "images": [],
+   "images_checked": true
+  },
+  {
+   "no": 44395,
+   "title": "뭐야 돈 표기방식 언제바뀌었냐",
+   "date": "2026-12-30",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "재화 표기가 K·M 같은 영문 단위에서 한글 단위 표기로 바뀐 것을 발견한 글. 댓글에서는 재접속 후 적용된다는 반응이 있어요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44395",
+   "body": [
+    {
+     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b324e0c0f239f78f9b6dacb798e0946b297\">"
+    },
+    {
+     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c2192f3411609a6dc54b41c71f5774b9cd2667809cdbd142fb58063a90b4968648c497d4588e2d8e"
+    },
+    {
+     "t": "K로 뜨던거 한글로 뜨네\n<script"
+    }
+   ],
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c2192f3411609a6dc54b41c71f5774b9cd2667809cdbd142fb58063a90b4968648c497d4588e2d8e"
+   ],
+   "gif_images": [],
+   "gif_checked": true
+  },
+  {
    "no": 44761,
    "title": "아까 누가 갤에 시즌 덧입기 하나씩밖에 못 깐다고 뭐라하길래 봤는데",
    "date": "2026-12-30",
@@ -941,26 +1099,6 @@
    "images": []
   },
   {
-   "no": 44684,
-   "title": "16등급이 1월11일에 열리네",
-   "date": "2026-12-30",
-   "recommend": "1",
-   "category": "일반",
-   "summary": "장비 16등급은 2027-01-11, 17등급은 2027-01-18에 열린다고 해요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44684",
-   "images": []
-  },
-  {
-   "no": 44669,
-   "title": "둥지사냥에서 긴급퀘 2개 깨짐",
-   "date": "2026-12-30",
-   "recommend": "11",
-   "category": "정보",
-   "summary": "볼가노스 둥지 퀘스트 ‘너무 숙성된 구운 생선’에 안쟈나프 긴급퀘 ‘분노의 심판’이 등장해, 안쟈나프를 먼저 잡으면 두 퀘스트를 동시에 완료할 수 있음을 실험으로 확인했어요. 효율은 미확인이라 참고만 하세요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44669",
-   "images": []
-  },
-  {
    "no": 44661,
    "title": "29일 무점검 패치 내용",
    "date": "2026-12-30",
@@ -968,16 +1106,6 @@
    "category": "일반",
    "summary": "12월 29일 21:00 무점검 패치 정리예요. 재화 단위 만/억 표시, 시즌 재능 강화(융정억제 확산 +4초, 유전/집중 쿨타임 35→25초 등), 오류 수정, S0 광요코인 1개당 제니 200 우편 반환이 포함됐어요. (2026-12-30 본문 확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44661",
-   "images": []
-  },
-  {
-   "no": 44658,
-   "title": "스포) 찐 에알다 삽화 완전 정리",
-   "date": "2026-12-30",
-   "recommend": "5",
-   "category": "정보",
-   "summary": "에알다 삽화 정리예요(스포일러 주의). 베타 용속+20%는 필수, 알파는 크리티컬 샬/가드 무기에서 애매하고, 화·수·뇌 속성 코어는 약 2% 이득이라고 해요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44658",
    "images": []
   },
   {
@@ -991,16 +1119,6 @@
    "images": []
   },
   {
-   "no": 44634,
-   "title": "유미아 서브로 쓸때 메인 삽화",
-   "date": "2026-12-30",
-   "recommend": "1",
-   "category": "정보",
-   "summary": "유미아를 서브로 쓸 때 메인 삽화를 이미지로 제시한 글(삽화 이름은 본문 텍스트로 미확인). 나머지는 새 용속+무예 섞기를 권해요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44634",
-   "images": []
-  },
-  {
    "no": 44632,
    "title": "업적작 하는 게이들 주목",
    "date": "2026-12-30",
@@ -1009,122 +1127,6 @@
    "summary": "페페로 라도 노히트 업적 공략. 평타 원거리 유지, 쉴 때 2평3, 2스킬 3충전 후 에이비+오의+섬광벌레 반복을 권해요. (2026-12-30 본문 확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44632",
    "images": []
-  },
-  {
-   "no": 44624,
-   "title": "창화룡 다음 안넘어가지는 게이들 봐라",
-   "date": "2026-12-30",
-   "recommend": "1",
-   "category": "일반",
-   "summary": "창화룡 이후 진행이 안 넘어갈 때 퀘스트 추적을 변경하고 게임을 껐다 재접속하면 컷신을 스킵하고 다음 퀘스트로 넘어간다고 해요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44624",
-   "images": []
-  },
-  {
-   "no": 44619,
-   "title": "이제 나비 ㅈㄴ빨리잡아지네",
-   "date": "2026-12-30",
-   "recommend": "7",
-   "category": "일반",
-   "summary": "시즌1 패치 후 글라이딩으로 날아가 나비를 빨리 잡는 영상을 보여준 글. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44619",
-   "images": []
-  },
-  {
-   "no": 44496,
-   "title": "유미아 세팅 가이드 v1",
-   "date": "2026-12-30",
-   "recommend": "13",
-   "category": "정보",
-   "summary": "유미아 세팅 가이드. 장비는 융광 상대 용속7·융광활성1·불굴3·회심격3(17강 시 멸망의 격류6)과 비융광 범용 연격강화7(리로드 강화가 도끼모드 검은병 충전에 안 먹는 문제 때문, 17강 시 집중-정신통일6) 두 벌을 권해요. 삽화는 4·3·3·1·1에 코어 루가 베타(용속성+15%), 4코 이블조 회심·회심, 3코 진오우거/창화룡, 1코 공명·무예 회심·회심, 채색은 용속성 공격력 우선. 오의 충전 삽화는 최소 30% 이상 맞춰야 효용이 나와 무리하지 말라는 분석이에요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44496",
-   "images": []
-  },
-  {
-   "no": 44504,
-   "title": "유미아 깨달음 가이드",
-   "date": "2026-12-30",
-   "recommend": "7",
-   "category": "정보",
-   "summary": "유미아 깨달음 우선순위 가이드(실험 기반 아님·참고용). 오의 충전 세팅은 지원 연계 쿨 40초와 오의 지속 최대 45초가 맞아 지속 증가보다 피해 증가(기운이 넘쳐 37% > 기운 파열 3스택 ≥ 기운 보충)를, 속성 피해 세팅·멀티는 오의 지속 증가(정말 무리)를 우선하라고 해요. 훈련장 수치로 오의 막타 58,000 vs 검은 표식 폭발 100,000을 제시해요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44504",
-   "images": []
-  },
-  {
-   "no": 44436,
-   "title": "[애드온] 아이루 v1.0.0",
-   "date": "2026-12-30",
-   "recommend": "3",
-   "category": "일반",
-   "summary": "화면 OCR로 삽화 옵션 점수를 합산해 보여주는 삽화 감정소와, 목표 장비 소재를 계산하는 수렵 수첩이 합쳐진 안드로이드 애드온 아이루 v1.0.0(폴드·플립용 0.3.1B 별도) 배포 글. 게임 파일·서버·기기 조작은 하지 않는다고 밝히지만 공식 허용 프로그램은 아니어서 사용 책임은 본인에게 있어요. 다운로드 기한은 1/5까지로 적혀 있어요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44436",
-   "images": [],
-   "images_checked": true
-  },
-  {
-   "no": 44593,
-   "title": "유미아 익스 흑디 세미 무한 오의",
-   "date": "2026-12-30",
-   "recommend": "2",
-   "category": "일반",
-   "summary": "유미아로 익스트림 흑디에서 세미 무한 오의를 쓰는 플레이 영상 기록 글. 오의 회전 세팅 참고용이에요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44593",
-   "images": []
-  },
-  {
-   "no": 44420,
-   "title": "긴퀘 빨리 끝내는 팁",
-   "date": "2026-12-30",
-   "recommend": "2",
-   "category": "일반",
-   "summary": "긴급 의뢰(긴퀘) 빨리 끝내는 팁. 필드 퀘스트부터 밀고 끝나면 바로 긴퀘를 구입해 반복하고, 둥지 퀘스트는 같은 퀘스트가 최소 2개 이상 겹칠 때만 깨는 방식이에요. 작성자는 평소보다 2배 빨리 끝났다고 해요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44420",
-   "images": [],
-   "images_checked": true
-  },
-  {
-   "no": 44597,
-   "title": "리오아종 스토리 진행 안된다는 사람들 이거 함 봐보셈",
-   "date": "2026-12-30",
-   "recommend": "1",
-   "category": "일반",
-   "summary": "리오레우스 아종 스토리 진행이 안 된다는 사람들에게 확인해 보라고 스크린샷을 제시한 글. 진행 불가 상황과 관련된 화면을 보여줘요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44597",
-   "images": []
-  },
-  {
-   "no": 44421,
-   "title": "익스찡오 3분.",
-   "date": "2026-12-30",
-   "recommend": "1",
-   "category": "일반",
-   "summary": "익스트림 진오우거 3분 클리어 기록 글. 본문이 이미지 위주라 편성과 순서는 미확인이라 원문에서 확인하세요. (2026-12-30 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44421",
-   "images": [],
-   "images_checked": true
-  },
-  {
-   "no": 44395,
-   "title": "뭐야 돈 표기방식 언제바뀌었냐",
-   "date": "2026-12-30",
-   "recommend": "1",
-   "category": "일반",
-   "summary": "재화 표기가 K·M 같은 영문 단위에서 한글 단위 표기로 바뀐 것을 발견한 글. 댓글에서는 재접속 후 적용된다는 반응이 있어요. (2026-12-30 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44395",
-   "body": [
-    {
-     "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239b324e0c0f239f78f9b6dacb798e0946b297\">"
-    },
-    {
-     "img": "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c2192f3411609a6dc54b41c71f5774b9cd2667809cdbd142fb58063a90b4968648c497d4588e2d8e"
-    },
-    {
-     "t": "K로 뜨던거 한글로 뜨네\n<script"
-    }
-   ],
-   "images": [
-    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c2192f3411609a6dc54b41c71f5774b9cd2667809cdbd142fb58063a90b4968648c497d4588e2d8e"
-   ]
   },
   {
    "no": 44609,
@@ -1137,7 +1139,9 @@
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ec6f8ade911d2c65ca6c8c78798cd795ffd642bbb1b0369a747e366a391636af2b9cdd86ba4c68fc",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c2192f341167cf3ac51f10cd495774bb947f67831798d02b13b9be00d51aa0cf3a119066811b0592"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44598,
@@ -1200,7 +1204,9 @@
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ec6f8ade911c28374513be5b191a1117232b1f7adafa4930bfa563aab4271a390512b8af4b23dc64",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ec6f8ade911c283526ede3a3791e623f293e03c4a59d69db2e4c9371cb83dce89282e362b31b004b"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44523,
@@ -1240,7 +1246,9 @@
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44480",
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ec6f8ade911c7b604c32025091e50c410be1181e4c03cf88fcd8b61ecda811f4bee60654aee06f20"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44474,
@@ -1365,7 +1373,9 @@
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fba33c09ccc7eb47c00d948edc3ad72f69b4d8b5124045b9155796d3186457332a3acf8524978f8c4b109a",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065ba05cebb29c1624c8106af3e176edbd18ecead3ff414821f957b931b31e9c0f677f7a4"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 43991,
@@ -1423,7 +1433,9 @@
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9a19f7c71e988aab8b7ea806d23a6c0609ca0d17bf622d1ac2dc728cd368244924a005",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9a19f7c71fca88fc8b7eac52853a6fb9625b57cce76107e03151a0c54d08cdc9de8520",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d16e734a81aa5997eaae62ef58a4a5a719f86dc6501e9d7b6d779b357b4999ccc5765d28b734b9e1c0d84fe"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44181,
@@ -1479,7 +1491,9 @@
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcd15abc749cbdcf78b7ea905823a344d484ba75ce42a694199174a96d30fd21c1bd8ec",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcd15abc749c8dcae8b7ea852d73a6f85f872a602a7d71fe0c3adddc29bcd97c3c70e91"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 43903,
@@ -1630,7 +1644,9 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44305,
@@ -1650,7 +1666,9 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065bb539fbb2fc0354b8106ab38446e705e3cf962a852ef11666c507cf0b09216e1396110"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44251,
@@ -1670,7 +1688,9 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065bb07c9bb2fc535488106ae39186ee2d41e2221fe3919fbd55c1c6c232d03078ee24138"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44244,
@@ -1690,7 +1710,9 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065bb079dbb2fcd63188106ae6b406ecd1a9678c7dae752ae7ffcf9ac1d88e4196abbed32"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44206,
@@ -1726,7 +1748,9 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e708a91aa5bbfc788de4e0e337c94d9955dd6190c49ee62e586262a8067272dc7a6670dd44"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44135,
@@ -1769,7 +1793,9 @@
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcc4ea1c74fce8ff98b7ea802d63a6fa69cb4ef0e8dfea6dbd84185db7d1e366e6bbe6c",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcc4ea1c74fcddffb8b7ea855803a6c0108c43d5737918fb25d5a4ac951359dc8c0d8fb"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44133,
@@ -1808,7 +1834,9 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63fcc1bf6c71dca80f98b7eac07d73a6fad460a3f7680e9c8d881c62089f31b12ca8cdf54"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44085,
@@ -1848,7 +1876,9 @@
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065ba01c7bb27cd614c8106a83e126ee86f5530381d0ff5c4a8f2813245a6a01e84d2992c",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e372f4af2ed1061e97bc1b8b0f7e9fbce53089c1065ba01c7bb7ec3314c8106af3f406e7e9773cce992a098c8878ce71b1056643b519b1880"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44065,
@@ -1903,7 +1933,9 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e708a81aa271b55e59490ab361c3c77ce3ce61b12effb9602c35d8f8e73e5d14cd96d888eb"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44047,
@@ -1946,7 +1978,9 @@
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fe4af5abc4584e8f306dd066137214a5b95d9f8e5b0ab2ec342938d9dc12ac76178c60",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fe4af5abc45a1480306dd33613724fa0ba5b9f9a7acda47aac3216c85c133ce612f368"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 44043,
@@ -2097,7 +2131,9 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fd4ff67e458e386b042d50d3d54ad026b6102dc9a9e1d7cabcc2377acd488253044733"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 43939,
@@ -2120,7 +2156,9 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849e96915e709fd18a7f7485e3a6f4e3227f527ee4cf90ef3374684d735df2b0a0890bbecfc8060ab33"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 43933,
@@ -2207,7 +2245,9 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9814a1c712c98baa8b7ea805d13a3577bb7c2ff9726f4ffe8db382d0b4b8fc80fb88e4"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 43875,
@@ -2249,7 +2289,9 @@
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9819f3c712ccdaf78b7ea952823a344a10da3b593ac6c116e08de1840225cbcad038f3",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce69d228fa4d7bac6d430a849ae3d168a5ba94af63e9819f3c712cdd8aa8b7ea806853a6f74c45aaa241769587cfe3d1191ceb44c5de0ff98"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 43670,
@@ -2804,7 +2846,9 @@
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787aa4dcdd9f271edafd5887ab38fbddee11f89a1e1efaa2c977741b1b883eb2c4992",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787aa4dc98fa675edafd4d820b363d59e65784e16121cfc14a0b47bea898080466373",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37214ad8f12094fcc7359c0dada0827c759fb1a4c5c787ab4d988bf62eedafd18b7ab3069823b513e21e89b310fa0b8d1d128b330dd6c7ec"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 42878,
@@ -2870,7 +2914,9 @@
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9cc8fc2f02efde354b41f8238d63079f4e6dded555e77c046b5cdb6c36cf3ae9e1",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9a4492b59e795e781b7d27a1ebdb241b446633dee81892b3e38c947cf4e5825ab5c1",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce693228f15f5c32cdb571135e549e2545b34dd9a44c5e6ce7a5e781f2c23a1eb88771f445c01791e49a3eb18ab5d546b3a25e0d5"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 42971,
@@ -4325,144 +4371,10 @@
     }
    ],
    "images": []
-  },
-  {
-   "no": 42391,
-   "title": "화산폭발 날씨 필드 미니게임",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42391",
-   "category": "일반",
-   "summary": "화산폭발 날씨 때 필드 미니게임이 있다는 유저 글. 본문이 차단돼 발생 조건·보상은 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "화산폭발 날씨 필드 미니게임 제보 (미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "화산폭발 날씨 때 필드 미니게임이 있다는 유저 글. 본문이 차단돼 발생 조건·보상은 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42370,
-   "title": "수면 패치한거 같은데?",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42370",
-   "category": "일반",
-   "summary": "수면 무기가 패치된 것 같다는 유저 제보 글. 12/27 새벽에도 ‘수면 마비 무기 패치됨?’(42840) 글이 올라와 같은 논의가 이어지고 있어요. 본문이 차단돼 변경 내용은 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "수면·마비 무기 조정 제보 (미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-27 00:49 점검, 본문 미확인·제목만 확인)",
-   "body": [
-    {
-     "t": "수면 무기가 패치된 것 같다는 유저 제보 글. 12/27 새벽에도 ‘수면 마비 무기 패치됨?’(42840) 글이 올라와 같은 논의가 이어지고 있어요. 본문이 차단돼 변경 내용은 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42342,
-   "title": "지배자티켓 관련 공지",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42342",
-   "category": "일반",
-   "summary": "지배자 티켓 관련 공지 내용을 다룬 글. 본문이 차단돼 세부 내용은 미확인이라 원문과 게임 내 공지를 확인하세요.",
-   "points": [
-    "지배자 티켓 관련 공지 (세부 미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "지배자 티켓 관련 공지 내용을 다룬 글. 본문이 차단돼 세부 내용은 미확인이라 원문과 게임 내 공지를 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42339,
-   "title": "몬격 속성 바뀜",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42339",
-   "category": "일반",
-   "summary": "몬스터 격투장 속성이 바뀌었다는 유저 제보. 본문이 차단돼 어떤 속성으로 바뀌었는지는 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "몬격 속성 변경 제보 (미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "몬스터 격투장 속성이 바뀌었다는 유저 제보. 본문이 차단돼 어떤 속성으로 바뀌었는지는 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42326,
-   "title": "삽화 연금",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42326",
-   "category": "일반",
-   "summary": "삽화 연금(분해) 관련 유저 글. 본문이 차단돼 세부 내용은 미확인이라, 새 용속·빙속 삽화 연금 불가 제보와 함께 원문에서 확인하세요.",
-   "points": [
-    "삽화 연금 관련 (세부 미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "삽화 연금(분해) 관련 유저 글. 본문이 차단돼 세부 내용은 미확인이라, 새 용속·빙속 삽화 연금 불가 제보와 함께 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42302,
-   "title": "시즌삽화 재화 복사",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42302",
-   "category": "일반",
-   "summary": "시즌 삽화 재화 복사 관련 버그·팁 제보로 보이는 글. 본문이 차단돼 내용은 미확인이며, 버그 악용은 제재 대상일 수 있으니 따라 하지 마세요.",
-   "points": [
-    "시즌 삽화 재화 복사 제보 (미확인, 악용 주의)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "시즌 삽화 재화 복사 관련 버그·팁 제보로 보이는 글. 본문이 차단돼 내용은 미확인이며, 버그 악용은 제재 대상일 수 있으니 따라 하지 마세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42300,
-   "title": "일반 차액녀 유미아",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42300",
-   "category": "개념글",
-   "summary": "유미아 관련 개념글. 본문이 차단돼 세팅·평가는 미확인이라 원문에서 확인하세요. 유미아는 GameWith 티어표 SS(2026-12-25) 평가가 이미 반영돼 있어요.",
-   "points": [
-    "유미아 개념글 (본문 미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 개념글 글 (2026-12-26 12:49 점검, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "유미아 관련 개념글. 본문이 차단돼 세팅·평가는 미확인이라 원문에서 확인하세요. 유미아는 GameWith 티어표 SS(2026-12-25) 평가가 이미 반영돼 있어요."
-    }
-   ],
-   "images": []
   }
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
  "changed_sources": [
-  "gamewith_latest",
   "gamewith_monsters",
   "gamewith_best_builds"
  ],
@@ -4615,7 +4527,9 @@
     "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b507816a70de158b9f1ec0d945baa25c5f4bdfc5ff329d129e25f0888ce2e3357cb432"
    ],
    "unofficial": true,
-   "spoiler": true
+   "spoiler": true,
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 42766,
@@ -4644,7 +4558,9 @@
     "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37204a8c034e966da9a5df4ebf319f0e20fde3b90564c8a2e527ce07ed67b440667751088de42781891ef7f4885d11c6e521255630002289"
    ],
    "unofficial": true,
-   "spoiler": false
+   "spoiler": false,
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 42546,
@@ -4673,7 +4589,9 @@
     "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec3da77cb05782b400d96a7c8c17de9f1ec2d515baa1633b18551ec6cc140d1cc328f21ab7b6fb11b896"
    ],
    "unofficial": true,
-   "spoiler": true
+   "spoiler": true,
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 42442,
@@ -4702,7 +4620,9 @@
     "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce692228fa302d6eda602b2160b2bec50c87de004b5262459852b6a2efd19184b0a3665a3df7bed49a8858b2f02bae8506072ed2b11d1a2b020"
    ],
    "unofficial": true,
-   "spoiler": true
+   "spoiler": true,
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 41935,
@@ -4853,7 +4773,9 @@
    ],
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=29bcc427b69d39b37ab0ccaf17dd6b6f62b51b91c4c6132f1f5fd6cc93b232c642f1488c6ed0f9632f9a85655568b9394b53c00912fd35f84834662aafbbd0253c"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 40533,
@@ -4881,7 +4803,9 @@
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf562b4c62248afbc95ebe27e965fac42cea8aacaa7b0272324f391732f0a5c724ad7e9",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf562b4c62210f3e495ebe42e925fadf799fa76d527cd30405f2a218a9fa7646794af13"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 40520,
@@ -4939,7 +4863,9 @@
    "images": [
     "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37254ae6279ff72d81989f3402f180777f487fc7a65db2bd925e260a3270ecf0a792b158ecd376f1effa8aaae2b3433cd7e4882f58d4be18",
     "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e37254ae6279ff72d81989f3402f180777f487fc7a65db2bc920c295c3670ecf3a3c0b1ae094c8cf94283062467240d624297cd44c5d7d428"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 40502,
@@ -4977,7 +4903,9 @@
     "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf560edc67941f3e995ebe07cc05fad2256ccc7e7761ecefc574a84ee5efe24da0b8e73",
     "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf560edc67940fce595ebe22a955ff5dce7ba98bcde96cb25bac8f1ce1b8a46b59e6d24",
     "https://dcimg3.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf560edc67940a8e995ebe57ec05ff50081c2fea70b96ddddfc316238a0e7cec1c1fbb4"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 40389,
@@ -5061,7 +4989,9 @@
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf762bfc62312ffe595ebe77ec25facf21a1bf688942141115dee7114d3e74c4367dfca",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf762bfc62315fcea95ebe379975ff5bddb21f6fbce6b2f29409ebf8549ad2e5dab2632",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf762bfc62314acbc95ebe578c15ff632afe69784493c2c26960e1a37846e7ad343f9b8"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 40009,
@@ -5125,7 +5055,9 @@
    "images": [
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf766eac67e15a9ef95ebe479ca5ff5322ec425d8eabc541b02af272a33b3a9700c809c",
     "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce697228fc64549e5d210984764eb3a1ae1cb46e4abf767edc62940f9ee95ebe37cc25ff51c62c341937d0a1b11fb6ca41e1cf4413f1ee0cb"
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 38720,
@@ -5192,7 +5124,9 @@
     {
      "t": "- Adventurer Equipment\n1. S1 introduces Seasonal Equipment Rarity 15-17, allowing adventurers to further enhance their equipment.\nThese rarities are season-limited and will revert to Rarity 14 after the season ends. Zenny will be refunded based on the reverted equipment's rarity and quantity. Weapons, armor, and Apex Weapons are all eligible.\n2. Adjusted weapon upgrading for Rarity 12-14 weapons. Following this adjustment, Radiant Crystals will no longer be consumed when upgrading these weapons. Adventurers who upgraded these weapons in Season 0 will receive a zenny refund shortly after Season 1 begins. The amount refunded will be based on the number of Rarity 12-14 weapons owned (excluding Apex Weapons).\nZenny Refund Rules: · Zenny x120,000 for each Rarity 12 weapon owned before Season 1 begins; · Zenny x270,000 for each Rarity 13 weapon owned before Season 1 begins; · Zenny x470,000 for each Rarity 14 weapon owned before Season 1 begins; The total zenny refund is capped at 1,000,000.\n- 모험가 장비\n1. S1에서는 시즌 장비 희귀도 15-17이 도입되어 모험가들이 장비를 더욱 강화할 수 있게 됩니다.\n이 희귀도 시즌 한정이며, 시즌이 끝나면 희귀도 14로 돌아갑니다. 제니는 장비의 희귀도와 수량에 따라 환불될 예정입니다. 무기, 방어구, 그리고 지배자 무기 모두 환불대상입니다.\n2. 희귀도 12-14 무기에 대한 무기 업그레이드를 조정했습니다. 이 조정이 적용된 후에는 무기를 업그레이드할 때 휘광을 더 이상 소모하지 않습니다. 시즌 0에서 이 무기들을 업그레이드한 모험가들은 시즌 1이 시작된 직후 제니가 환불될 예정입니다. 환불 금액은 보유한 희귀도 12~14 무기 수(지배자 무기 제외)에 따라 달라집니다.\n젠니 환불 규칙: · 시즌 1 시작 전 소유한 희귀도 12 무기 1개당 제니 120,000\n· 시즌 1 시작 전 소유한 희귀도 13 무기 1개당 제니 270,000\n· 시즌 1 시작 전 소유한 희귀도 14 무기 1개당 제니 470,000\n총 제니 환급액은 1,000,000로 상한이 정해져 있습니다.\n- dc official App\n<script"
     }
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 38402,
@@ -5235,7 +5169,9 @@
     {
      "t": "- dc official App\n<script"
     }
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 37533,
@@ -5264,7 +5200,9 @@
     {
      "t": "크롬 번역기 돌린거라 양해 좀\nhttps://www.reddit.com/r/MHOutlanders/comments/1ynbh7w/s1_info/?share_id=S0wL5eG_2cZ6JFenZROD2&utm_content=2&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1\n원문\n- dc official App\n<script"
     }
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 37552,
@@ -5347,7 +5285,9 @@
     {
      "t": "넬기 차액\n크샬 랜스인듯\n- dc official App\n<script"
     }
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   },
   {
    "no": 37944,
@@ -5412,8 +5352,10 @@
     {
      "t": "- dc official App\n<script"
     }
-   ]
+   ],
+   "gif_images": [],
+   "gif_checked": true
   }
  ],
- "last_attempt_at": "2026-12-30T17:33:49+09:00"
+ "last_attempt_at": "2026-12-31T02:15:42+09:00"
 }
