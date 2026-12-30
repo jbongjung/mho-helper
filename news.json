@@ -861,6 +861,76 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 44761,
+   "title": "아까 누가 갤에 시즌 덧입기 하나씩밖에 못 깐다고 뭐라하길래 봤는데",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "시즌 덧입기는 하나씩 교환할 필요 없이 그 자리에서 한 번에 다 깔 수 있다고 해요. 다만 일반 덧입기는 안 될 수 있고, 좌하단 맥스 버튼이 작동하지 않는 함정이라는 댓글 지적도 있어요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44761",
+   "images": []
+  },
+  {
+   "no": 44753,
+   "title": "용회암 드랍",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "용회암 드랍 관련 글. 본문은 확인하지 못해 세부 내용은 미확인. (2026-12-30 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44753",
+   "images": []
+  },
+  {
+   "no": 44743,
+   "title": "지역별 채집시설 세팅 총정리",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "정보",
+   "summary": "지역별 채집시설 배치 총정리(개념글). 지역마다 수백 단위(예: 200~600 범위) 수급량이 제시돼 재화 수급 세팅 참고용으로 좋아요. 세부 배치는 원문 표 확인. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44743",
+   "images": []
+  },
+  {
+   "no": 44718,
+   "title": "유미야 사용법 알았다",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "유미아 사용법에 대한 짧은 팁 글. 본문이 짧아 세부 수치는 없어요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44718",
+   "images": []
+  },
+  {
+   "no": 44707,
+   "title": "[애드온] 아이루 v1.1.0 업데이트",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "아이루 애드온 v1.1.0 업데이트 안내(개념글). 이전 v1.0.0 글(44436)의 후속 버전이에요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44707",
+   "images": []
+  },
+  {
+   "no": 44703,
+   "title": "덧입기 선택상자 한번에 다까는방법",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "정보",
+   "summary": "덧입기 선택상자를 한 번에 여는 방법 팁. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44703",
+   "images": []
+  },
+  {
+   "no": 44696,
+   "title": "본토 긴퀘 관련 부정적 여론 쪄옴",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "본토(중국) 쪽 긴급 퀘스트 관련 부정적 여론을 전한 소식 글. 공식 변경 발표는 아니에요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44696",
+   "images": []
+  },
+  {
    "no": 44694,
    "title": "잠행격추 타이밍 놓친거 섬광벌레로도 꺼내진다",
    "date": "2026-12-30",
