@@ -1100,6 +1100,7 @@ function buildCardNews(){
   .map(e=>({id:"event:"+e.title,kind:e.kind||"이벤트·공지",title:e.title,summary:cardText(e.detail||e.reward||"진행 중인 이벤트예요.",150),points:[e.reward?"보상: "+e.reward:"",e.ends?"종료: "+fmtDate(e.ends):""].filter(Boolean),source:"공식·공개 출처 정리"+(e.srcLang?" · "+e.srcLang:""),url:e.src||"",event:e}));
  const coupons=(typeof COUPONS!=="undefined"?COUPONS:[]).filter(c=>c[2]!=="invalid").slice(0,2)
   .map(c=>({id:"coupon:"+c[0],kind:"쿠폰",title:c[0],summary:cardText(c[1],150),points:["이벤트 센터 → 코드 교환에서 입력","보상·한국 서버 적용은 카드 문구를 확인"],source:"쿠폰 목록 · 미확인 표기는 직접 확인 필요",url:"",coupon:c[0],unverified:/미확인/.test(c[1])}));
+ /* 상한: 디시 12 + 이벤트 3 + 쿠폰 2 = 최대 17장. 새 글이 들어오면 오래된 카드부터 밀려난다. */
  return [...posts,...events,...coupons];
 }
 function cardSeenIds(){try{const v=JSON.parse(localStorage.getItem(CARD_SEEN_KEY)||"null");return Array.isArray(v)?v:null}catch(e){return null}}
@@ -1133,8 +1134,8 @@ function renderCardNews(){
  rail.innerHTML=cardNewsItems.length?cardNewsItems.map((x,i)=>'<article class="news-card" data-card-index="'+i+'">'
   +'<div class="nc-top"><span class="chip hot">'+esc(x.kind)+'</span>'+(!seenSet.has(x.id)?'<span class="chip hot">NEW</span>':'')+(x.titleOnly?'<span class="chip">제목만 확인 · 미확인</span>':x.unverified?'<span class="chip">미확인 포함</span>':'')+'</div>'
   +'<h3>'+esc(x.title)+'</h3>'
-  +(x.images&&x.images.length?'<div class="nc-images"><img class="nc-main-img" src="'+esc(x.images[0])+'" alt="원문 스크린샷" loading="lazy" referrerpolicy="no-referrer" data-card-image="'+i+'" onerror="this.closest(\'.nc-images\').style.display=\'none\'">'
-    +(x.images.length>1?'<div class="nc-thumbs">'+x.images.map((u,n)=>'<img src="'+esc(u)+'" alt="스크린샷 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
+  +(x.images&&x.images.length?'<div class="nc-images"><img class="nc-main-img" '+(i<3?'src="'+esc(x.images[0])+'"':'data-src="'+esc(x.images[0])+'"')+' alt="원문 스크린샷" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-image="'+i+'" onerror="this.closest(\'.nc-images\').style.display=\'none\'">'
+    +(x.images.length>1?'<div class="nc-thumbs">'+x.images.slice(0,4).map((u,n)=>'<img '+(i<3?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="스크린샷 '+(n+1)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
     :'')
   +'<p class="nc-summary">'+esc(x.summary)+'</p>'
   +(x.points&&x.points.length?'<p class="nc-meta">'+esc(x.points.join(" · "))+'</p>':'')
@@ -1168,7 +1169,7 @@ function renderCardNews(){
    alertBox.onclick=open;alertBox.onkeydown=e=>{if(e.key==="Enter")open()};
   }
  }
- setTimeout(markVisibleCardSeen,60);
+ loadCardImagesAround(cardNewsIndex);setTimeout(markVisibleCardSeen,60);
 }
 function markCardSeen(id,rerender=true){
  let seen=cardSeenIds()||[];if(!seen.includes(id))seen.push(id);
@@ -1192,7 +1193,8 @@ function moveCardNews(dir){
  const card=rail.children[cardNewsIndex];if(card)rail.scrollTo({left:card.offsetLeft-rail.offsetLeft,behavior:"smooth"});
  renderCardNewsDots();setTimeout(markVisibleCardSeen,450);
 }
-function renderCardNewsDots(){
+function loadCardImagesAround(idx){const rail=$("cardNewsRail");if(!rail)return;[...rail.children].forEach((c,i)=>{if(Math.abs(i-idx)>2)return;c.querySelectorAll("img[data-src]").forEach(img=>{img.src=img.dataset.src;img.removeAttribute("data-src")})})}
+function renderCardNewsDots(){loadCardImagesAround(cardNewsIndex);
  const dots=$("cardNewsDots");if(dots)[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cardNewsIndex));
  updateCardBadge();
  const prev=$("cardNewsPrev"),next=$("cardNewsNext");
@@ -1201,7 +1203,7 @@ function renderCardNewsDots(){
 document.addEventListener("DOMContentLoaded",()=>{
  const rail=$("cardNewsRail"),prev=$("cardNewsPrev"),next=$("cardNewsNext");
  if(prev)prev.onclick=()=>moveCardNews(-1);if(next)next.onclick=()=>moveCardNews(1);
- if(rail){let ticking=false,seenTimer=null;rail.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const cards=[...rail.children];if(!cards.length)return;let best=0,bestDist=1e9;cards.forEach((c,i)=>{const d=Math.abs((c.offsetLeft-rail.offsetLeft)-rail.scrollLeft);if(d<bestDist){bestDist=d;best=i}});cardNewsIndex=best;renderCardNewsDots();clearTimeout(seenTimer);seenTimer=setTimeout(markVisibleCardSeen,350)})},{passive:true})}
+ if(rail){let ticking=false,seenTimer=null;rail.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const first=rail.children[0];if(!first)return;const step=first.offsetWidth+14;const best=Math.min(cardNewsItems.length-1,Math.max(0,Math.round(rail.scrollLeft/step)));if(best!==cardNewsIndex){cardNewsIndex=best;renderCardNewsDots()}clearTimeout(seenTimer);seenTimer=setTimeout(markVisibleCardSeen,350)})},{passive:true})}
  document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>setTimeout(markVisibleCardSeen,80)));
  document.querySelectorAll('.seg[data-seg="dc"] button').forEach(b=>b.addEventListener("click",()=>setTimeout(markVisibleCardSeen,80)));
  document.addEventListener("visibilitychange",()=>setTimeout(markVisibleCardSeen,80));
