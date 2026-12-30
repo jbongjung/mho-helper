@@ -1,1 +1,5 @@
-{"notes": "디시 움짤 새 주소·출처 온전히 보내 카드에서 바로 재생", "versionCode": 38, "versionName": "1.37"}
+{
+ "notes": "디시 원문에서 새 그림 주소를 뽑아 움짤만 카드에서 재생",
+ "versionCode": 39,
+ "versionName": "1.38"
+}

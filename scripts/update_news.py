@@ -174,10 +174,42 @@ def enrich_images(posts, budget=30):
     return filled
 
 
+def refresh_image_urls(posts, budget=24):
+    """그림 주소 토큰은 시간이 지나면 낡아 로고(logo.gif)로만 뜬다
+    (2026-12-31 확인: 저장된 로드 서브 주소는 로고, 원문에서 새로 뽑은
+    주소는 바로 받아와짐. 볼가노스·시즌 수련 jpg도 낡은 토큰 때문에
+    움짤로 오인됐다). 움짤 표시 글과 최근 글은 매 수집마다 원문에서
+    그림 주소를 새로 뽑아 교체하고, 움짤 판정을 다시 한다."""
+    cands = [x for x in posts if x.get("no") and x.get("images")
+             and (x.get("gif_images") or not x.get("gif_checked"))]
+    cands.sort(key=lambda x: (x.get("date") or "", int(x.get("no") or 0)),
+               reverse=True)
+    done = 0
+    for x in cands[:budget]:
+        try:
+            imgs = fetch_post_images(int(x["no"]))
+        except Exception:
+            continue
+        if not imgs:
+            continue
+        if imgs != x.get("images"):
+            x["images"] = imgs
+            bi = 0
+            for b in x.get("body") or []:
+                if isinstance(b, dict) and b.get("img") and bi < len(imgs):
+                    b["img"] = imgs[bi]
+                    bi += 1
+            x.pop("gif_checked", None)
+            x.pop("gif_images", None)
+            done += 1
+    return done
+
+
 def probe_gif_images(posts, budget=40):
-    """움짤(GIF) 그림은 외부 핫링크가 막혀 디시 로고(logo.gif)로만 뜬다.
-    그런 그림을 gif_images로 표시해 두면 앱이 로고 대신 디시 페이지로
-    카드 안에서 바로 재생한다. 한 번 확인한 글은 gif_checked로 건너뛴다."""
+    """낡은 토큰 등으로 로고(logo.gif)가 오는 그림을 gif_images로 표시해
+    두면 앱이 원문에서 새 그림 주소를 뽑아 카드 안에서 바로 재생한다.
+    한 번 확인한 글은 gif_checked로 건너뛰되, 주소가 새로고침되면
+    refresh_image_urls가 표시를 지워 다시 판정한다."""
     cands = [x for x in posts if x.get("images") and not x.get("gif_checked")]
     cands.sort(key=lambda x: (x.get("date") or "", int(x.get("no") or 0)), reverse=True)
     done = 0
@@ -377,6 +409,8 @@ def main():
         leaks = news["dc_leaks"]
     # 카드뉴스는 사진 있는 글만 뜨므로, 새 글 사진 채우기가 수집의 필수 단계다.
     img_filled = enrich_images(posts) + enrich_images(leaks)
+    refresh_image_urls(posts)
+    refresh_image_urls(leaks)
     probe_gif_images(posts)
     probe_gif_images(leaks)
     status["dc_recommend"] = ({"status": "error", "error": dc_errors[0]}
