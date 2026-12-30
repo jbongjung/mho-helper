@@ -1113,8 +1113,8 @@ function dcNativeGifOk(){try{return !!(window.MhoNative&&typeof MhoNative.getVer
    카드에서 바로 재생하고(1.33부터 글 번호까지 넘겨 그 글 출처로 요청),
    그래도 로고가 오면(옛 앱·브라우저) 카드 안에 디시 원문을 그대로 띄워
    그 안에서 움짤이 재생되게 한다. */
-function dcGifSrc(x,u,idx){const no=(x&&x.raw&&x.raw.no)||(x&&x.no)||"";const bust=u+(u.includes("?")?"&":"?")+"mho=213";return no?bust+"#mho-post="+no+"-"+(idx==null?0:idx):bust}
-function dcGifNoteHtml(){return '<div class="nc-gif-note">움짤만 바로 재생돼요<span>앱 1.34로 업데이트하면 카드 안에서 움짤만 재생돼요</span></div>'}
+function dcGifSrc(x,u,idx){const no=(x&&x.raw&&x.raw.no)||(x&&x.no)||"";const bust=u+(u.includes("?")?"&":"?")+"mho=214";return no?bust+"#mho-post="+no+"-"+(idx==null?0:idx):bust}
+function dcGifNoteHtml(){let cur="";try{if(window.MhoNative&&typeof MhoNative.getVersion==="function")cur=MhoNative.getVersion()}catch(e){}if(dcNativeGifOk())return '<div class="nc-gif-note">움짤을 못 받아왔어요<span>앱 '+(cur||"1.34")+' 최신인데도 디시가 막았어요. 원문·사진에서 봐주세요</span></div>';return '<div class="nc-gif-note">움짤만 바로 재생돼요<span>앱 1.34로 업데이트하면 카드 안에서 움짤만 재생돼요'+(cur?' (지금 앱 '+cur+')':'')+'</span></div>'}
 function cardMainHtml(x,i,idx){
  const u=x.images[idx];
  const src=(x.gifImages||[]).includes(u)?dcGifSrc(x,u,idx):u;
