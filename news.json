@@ -811,6 +811,104 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 44548,
+   "title": "긴퀘 의상 다 얻고나면 전설 보상",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "긴급 의뢰(긴퀘) 덧입기를 다 모으면 전설 보상에서 난릉의 날끝 8개와 시즌코인 400개를 준다는 글. 다른 글(44506)에서는 코인이 500개에서 400개로 줄었다는 제보도 있어요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44548",
+   "images": []
+  },
+  {
+   "no": 44539,
+   "title": "근데 연격 쓴다는 사람들 연격버그 패치댐??",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "연격 강화가 피격 시 꺼지는 데다 저스트 회피로도 버프가 꺼지던 오픈 초기 버그가 패치됐는지 묻는 글. 댓글 답이 없어 패치 여부는 미확인이고, 안 고쳐졌다면 유미아처럼 가드·1스킬 위주 플레이에서 딜로스가 크다는 지적이에요. (2026-12-30 본문 확인·패치 여부 미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44539",
+   "images": []
+  },
+  {
+   "no": 44533,
+   "title": "융광종 창화룡 의상 벌써 나왔는데??",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "융광종 창화룡 의상과 이블조 의상이 이미 게임 안에 들어와 있는 것을 캡처로 보여준 글. 획득처·판매 조건은 본문에 없어 미확인이라 원문 스크린샷에서 확인하세요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44533",
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ec6f8ade911c28374513be5b191a1117232b1f7adafa4930bfa563aab4271a390512b8af4b23dc64",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ec6f8ade911c283526ede3a3791e623f293e03c4a59d69db2e4c9371cb83dce89282e362b31b004b"
+   ]
+  },
+  {
+   "no": 44523,
+   "title": "멀티할때 유미아는 아케 필수급임",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "멀티에서 케레스+유미아+아케니아 조합이면 유미아 딜량이 케레스보다 훨씬 높고, 아케니아 없이 프레야를 넣으면 케레스 딜량이 더 높다는 실측 주장 글. 수치 캡처는 없어 방향성만 참고하세요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44523",
+   "images": []
+  },
+  {
+   "no": 44504,
+   "title": "유미아 깨달음 가이드",
+   "date": "2026-12-30",
+   "recommend": "7",
+   "category": "정보",
+   "summary": "유미아 깨달음 우선순위 가이드(실험 기반 아님·참고용). 오의 충전 세팅은 지원 연계 쿨 40초와 오의 지속 최대 45초가 맞아 지속 증가보다 피해 증가(기운이 넘쳐 37% > 기운 파열 3스택 ≥ 기운 보충)를, 속성 피해 세팅·멀티는 오의 지속 증가(정말 무리)를 우선하라고 해요. 훈련장 수치로 오의 막타 58,000 vs 검은 표식 폭발 100,000을 제시해요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44504",
+   "images": []
+  },
+  {
+   "no": 44496,
+   "title": "유미아 세팅 가이드 v1",
+   "date": "2026-12-30",
+   "recommend": "13",
+   "category": "정보",
+   "summary": "유미아 세팅 가이드. 장비는 융광 상대 용속7·융광활성1·불굴3·회심격3(17강 시 멸망의 격류6)과 비융광 범용 연격강화7(리로드 강화가 도끼모드 검은병 충전에 안 먹는 문제 때문, 17강 시 집중-정신통일6) 두 벌을 권해요. 삽화는 4·3·3·1·1에 코어 루가 베타(용속성+15%), 4코 이블조 회심·회심, 3코 진오우거/창화룡, 1코 공명·무예 회심·회심, 채색은 용속성 공격력 우선. 오의 충전 삽화는 최소 30% 이상 맞춰야 효용이 나와 무리하지 말라는 분석이에요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44496",
+   "images": []
+  },
+  {
+   "no": 44493,
+   "title": "로드 서브 < 키우면 좋음",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "서브로 넣은 로드가 몬스터 패턴을 분석해 기절을 자율적으로 걸어준다는 캡처 글이라 키우면 좋다는 평가예요. 편성·세팅 세부는 이미지 위주라 미확인이라 원문 스크린샷에서 확인하세요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44493",
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c763194dc68f6592f262ddc4c25031c64740872bbad4a68986500c179e00491f0bb9d",
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ab3b89b3c804a7ab3b89dead187f67c08a72054e75720325a8b85751394ed51fdba8731b3df42c0497156c14ab123d0aceda7384"
+   ]
+  },
+  {
+   "no": 44480,
+   "title": "유미아용 창화 삽화",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "유미아용 창화룡 삽화 캡처 공유 글. 옵션 수치는 이미지 위주라 미확인이라 원문 스크린샷에서 확인하세요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44480",
+   "images": [
+    "https://dcimg7.dcinside.co.kr/viewimage.php?id=20b5dd29e7db34a3&no=24b0d769e1d32ca73ce783fa11d02831f78cc54da837353cbf8b3edce794228f0c00d8ed79f804a7ec6f8ade911c7b604c32025091e50c410be1181e4c03cf88fcd8b61ecda811f4bee60654aee06f20"
+   ]
+  },
+  {
+   "no": 44474,
+   "title": "유미아 2돌은 무리무리조합이맞네 ㅇㅇ",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "유미아 2돌파에서는 '정말 무리+계속 무리' 깨달음 조합이 맞고, 3스킬 패링(정밀 가드) 시 오의 지속시간이 늘어나는 게 좋다는 실사용 후기예요. (2026-12-30 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44474",
+   "images": []
+  },
+  {
    "no": 44461,
    "title": "유미아 서폿으로 넣었더니 46찡오 클탐이 3분이 줄어드네",
    "date": "2026-12-30",
