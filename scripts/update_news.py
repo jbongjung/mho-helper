@@ -174,6 +174,36 @@ def enrich_images(posts, budget=30):
     return filled
 
 
+def probe_gif_images(posts, budget=40):
+    """움짤(GIF) 그림은 외부 핫링크가 막혀 디시 로고(logo.gif)로만 뜬다.
+    그런 그림을 gif_images로 표시해 두면 앱이 로고 대신 디시 페이지로
+    카드 안에서 바로 재생한다. 한 번 확인한 글은 gif_checked로 건너뛴다."""
+    cands = [x for x in posts if x.get("images") and not x.get("gif_checked")]
+    cands.sort(key=lambda x: (x.get("date") or "", int(x.get("no") or 0)), reverse=True)
+    done = 0
+    for x in cands[:budget]:
+        gifs = []
+        ok = True
+        for u in x.get("images") or []:
+            try:
+                req = urllib.request.Request(
+                    u, method="HEAD",
+                    headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=10) as r:
+                    disp = r.headers.get("Content-Disposition") or ""
+                    if "logo.gif" in disp:
+                        gifs.append(u)
+            except Exception:
+                ok = False
+                break
+        if not ok:
+            continue  # 확인 실패는 다음 수집에서 재시도
+        x["gif_images"] = gifs
+        x["gif_checked"] = True
+        done += 1
+    return done
+
+
 def check_sources(prev_status):
     status, changed = {}, []
     for key, url in SOURCES.items():
@@ -347,6 +377,8 @@ def main():
         leaks = news["dc_leaks"]
     # 카드뉴스는 사진 있는 글만 뜨므로, 새 글 사진 채우기가 수집의 필수 단계다.
     img_filled = enrich_images(posts) + enrich_images(leaks)
+    probe_gif_images(posts)
+    probe_gif_images(leaks)
     status["dc_recommend"] = ({"status": "error", "error": dc_errors[0]}
                               if dc_errors and not posts
                               else {"status": 200, "new_candidates": new_count,

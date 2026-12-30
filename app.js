@@ -1001,7 +1001,8 @@ function openEndemicMap(name){
   +'<p class="sec-note">시간·날씨 조건 출처 없음</p>'
   +'</div></div>'
   +'<p class="small dc-foot" style="margin:0">출처: GameWith 낚시 가이드 · <a href="'+FISH_MAP_URL+'" target="_blank" rel="noopener">낚시 가이드 원문 열기 ›</a></p>';
-  $("dcSheet").classList.add("on");document.body.style.overflow="hidden";return;
+  document.querySelectorAll("#dcDetail .dc-imgs img[data-dc-img]").forEach(img=>{const swap=()=>{if(dcIsLogoImg(img))img.outerHTML=dcGifFrame(img.dataset.dcImg,"dc-gif-frame",false)};if(img.complete&&img.naturalWidth)swap();else img.addEventListener("load",swap)});
+ $("dcSheet").classList.add("on");document.body.style.overflow="hidden";return;
  }
  // 안드로이드 앱 1.16+: 지도 전용 화면으로 열어 닫으면 보던 목록으로 돌아간다.
  let vc2=0;try{if(window.MhoNative&&typeof MhoNative.getVersionCode==="function")vc2=MhoNative.getVersionCode()|0}catch(e){}
@@ -1101,6 +1102,47 @@ function cardCore(x){
  if(!sents.length)sents=[t];
  return {text:cardText(sents.slice(0,titleOnly?1:2).join(" "),150),titleOnly};
 }
+/* 디시 움짤(GIF)은 외부 핫링크가 막혀 디시 로고(550x350 logo.gif)로만 뜬다.
+   로고 자리표시자는 카드 사진으로 쓰지 않고, 디시 도메인 페이지(viewimagePop)를
+   카드 안에 바로 띄워 움짤이 그 자리에서 재생되게 한다. */
+function dcGifPopUrl(u){const m=String(u||"").match(/[?&]no=([0-9a-f]+)/i);return m?"https://image.dcinside.com/viewimagePop.php?no="+m[1]:""}
+function dcIsLogoImg(img){return !!img&&img.naturalWidth===550&&img.naturalHeight===350}
+function dcGifFrame(u,cls,lazy){const pop=dcGifPopUrl(u);return '<iframe class="'+(cls||"nc-gif-frame")+'" '+(lazy?'data-src="'+esc(pop)+'"':'src="'+esc(pop)+'"')+' title="디시 움짤" loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>'}
+function cardMainHtml(x,i,idx){
+ const u=x.images[idx];
+ if((x.gifImages||[]).includes(u))return dcGifFrame(u,"nc-gif-frame",i>=3);
+ return '<img class="nc-main-img" '+(i<3?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="원문 스크린샷" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-image="'+i+'" data-card-img-idx="'+idx+'" onerror="this.closest(\'.nc-images\').style.display=\'none\'">';
+}
+function bindCardMain(card,x,i){
+ const wrap=card.querySelector(".nc-main-wrap");if(!wrap)return;
+ const img=wrap.querySelector("img.nc-main-img");
+ if(img){
+  img.onclick=()=>{markCardSeen(x.id,false);openDc([x.raw],0)};
+  const swap=()=>{if(dcIsLogoImg(img)){if(!x.gifImages)x.gifImages=[];const u=x.images[+img.dataset.cardImgIdx||0];if(!x.gifImages.includes(u))x.gifImages.push(u);wrap.innerHTML=dcGifFrame(u,"nc-gif-frame",false);markGifThumbs(card,x,i)}};
+  if(img.complete&&img.naturalWidth)swap();else img.addEventListener("load",swap);
+ }
+}
+function markGifThumbs(card,x,i){
+ card.querySelectorAll("[data-card-thumb]").forEach(t=>{
+  const ni=+t.dataset.cardThumb.split(":")[1];
+  if((x.gifImages||[]).includes(x.images[ni])&&t.tagName==="IMG"){
+   const b=document.createElement("button");b.type="button";b.className="nc-thumb-gif";b.textContent="움짤 "+(ni+1);b.dataset.cardThumb=i+":"+ni;t.replaceWith(b);bindCardThumbs(card,x,i);
+  }
+ });
+}
+function bindCardThumbs(card,x,i){
+ card.querySelectorAll("[data-card-thumb]").forEach(t=>{
+  t.onclick=()=>{
+   const ni=+t.dataset.cardThumb.split(":")[1];
+   const wrap=card.querySelector(".nc-main-wrap");
+   if(wrap){wrap.innerHTML=cardMainHtml(x,0,ni);bindCardMain(card,x,i)}
+  };
+  if(t.tagName==="IMG"){
+   const swap=()=>{if(dcIsLogoImg(t)){const ni=+t.dataset.cardThumb.split(":")[1];if(!x.gifImages)x.gifImages=[];if(!x.gifImages.includes(x.images[ni]))x.gifImages.push(x.images[ni]);markGifThumbs(card,x,i)}};
+   if(t.complete&&t.naturalWidth)swap();else t.addEventListener("load",swap);
+  }
+ });
+}
 function buildCardNews(){
  const byNo=new Map();
  [...DC_POSTS,...DC_LEAKS].forEach(x=>{const id="dc:"+(x.no||x.url||x.title);if(!byNo.has(id))byNo.set(id,x)});
@@ -1108,7 +1150,7 @@ function buildCardNews(){
     정보공략/시즌정보 목록에는 그대로 있고, 사진이 수집된 뒤에야 카드로 뜬다. */
  const posts=[...byNo.values()].filter(x=>(Array.isArray(x.images)?x.images:[]).some(dcImgOk))
   .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0))).slice(0,12)
-  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,summary:dcPending(x)?"요약 준비 중":cardCore(x).text,titleOnly:cardCore(x).titleOnly,points:[],source:x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":"")),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),unverified:!!x.unofficial||/미확인/.test(x.summary||"")}));
+  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,summary:dcPending(x)?"요약 준비 중":cardCore(x).text,titleOnly:cardCore(x).titleOnly,points:[],source:x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":"")),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),gifImages:(Array.isArray(x.gif_images)?x.gif_images:[]).filter(dcImgOk),unverified:!!x.unofficial||/미확인/.test(x.summary||"")}));
  const now=Date.now();
  const events=(NEWS_EVENTS||[]).filter(e=>e&&e.title&&(!e.ends||new Date(e.ends)>now)).sort((a,b)=>new Date(b.starts||0)-new Date(a.starts||0)).slice(0,3)
   .map(e=>({id:"event:"+e.title,kind:e.kind||"이벤트·공지",title:e.title,summary:cardText(e.detail||e.reward||"진행 중인 이벤트예요.",150),points:[e.reward?"보상: "+e.reward:"",e.ends?"종료: "+fmtDate(e.ends):""].filter(Boolean),source:"공식·공개 출처 정리"+(e.srcLang?" · "+e.srcLang:""),url:e.src||"",event:e}));
@@ -1148,8 +1190,8 @@ function renderCardNews(){
  rail.innerHTML=cardNewsItems.length?cardNewsItems.map((x,i)=>'<article class="news-card" data-card-index="'+i+'">'
   +'<div class="nc-top"><span class="chip hot">'+esc(x.kind)+'</span>'+(!seenSet.has(x.id)?'<span class="chip hot">NEW</span>':'')+(x.titleOnly?'<span class="chip">제목만 확인 · 미확인</span>':x.unverified?'<span class="chip">미확인 포함</span>':'')+'</div>'
   +'<h3>'+esc(x.title)+'</h3>'
-  +(x.images&&x.images.length?'<div class="nc-images"><img class="nc-main-img" '+(i<3?'src="'+esc(x.images[0])+'"':'data-src="'+esc(x.images[0])+'"')+' alt="원문 스크린샷" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-image="'+i+'" onerror="this.closest(\'.nc-images\').style.display=\'none\'">'
-    +(x.images.length>1?'<div class="nc-thumbs">'+x.images.slice(0,4).map((u,n)=>'<img '+(i<3?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="스크린샷 '+(n+1)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
+  +(x.images&&x.images.length?'<div class="nc-images"><div class="nc-main-wrap">'+cardMainHtml(x,i,0)+'</div>'
+    +(x.images.length>1?'<div class="nc-thumbs">'+x.images.slice(0,4).map((u,n)=>(x.gifImages||[]).includes(u)?'<button type="button" class="nc-thumb-gif" data-card-thumb="'+i+':'+n+'">움짤 '+(n+1)+'</button>':'<img '+(i<3?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="스크린샷 '+(n+1)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
     :'')
   +'<p class="nc-summary">'+esc(x.summary)+'</p>'
   +(x.points&&x.points.length?'<p class="nc-meta">'+esc(x.points.join(" · "))+'</p>':'')
@@ -1162,8 +1204,7 @@ function renderCardNews(){
  const count=$("cardNewsCount");if(count)count.textContent=cardNewsItems.length?((cardNewsIndex+1)+" / "+cardNewsItems.length+(unseen.length?" · 새 카드 "+unseen.length+"개":"")):"";
  const prev=$("cardNewsPrev"),next=$("cardNewsNext");
  if(prev)prev.disabled=cardNewsIndex<=0;if(next)next.disabled=cardNewsIndex>=cardNewsItems.length-1;
- rail.querySelectorAll("[data-card-image]").forEach(img=>img.onclick=()=>{const x=cardNewsItems[+img.dataset.cardImage];markCardSeen(x.id,false);openDc([x.raw],0)});
- rail.querySelectorAll("[data-card-thumb]").forEach(t=>t.onclick=()=>{const [ci,ni]=t.dataset.cardThumb.split(":").map(Number);const main=t.closest(".news-card").querySelector(".nc-main-img");if(main)main.src=cardNewsItems[ci].images[ni]});
+ [...rail.children].forEach((card,i)=>{const x=cardNewsItems[i];if(!x)return;bindCardMain(card,x,i);bindCardThumbs(card,x,i)});
  rail.querySelectorAll("[data-card-share]").forEach(b=>b.onclick=()=>shareCardNews(cardNewsItems[+b.dataset.cardShare],b));
  rail.querySelectorAll("[data-card-detail]").forEach(b=>b.onclick=()=>{const x=cardNewsItems[+b.dataset.cardDetail];markCardSeen(x.id,false);openDc([x.raw],0)});
  rail.querySelectorAll("[data-card-event]").forEach(b=>b.onclick=()=>{markCardSeen(cardNewsItems[+b.dataset.cardEvent].id,false);goTab("events")});
@@ -1207,7 +1248,7 @@ function moveCardNews(dir){
  const card=rail.children[cardNewsIndex];if(card)rail.scrollTo({left:card.offsetLeft-rail.offsetLeft,behavior:"smooth"});
  renderCardNewsDots();setTimeout(markVisibleCardSeen,450);
 }
-function loadCardImagesAround(idx){const rail=$("cardNewsRail");if(!rail)return;[...rail.children].forEach((c,i)=>{if(Math.abs(i-idx)>2)return;c.querySelectorAll("img[data-src]").forEach(img=>{img.src=img.dataset.src;img.removeAttribute("data-src")})})}
+function loadCardImagesAround(idx){const rail=$("cardNewsRail");if(!rail)return;[...rail.children].forEach((c,i)=>{if(Math.abs(i-idx)>2)return;c.querySelectorAll("img[data-src],iframe[data-src]").forEach(img=>{img.src=img.dataset.src;img.removeAttribute("data-src")})})}
 function renderCardNewsDots(){loadCardImagesAround(cardNewsIndex);
  const dots=$("cardNewsDots");if(dots)[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cardNewsIndex));
  updateCardBadge();
@@ -1244,7 +1285,8 @@ function dcImgOk(u){return /^https:\/\/[a-z0-9.-]*dcinside\.(co\.kr|com)\//i.tes
 function openDc(list,i){
  const x=(list||DC_POSTS)[i];if(!x)return;
  const dcImgs=(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,16);
- const imgFig=(u,n)=>'<figure><img src="'+esc(u)+'" alt="원문 그림 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer"><figcaption>그림 '+(n+1)+'</figcaption></figure>';
+ const gifImgs=Array.isArray(x.gif_images)?x.gif_images:[];
+ const imgFig=(u,n)=>gifImgs.includes(u)?'<figure>'+dcGifFrame(u,"dc-gif-frame",false)+'<figcaption>움짤 '+(n+1)+'</figcaption></figure>':'<figure><img src="'+esc(u)+'" alt="원문 그림 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" data-dc-img="'+esc(u)+'"><figcaption>그림 '+(n+1)+'</figcaption></figure>';
  const imgsHtml=dcImgs.length?'<div class="dc-imgs">'+dcImgs.map(imgFig).join("")+'</div>':"";
  const bodyHtml='<iframe class="dc-frame" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  const pending=dcPending(x);
