@@ -133,6 +133,49 @@ def fetch_post_body(no):
     return blocks, imgs[:16]
 
 
+PLACEHOLDER_SUMMARY_RE = re.compile(
+    r"제목만 확인|본문 차단|원문 확인이 필요|요약은 다음")
+
+
+def body_excerpt(blocks, limit=220):
+    """본문 블록에서 카드에 바로 보여줄 핵심 발췌를 만든다."""
+    lines = []
+    for b in blocks or []:
+        if not isinstance(b, dict) or not isinstance(b.get("t"), str):
+            continue
+        for line in b["t"].splitlines():
+            t = re.sub(r"\s+", " ", line).strip()
+            if len(t) < 4:
+                continue
+            if re.search(r"style=|data-tracking|<script|function\(|dcinside|https?://", t):
+                continue
+            lines.append(t)
+    text = " ".join(lines).strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    # 문장 경계에서 자른다
+    m = list(re.finditer(r"[.。]\s", cut))
+    if m and m[-1].start() > 60:
+        return cut[:m[-1].start() + 1].strip()
+    return cut.rstrip() + "…"
+
+
+def refresh_placeholder_summaries(posts):
+    """본문이 수집된 글은 제목만 확인 요약을 본문 발췌로 자동 교체한다.
+    카드뉴스는 원문 안 보고 읽는 화면이라 안내 문구가 남으면 안 된다."""
+    changed = 0
+    for x in posts or []:
+        summary = x.get("summary") or ""
+        if not PLACEHOLDER_SUMMARY_RE.search(summary):
+            continue
+        excerpt = body_excerpt(x.get("body"))
+        if len(excerpt) >= 20 and not summary.startswith(excerpt[:20]):
+            x["summary"] = excerpt
+            changed += 1
+    return changed
+
+
 def enrich_images(posts, budget=30):
     """사진이 비어 있는 글을 최신순으로 budget건까지 채운다.
 
@@ -170,6 +213,11 @@ def enrich_images(posts, budget=30):
         old = x.get("body") or []
         if blocks and len(old) <= 1:
             x["body"] = blocks
+        # 본문을 가져온 김에 제목만 확인 요약이면 본문 발췌로 교체
+        if PLACEHOLDER_SUMMARY_RE.search(x.get("summary") or ""):
+            excerpt = body_excerpt(blocks)
+            if len(excerpt) >= 20:
+                x["summary"] = excerpt
         filled += 1
     return filled
 
@@ -409,6 +457,9 @@ def main():
         leaks = news["dc_leaks"]
     # 카드뉴스는 사진 있는 글만 뜨므로, 새 글 사진 채우기가 수집의 필수 단계다.
     img_filled = enrich_images(posts) + enrich_images(leaks)
+    # 이미 본문이 있는 글도 제목만 확인 요약이 남아 있으면 본문 발췌로 교체
+    refresh_placeholder_summaries(posts)
+    refresh_placeholder_summaries(leaks)
     refresh_image_urls(posts)
     refresh_image_urls(leaks)
     probe_gif_images(posts)

@@ -1103,17 +1103,37 @@ function renderDcPager(pagerId,key,total){
 const CARD_SEEN_KEY="mho-cardnews-seen-v1",CARD_ALERT_KEY="mho-cardnews-alert-at";
 let cardNewsItems=[],cardNewsIndex=0;
 function cardText(v,max){const t=String(v||"").replace(/\s+/g," ").trim();return t.length>max?t.slice(0,max-1).trim()+"…":t}
+function cardBodyText(x){
+ const blocks=Array.isArray(x.body)?x.body:[];
+ const lines=[];
+ blocks.forEach(b=>{
+  if(!b||typeof b.t!=="string")return;
+  b.t.split(/\n+/).forEach(line=>{
+   const t=line.replace(/\s+/g," ").trim();
+   if(t.length<4)return;
+   if(/style=|data-tracking|<script|function\(|dcinside|https?:\/\//.test(t))return;
+   lines.push(t);
+  });
+ });
+ return lines.join(" ").trim();
+}
 function cardCore(x){
  const raw=String(x.summary||x.detail||"").replace(/\s+/g," ").trim();
- const titleOnly=/제목만 확인/.test(raw);
+ const placeholder=/제목만 확인|본문 차단|원문 확인이 필요|요약은 다음/.test(raw);
+ /* 카드뉴스는 원문 안 보고 읽는 화면이다. 본문이 수집됐으면 본문 핵심을
+    바로 보여주고, "본문 차단·원문 확인 필요" 같은 안내 문구는 카드에
+    남기지 않는다. 본문이 아직 없으면 제목에서 읽히는 주장만 짧게 쓴다. */
+ if(placeholder){
+  const body=cardBodyText(x);
+  if(body.length>=20&&!raw.startsWith(body.slice(0,20)))
+   return {text:cardText(body,190),titleOnly:false};
+ }
  let t=raw.replace(/\s*\([^)]*(제목만 확인|본문 확인|미확인)[^)]*\)\s*$/,"");
- /* 제목만 확인 글도 2문장까지 살린다. 예전엔 첫 문장만 남기고 한계 문장을
-    지워서 내용 없는 한 줄만 떴다. 한계(본문 미확인)는 카드에 솔직히 남긴다. */
  let sents=t.split(/(?<=[.。])\s+/).map(v=>v.trim()).filter(Boolean)
-  .map(v=>v.replace(/\s*원문에서 확인하세요\.?$/,".").replace(/미확인이라\./,"미확인."))
-  .filter(s=>!/참고만 하세요|공식 확인 전 제보로/.test(s));
- if(!sents.length)sents=[t];
- return {text:cardText(sents.slice(0,2).join(" "),titleOnly?210:150),titleOnly};
+  .filter(v=>!/본문.*(차단|확인하지 못|이미지 위주|텍스트가 추출)|제목만 확인|원문.*확인|참고만 하세요|공식 확인 전 제보로/.test(v))
+  .map(v=>v.replace(/\s*미확인이라\.?$/,".").replace(/\s*미확인으로 둬요\.?$/,"."));
+ if(!sents.length)sents=[t.split(/(?<=[.。])\s+/)[0]||t];
+ return {text:cardText(sents.slice(0,2).join(" "),190),titleOnly:false};
 }
 /* 디시 그림 주소 토큰은 시간이 지나면 낡아 로고(550x350 logo.gif)로만 뜬다.
    2026-12-31 직접 확인: 저장된 로드 서브 주소는 로고, 원문 페이지에서
@@ -1251,7 +1271,7 @@ function buildCardNews(){
  dcSorted.forEach(x=>{if(dcPicked.length<12)dcPick(x)});
  dcPicked.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0)));
  const posts=dcPicked
-  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,date:x.date||"",summary:dcPending(x)?"요약 준비 중":cardCore(x).text,titleOnly:cardCore(x).titleOnly,points:[],source:x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":"")),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),gifImages:(Array.isArray(x.gif_images)?x.gif_images:[]).filter(dcImgOk),unverified:!!x.unofficial||/미확인/.test(x.summary||"")}));
+  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,date:x.date||"",summary:dcPending(x)?"요약 준비 중":cardCore(x).text,titleOnly:cardCore(x).titleOnly,points:[],source:String(x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":""))).replace(/\s*\([^)]*(제목만 확인|미확인)[^)]*\)/g,""),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),gifImages:(Array.isArray(x.gif_images)?x.gif_images:[]).filter(dcImgOk),unverified:!!x.unofficial}));
  const now=Date.now();
  const events=(NEWS_EVENTS||[]).filter(e=>e&&e.title&&(!e.ends||new Date(e.ends)>now)).sort((a,b)=>new Date(b.starts||0)-new Date(a.starts||0)).slice(0,3)
   .map(e=>({id:"event:"+e.title,kind:e.kind||"이벤트·공지",title:e.title,summary:cardText(e.detail||e.reward||"진행 중인 이벤트예요.",150),points:[e.reward?"보상: "+e.reward:"",e.ends?"종료: "+fmtDate(e.ends):""].filter(Boolean),source:"공식·공개 출처 정리"+(e.srcLang?" · "+e.srcLang:""),url:e.src||"",event:e}));
@@ -1289,7 +1309,7 @@ function renderCardNews(){
  const seenSet=new Set(seen),unseen=cardNewsItems.filter(x=>!seenSet.has(x.id));
  const badge=$("cardNewsBadge");if(badge){badge.hidden=!unseen.length;badge.textContent=unseen.length>9?"9+":String(unseen.length)}
  rail.innerHTML=cardNewsItems.length?cardNewsItems.map((x,i)=>'<article class="news-card'+(x.raw&&!(x.images&&x.images.length)?' nc-textonly':'')+'" data-card-index="'+i+'">'
-  +'<div class="nc-top"><span class="chip hot">'+esc(x.kind)+'</span>'+(!seenSet.has(x.id)?'<span class="chip hot">NEW</span>':'')+(x.titleOnly?'<span class="chip">제목만 확인 · 미확인</span>':x.unverified?'<span class="chip">미확인 포함</span>':(x.raw&&!(x.images&&x.images.length)&&x.date?'<span class="chip">'+esc(x.date)+'</span>':''))+'</div>'
+  +'<div class="nc-top"><span class="chip hot">'+esc(x.kind)+'</span>'+(!seenSet.has(x.id)?'<span class="chip hot">NEW</span>':'')+(x.unverified?'<span class="chip">미확인 포함</span>':(x.raw&&!(x.images&&x.images.length)&&x.date?'<span class="chip">'+esc(x.date)+'</span>':''))+'</div>'
   +'<h3>'+esc(x.title)+'</h3>'
   +(x.images&&x.images.length?'<div class="nc-images"><div class="nc-main-wrap">'+cardMainHtml(x,i,0)+'</div>'
     +(x.images.length>1?'<div class="nc-thumbs">'+x.images.slice(0,4).map((u,n)=>(x.gifImages||[]).includes(u)?'<button type="button" class="nc-thumb-gif" data-card-thumb="'+i+':'+n+'">움짤 '+(n+1)+'</button>':'<img '+(i<1?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="스크린샷 '+(n+1)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
