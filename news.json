@@ -483,6 +483,28 @@
   },
   {
    "kind": "이벤트",
+   "title": "사냥 대풍작",
+   "starts": "2027-01-01T05:00:00+09:00",
+   "ends": "2027-01-08T04:59:00+09:00",
+   "detail": "공식 라운지 12/31 무점검 데이터 패치 공지 기준이에요. 헌터 라이프에서 ‘사냥 대풍작 퀘스트’를 수주할 수 있고, 완료하면 유미아·엔쇼우 장비 제작에 필요한 백련의 증표를 받아요.",
+   "reward": "백련의 증표 (유미아·엔쇼우 장비 제작 재료)",
+   "src": "https://game.naver.com/lounge/monsterhunteroutlanders/board/detail/8646866",
+   "srcLang": "한국어",
+   "ended": false
+  },
+  {
+   "kind": "공지",
+   "title": "12/31 무점검 데이터 패치 (긴급 퀘스트 교체)",
+   "starts": "2026-12-31T22:00:00+09:00",
+   "ends": null,
+   "detail": "2026-12-31 22:00 무점검 패치(재시작 시 자동 적용)예요. 긴급 퀘스트가 ‘긴급 퀘스트: 에알다의 둥지’로 교체되고, 에알다 둥지 등장 확률은 대폭 감소, ‘긴급: 에알다 토벌’ 등장 확률은 대폭 증가해요. 둥지 파괴에 필요한 데미지도 대폭 줄었어요. 사냥 대풍작(01/01~01/08)도 함께 안내됐어요.",
+   "reward": "사냥 대풍작 백련의 증표",
+   "src": "https://game.naver.com/lounge/monsterhunteroutlanders/board/detail/8646866",
+   "srcLang": "한국어",
+   "ended": false
+  },
+  {
+   "kind": "이벤트",
    "title": "네르기간테 습격 (Nergigante Approaches)",
    "ends": "2026-12-17T23:59:00+09:00",
    "detail": "난이도를 설정해 네르기간테 토벌. 기간 한정 챌린지는 모험 랭크 40 해금.",
@@ -659,7 +681,7 @@
    "kind": "이벤트",
    "title": "지배자 챌린지 ‘빛을 굴복시킨 루가 에알다’",
    "ends": "2027-02-19T04:59:00+09:00",
-   "detail": "네이버 공식 라운지 ‘S1 지배자 챌린지 오픈 안내’ 기준이에요. 2027-01-01 05:00 KST에 열려 시즌 종료까지 진행되고, 모험 랭크 30 이상·시즌1 해금 시 도전할 수 있어요. 첫 클리어 보상으로 모집권 10장을 받아요.",
+   "detail": "네이버 공식 라운지 ‘S1 지배자 챌린지 오픈 안내’ 기준이에요. 2027-01-01에 열리고(공지에 시작 시각 표기 없음, 앱 표기는 시즌 갱신 시각 05:00 기준), 싱글·멀티 모두 가능해요. 소재를 모아 장비와 시즌 한정 지배자 무기를 제작할 수 있어요.",
    "reward": "첫 클리어 모집권 10장 · 지배자 무기 제작 재료",
    "src": "https://game.naver.com/lounge/monsterhunteroutlanders/board/detail/8637468",
    "ended": false,
@@ -787,10 +809,10 @@
   {
    "kind": "이벤트",
    "title": "공폭의 정점 (이블조)",
-   "starts": "2027-01-08T05:00:00+09:00",
-   "ends": "2027-01-21T04:59:00+09:00",
-   "detail": "공식 라운지 예고(12/31 확인): 이블조가 등장하는 기간 한정 이벤트예요. 2027-01-08 05:00~01-21 04:59 KST, 이블조 소재로 전용 무기를 제작할 수 있어요. 기존 티저 캘린더의 ‘??? 습격!’ 정체가 이블조로 공개됐어요.",
-   "reward": "이블조 소재 · 전용 무기 제작",
+   "starts": "2027-01-08T12:00:00+09:00",
+   "ends": "2027-01-21T23:59:00+09:00",
+   "detail": "공식 라운지 예고(2026-12-31 본문 확인): 이블조가 등장하는 기간 한정 이벤트예요. 2027-01-08 12:00~01-21 23:59 KST, 싱글·멀티 모두 가능하고 위험 삽화를 얻을 수 있어요. 보상 목록·전용 무기 정보는 공지에 없어요.",
+   "reward": "위험 삽화 획득 가능 (그 외 보상 공지 미표기)",
    "src": "https://game.naver.com/lounge/monsterhunteroutlanders/board/detail/8645324",
    "srcLang": "한국어",
    "ended": false
@@ -861,6 +883,105 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 45207,
+   "title": "차액 운영할때 도끼강화",
+   "date": "2027-01-01",
+   "recommend": "",
+   "category": "일반",
+   "summary": "차지액스 운영 시 도끼 강화는 가드 포인트 후 속성 해방으로 바로 넘어가므로 하지 않는 게 낫다는 의견이에요. 댓글에서는 도끼 강화 시 가드 포인트 데미지가 오른다는 반대 의견도 있어요. (2027-01-01 본문·댓글 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45207",
+   "images": []
+  },
+  {
+   "no": 45204,
+   "title": "긴퀘 ㅈㄴ빨라짐",
+   "date": "2027-01-01",
+   "recommend": "",
+   "category": "일반",
+   "summary": "12/31 무점검 패치 뒤 긴 퀘스트가 빨라졌다는 체감 후기예요. 공식 공지의 긴급 퀘스트 교체·둥지 데미지 감소와 같은 패치로 보여요. (2027-01-01 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45204",
+   "images": []
+  },
+  {
+   "no": 45190,
+   "title": "익스 우라간킨 잡을때 브릭스 필수네",
+   "date": "2027-01-01",
+   "recommend": "",
+   "category": "일반",
+   "summary": "익스 우라간킨의 회전 공격에 브릭스의 경직이 들어가 패턴을 끊을 수 있어 필수라는 공략 후기예요. (2027-01-01 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45190",
+   "images": []
+  },
+  {
+   "no": 45188,
+   "title": "초회는 초기화 안해주네",
+   "date": "2027-01-01",
+   "recommend": "",
+   "category": "일반",
+   "summary": "새해가 됐는데 상점 초회 구매 초기화가 안 된 상태라는 스크린샷 글이에요. 댓글에서는 05:00 이후에 초기화될 것이라는 반응이 나왔어요. (2027-01-01 본문 이미지·댓글 확인, 공식 확인 전)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45188",
+   "images": []
+  },
+  {
+   "no": 45174,
+   "title": "덧입기 오류있는 거 같네",
+   "date": "2026-12-31",
+   "recommend": "",
+   "category": "일반",
+   "summary": "덧입기 착용 시 캐릭터가 T포즈가 되고 무기가 사라지는 오류 제보예요. (2026-12-31 본문 확인, 공식 확인 전)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45174",
+   "images": []
+  },
+  {
+   "no": 45172,
+   "title": "생태9 싹싹김치 속도",
+   "date": "2026-12-31",
+   "recommend": "",
+   "category": "일반",
+   "summary": "생태계 레벨 9 채집 속도를 영상으로 보여주는 글이에요. 댓글에서는 삽화 4장 vs 10장 구성에 따라 속도가 다르다는 논의가 있어요. (2026-12-31 본문 영상·댓글 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45172",
+   "images": []
+  },
+  {
+   "no": 45162,
+   "title": "일섭 찡오 챌린지 1차 후기(실패)",
+   "date": "2026-12-31",
+   "recommend": "",
+   "category": "일반",
+   "summary": "일본 서버 진오우거 챌린지 랭킹 후기예요. 1위가 2인팟 1:15, 작성자는 20위권으로 실패했다고 해요. 댓글에서는 상위권이 전부 2인팟이라는 지적이 나왔어요. (2026-12-31 본문 이미지·댓글 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45162",
+   "images": []
+  },
+  {
+   "no": 45141,
+   "title": "무점검 패치 안내 - 긴급퀘 관련",
+   "date": "2026-12-31",
+   "recommend": "",
+   "category": "소식",
+   "summary": "12/31 22:00 무점검 패치 안내예요(본문 확인, 라운지 공지와 동일). 긴급 퀘스트가 ‘에알다의 둥지’로 교체되고 둥지 등장 확률·파괴 데미지가 대폭 줄며, 사냥 대풍작이 2027-01-01 05:00~01-08 04:59 열려 백련의 증표를 줘요. (2026-12-31 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45141",
+   "images": [
+    "https://dcimg5.dcinside.co.kr/viewimage.php?id=2b2278b1e1b423a16fb3dbd7b24f8e51d6&no=79ea867f6cd061f02daf82e479c7366cd83a0f09f0f04ca8b5b4ee62e4d1a3d9d3ae24a7daaab0a2e6b53dd8c6f04cd95"
+   ]
+  },
+  {
+   "no": 45127,
+   "title": "찬란한군도 식물 채집시설 8종류 채집",
+   "date": "2026-12-31",
+   "recommend": "",
+   "category": "정보",
+   "summary": "찬란한군도 식물 채집시설 8종 위치를 지도 스크린샷으로 정리한 정보 글이에요. 이미지 2장과 GIF 1개가 있어요. (2026-12-31 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45127",
+   "images": [
+    "https://dcimg5.dcinside.co.kr/viewimage.php?id=2b2278b1e1b423a16fb3dbd7b24f8e51d6&no=79e48a77e6d061f02dbf8a6c43c736a9daa4d1b34c36c9ac5d7ea7c7bd1d1d4bceaa1ab0a6f1f6f0ee5b13c1ff2cf88a",
+    "https://dcimg5.dcinside.co.kr/viewimage.php?id=2b2278b1e1b423a16fb3dbd7b24f8e51d6&no=79e48a77e6d061f32dbf8a6c43c736cdd4a3d0d24c4f4e4e54dfa1c6be19d3e5e9a8d7a6a7a8d0f7ff1a4d1"
+   ],
+   "gif_images": [
+    "https://image.dcinside.com/download.php?no=24b0d769e1d32ca73ce783fa1bd62531285e0fac3b0e1c3f394f130d9e36274a10498782b507c10454a82bc39a8963fc82486ab1efde72f1c195a92e76c7b27fec75547fee2b72819257612f586874efb&f_no=5d0a46c2-0e2c-5d36-9fa9-f4d6f3f1c2a8.gif"
+   ],
+   "gif_checked": true
+  },
+  {
    "no": 45119,
    "title": "삽화연금 씨발버그있네",
    "date": "2026-12-31",
@@ -896,9 +1017,15 @@
    "date": "2026-12-31",
    "recommend": "",
    "category": "정보",
-   "summary": "도도가마루(찐빠도리) 3스킬 1타 응수 실험 글이에요. 본문 텍스트가 없어 실험 결과는 미확인이라, 응수 판정을 단정하지 말고 원문 이미지·영상을 확인해주세요. (2026-12-31 제목·실험 주제만 확인·미확인)",
+   "summary": "도도가마루(찐빠도리) 3스킬 1타 응수 실험이에요(본문 확인). 빨코 간파 비회심 1641·회심 2073, 노코 대간파 동일, 빨코 대간파 1790·2262로 정리됐고 이미지 10장·영상 1개가 있어요. (2026-12-31 본문 확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45079",
-   "images": []
+   "images": [
+    "https://dcimg5.dcinside.co.kr/viewimage.php?id=2b2278b1e1b423a16fb3dbd7b24f8e51d6&no=7decd174e6d061f023b9d7b6459c736d3923457511de27b7ae59644ae76a862cd3e70fb97526655a575aa7354819534dd7af",
+    "https://dcimg5.dcinside.co.kr/viewimage.php?id=2b2278b1e1b423a16fb3dbd7b24f8e51d6&no=7decd174e6d061f123eb82e5459c736f8097d619e780489914bbe530f2c14f4a6233e65a22d37dfbdc18bff576a0ebb4a807",
+    "https://dcimg5.dcinside.co.kr/viewimage.php?id=2b2278b1e1b423a16fb3dbd7b24f8e51d6&no=7decd174e6d061f323ea86e64e9c736e3c4f88561d9cc2c49a335bb37d9cf6f7a8bd49705978f2c3fce47e86e497d93eb54d",
+    "https://dcimg5.dcinside.co.kr/viewimage.php?id=2b2278b1e1b423a16fb3dbd7b24f8e51d6&no=7decd174e6d061f023ee83ec479c73691f038ab84847eedfbe7e8c7f93ea97d5cd6ce80a33b13c50f86693f8e1db3c0723a7",
+    "https://dcimg5.dcinside.co.kr/viewimage.php?id=2b2278b1e1b423a16fb3dbd7b24f8e51d6&no=7decd174e6d061a323bc85e5139c736c748f8399ab8c2f7789338e04251d86c1ece7e962f75aff4d81b9237e375c67961839"
+   ]
   },
   {
    "no": 45075,
@@ -3953,178 +4080,6 @@
    "body": [
     {
      "t": "도스쟈그라스 포식 업적은 스토킹(따라다니며 관찰)하면 깨진다는 팁 제보 글. 본문이 차단돼 조건·시간은 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42802,
-   "title": "꺄달음 티켓 사용 추천",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42802",
-   "category": "일반",
-   "summary": "깨달음 티켓 사용처를 추천하는 유저 글. 본문이 차단돼 추천 대상·우선순위는 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "깨달음 티켓 사용 추천 (세부 미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-27 00:49 점검, 본문 미확인·제목만 확인)",
-   "body": [
-    {
-     "t": "깨달음 티켓 사용처를 추천하는 유저 글. 본문이 차단돼 추천 대상·우선순위는 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42788,
-   "title": "머지 다들 시즌코인 어디서 얻은겨?",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42788",
-   "category": "일반",
-   "summary": "시즌 코인(창광 코인) 수급처를 묻는 글. GameWith 정리로는 거대 몬스터 격투장-마스터에서 2주 최대 1,600개, 긴급 의뢰 영웅 보상 150개, 시즌 수련 등에서 얻을 수 있어요. 본문이 차단돼 글 세부 내용은 미확인이라 원문과 게임 내 시즌 상점을 함께 확인하세요.",
-   "points": [
-    "창광 코인: 격투장-마스터 2주 최대 1,600 (GameWith)",
-    "긴급 의뢰 영웅 보상 150·시즌 수련 등"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-27 00:49 점검, 본문 미확인·제목만 확인)",
-   "body": [
-    {
-     "t": "시즌 코인(창광 코인) 수급처를 묻는 글. GameWith 정리로는 거대 몬스터 격투장-마스터에서 2주 최대 1,600개, 긴급 의뢰 영웅 보상 150개, 시즌 수련 등에서 얻을 수 있어요. 본문이 차단돼 글 세부 내용은 미확인이라 원문과 게임 내 시즌 상점을 함께 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42760,
-   "title": "15강 이상 방어구 강화재료",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42760",
-   "category": "일반",
-   "summary": "15강 이상 방어구 강화 재료를 다룬 유저 글. 본문이 차단돼 재료 종류·수량은 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "15강 이상 방어구 강화 재료 (세부 미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 일반 글 (2026-12-27 00:49 점검, 본문 미확인·제목만 확인)",
-   "body": [
-    {
-     "t": "15강 이상 방어구 강화 재료를 다룬 유저 글. 본문이 차단돼 재료 종류·수량은 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42747,
-   "title": "근데 ㄹㅇ 융광해제 되면 융정화 초기화 <<<",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42747",
-   "category": "일반",
-   "summary": "융광 해제 시 융정화가 초기화된다는 시스템 팁 제보. 본문이 차단돼 조건은 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "융광해제 시 융정화 초기화 제보 (미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 20:49 점검, 개념글 10p·일반 15p 목록 확인, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "융광 해제 시 융정화가 초기화된다는 시스템 팁 제보. 본문이 차단돼 조건은 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42744,
-   "title": "활 장비스킬 정리",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42744",
-   "category": "일반",
-   "summary": "활 무기 장비스킬을 정리한 유저 글. 본문이 차단돼 세부 내용은 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "활 장비스킬 정리 (미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 20:49 점검, 개념글 10p·일반 15p 목록 확인, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "활 무기 장비스킬을 정리한 유저 글. 본문이 차단돼 세부 내용은 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42738,
-   "title": "(수정) 유미아보다 케레스가 더 뛰어나다는게 증명되었다",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42738",
-   "category": "일반",
-   "summary": "유미아와 케레스 성능을 비교한 유저 글. 본문이 차단돼 조건·수치는 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "유미아 vs 케레스 비교 (미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 20:49 점검, 개념글 10p·일반 15p 목록 확인, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "유미아와 케레스 성능을 비교한 유저 글. 본문이 차단돼 조건·수치는 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42715,
-   "title": "유미아 현상금 개사긴데?",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42715",
-   "category": "일반",
-   "summary": "유미아 현상금 재화 수급이 좋다는 유저 제보. 본문이 차단돼 조건은 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "유미아 현상금 수급 제보 (미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 20:49 점검, 개념글 10p·일반 15p 목록 확인, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "유미아 현상금 재화 수급이 좋다는 유저 제보. 본문이 차단돼 조건은 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42698,
-   "title": "현 찡오 익스 1위 스펙",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42698",
-   "category": "일반",
-   "summary": "익스트림 진오우거 현재 1위 스펙을 다룬 유저 글. 본문이 차단돼 세팅 세부 내용은 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "익스 진오우거 1위 스펙 (미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 20:49 점검, 개념글 10p·일반 15p 목록 확인, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "익스트림 진오우거 현재 1위 스펙을 다룬 유저 글. 본문이 차단돼 세팅 세부 내용은 미확인이라 원문에서 확인하세요."
-    }
-   ],
-   "images": []
-  },
-  {
-   "no": 42678,
-   "title": "와 해외 좋은 몬헌 사이트 찾음",
-   "date": "2026-12-26",
-   "recommend": "0",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=42678",
-   "category": "정보",
-   "summary": "해외 몬헌 정보 사이트를 소개한 정보 글. 본문이 차단돼 사이트 주소는 미확인이라 원문에서 확인하세요.",
-   "points": [
-    "해외 정보 사이트 소개 (미확인)"
-   ],
-   "source": "디시인사이드 몬헌아웃랜더스 갤러리 (2026-12-26 20:49 점검, 개념글 10p·일반 15p 목록 확인, 본문 Cloudflare 차단으로 제목만 확인·미확인)",
-   "body": [
-    {
-     "t": "해외 몬헌 정보 사이트를 소개한 정보 글. 본문이 차단돼 사이트 주소는 미확인이라 원문에서 확인하세요."
     }
    ],
    "images": []
