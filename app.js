@@ -1147,15 +1147,34 @@ function cardCore(x){
    형식(gif/jpg/mp4)을 같이 넘기고, 웹은 움짤 자리에는 gif/mp4로
    확인된 파일만 넣는다. jpg가 움짤 자리에 들어가는 일은 없다. */
 function dcIsLogoImg(img){return !!img&&img.naturalWidth===550&&img.naturalHeight===350}
-function dcNativeGifOk(){try{return !!(window.MhoNative&&typeof MhoNative.getVersionCode==="function"&&MhoNative.getVersionCode()>=40&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
-const dcFreshCache={},dcFreshPending={};
+function dcNativeCode(){try{return window.MhoNative&&typeof MhoNative.getVersionCode==="function"?MhoNative.getVersionCode()|0:0}catch(e){return 0}}
+function dcNativeGifOk(){try{return !!(dcNativeCode()>=40&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
+/* 동영상·댓글 추출은 앱 1.40부터다. 1.39(움짤 전용)가 같은 요청을 받으면
+   빈 결과로 자리표시자만 지워져 동영상도 댓글도 없이 글만 남는다. */
+function dcNativeMediaOk(){try{return !!(dcNativeCode()>=41&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
+const dcFreshCache={},dcFreshPending={},dcFreshFailed={},dcCommentsCache={};
 function dcPostNo(x){return String((x&&x.raw&&x.raw.no)||(x&&x.no)||"")}
-function dcRequestFresh(x){
- const no=dcPostNo(x);if(!no||!dcNativeGifOk()||dcFreshCache[no]||dcFreshPending[no])return;
+function dcRequestFresh(x,force,needMedia){
+ const no=dcPostNo(x);if(!no||!dcNativeGifOk())return;
+ if(needMedia&&!dcNativeMediaOk())return;
+ if(dcFreshCache[no]&&dcFreshCache[no].length){
+  /* 재렌더 뒤에도 추출 결과를 다시 붙인다. 예전엔 캐시가 있으면 요청을
+     건너뛰어, news.json 도착 뒤 다시 그린 카드에서 동영상·댓글이 사라졌다. */
+  dcApplyFresh(no,dcFreshCache[no]);
+  if(dcCommentsCache[no])window.__mhoDcComments(no,dcCommentsCache[no]);
+  return;
+ }
+ if(dcFreshPending[no])return;
+ if(!force&&dcFreshFailed[no]&&Date.now()-dcFreshFailed[no]<60000)return;
+ delete dcFreshFailed[no];
  dcFreshPending[no]=Date.now();
  const expected=(x.images||[]).length;
- try{MhoNative.resolveDcImages(no,expected)}catch(e){delete dcFreshPending[no]}
- setTimeout(()=>{if(dcFreshPending[no]&&!dcFreshCache[no]){delete dcFreshPending[no];dcFreshCache[no]=[];dcApplyFresh(no,[])}},30000);
+ try{
+  /* 앱 1.41은 세 번째 인자(동영상·댓글까지 필요)를 받는다. 옛 앱은 무시한다. */
+  if(MhoNative.resolveDcImages.length>=3||dcNativeCode()>=42)MhoNative.resolveDcImages(no,expected,needMedia?1:0);
+  else MhoNative.resolveDcImages(no,expected);
+ }catch(e){delete dcFreshPending[no];dcFreshFailed[no]=Date.now();dcApplyFresh(no,[])}
+ setTimeout(()=>{if(dcFreshPending[no]&&!(dcFreshCache[no]&&dcFreshCache[no].length)){delete dcFreshPending[no];dcFreshFailed[no]=Date.now();dcApplyFresh(no,[])}},45000);
 }
 function dcFreshEntry(x,idx,ord){
  const list=dcFreshCache[dcPostNo(x)];
@@ -1178,10 +1197,11 @@ function dcGifOrd(x,idx){
  const n=g.indexOf(u);
  return n>=0?n:-1;
 }
-function dcFreshMediaHtml(entry,cls,extra){
- if(entry.t==="youtube")return '<iframe class="nc-video" src="'+esc(entry.u)+'" title="원문 동영상" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" '+extra+'></iframe>';
- if(entry.t==="mp4")return '<video class="'+cls+'" src="'+esc(entry.u)+'" autoplay muted loop playsinline preload="auto" '+extra+'></video>';
- return '<img class="'+cls+'" src="'+esc(entry.u)+'" alt="원문 움짤" loading="eager" referrerpolicy="no-referrer" '+extra+'>';
+function dcFreshMediaHtml(entry,cls,extra,lazy){
+ const srcAttr=lazy?'data-src="':'src="';
+ if(entry.t==="youtube")return '<iframe class="nc-video" '+srcAttr+esc(entry.u)+'" title="원문 동영상" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" '+extra+'></iframe>';
+ if(entry.t==="mp4")return '<video class="'+cls+'" '+srcAttr+esc(entry.u)+'" autoplay muted loop playsinline controls preload="auto" referrerpolicy="no-referrer" '+extra+'></video>';
+ return '<img class="'+cls+'" '+srcAttr+esc(entry.u)+'" alt="원문 움짤" loading="eager" referrerpolicy="no-referrer" '+extra+'>';
 }
 function dcApplyFresh(no,list){
  document.querySelectorAll('[data-dc-gif-post="'+no+'"]').forEach(el=>{
@@ -1198,7 +1218,11 @@ function dcApplyFresh(no,list){
    if(media.tagName==="IMG")media.addEventListener("load",()=>{if(dcIsLogoImg(media))media.outerHTML=dcGifNoteHtml()});
    el.replaceWith(media);
   }else if(el.dataset.dcOptional!=null){
-   el.remove();
+   /* 빈 결과를 조용히 지우면 동영상·댓글 없이 글만 남는다. 다시 가져오기
+      자리를 남겨 사용자가 눌러 재시도할 수 있게 한다. */
+   el.innerHTML='동영상·댓글을 아직 못 가져왔어요<span>눌러서 다시 가져오기</span>';
+   el.dataset.dcRetry="1";
+   el.onclick=e=>{e.stopPropagation();delete dcFreshFailed[no];el.innerHTML='동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span>';delete el.dataset.dcRetry;dcRequestFresh({raw:{no},images:[]},true,true)};
   }else if(el.tagName!=="IMG"&&el.tagName!=="VIDEO"){
    el.outerHTML=dcGifNoteHtml();
   }
@@ -1208,6 +1232,7 @@ window.__mhoDcComments=function(no,list){
  no=String(no||"");
  const items=(Array.isArray(list)?list:[]).map(t=>typeof t==="string"?{t}:t).filter(c=>c&&String(c.t||"").trim().length>=2).slice(0,3);
  if(!items.length)return;
+ dcCommentsCache[no]=items;
  document.querySelectorAll('[data-dc-comments-post="'+no+'"]').forEach(el=>{
   el.innerHTML=cardCommentsHtml(items);el.hidden=false;
  });
@@ -1221,8 +1246,11 @@ function cardCommentsHtml(comments){
 window.__mhoDcImages=function(no,urls){
  no=String(no||"");
  const list=(Array.isArray(urls)?urls:[]).map(e=>typeof e==="string"?{u:e,t:""}:{u:String((e&&e.u)||""),t:String((e&&e.t)||"")}).filter(e=>(dcImgOk(e.u)||/^https:\/\/[a-z0-9.-]*dcinside\.(co\.kr|com)\/[^"]*\.(mp4|webm)(\?|$)/i.test(e.u)||/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(e.u)||/^https:\/\/www\.youtube\.com\/embed\//.test(e.u))&&e.t!=="logo");
- dcFreshCache[no]=list;delete dcFreshPending[no];
+ delete dcFreshPending[no];
+ if(list.length){dcFreshCache[no]=list;delete dcFreshFailed[no]}
+ else dcFreshFailed[no]=Date.now();
  dcApplyFresh(no,list);
+ if(dcCommentsCache[no])window.__mhoDcComments(no,dcCommentsCache[no]);
 };
 function dcGifNoteHtml(){let cur="";try{if(window.MhoNative&&typeof MhoNative.getVersion==="function")cur=MhoNative.getVersion()}catch(e){}if(dcNativeGifOk())return '<div class="nc-gif-note">움짤을 못 받아왔어요<span>앱 '+(cur||"1.39")+' 최신인데도 새 그림 주소를 못 뽑았어요. 원문·사진에서 봐주세요</span></div>';return '<div class="nc-gif-note">움짤만 바로 재생돼요<span>앱 1.39로 업데이트하면 카드 안에서 움짤만 재생돼요'+(cur?' (지금 앱 '+cur+')':'')+'</span></div>'}
 function dcGifPlaceholderHtml(x,idx,cls){
@@ -1239,6 +1267,8 @@ function cardMainHtml(x,i,idx){
 }
 function bindCardMain(card,x,i){
  const wrap=card.querySelector(".nc-main-wrap");if(!wrap)return;
+ const retry=wrap.querySelector("[data-dc-retry]");
+ if(retry)retry.onclick=e=>{e.stopPropagation();delete dcFreshFailed[dcPostNo(x)];retry.innerHTML='동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span>';delete retry.dataset.dcRetry;dcRequestFresh(x,true,true)};
  if(wrap.querySelector("video,iframe"))return; /* 동영상 조작이 원문 열기로 새지 않게 */
  wrap.onclick=()=>{markCardSeen(x.id,false);openDc([x.raw],0)};
  const img=wrap.querySelector("img.nc-main-img");
@@ -1277,9 +1307,9 @@ function cardVideoHtml(x,i){
 function cardNeedsNative(x,i){
  /* 수집기가 아직 동영상·댓글을 못 채운 최신 카드만 앱이 원문을 열어
     뽑는다(전부 열면 무겁다). 기록·질문성 글 우선. */
- if(i>2||!x.raw||!dcNativeGifOk())return false;
- const noMedia=!(x.images&&x.images.length)&&!(x.videos&&x.videos.length);
- const noComments=!(x.comments&&x.comments.length);
+ if(i>2||!x.raw||!dcNativeMediaOk())return false;
+ const noMedia=!(x.images&&x.images.length)&&!(x.videos&&x.videos.length)&&!(dcFreshCache[dcPostNo(x)]&&dcFreshCache[dcPostNo(x)].length);
+ const noComments=!(x.comments&&x.comments.length)&&!(dcCommentsCache[dcPostNo(x)]&&dcCommentsCache[dcPostNo(x)].length);
  if(!noMedia&&!noComments)return false;
  const hint=String(x.raw.category||"")+" "+String(x.title||"");
  return /기록|영상|움짤|클립|질문|있냐|추천|어떻게|뭐|왜/.test(hint)||noMedia;
@@ -1304,7 +1334,7 @@ function buildCardNews(){
  dcSorted.forEach(x=>{if(dcPicked.length<12)dcPick(x)});
  dcPicked.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0)));
  const posts=dcPicked
-  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,date:x.date||"",summary:dcPending(x)?"요약 준비 중":cardCore(x).text,titleOnly:cardCore(x).titleOnly,points:[],source:String(x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":""))).replace(/\s*\([^)]*(제목만 확인|미확인)[^)]*\)/g,""),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),videos:(Array.isArray(x.videos)?x.videos:[]).filter(v=>v&&/^https:\/\//.test(v.u||"")).slice(0,4),comments:(Array.isArray(x.comments)?x.comments:[]).slice(0,5),gifImages:(Array.isArray(x.gif_images)?x.gif_images:[]).filter(dcImgOk),unverified:!!x.unofficial}));
+  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,date:x.date||"",summary:dcPending(x)?"요약 준비 중":cardCore(x).text,titleOnly:cardCore(x).titleOnly,points:[],source:String(x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":""))).replace(/\s*\([^)]*(제목만 확인|미확인)[^)]*\)/g,""),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),videos:(Array.isArray(x.videos)?x.videos:[]).filter(v=>v&&/^https:\/\//.test(v.u||"")).slice(0,4),comments:((Array.isArray(x.comments)&&x.comments.length)?x.comments:(dcCommentsCache[String(x.no||"")]||[])).slice(0,5),gifImages:(Array.isArray(x.gif_images)?x.gif_images:[]).filter(dcImgOk),unverified:!!x.unofficial}));
  const now=Date.now();
  const events=(NEWS_EVENTS||[]).filter(e=>e&&e.title&&(!e.ends||new Date(e.ends)>now)).sort((a,b)=>new Date(b.starts||0)-new Date(a.starts||0)).slice(0,3)
   .map(e=>({id:"event:"+e.title,kind:e.kind||"이벤트·공지",title:e.title,summary:cardText(e.detail||e.reward||"진행 중인 이벤트예요.",150),points:[e.reward?"보상: "+e.reward:"",e.ends?"종료: "+fmtDate(e.ends):""].filter(Boolean),source:"공식·공개 출처 정리"+(e.srcLang?" · "+e.srcLang:""),url:e.src||"",event:e}));
@@ -1347,7 +1377,9 @@ function renderCardNews(){
   +(x.videos&&x.videos.length?cardVideoHtml(x,i)
     :x.images&&x.images.length?'<div class="nc-images"><div class="nc-main-wrap">'+cardMainHtml(x,i,0)+'</div>'
     +(x.images.length>1?'<div class="nc-thumbs">'+x.images.slice(0,4).map((u,n)=>(x.gifImages||[]).includes(u)?'<button type="button" class="nc-thumb-gif" data-card-thumb="'+i+':'+n+'">움짤 '+(n+1)+'</button>':'<img '+(i<1?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="스크린샷 '+(n+1)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
-    :(x.raw&&dcNativeGifOk()?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="0" data-dc-gif-ord="0" data-dc-optional="1">동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span></div></div></div>':''))
+    :(x.raw&&dcFreshEntry(x,0,null)?'<div class="nc-images"><div class="nc-main-wrap">'+dcFreshMediaHtml(dcFreshEntry(x,0,null),"nc-main-img",'data-card-image="'+i+'" data-card-img-idx="0" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="0" data-dc-fresh="1"',i>0)+'</div></div>'
+    :x.raw&&dcNativeMediaOk()?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="0" data-dc-gif-ord="0" data-dc-optional="1"'+(dcFreshFailed[dcPostNo(x)]?' data-dc-retry="1">동영상·댓글을 아직 못 가져왔어요<span>눌러서 다시 가져오기</span>':'>동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span>')+'</div></div></div>'
+    :x.raw&&window.MhoNative?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note">동영상·댓글은 앱 1.41에서<span>업데이트하면 카드에 바로 붙어요</span></div></div></div>':''))
   +'<p class="nc-summary">'+esc(x.summary)+'</p>'
   +(x.raw?'<div class="nc-comments-wrap" data-dc-comments-post="'+esc(dcPostNo(x))+'"'+(x.comments&&x.comments.length?'':' hidden')+'>'+cardCommentsHtml(x.comments)+'</div>':'')
   +(x.points&&x.points.length?'<p class="nc-meta">'+esc(x.points.join(" · "))+'</p>':'')
@@ -1360,7 +1392,7 @@ function renderCardNews(){
  const count=$("cardNewsCount");if(count)count.textContent=cardNewsItems.length?((cardNewsIndex+1)+" / "+cardNewsItems.length+(unseen.length?" · 새 카드 "+unseen.length+"개":"")):"";
  const prev=$("cardNewsPrev"),next=$("cardNewsNext");
  if(prev)prev.disabled=cardNewsIndex<=0;if(next)next.disabled=cardNewsIndex>=cardNewsItems.length-1;
- [...rail.children].forEach((card,i)=>{const x=cardNewsItems[i];if(!x)return;bindCardMain(card,x,i);bindCardThumbs(card,x,i);if(cardNeedsNative(x,i))dcRequestFresh(x)});
+ [...rail.children].forEach((card,i)=>{const x=cardNewsItems[i];if(!x)return;bindCardMain(card,x,i);bindCardThumbs(card,x,i);if(cardNeedsNative(x,i))dcRequestFresh(x,false,true)});
  rail.querySelectorAll("[data-card-share]").forEach(b=>b.onclick=()=>shareCardNews(cardNewsItems[+b.dataset.cardShare],b));
  rail.querySelectorAll("[data-card-detail]").forEach(b=>b.onclick=()=>{const x=cardNewsItems[+b.dataset.cardDetail];markCardSeen(x.id,false);openDc([x.raw],0)});
  rail.querySelectorAll("[data-card-event]").forEach(b=>b.onclick=()=>{markCardSeen(cardNewsItems[+b.dataset.cardEvent].id,false);goTab("events")});
@@ -1482,7 +1514,7 @@ function openDc(list,i){
  +'<div class="dc-summary" data-dcpane="sum" hidden>'+summaryHtml+'</div></div>'
  +'<p class="small dc-foot" style="margin:0">원문이 안 보이면 <a href="'+esc(x.url)+'" target="_blank" rel="noopener">여기서 열어주세요 ›</a></p>';
  document.querySelectorAll("#dcDetail .dc-imgs img").forEach(img=>{const swap=()=>{if(dcIsLogoImg(img)&&!img.dataset.dcFresh){const f=img.closest("figure");const u=img.dataset.dcImg;const n=+img.dataset.dcImgIdx||0;if(f&&u){if(!x.gif_images)x.gif_images=[];if(!x.gif_images.includes(u))x.gif_images.push(u);if(dcNativeGifOk()){f.innerHTML=dcGifPlaceholderHtml(x,n,"dc-gif-note")+'<figcaption>움짤</figcaption>';dcRequestFresh(x)}else f.innerHTML=dcGifNoteHtml()+'<figcaption>움짤</figcaption>'}}};if(img.complete&&img.naturalWidth)swap();else img.addEventListener("load",swap)});
- if(dcNativeGifOk()&&(!(x.comments&&x.comments.length)||!(dcVideos.length||dcImgs.length)))dcRequestFresh({raw:x,images:dcImgs});
+ if(dcNativeMediaOk()&&(!(x.comments&&x.comments.length)||!(dcVideos.length||dcImgs.length)))dcRequestFresh({raw:x,images:dcImgs},false,true);
  document.querySelectorAll("[data-dctab]").forEach(btn=>btn.addEventListener("click",()=>{
   document.querySelectorAll("[data-dctab]").forEach(b=>b.classList.toggle("on",b===btn));
   document.querySelectorAll("[data-dcpane]").forEach(pane=>{pane.hidden=pane.dataset.dcpane!==btn.dataset.dctab});

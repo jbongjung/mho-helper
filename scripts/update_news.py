@@ -136,7 +136,12 @@ def fetch_post_body(no):
 
 
 DC_VIDEO_RE = re.compile(
-    r'<(?:video|source)[^>]+(?:data-src|src)="(https://[^"]+?\.(?:mp4|webm)(?:\?[^"]*)?)"', re.I)
+    r'<(?:video|source)[^>]+(?:data-src|src)="(https://[^"]+?\.(?:mp4|webm|mov|m4v)(?:\?[^"]*)?)"', re.I)
+# 디시 동영상 첨부는 확장자 없는 viewimage.php 주소로 붙기도 한다.
+DC_VIDEO_VIEWIMAGE_RE = re.compile(
+    r'<(?:video|source)[^>]+(?:data-src|src)="(https://[a-z0-9.-]*dcinside\.(?:co\.kr|com)/viewimage\.php[^"]+)"', re.I)
+DC_VIDEO_FILE_RE = re.compile(
+    r'href="(https://[a-z0-9.-]*dcinside\.(?:co\.kr|com)/[^"]+)"[^>]*>[^<]*\.(?:mp4|webm|mov|m4v)', re.I)
 DC_YT_RE = re.compile(
     r'(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{6,20})', re.I)
 
@@ -145,11 +150,12 @@ def extract_videos(body_html):
     """본문 동영상(mp4/webm·유튜브 임베드) 주소를 뽑는다. 수집기가 그림만
     뽑아서 동영상 글(2026-12-31 44915)이 카드에 글로만 떴다."""
     videos, seen = [], set()
-    for u in DC_VIDEO_RE.findall(body_html or ""):
-        u = htmlmod.unescape(u)
-        if u not in seen:
-            seen.add(u)
-            videos.append({"u": u, "t": "mp4"})
+    for rx in (DC_VIDEO_RE, DC_VIDEO_VIEWIMAGE_RE, DC_VIDEO_FILE_RE):
+        for u in rx.findall(body_html or ""):
+            u = htmlmod.unescape(u)
+            if u not in seen:
+                seen.add(u)
+                videos.append({"u": u, "t": "mp4"})
     for vid in DC_YT_RE.findall(body_html or ""):
         if vid not in seen:
             seen.add(vid)
