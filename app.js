@@ -1024,6 +1024,16 @@ renderMonsters();
 
 let DC_POSTS=[],DC_LEAKS=[];
 const DC_PAGE_SIZE=5,dcPage={season:0,guide:0};
+const dcSearch={season:"",guide:""};
+/* 정보글 검색: 보관 전체(시즌정보·정보공략)에서 제목·요약·카테고리를 찾는다.
+   공백으로 나눈 단어는 전부 들어 있어야 한다(AND). 현재 페이지만 찾지 않는다. */
+function dcSearchTerms(q){return String(q||"").toLowerCase().split(/\s+/).filter(Boolean)}
+function dcMatchesSearch(x,q){
+ const terms=dcSearchTerms(q);if(!terms.length)return true;
+ const hay=[x.title,x.summary,x.category].join(" ").toLowerCase();
+ return terms.every(t=>hay.includes(t));
+}
+function dcFilterSearch(list,key){return list.filter(x=>dcMatchesSearch(x,dcSearch[key]))}
 function dcPending(x){return !x.summary||x.summary.includes("요약은 다음")}
 /* 시즌정보: 데이터 마이닝·유출·신캐·미래시 + 시즌 패치노트/신캐 예상처럼 시즌 소식 성격인 글 */
 function dcIsSeason(x){return !!(x.unofficial||x.spoiler||/패치노트|데이터 ?마이닝|유출|신캐|미래시|시즌 ?\d.*(안내|소개|pv)/i.test(x.title||""))}
@@ -1061,9 +1071,9 @@ document.addEventListener("click",e=>{
  const a=e.target.closest?e.target.closest(".dc-open-btn"):null;
  if(a)e.stopPropagation();
 },true);
-function renderDcList(elId,list,attr){
+function renderDcList(elId,list,attr,emptyText){
  const el=$(elId);if(!el)return;
- el.innerHTML=list.length?list.map((x,i)=>'<div class="row-item" role="button" tabindex="0" data-kind="'+(x.unofficial?"unofficial":"official")+'" '+attr+'="'+i+'" style="cursor:pointer"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'<b>'+esc(x.title)+'</b><div class="d">'+esc(dcPending(x)?"요약 준비 중 — 눌러서 확인":x.summary)+'</div>'+dcLinkBtns(x)+'</div><div aria-hidden="true" style="align-self:center;color:var(--muted)">›</div></div>').join(""):'<div class="row-item"><div class="d">아직 수집된 글이 없어요.</div></div>';
+ el.innerHTML=list.length?list.map((x,i)=>'<div class="row-item" role="button" tabindex="0" data-kind="'+(x.unofficial?"unofficial":"official")+'" '+attr+'="'+i+'" style="cursor:pointer"><div style="flex:1"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'<b>'+esc(x.title)+'</b><div class="d">'+esc(dcPending(x)?"요약 준비 중 — 눌러서 확인":x.summary)+'</div>'+dcLinkBtns(x)+'</div><div aria-hidden="true" style="align-self:center;color:var(--muted)">›</div></div>').join(""):'<div class="row-item"><div class="d">'+esc(emptyText||"아직 수집된 글이 없어요.")+'</div></div>';
  el.querySelectorAll("["+attr+"]").forEach(node=>{const open=()=>openDc(list,+node.getAttribute(attr));node.addEventListener("click",e=>{if(e.target.closest(".dc-link-btns"))return;open()});node.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.target.closest(".dc-link-btns"))open()})});
 }
 function renderDcPager(pagerId,key,total){
@@ -1083,7 +1093,7 @@ function renderDcPager(pagerId,key,total){
   +'<button type="button" data-dcpage="next"'+(dcPage[key]>=pages-1?" disabled":"")+'>다음 ›</button>';
  el.querySelectorAll("[data-dcpage]").forEach(btn=>btn.onclick=()=>{
   dcPage[key]=btn.dataset.dcpage==="next"?dcPage[key]+1:btn.dataset.dcpage==="prev"?dcPage[key]-1:+btn.dataset.dcpage;
-  renderDcPosts();
+  renderDcListsOnly();
   const seg=document.querySelector('.seg[data-seg="dc"]');
   if(seg)seg.scrollIntoView({behavior:"smooth",block:"start"});
  });
@@ -1221,11 +1231,24 @@ function bindCardThumbs(card,x,i){
 function buildCardNews(){
  const byNo=new Map();
  [...DC_POSTS,...DC_LEAKS].forEach(x=>{const id="dc:"+(x.no||x.url||x.title);if(!byNo.has(id))byNo.set(id,x)});
- /* 사진이 카드에 바로 붙는 글만 카드뉴스에 올린다. 사진 없는 글(글만 있는 글·아직 못 가져온 글)은
-    정보공략/시즌정보 목록에는 그대로 있고, 사진이 수집된 뒤에야 카드로 뜬다. */
- const posts=[...byNo.values()].filter(x=>(Array.isArray(x.images)?x.images:[]).some(dcImgOk))
-  .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0))).slice(0,12)
-  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,summary:dcPending(x)?"요약 준비 중":cardCore(x).text,titleOnly:cardCore(x).titleOnly,points:[],source:x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":"")),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),gifImages:(Array.isArray(x.gif_images)?x.gif_images:[]).filter(dcImgOk),unverified:!!x.unofficial||/미확인/.test(x.summary||"")}));
+ /* 최신 글은 사진이 아직 안 붙었어도 카드로 먼저 보여준다. 예전엔 사진 있는
+    글만 올려서, 제목만 확인한 새 글이 몰린 날엔 카드 첫 장이 며칠 전 글로
+    멈춰 업데이트가 없는 것처럼 보였다.
+    구성: 최신 8건(사진 유무 무관) + 사진 있는 최신 글 4건 = 디시 카드 12장.
+    사진 없는 글은 최신 8건 안에 든 것만 카드가 되므로 오래된 글 카드로
+    도배되지 않고, 사진 카드는 항상 4장 자리를 지킨다. 사진이 나중에
+    수집되면 같은 id(dc:글번호) 카드에 사진이 붙는다. */
+ const dcSorted=[...byNo.values()]
+  .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0)));
+ const dcHasImg=x=>(Array.isArray(x.images)?x.images:[]).some(dcImgOk);
+ const dcPicked=[],dcPickedIds=new Set();
+ const dcPick=x=>{const id="dc:"+(x.no||x.url||x.title);if(dcPickedIds.has(id)||dcPicked.length>=12)return;dcPickedIds.add(id);dcPicked.push(x)};
+ dcSorted.slice(0,8).forEach(dcPick);
+ dcSorted.filter(dcHasImg).forEach(x=>{if(dcPicked.length<12)dcPick(x)});
+ dcSorted.forEach(x=>{if(dcPicked.length<12)dcPick(x)});
+ dcPicked.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0)));
+ const posts=dcPicked
+  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,date:x.date||"",summary:dcPending(x)?"요약 준비 중":cardCore(x).text,titleOnly:cardCore(x).titleOnly,points:[],source:x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":"")),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),gifImages:(Array.isArray(x.gif_images)?x.gif_images:[]).filter(dcImgOk),unverified:!!x.unofficial||/미확인/.test(x.summary||"")}));
  const now=Date.now();
  const events=(NEWS_EVENTS||[]).filter(e=>e&&e.title&&(!e.ends||new Date(e.ends)>now)).sort((a,b)=>new Date(b.starts||0)-new Date(a.starts||0)).slice(0,3)
   .map(e=>({id:"event:"+e.title,kind:e.kind||"이벤트·공지",title:e.title,summary:cardText(e.detail||e.reward||"진행 중인 이벤트예요.",150),points:[e.reward?"보상: "+e.reward:"",e.ends?"종료: "+fmtDate(e.ends):""].filter(Boolean),source:"공식·공개 출처 정리"+(e.srcLang?" · "+e.srcLang:""),url:e.src||"",event:e}));
@@ -1262,8 +1285,8 @@ function renderCardNews(){
  if(firstSeen){seen=cardNewsItems.map(x=>x.id);try{localStorage.setItem(CARD_SEEN_KEY,JSON.stringify(seen.slice(-300)))}catch(e){}}
  const seenSet=new Set(seen),unseen=cardNewsItems.filter(x=>!seenSet.has(x.id));
  const badge=$("cardNewsBadge");if(badge){badge.hidden=!unseen.length;badge.textContent=unseen.length>9?"9+":String(unseen.length)}
- rail.innerHTML=cardNewsItems.length?cardNewsItems.map((x,i)=>'<article class="news-card" data-card-index="'+i+'">'
-  +'<div class="nc-top"><span class="chip hot">'+esc(x.kind)+'</span>'+(!seenSet.has(x.id)?'<span class="chip hot">NEW</span>':'')+(x.titleOnly?'<span class="chip">제목만 확인 · 미확인</span>':x.unverified?'<span class="chip">미확인 포함</span>':'')+'</div>'
+ rail.innerHTML=cardNewsItems.length?cardNewsItems.map((x,i)=>'<article class="news-card'+(x.raw&&!(x.images&&x.images.length)?' nc-textonly':'')+'" data-card-index="'+i+'">'
+  +'<div class="nc-top"><span class="chip hot">'+esc(x.kind)+'</span>'+(!seenSet.has(x.id)?'<span class="chip hot">NEW</span>':'')+(x.titleOnly?'<span class="chip">제목만 확인 · 미확인</span>':x.unverified?'<span class="chip">미확인 포함</span>':(x.raw&&!(x.images&&x.images.length)&&x.date?'<span class="chip">'+esc(x.date)+'</span>':''))+'</div>'
   +'<h3>'+esc(x.title)+'</h3>'
   +(x.images&&x.images.length?'<div class="nc-images"><div class="nc-main-wrap">'+cardMainHtml(x,i,0)+'</div>'
     +(x.images.length>1?'<div class="nc-thumbs">'+x.images.slice(0,4).map((u,n)=>(x.gifImages||[]).includes(u)?'<button type="button" class="nc-thumb-gif" data-card-thumb="'+i+':'+n+'">움짤 '+(n+1)+'</button>':'<img '+(i<3?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="스크린샷 '+(n+1)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
@@ -1341,17 +1364,34 @@ document.addEventListener("DOMContentLoaded",()=>{
  window.addEventListener("hashchange",()=>{if(location.hash==="#cards")window.openCardNews()});
 });
 
-function renderDcPosts(){
- const {season,guide}=dcLists();
+function renderDcListsOnly(){
+ const all=dcLists();
+ const season=dcFilterSearch(all.season,"season"),guide=dcFilterSearch(all.guide,"guide");
  const sPages=Math.max(1,Math.ceil(season.length/DC_PAGE_SIZE)),gPages=Math.max(1,Math.ceil(guide.length/DC_PAGE_SIZE));
  dcPage.season=Math.min(Math.max(0,dcPage.season),sPages-1);
  dcPage.guide=Math.min(Math.max(0,dcPage.guide),gPages-1);
- renderDcList("dcLeaks",season.slice(dcPage.season*DC_PAGE_SIZE,(dcPage.season+1)*DC_PAGE_SIZE),"data-dcleak");
- renderDcList("dcPosts",guide.slice(dcPage.guide*DC_PAGE_SIZE,(dcPage.guide+1)*DC_PAGE_SIZE),"data-dc");
+ const emptyFor=key=>dcSearchTerms(dcSearch[key]).length?"검색 결과가 없어요. 다른 단어로 찾아보세요.":"아직 수집된 글이 없어요.";
+ renderDcList("dcLeaks",season.slice(dcPage.season*DC_PAGE_SIZE,(dcPage.season+1)*DC_PAGE_SIZE),"data-dcleak",emptyFor("season"));
+ renderDcList("dcPosts",guide.slice(dcPage.guide*DC_PAGE_SIZE,(dcPage.guide+1)*DC_PAGE_SIZE),"data-dc",emptyFor("guide"));
  renderDcPager("dcSeasonPager","season",season.length);
  renderDcPager("dcGuidePager","guide",guide.length);
+ [["season",season.length,all.season.length,"dcSeasonSearchCount","dcSeasonSearchClear"],
+  ["guide",guide.length,all.guide.length,"dcGuideSearchCount","dcGuideSearchClear"]].forEach(([key,found,total,countId,clearId])=>{
+  const count=$(countId);if(count)count.textContent=dcSearchTerms(dcSearch[key]).length?("검색 결과 "+found+"건 · 전체 "+total+"건"):("전체 "+total+"건");
+  const clear=$(clearId);if(clear)clear.hidden=!dcSearch[key];
+ });
+}
+function renderDcPosts(){
+ renderDcListsOnly();
  renderCardNews();
 }
+/* 검색 입력: 한 글자 칠 때마다 카드뉴스까지 다시 만들지 않게 목록만 다시 그린다.
+   검색어가 바뀌면 항상 1페이지부터 본다. */
+[["season","dcSeasonSearch","dcSeasonSearchClear"],["guide","dcGuideSearch","dcGuideSearchClear"]].forEach(([key,inputId,clearId])=>{
+ const input=$(inputId),clear=$(clearId);
+ if(input)input.addEventListener("input",()=>{dcSearch[key]=input.value;dcPage[key]=0;renderDcListsOnly()});
+ if(clear)clear.onclick=()=>{dcSearch[key]="";dcPage[key]=0;if(input){input.value="";input.focus()}renderDcListsOnly()};
+});
 function dcMobileUrl(u){
  const m=String(u||"").match(/[?&]no=(\d+)/);
  return m?"https://m.dcinside.com/board/mhmobile/"+m[1]:u;
