@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T02:28:47+09:00",
+ "checked_at": "2027-01-01T07:49:43+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -933,26 +933,6 @@
    "images": []
   },
   {
-   "no": 44972,
-   "title": "??? 이벤트 이블조가 맞았네",
-   "date": "2026-12-31",
-   "recommend": "",
-   "category": "소식",
-   "summary": "시즌1 전반 캘린더의 '??? 습격'이 이블조였다는 소식 글이에요. 공식 라운지 예고로 ‘공폭의 정점’(01-08~01-21)이 확정됐고, 세부 내용은 이벤트 목록에서 확인하세요. (2027-01-01 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44972",
-   "images": []
-  },
-  {
-   "no": 44780,
-   "title": "루카로 찡오챌린지",
-   "date": "2026-12-31",
-   "recommend": "",
-   "category": "일반",
-   "summary": "루카로 진오우거 챌린지에 도전한 기록 글이에요. 세팅·결과는 본문을 확인 못 해 미확인이라, 루카 운용 사례로만 봐주세요. (2027-01-01 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44780",
-   "images": []
-  },
-  {
    "no": 45207,
    "title": "차액 운영할때 도끼강화",
    "date": "2027-01-01",
@@ -1020,6 +1000,26 @@
    "category": "일반",
    "summary": "광요코인(창광 코인)이 부족한 부분을 구제해준다는 글이에요. 어떤 교환·보상을 말하는지는 본문이 열리지 않아 제목만 확인해 미확인이라, 시즌 상점 교환 전에 원문을 확인해주세요. (2026-12-31 제목만 확인·미확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44900",
+   "images": []
+  },
+  {
+   "no": 44972,
+   "title": "??? 이벤트 이블조가 맞았네",
+   "date": "2026-12-31",
+   "recommend": "",
+   "category": "소식",
+   "summary": "시즌1 전반 캘린더의 '??? 습격'이 이블조였다는 소식 글이에요. 공식 라운지 예고로 ‘공폭의 정점’(01-08~01-21)이 확정됐고, 세부 내용은 이벤트 목록에서 확인하세요. (2027-01-01 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44972",
+   "images": []
+  },
+  {
+   "no": 44780,
+   "title": "루카로 찡오챌린지",
+   "date": "2026-12-31",
+   "recommend": "",
+   "category": "일반",
+   "summary": "루카로 진오우거 챌린지에 도전한 기록 글이에요. 세팅·결과는 본문을 확인 못 해 미확인이라, 루카 운용 사례로만 봐주세요. (2027-01-01 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44780",
    "images": []
   },
   {
@@ -5008,5 +5008,5 @@
    "gif_checked": true
   }
  ],
- "last_attempt_at": "2027-01-01T02:28:47+09:00"
+ "last_attempt_at": "2027-01-01T07:49:43+09:00"
 }
