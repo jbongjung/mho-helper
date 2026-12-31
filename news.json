@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T07:55:26+09:00",
+ "checked_at": "2026-12-31T14:11:42+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -24,7 +24,7 @@
   "gamewith_monsters": {
    "status": 200,
    "bytes": 576756,
-   "hash": "2e1f309af55abeae"
+   "hash": "11c4ca6a4a7b808a"
   },
   "gamewith_adventurers": {
    "status": 200,
@@ -88,7 +88,7 @@
    "leak_pages": 15,
    "total": 200,
    "leak_new": 0,
-   "leak_total": 32,
+   "leak_total": 34,
    "images_filled": 0,
    "leak_errors": [
     "HTTP Error 403: Forbidden"
@@ -861,6 +861,36 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
+   "no": 44817,
+   "title": "아아, 이것은 '메인딜' 아케니아라고 한다...",
+   "date": "2026-12-31",
+   "recommend": "7",
+   "category": "일반",
+   "summary": "아케니아를 메인딜로 굴리는 기록 글이에요(개념글). 딜 수치·세팅은 본문이 열리지 않아 제목만 확인해 미확인이라, 아케니아 메인딜 실측 사례로만 봐주세요. (2026-12-31 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44817",
+   "images": []
+  },
+  {
+   "no": 44912,
+   "title": "가레나 웹 상점 공?략",
+   "date": "2026-12-31",
+   "recommend": "1",
+   "category": "정보",
+   "summary": "가레나 웹 상점을 쓰는 방법·이점을 정리한 정보 글이에요. 어떤 팩이 웹 상점에서 유리한지는 본문이 열리지 않아 제목만 확인해 미확인이라, 결제 전에 원문과 상점 가격을 같이 대조해주세요. (2026-12-31 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44912",
+   "images": []
+  },
+  {
+   "no": 44900,
+   "title": "광요코인 구제해주네",
+   "date": "2026-12-31",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "광요코인(창광 코인)이 부족한 부분을 구제해준다는 글이에요. 어떤 교환·보상을 말하는지는 본문이 열리지 않아 제목만 확인해 미확인이라, 시즌 상점 교환 전에 원문을 확인해주세요. (2026-12-31 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44900",
+   "images": []
+  },
+  {
    "no": 44915,
    "title": "아케니아햄 바뚫피 딜고점 갱신해왔다(62만)",
    "date": "2026-12-31",
@@ -883,26 +913,6 @@
    "category": "일반",
    "summary": "유미아에서 스킬 피해 증가 37%보다 검은 힘 피해 증가 쪽이 더 세게 느껴진다는 비교 논의 글이에요. 측정 조건은 본문이 열리지 않아 제목만 확인해 미확인이라, 돌파·삽화 옵션 고를 때 참고만 해주세요. (2026-12-31 제목만 확인·미확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44914",
-   "images": []
-  },
-  {
-   "no": 44912,
-   "title": "가레나 웹 상점 공?략",
-   "date": "2026-12-31",
-   "recommend": "1",
-   "category": "정보",
-   "summary": "가레나 웹 상점을 쓰는 방법·이점을 정리한 정보 글이에요. 어떤 팩이 웹 상점에서 유리한지는 본문이 열리지 않아 제목만 확인해 미확인이라, 결제 전에 원문과 상점 가격을 같이 대조해주세요. (2026-12-31 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44912",
-   "images": []
-  },
-  {
-   "no": 44900,
-   "title": "광요코인 구제해주네",
-   "date": "2026-12-31",
-   "recommend": "1",
-   "category": "일반",
-   "summary": "광요코인(창광 코인)이 부족한 부분을 구제해준다는 글이에요. 어떤 교환·보상을 말하는지는 본문이 열리지 않아 제목만 확인해 미확인이라, 시즌 상점 교환 전에 원문을 확인해주세요. (2026-12-31 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44900",
    "images": []
   },
   {
@@ -963,16 +973,6 @@
    "category": "일반",
    "summary": "용암 호수는 대형 몬스터 수가 1마리 더 나오는 지역이라는 발견 글이에요. 조건은 본문이 열리지 않아 제목만 확인해 미확인이라, 둥지·조사 사냥 계획 짤 때 참고만 해주세요. (2026-12-31 제목만 확인·미확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44834",
-   "images": []
-  },
-  {
-   "no": 44817,
-   "title": "아아, 이것은 '메인딜' 아케니아라고 한다...",
-   "date": "2026-12-31",
-   "recommend": "7",
-   "category": "일반",
-   "summary": "아케니아를 메인딜로 굴리는 기록 글이에요(개념글). 딜 수치·세팅은 본문이 열리지 않아 제목만 확인해 미확인이라, 아케니아 메인딜 실측 사례로만 봐주세요. (2026-12-31 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44817",
    "images": []
   },
   {
@@ -1043,16 +1043,6 @@
    "category": "일반",
    "summary": "아케니아 2돌파를 용속성 딜러로 쓰니 꽤 쓸만하다는 실측 후기 글이에요.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44784",
-   "images": []
-  },
-  {
-   "no": 44763,
-   "title": "변신루가 융정화",
-   "date": "2026-12-30",
-   "recommend": "0",
-   "category": "일반",
-   "summary": "내일(1/1) 열리는 변모한 루가 에알다 지배자 챌린지의 융정화(결정화) 관련 글이에요.",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44763",
    "images": []
   },
   {
@@ -1212,6 +1202,16 @@
    ],
    "gif_images": [],
    "gif_checked": true
+  },
+  {
+   "no": 44763,
+   "title": "변신루가 융정화",
+   "date": "2026-12-30",
+   "recommend": "0",
+   "category": "일반",
+   "summary": "내일(1/1) 열리는 변모한 루가 에알다 지배자 챌린지의 융정화(결정화) 관련 글이에요.",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44763",
+   "images": []
   },
   {
    "no": 44761,
@@ -1711,7 +1711,7 @@
    "date": "2026-12-29",
    "recommend": "2",
    "category": "일반",
-   "summary": "장비를 벗고 창화룡 삽화와 동반자(고양이) 효과를 테스트했다는 글. 본문 텍스트가 추출되지 않아 적용 여부와 수치는 미확인이라, 창화룡 삽화 미적용 제보(43888)와 함께 원문에서 확인하세요. 공식 확인 전 커뮤니티 제보예요. (2026-12-29 제목만 확인, 미확인)",
+   "summary": "기본 48.5 고양이 병소모시 32% 창화룡 병 리로드시 10% 1. 검모드 2스리로드 58.5 2. 검모드 저가리로드 58.5 3. 검모드 리로드후 3스 90.5 흰병 적용 정상임 버프 전부 꺼진상태에서 4. 오의 검은병 리로드 48.5 5. 도끼모드 스3 80.5 6. 도끼모드 스3 + 스1저회 80.5 검은병 소모는 동반자 작동시키는데 검은병 리필은 창화룡 작동안시킴 7.",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43927",
    "body": [
     {
@@ -1969,7 +1969,7 @@
    "recommend": "0",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44134",
    "category": "일반",
-   "summary": "유탄 차지액스로 익스트림 흑디아블로스 솔플에 성공했다는 기록 글. 본문은 확인하지 못해 편성과 수치는 미확인이라, 원문에서 확인하세요. (2026-12-29 제목만 확인, 미확인)",
+   "summary": "혹시라도 따라할 럼들을 위한 장비셋 폭파딜이 체력비례로 들어가는것 같음",
    "body": [
     {
      "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d2399384f0c0f4c5c6d9f24002fe3510aa5cec7\">"
@@ -1998,7 +1998,7 @@
    "recommend": "0",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44133",
    "category": "공략",
-   "summary": "생태학 9레벨과 돌격 동반자 4명으로 필드를 미는 구성이 좋다는 팁 글. 본문은 확인하지 못해 세부 조건은 미확인이라, 원문에서 확인하세요. (2026-12-29 제목만 확인, 미확인)",
+   "summary": "4명이 돌아가면서 1몹 1오의 하고 부파되면 우르르 줘패서 잡는시간보다 갈무리 기다리는 시간이 더 기노...",
    "body": [
     {
      "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d239938480c0f1aebb5845d6ff064d2b3178927\">\n4명이 돌아가면서 1몹 1오의 하고 부파되면 우르르 줘패서 잡는시간보다 갈무리 기다리는 시간이 더 기노...\n<script"
@@ -2138,7 +2138,7 @@
    "recommend": "0",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44047",
    "category": "일반",
-   "summary": "랭킹창에 표시되는 삽화 정보가 큰 의미 없다는 의견 글. 본문은 확인하지 못해 근거는 미확인이라, 랭킹 세팅을 볼 때 참고만 하세요. (2026-12-29 제목만 확인, 미확인)",
+   "summary": "핵 많은 건 맞는데 맨날 삽화 이딴거 끼고 이 랭킹? 이새끼 핵인가? 하지는 마셈 랭킹창 삽화 좆대로 나오는 버그있고 겜 나올때부터 있었음",
    "body": [
     {
      "t": "style=\"overflow:hidden;width:900px;\" data-tracking=\"e0ac9a6e0a71f0b8863d23983f4c0c0fe88d1efcad092ba3bd3e1bb9c9\">\n핵 많은 건 맞는데\n맨날 삽화 이딴거 끼고 이 랭킹? 이새끼 핵인가?\n하지는 마셈\n랭킹창 삽화 좆대로 나오는 버그있고 겜 나올때부터 있었음\n니~미\n<script"
@@ -2214,7 +2214,7 @@
    "date": "2026-12-29",
    "recommend": "0",
    "category": "일반",
-   "summary": "진오우거(찡오) IN50 조합을 다룬 글. 본문은 확인하지 못해 편성과 수치는 미확인이라, 랭킹 세팅 참고용으로 원문에서 확인하세요. (2026-12-29 제목만 확인, 미확인)",
+   "summary": "보통 프레야 유미아 스티 아케고 IN50 보니 유미아 자리에 미도리, 페페, 헤이즈, 주인공 섞던데 미도리는 알겠는데 나머지는 왜 섞는거임? IN50 할정도면 1~2돌 유미아 뽑는건 쉬울텐데 페페나 헤이즈 주인공이 1~2돌 유미아 보다 좋나?? 그렇게 따지면 케레스 넣는건 어떻까",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43994",
    "body": [
     {
@@ -2246,7 +2246,7 @@
    "date": "2026-12-29",
    "recommend": "0",
    "category": "일반",
-   "summary": "시즌0 삽화는 코어 옵션만 비활성화되니 메인 삽화만 안 쓰면 되는지를 묻는 글. 시즌 전환 삽화 운용 질문이라, 결론은 원문 댓글과 공식 안내에서 확인하세요. (2026-12-29 제목만 확인, 미확인)",
+   "summary": "채색옵션은 유효하니깐 코어삽화말고 서브칸에 넣어서 쓰면돼지?",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43996",
    "body": [
     {
@@ -2262,7 +2262,7 @@
    "date": "2026-12-29",
    "recommend": "0",
    "category": "일반",
-   "summary": "스티리아 동료의 모든 속성 버프가 강하다는 평가 글. 서폿동료 셋팅법(43991)과 함께 봐야 하고, 본문 수치는 확인하지 못해 미확인으로 둬요. (2026-12-29 제목만 확인, 미확인)",
+   "summary": "동료들 오충세팅 맞춰도 속뎀 보너스 싹받노 모든속성이라 유일무이할듯",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44026",
    "body": [
     {
@@ -2392,7 +2392,7 @@
    "date": "2026-12-29",
    "recommend": "0",
    "category": "일반",
-   "summary": "유미아 병(에너지병) 관련 버그가 일본 서버 쪽에도 널리 퍼졌다는 글. 본문 텍스트가 추출되지 않아 버그의 정확한 조건은 미확인이며, 공식 공지는 아직 확인되지 않았어요. (2026-12-29 제목만 확인, 미확인)",
+   "summary": "빠르게 픽스하고 사료도 받고 상향도 받았으면 좋겠구나 야호",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43915",
    "body": [
     {
@@ -2408,7 +2408,7 @@
    "date": "2026-12-29",
    "recommend": "0",
    "category": "일반",
-   "summary": "창화룡 삽화 효과가 적용되지 않는 것 같다는 제보 글. 본문 텍스트가 추출되지 않아 조건과 수치는 미확인이며 공식 확인 전이라, 창화룡 삽화를 쓸 때는 인게임에서 직접 확인하세요. (2026-12-29 제목만 확인, 미확인)",
+   "summary": "창화 삽화도 검모드 때는 켜지고 도끼모드 때는 뭔 짓 해도 안켜지는거 보니까 도끼모드 병 << 이새끼가 병 취급을 못받는거같은데?",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43888",
    "body": [
     {
@@ -2424,7 +2424,7 @@
    "date": "2026-12-29",
    "recommend": "0",
    "category": "일반",
-   "summary": "용속성 시즌1 교복(표준 장비 세팅)을 제시한 글. 본문 텍스트가 추출되지 않아 장비 구성은 미확인이라 원문 캡처에서 확인하세요. (2026-12-29 제목만 확인, 미확인)",
+   "summary": "스킬 ㅈㄴ깔끔하게나옴 이블죠장비 나오면 더업글되고",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43877",
    "body": [
     {
@@ -2449,7 +2449,7 @@
    "date": "2026-12-29",
    "recommend": "0",
    "category": "일반",
-   "summary": "유미아 변신(도끼 모드) 중에는 리로드 강화가 적용되지 않는 것 같다는 제보 글. 본문 텍스트가 추출되지 않아 조건은 미확인이며 공식 확인 전 커뮤니티 제보예요. (2026-12-29 제목만 확인, 미확인)",
+   "summary": "난 내가 못해서 찡오클탐 느린 줄 알았는데 연격으로 바꾸니까 ㅈㄴ쎄네그냥 여태 모래주머니 달고 있었노",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=43875",
    "body": [
     {
@@ -4203,7 +4203,9 @@
   }
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [],
+ "changed_sources": [
+  "gamewith_monsters"
+ ],
  "dc_leaks": [
   {
    "no": 44892,
@@ -5196,5 +5198,5 @@
    "gif_checked": true
   }
  ],
- "last_attempt_at": "2026-12-31T07:55:26+09:00"
+ "last_attempt_at": "2026-12-31T14:11:42+09:00"
 }
