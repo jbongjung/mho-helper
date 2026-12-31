@@ -1,5 +1,5 @@
 {
- "notes": "동영상 플레이어 페이지를 숨은 브라우저로 열어 실제 주소 추출",
- "versionCode": 48,
- "versionName": "1.47"
+ "notes": "플레이어를 글 안에서 읽고 실제 동영상 요청 주소 직접 잡기",
+ "versionCode": 49,
+ "versionName": "1.48"
 }
