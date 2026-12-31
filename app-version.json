@@ -1,5 +1,5 @@
 {
- "notes": "다운로드 재시도·단계 안내, 저장 방식 수정 포함",
- "versionCode": 46,
- "versionName": "1.45"
+ "notes": "디시 자체 동영상 플레이어 링크에서 실제 주소 추출",
+ "versionCode": 47,
+ "versionName": "1.46"
 }

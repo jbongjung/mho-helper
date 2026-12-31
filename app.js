@@ -1149,19 +1149,19 @@ function cardCore(x){
 function dcIsLogoImg(img){return !!img&&img.naturalWidth===550&&img.naturalHeight===350}
 function dcNativeCode(){try{return window.MhoNative&&typeof MhoNative.getVersionCode==="function"?MhoNative.getVersionCode()|0:0}catch(e){return 0}}
 function dcNativeGifOk(){try{return !!(dcNativeCode()>=40&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
-/* 동영상·댓글 추출은 앱 1.43부터 본문(write_div)+플레이어 래퍼 안에서만
-   빠르게 뽑는다. 1.41 이하는 본문 밖 추천·광고 동영상까지 긁어 44915
-   카드에 성경 에스더 표 영상이 붙었고, 1.42는 본문 안으로 좁힌 대신
-   플레이어 래퍼 동영상을 놓치고 카드마다 오래 걸렸다. 사진 없는 카드
-   추출은 1.43부터만 요청하고 옛 앱이 보낸 결과는 버린다. 움짤 주소
-   새로고침(사진 있는 글)은 기존 경로 그대로 둔다. */
-function dcNativeMediaOk(){try{return !!(dcNativeCode()>=44&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
+/* 동영상·댓글 추출은 앱 1.46부터 본문(write_div)+플레이어 래퍼 안에서만
+   빠르게 뽑고, 디시 자체 동영상(movie_view 플레이어 링크)은 플레이어
+   페이지를 열어 실제 viewmovie 주소를 뽑는다. 1.45 이하는 본문에 mp4
+   주소가 직접 없는 자체 동영상을 통째로 놓쳐 44915 카드에 댓글만 붙고
+   동영상이 안 붙었다. 사진 없는 카드 추출은 1.46부터만 요청하고 옛 앱이
+   보낸 결과는 버린다. 움짤 주소 새로고침(사진 있는 글)은 기존 경로 그대로. */
+function dcNativeMediaOk(){try{return !!(dcNativeCode()>=47&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
 const dcFreshCache={},dcFreshPending={},dcFreshFailed={},dcCommentsCache={},dcFreshExpected={};
 /* 뽑은 결과·실패 시각을 localStorage에 남긴다. 예전엔 메모리뿐이라 앱을
    껐다 켜면 카드마다 원문을 다시 열어 오래 걸렸고, 실패한 카드는 캐시도
    안 돼 전체 코스를 반복했다. 성공은 6시간, 실패는 3분 기억한다
    (다시 가져오기 버튼은 강제 재시도라 실패 기억을 무시한다). */
-const DC_FRESH_STORE="mho-dc-fresh-v2";
+const DC_FRESH_STORE="mho-dc-fresh-v3";
 function dcFreshSave(){
  try{
   const now=Date.now(),out={m:{},c:{},f:{}};
@@ -1283,9 +1283,9 @@ function cardCommentsHtml(comments){
 window.__mhoDcImages=function(no,urls){
  no=String(no||"");
  let list=(Array.isArray(urls)?urls:[]).map(e=>typeof e==="string"?{u:e,t:""}:{u:String((e&&e.u)||""),t:String((e&&e.t)||"")}).filter(e=>(dcImgOk(e.u)||/^https:\/\/[a-z0-9.-]*dcinside\.(co\.kr|com)\/[^"]*\.(mp4|webm)(\?|$)/i.test(e.u)||/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(e.u)||/^https:\/\/www\.youtube\.com\/embed\//.test(e.u))&&e.t!=="logo");
- /* 옛 앱(1.41 이하)이 사진 없는 글에서 뽑은 결과는 본문 밖 미디어가
-    섞였을 수 있어 통째로 버린다. */
- if(dcNativeCode()<44&&dcFreshExpected[no]===0)list=[];
+ /* 옛 앱(1.45 이하)이 사진 없는 글에서 뽑은 결과는 자체 동영상을
+    놓쳤거나 본문 밖 미디어가 섞였을 수 있어 통째로 버린다. */
+ if(dcNativeCode()<47&&dcFreshExpected[no]===0)list=[];
  /* 앱 1.43은 동영상을 찾으면 댓글을 기다리지 않고 먼저 보내고, 끝나면
     전체 결과를 다시 보낸다. 먼저 온 결과를 바로 붙이고, 뒤에 빈 결과가
     와도 이미 붙은 동영상을 지우지 않는다. */
