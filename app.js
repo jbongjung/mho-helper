@@ -1149,10 +1149,13 @@ function cardCore(x){
 function dcIsLogoImg(img){return !!img&&img.naturalWidth===550&&img.naturalHeight===350}
 function dcNativeCode(){try{return window.MhoNative&&typeof MhoNative.getVersionCode==="function"?MhoNative.getVersionCode()|0:0}catch(e){return 0}}
 function dcNativeGifOk(){try{return !!(dcNativeCode()>=40&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
-/* 동영상·댓글 추출은 앱 1.40부터다. 1.39(움짤 전용)가 같은 요청을 받으면
-   빈 결과로 자리표시자만 지워져 동영상도 댓글도 없이 글만 남는다. */
-function dcNativeMediaOk(){try{return !!(dcNativeCode()>=41&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
-const dcFreshCache={},dcFreshPending={},dcFreshFailed={},dcCommentsCache={};
+/* 동영상·댓글 추출은 앱 1.42부터 본문(write_div) 안에서만 뽑는다.
+   1.41 이하는 본문 밖 추천·광고 동영상까지 긁어 44915 카드에 성경
+   에스더 표 영상이 붙었으므로, 사진 없는 카드 추출은 1.42부터만
+   요청하고 옛 앱이 보낸 결과는 버린다. 움짤 주소 새로고침(사진 있는
+   글)은 기존 경로 그대로 둔다. */
+function dcNativeMediaOk(){try{return !!(dcNativeCode()>=43&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
+const dcFreshCache={},dcFreshPending={},dcFreshFailed={},dcCommentsCache={},dcFreshExpected={};
 function dcPostNo(x){return String((x&&x.raw&&x.raw.no)||(x&&x.no)||"")}
 function dcRequestFresh(x,force,needMedia){
  const no=dcPostNo(x);if(!no||!dcNativeGifOk())return;
@@ -1168,7 +1171,7 @@ function dcRequestFresh(x,force,needMedia){
  if(!force&&dcFreshFailed[no]&&Date.now()-dcFreshFailed[no]<60000)return;
  delete dcFreshFailed[no];
  dcFreshPending[no]=Date.now();
- const expected=(x.images||[]).length;
+ const expected=(x.images||[]).length;dcFreshExpected[no]=expected;
  try{
   /* 앱 1.41은 세 번째 인자(동영상·댓글까지 필요)를 받는다. 옛 앱은 무시한다. */
   if(MhoNative.resolveDcImages.length>=3||dcNativeCode()>=42)MhoNative.resolveDcImages(no,expected,needMedia?1:0);
@@ -1191,6 +1194,14 @@ function dcFreshEntry(x,idx,ord){
  }
  return at||(list.length===1?list[0]:null);
 }
+/* 사진 없는 카드의 대표 미디어: 본문 동영상이 있으면 동영상 먼저,
+   없으면 본문 첫 미디어. 예전엔 자리표시자가 움짤 순번(ord=0)으로
+   강제돼 본문 사진보다 뒤에 있던 엉뚱한 영상을 먼저 집었다. */
+function dcCardFreshEntry(x){
+ const list=dcFreshCache[dcPostNo(x)];
+ if(!list||!list.length)return null;
+ return list.find(e=>e.t==="mp4"||e.t==="youtube")||list[0];
+}
 function dcGifOrd(x,idx){
  const g=(x.gifImages||x.gif_images||[]);
  const u=(x.images||[])[idx];
@@ -1207,7 +1218,7 @@ function dcApplyFresh(no,list){
  document.querySelectorAll('[data-dc-gif-post="'+no+'"]').forEach(el=>{
   const idx=+el.dataset.dcGifIdx||0;
   const ord=el.dataset.dcGifOrd!=null?+el.dataset.dcGifOrd:-1;
-  const entry=dcFreshEntry({no},idx,ord>=0?ord:null);
+  const entry=el.dataset.dcOptional!=null?dcCardFreshEntry({no}):dcFreshEntry({no},idx,ord>=0?ord:null);
   if(entry){
    const cls=el.className.replace("nc-gif-note","nc-main-img").replace("dc-gif-note","").trim()||"nc-main-img";
    const holder=document.createElement("div");
@@ -1245,7 +1256,10 @@ function cardCommentsHtml(comments){
 }
 window.__mhoDcImages=function(no,urls){
  no=String(no||"");
- const list=(Array.isArray(urls)?urls:[]).map(e=>typeof e==="string"?{u:e,t:""}:{u:String((e&&e.u)||""),t:String((e&&e.t)||"")}).filter(e=>(dcImgOk(e.u)||/^https:\/\/[a-z0-9.-]*dcinside\.(co\.kr|com)\/[^"]*\.(mp4|webm)(\?|$)/i.test(e.u)||/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(e.u)||/^https:\/\/www\.youtube\.com\/embed\//.test(e.u))&&e.t!=="logo");
+ let list=(Array.isArray(urls)?urls:[]).map(e=>typeof e==="string"?{u:e,t:""}:{u:String((e&&e.u)||""),t:String((e&&e.t)||"")}).filter(e=>(dcImgOk(e.u)||/^https:\/\/[a-z0-9.-]*dcinside\.(co\.kr|com)\/[^"]*\.(mp4|webm)(\?|$)/i.test(e.u)||/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(e.u)||/^https:\/\/www\.youtube\.com\/embed\//.test(e.u))&&e.t!=="logo");
+ /* 옛 앱(1.41 이하)이 사진 없는 글에서 뽑은 결과는 본문 밖 미디어가
+    섞였을 수 있어 통째로 버린다. */
+ if(dcNativeCode()<43&&dcFreshExpected[no]===0)list=[];
  delete dcFreshPending[no];
  if(list.length){dcFreshCache[no]=list;delete dcFreshFailed[no]}
  else dcFreshFailed[no]=Date.now();
@@ -1377,9 +1391,9 @@ function renderCardNews(){
   +(x.videos&&x.videos.length?cardVideoHtml(x,i)
     :x.images&&x.images.length?'<div class="nc-images"><div class="nc-main-wrap">'+cardMainHtml(x,i,0)+'</div>'
     +(x.images.length>1?'<div class="nc-thumbs">'+x.images.slice(0,4).map((u,n)=>(x.gifImages||[]).includes(u)?'<button type="button" class="nc-thumb-gif" data-card-thumb="'+i+':'+n+'">움짤 '+(n+1)+'</button>':'<img '+(i<1?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="스크린샷 '+(n+1)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
-    :(x.raw&&dcFreshEntry(x,0,null)?'<div class="nc-images"><div class="nc-main-wrap">'+dcFreshMediaHtml(dcFreshEntry(x,0,null),"nc-main-img",'data-card-image="'+i+'" data-card-img-idx="0" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="0" data-dc-fresh="1"',i>0)+'</div></div>'
-    :x.raw&&dcNativeMediaOk()?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="0" data-dc-gif-ord="0" data-dc-optional="1"'+(dcFreshFailed[dcPostNo(x)]?' data-dc-retry="1">동영상·댓글을 아직 못 가져왔어요<span>눌러서 다시 가져오기</span>':'>동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span>')+'</div></div></div>'
-    :x.raw&&window.MhoNative?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note">동영상·댓글은 앱 1.41에서<span>업데이트하면 카드에 바로 붙어요</span></div></div></div>':''))
+    :(x.raw&&dcCardFreshEntry(x)?'<div class="nc-images"><div class="nc-main-wrap">'+dcFreshMediaHtml(dcCardFreshEntry(x),"nc-main-img",'data-card-image="'+i+'" data-card-img-idx="0" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="0" data-dc-fresh="1"',i>0)+'</div></div>'
+    :x.raw&&dcNativeMediaOk()?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="0" data-dc-optional="1"'+(dcFreshFailed[dcPostNo(x)]?' data-dc-retry="1">동영상·댓글을 아직 못 가져왔어요<span>눌러서 다시 가져오기</span>':'>동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span>')+'</div></div></div>'
+    :x.raw&&window.MhoNative?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note">동영상·댓글은 앱 1.42에서<span>업데이트하면 카드에 바로 붙어요</span></div></div></div>':''))
   +'<p class="nc-summary">'+esc(x.summary)+'</p>'
   +(x.raw?'<div class="nc-comments-wrap" data-dc-comments-post="'+esc(dcPostNo(x))+'"'+(x.comments&&x.comments.length?'':' hidden')+'>'+cardCommentsHtml(x.comments)+'</div>':'')
   +(x.points&&x.points.length?'<p class="nc-meta">'+esc(x.points.join(" · "))+'</p>':'')
