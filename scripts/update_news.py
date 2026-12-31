@@ -10,7 +10,7 @@
   일반 목록 최근 15페이지에서 제목 키워드로 수집해 dc_leaks에 따로 모은다.
 - 종료된 이벤트는 삭제하지 않고 ended 플래그를 달아 화면에서 접어 숨긴다.
 스크래핑이 막힌 소스는 우회하지 않고 상태만 기록한다."""
-import json, urllib.request, datetime, pathlib, re, html as htmlmod, hashlib
+import json, urllib.request, urllib.parse, datetime, pathlib, re, html as htmlmod, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES = {
@@ -105,6 +105,7 @@ def fetch_post_body(no):
         raise ValueError("write_div 없음(차단/빈 페이지)")
     body = page.split('class="write_div"', 1)[-1]
     body = body.split('id="img_numbering-tmpl"', 1)[0]
+    videos = extract_videos(body)
     body = re.sub(r"<script.*?</script>|<style.*?</style>", "", body, flags=re.S|re.I)
     # 그림 자리를 토큰으로 바꿔 순서 보존
     imgs=[]
@@ -130,7 +131,98 @@ def fetch_post_body(no):
             if blocks and "t" in blocks[-1]: blocks[-1]["t"]+="\n"+line
             else: blocks.append({"t": line})
         if len(blocks)>=100: break
-    return blocks, imgs[:16]
+    return blocks, imgs[:16], videos, fetch_post_comments(no, page)
+
+
+
+DC_VIDEO_RE = re.compile(
+    r'<(?:video|source)[^>]+(?:data-src|src)="(https://[^"]+?\.(?:mp4|webm)(?:\?[^"]*)?)"', re.I)
+DC_YT_RE = re.compile(
+    r'(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{6,20})', re.I)
+
+
+def extract_videos(body_html):
+    """본문 동영상(mp4/webm·유튜브 임베드) 주소를 뽑는다. 수집기가 그림만
+    뽑아서 동영상 글(2026-12-31 44915)이 카드에 글로만 떴다."""
+    videos, seen = [], set()
+    for u in DC_VIDEO_RE.findall(body_html or ""):
+        u = htmlmod.unescape(u)
+        if u not in seen:
+            seen.add(u)
+            videos.append({"u": u, "t": "mp4"})
+    for vid in DC_YT_RE.findall(body_html or ""):
+        if vid not in seen:
+            seen.add(vid)
+            videos.append({"u": f"https://www.youtube-nocookie.com/embed/{vid}",
+                           "t": "youtube", "id": vid})
+    return videos[:4]
+
+
+def _clean_comment(text):
+    t = re.sub(r"<[^>]+>", " ", text or "")
+    t = htmlmod.unescape(t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
+def fetch_post_comments(no, page_html=""):
+    """주요 댓글 답변을 가져온다. 질문글은 답이 댓글에 있어 카드에 같이
+    보여줘야 한다. 댓글은 본문 HTML에 없고 따로 불러오는 방식이라
+    댓글 엔드포인트를 POST로 호출한다. 실패하면 빈 목록(다음 수집 재시도)."""
+    try:
+        m = re.search(r'name="e_s_n_o"[^>]*value="([^"]*)"', page_html or "")
+        data = urllib.parse.urlencode({
+            "id": "mhmobile", "no": str(no), "cmt_id": "mhmobile",
+            "cmt_no": str(no), "focus_cmt": "", "focus_pno": "",
+            "e_s_n_o": m.group(1) if m else "", "comment_page": "1",
+            "_GALLTYPE_": "M",
+        }).encode()
+        req = urllib.request.Request(
+            "https://gall.dcinside.com/board/comment/", data=data, headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                              "AppleWebKit/537.36 Chrome/120 Safari/537.36 mho-helper",
+                "Referer": f"https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no={no}",
+                "X-Requested-With": "XMLHttpRequest",
+                "Content-Type": "application/x-www-form-urlencoded",
+            })
+        with urllib.request.urlopen(req, timeout=20) as r:
+            raw = r.read(900000).decode("utf-8", "ignore")
+    except Exception:
+        return []
+    items = []
+    try:
+        payload = json.loads(raw)
+        rows = payload.get("comments") or payload.get("comment") or []
+        if isinstance(rows, dict):
+            rows = list(rows.values())
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            if str(row.get("del_yn") or "").upper() == "Y":
+                continue
+            t = _clean_comment(row.get("memo") or row.get("content") or "")
+            if len(t) < 2:
+                continue
+            try:
+                rec = int(row.get("recommend") or row.get("up") or 0)
+            except Exception:
+                rec = 0
+            items.append({"t": t[:300], "rec": rec,
+                          "depth": int(row.get("depth") or 0)})
+    except Exception:
+        for frag in re.findall(r'class="usertxt[^"]*"[^>]*>(.*?)</p>', raw, re.S):
+            t = _clean_comment(frag)
+            if len(t) >= 2:
+                items.append({"t": t[:300], "rec": 0, "depth": 0})
+    seen, out = set(), []
+    for it in sorted(items, key=lambda x: -x["rec"]):
+        if it["t"] in seen:
+            continue
+        seen.add(it["t"])
+        out.append({"t": it["t"], "rec": it["rec"]})
+        if len(out) >= 5:
+            break
+    return out
 
 
 PLACEHOLDER_SUMMARY_RE = re.compile(
@@ -185,11 +277,17 @@ def enrich_images(posts, budget=30):
     없는 글은 images_checked를 남겨 매번 다시 긁지 않고, 실패하면 다음
     점검에서 재시도한다."""
     def needs(x):
-        if not x.get("no") or x.get("images"):
+        if not x.get("no"):
             return False
-        if any("img" in b for b in (x.get("body") or [])):
-            return False
-        return not x.get("images_checked")
+        # 동영상·댓글을 아직 안 뽑은 글은 사진이 있어도 한 번 다시 읽는다
+        if not x.get("media_checked"):
+            return True
+        if not x.get("images") and not x.get("images_checked") \
+                and not any("img" in b for b in (x.get("body") or [])):
+            return True
+        # 최근 글 댓글은 답이 계속 달리므로 수집마다 새로고침한다
+        return (x.get("date") or "") >= (
+            datetime.date.today() - datetime.timedelta(days=2)).isoformat()
     cands = sorted((x for x in posts if needs(x)),
                    key=lambda x: (x.get("date") or "", int(x["no"])),
                    reverse=True)
@@ -200,9 +298,13 @@ def enrich_images(posts, budget=30):
             break
         attempts += 1
         try:
-            blocks, imgs = fetch_post_body(int(x["no"]))
+            blocks, imgs, videos, comments = fetch_post_body(int(x["no"]))
         except Exception:
             continue
+        x["videos"] = videos
+        if comments:
+            x["comments"] = comments
+        x["media_checked"] = True
         if imgs:
             x["images"] = imgs
             x.pop("images_checked", None)
@@ -235,9 +337,14 @@ def refresh_image_urls(posts, budget=24):
     done = 0
     for x in cands[:budget]:
         try:
-            imgs = fetch_post_images(int(x["no"]))
+            _blocks, imgs, videos, comments = fetch_post_body(int(x["no"]))
         except Exception:
             continue
+        if videos:
+            x["videos"] = videos
+        if comments:
+            x["comments"] = comments
+        x["media_checked"] = True
         if not imgs:
             continue
         if imgs != x.get("images"):

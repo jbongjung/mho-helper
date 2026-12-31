@@ -1160,12 +1160,12 @@ function dcRequestFresh(x){
 function dcFreshEntry(x,idx,ord){
  const list=dcFreshCache[dcPostNo(x)];
  if(!list||!list.length)return null;
- const gifs=list.filter(e=>e.t==="gif"||e.t==="mp4");
+ const gifs=list.filter(e=>e.t==="gif"||e.t==="mp4"||e.t==="youtube");
  const at=list[idx]||null;
  /* 움짤 자리(ord>=0)에는 gif/mp4로 확인된 파일만. 인덱스 자리가
     jpg면 추출 순서가 어긋난 것이므로 gif 목록에서 ord번째를 쓴다. */
  if(ord!=null&&ord>=0){
-  if(at&&(at.t==="gif"||at.t==="mp4"))return at;
+  if(at&&(at.t==="gif"||at.t==="mp4"||at.t==="youtube"))return at;
   if(gifs[ord])return gifs[ord];
   if(at&&!at.t&&list.length>idx)return at;
   return null;
@@ -1179,6 +1179,7 @@ function dcGifOrd(x,idx){
  return n>=0?n:-1;
 }
 function dcFreshMediaHtml(entry,cls,extra){
+ if(entry.t==="youtube")return '<iframe class="nc-video" src="'+esc(entry.u)+'" title="원문 동영상" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" '+extra+'></iframe>';
  if(entry.t==="mp4")return '<video class="'+cls+'" src="'+esc(entry.u)+'" autoplay muted loop playsinline preload="auto" '+extra+'></video>';
  return '<img class="'+cls+'" src="'+esc(entry.u)+'" alt="원문 움짤" loading="eager" referrerpolicy="no-referrer" '+extra+'>';
 }
@@ -1196,14 +1197,30 @@ function dcApplyFresh(no,list){
    const media=holder.firstChild;
    if(media.tagName==="IMG")media.addEventListener("load",()=>{if(dcIsLogoImg(media))media.outerHTML=dcGifNoteHtml()});
    el.replaceWith(media);
+  }else if(el.dataset.dcOptional!=null){
+   el.remove();
   }else if(el.tagName!=="IMG"&&el.tagName!=="VIDEO"){
    el.outerHTML=dcGifNoteHtml();
   }
  });
 }
+window.__mhoDcComments=function(no,list){
+ no=String(no||"");
+ const items=(Array.isArray(list)?list:[]).map(t=>typeof t==="string"?{t}:t).filter(c=>c&&String(c.t||"").trim().length>=2).slice(0,3);
+ if(!items.length)return;
+ document.querySelectorAll('[data-dc-comments-post="'+no+'"]').forEach(el=>{
+  el.innerHTML=cardCommentsHtml(items);el.hidden=false;
+ });
+};
+function cardCommentsHtml(comments){
+ const items=(Array.isArray(comments)?comments:[]).filter(c=>c&&String(c.t||"").trim().length>=2).slice(0,3);
+ if(!items.length)return "";
+ return '<p class="nc-comments-title">댓글 답변</p><ul class="nc-comments">'
+  +items.map(c=>'<li>'+esc(cardText(c.t,160))+(+c.rec>0?' <span class="nc-comment-rec">추천 '+esc(c.rec)+'</span>':'')+'</li>').join("")+'</ul>';
+}
 window.__mhoDcImages=function(no,urls){
  no=String(no||"");
- const list=(Array.isArray(urls)?urls:[]).map(e=>typeof e==="string"?{u:e,t:""}:{u:String((e&&e.u)||""),t:String((e&&e.t)||"")}).filter(e=>dcImgOk(e.u)&&e.t!=="logo");
+ const list=(Array.isArray(urls)?urls:[]).map(e=>typeof e==="string"?{u:e,t:""}:{u:String((e&&e.u)||""),t:String((e&&e.t)||"")}).filter(e=>(dcImgOk(e.u)||/^https:\/\/[a-z0-9.-]*dcinside\.(co\.kr|com)\/[^"]*\.(mp4|webm)(\?|$)/i.test(e.u)||/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(e.u)||/^https:\/\/www\.youtube\.com\/embed\//.test(e.u))&&e.t!=="logo");
  dcFreshCache[no]=list;delete dcFreshPending[no];
  dcApplyFresh(no,list);
 };
@@ -1222,6 +1239,7 @@ function cardMainHtml(x,i,idx){
 }
 function bindCardMain(card,x,i){
  const wrap=card.querySelector(".nc-main-wrap");if(!wrap)return;
+ if(wrap.querySelector("video,iframe"))return; /* 동영상 조작이 원문 열기로 새지 않게 */
  wrap.onclick=()=>{markCardSeen(x.id,false);openDc([x.raw],0)};
  const img=wrap.querySelector("img.nc-main-img");
  if(img){
@@ -1251,6 +1269,21 @@ function bindCardThumbs(card,x,i){
   }
  });
 }
+function cardVideoHtml(x,i){
+ const v=(x.videos||[])[0];if(!v)return "";
+ if(v.t==="youtube")return '<div class="nc-images"><div class="nc-main-wrap"><iframe class="nc-video" '+(i<1?'src="':'data-src="')+esc(v.u)+'" title="원문 동영상" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>';
+ return '<div class="nc-images"><div class="nc-main-wrap"><video class="nc-main-img nc-video-el" '+(i<1?'src="':'data-src="')+esc(v.u)+'" autoplay muted loop playsinline controls preload="metadata" referrerpolicy="no-referrer"></video></div></div>';
+}
+function cardNeedsNative(x,i){
+ /* 수집기가 아직 동영상·댓글을 못 채운 최신 카드만 앱이 원문을 열어
+    뽑는다(전부 열면 무겁다). 기록·질문성 글 우선. */
+ if(i>2||!x.raw||!dcNativeGifOk())return false;
+ const noMedia=!(x.images&&x.images.length)&&!(x.videos&&x.videos.length);
+ const noComments=!(x.comments&&x.comments.length);
+ if(!noMedia&&!noComments)return false;
+ const hint=String(x.raw.category||"")+" "+String(x.title||"");
+ return /기록|영상|움짤|클립|질문|있냐|추천|어떻게|뭐|왜/.test(hint)||noMedia;
+}
 function buildCardNews(){
  const byNo=new Map();
  [...DC_POSTS,...DC_LEAKS].forEach(x=>{const id="dc:"+(x.no||x.url||x.title);if(!byNo.has(id))byNo.set(id,x)});
@@ -1263,7 +1296,7 @@ function buildCardNews(){
     수집되면 같은 id(dc:글번호) 카드에 사진이 붙는다. */
  const dcSorted=[...byNo.values()]
   .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0)));
- const dcHasImg=x=>(Array.isArray(x.images)?x.images:[]).some(dcImgOk);
+ const dcHasImg=x=>(Array.isArray(x.images)?x.images:[]).some(dcImgOk)||(Array.isArray(x.videos)&&x.videos.length>0);
  const dcPicked=[],dcPickedIds=new Set();
  const dcPick=x=>{const id="dc:"+(x.no||x.url||x.title);if(dcPickedIds.has(id)||dcPicked.length>=12)return;dcPickedIds.add(id);dcPicked.push(x)};
  dcSorted.slice(0,8).forEach(dcPick);
@@ -1271,7 +1304,7 @@ function buildCardNews(){
  dcSorted.forEach(x=>{if(dcPicked.length<12)dcPick(x)});
  dcPicked.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||((+b.no||0)-(+a.no||0)));
  const posts=dcPicked
-  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,date:x.date||"",summary:dcPending(x)?"요약 준비 중":cardCore(x).text,titleOnly:cardCore(x).titleOnly,points:[],source:String(x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":""))).replace(/\s*\([^)]*(제목만 확인|미확인)[^)]*\)/g,""),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),gifImages:(Array.isArray(x.gif_images)?x.gif_images:[]).filter(dcImgOk),unverified:!!x.unofficial}));
+  .map(x=>({id:"dc:"+(x.no||x.url),kind:x.unofficial?"데이터마이닝":(dcIsSeason(x)?"시즌정보":"정보공략"),title:x.title,date:x.date||"",summary:dcPending(x)?"요약 준비 중":cardCore(x).text,titleOnly:cardCore(x).titleOnly,points:[],source:String(x.source||("디시인사이드 몬헌아웃랜더스 갤러리 · "+(x.date||"")+(x.unofficial?" · 비공식":""))).replace(/\s*\([^)]*(제목만 확인|미확인)[^)]*\)/g,""),url:x.url,raw:x,images:(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,8),videos:(Array.isArray(x.videos)?x.videos:[]).filter(v=>v&&/^https:\/\//.test(v.u||"")).slice(0,4),comments:(Array.isArray(x.comments)?x.comments:[]).slice(0,5),gifImages:(Array.isArray(x.gif_images)?x.gif_images:[]).filter(dcImgOk),unverified:!!x.unofficial}));
  const now=Date.now();
  const events=(NEWS_EVENTS||[]).filter(e=>e&&e.title&&(!e.ends||new Date(e.ends)>now)).sort((a,b)=>new Date(b.starts||0)-new Date(a.starts||0)).slice(0,3)
   .map(e=>({id:"event:"+e.title,kind:e.kind||"이벤트·공지",title:e.title,summary:cardText(e.detail||e.reward||"진행 중인 이벤트예요.",150),points:[e.reward?"보상: "+e.reward:"",e.ends?"종료: "+fmtDate(e.ends):""].filter(Boolean),source:"공식·공개 출처 정리"+(e.srcLang?" · "+e.srcLang:""),url:e.src||"",event:e}));
@@ -1308,13 +1341,15 @@ function renderCardNews(){
  if(firstSeen){seen=cardNewsItems.map(x=>x.id);try{localStorage.setItem(CARD_SEEN_KEY,JSON.stringify(seen.slice(-300)))}catch(e){}}
  const seenSet=new Set(seen),unseen=cardNewsItems.filter(x=>!seenSet.has(x.id));
  const badge=$("cardNewsBadge");if(badge){badge.hidden=!unseen.length;badge.textContent=unseen.length>9?"9+":String(unseen.length)}
- rail.innerHTML=cardNewsItems.length?cardNewsItems.map((x,i)=>'<article class="news-card'+(x.raw&&!(x.images&&x.images.length)?' nc-textonly':'')+'" data-card-index="'+i+'">'
+ rail.innerHTML=cardNewsItems.length?cardNewsItems.map((x,i)=>'<article class="news-card'+(x.raw&&!(x.images&&x.images.length)&&!(x.videos&&x.videos.length)?' nc-textonly':'')+'" data-card-index="'+i+'">'
   +'<div class="nc-top"><span class="chip hot">'+esc(x.kind)+'</span>'+(!seenSet.has(x.id)?'<span class="chip hot">NEW</span>':'')+(x.unverified?'<span class="chip">미확인 포함</span>':(x.raw&&!(x.images&&x.images.length)&&x.date?'<span class="chip">'+esc(x.date)+'</span>':''))+'</div>'
   +'<h3>'+esc(x.title)+'</h3>'
-  +(x.images&&x.images.length?'<div class="nc-images"><div class="nc-main-wrap">'+cardMainHtml(x,i,0)+'</div>'
+  +(x.videos&&x.videos.length?cardVideoHtml(x,i)
+    :x.images&&x.images.length?'<div class="nc-images"><div class="nc-main-wrap">'+cardMainHtml(x,i,0)+'</div>'
     +(x.images.length>1?'<div class="nc-thumbs">'+x.images.slice(0,4).map((u,n)=>(x.gifImages||[]).includes(u)?'<button type="button" class="nc-thumb-gif" data-card-thumb="'+i+':'+n+'">움짤 '+(n+1)+'</button>':'<img '+(i<1?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="스크린샷 '+(n+1)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
-    :'')
+    :(x.raw&&dcNativeGifOk()?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="0" data-dc-gif-ord="0" data-dc-optional="1">동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span></div></div></div>':''))
   +'<p class="nc-summary">'+esc(x.summary)+'</p>'
+  +(x.raw?'<div class="nc-comments-wrap" data-dc-comments-post="'+esc(dcPostNo(x))+'"'+(x.comments&&x.comments.length?'':' hidden')+'>'+cardCommentsHtml(x.comments)+'</div>':'')
   +(x.points&&x.points.length?'<p class="nc-meta">'+esc(x.points.join(" · "))+'</p>':'')
   +'<div class="nc-source">'+esc(x.source)+'</div>'
   +'<div class="nc-actions"><button type="button" class="primary" data-card-share="'+i+'">공유</button>'
@@ -1325,7 +1360,7 @@ function renderCardNews(){
  const count=$("cardNewsCount");if(count)count.textContent=cardNewsItems.length?((cardNewsIndex+1)+" / "+cardNewsItems.length+(unseen.length?" · 새 카드 "+unseen.length+"개":"")):"";
  const prev=$("cardNewsPrev"),next=$("cardNewsNext");
  if(prev)prev.disabled=cardNewsIndex<=0;if(next)next.disabled=cardNewsIndex>=cardNewsItems.length-1;
- [...rail.children].forEach((card,i)=>{const x=cardNewsItems[i];if(!x)return;bindCardMain(card,x,i);bindCardThumbs(card,x,i)});
+ [...rail.children].forEach((card,i)=>{const x=cardNewsItems[i];if(!x)return;bindCardMain(card,x,i);bindCardThumbs(card,x,i);if(cardNeedsNative(x,i))dcRequestFresh(x)});
  rail.querySelectorAll("[data-card-share]").forEach(b=>b.onclick=()=>shareCardNews(cardNewsItems[+b.dataset.cardShare],b));
  rail.querySelectorAll("[data-card-detail]").forEach(b=>b.onclick=()=>{const x=cardNewsItems[+b.dataset.cardDetail];markCardSeen(x.id,false);openDc([x.raw],0)});
  rail.querySelectorAll("[data-card-event]").forEach(b=>b.onclick=()=>{markCardSeen(cardNewsItems[+b.dataset.cardEvent].id,false);goTab("events")});
@@ -1369,7 +1404,7 @@ function moveCardNews(dir){
  const card=rail.children[cardNewsIndex];if(card)rail.scrollTo({left:card.offsetLeft-rail.offsetLeft,behavior:"smooth"});
  renderCardNewsDots();setTimeout(markVisibleCardSeen,450);
 }
-function loadCardImagesAround(idx){const rail=$("cardNewsRail");if(!rail)return;[...rail.children].forEach((c,i)=>{if(Math.abs(i-idx)>1)return;c.querySelectorAll("img[data-src],iframe[data-src]").forEach(img=>{img.src=img.dataset.src;img.removeAttribute("data-src")})})}
+function loadCardImagesAround(idx){const rail=$("cardNewsRail");if(!rail)return;[...rail.children].forEach((c,i)=>{if(Math.abs(i-idx)>1)return;c.querySelectorAll("img[data-src],iframe[data-src],video[data-src]").forEach(img=>{img.src=img.dataset.src;img.removeAttribute("data-src")})})}
 let cardImgTimer=null;
 function scheduleCardImages(){clearTimeout(cardImgTimer);cardImgTimer=setTimeout(()=>loadCardImagesAround(cardNewsIndex),200)}
 function renderCardNewsDots(){scheduleCardImages();
@@ -1427,13 +1462,16 @@ function openDc(list,i){
  const dcImgs=(Array.isArray(x.images)?x.images:[]).filter(dcImgOk).slice(0,16);
  const gifImgs=Array.isArray(x.gif_images)?x.gif_images:[];
  const imgFig=(u,n)=>{const ord=gifImgs.indexOf(u);const fresh=dcFreshEntry(x,n,ord>=0?ord:null);if(fresh&&(ord<0||fresh.t==="gif"||fresh.t==="mp4"||!fresh.t))return '<figure>'+dcFreshMediaHtml(fresh,"",'data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="'+n+'" data-dc-fresh="1"')+'<figcaption>'+(ord>=0?"움짤 ":"그림 ")+(n+1)+'</figcaption></figure>';if(gifImgs.includes(u)&&dcNativeGifOk()){if(dcFreshCache[dcPostNo(x)])return '<figure>'+dcGifNoteHtml()+'<figcaption>움짤 '+(n+1)+'</figcaption></figure>';dcRequestFresh(x);return '<figure>'+dcGifPlaceholderHtml(x,n,"dc-gif-note")+'<figcaption>움짤 '+(n+1)+'</figcaption></figure>'}return '<figure><img src="'+esc(u)+'" alt="원문 그림 '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" data-dc-img="'+esc(u)+'" data-dc-img-idx="'+n+'"><figcaption>그림 '+(n+1)+'</figcaption></figure>'};
- const imgsHtml=dcImgs.length?'<div class="dc-imgs">'+dcImgs.map(imgFig).join("")+'</div>':"";
+ const dcVideos=(Array.isArray(x.videos)?x.videos:[]).filter(v=>v&&/^https:\/\//.test(v.u||""));
+ const videosHtml=dcVideos.length?'<div class="dc-imgs">'+dcVideos.map(v=>v.t==="youtube"?'<figure><iframe class="dc-video" src="'+esc(v.u)+'" title="원문 동영상" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>동영상</figcaption></figure>':'<figure><video src="'+esc(v.u)+'" autoplay muted loop playsinline controls preload="metadata" referrerpolicy="no-referrer"></video><figcaption>동영상</figcaption></figure>').join("")+'</div>':"";
+ const commentsHtml=(Array.isArray(x.comments)&&x.comments.length)?'<p class="sec-title" style="font-size:16px;margin-top:16px">댓글 답변</p><div data-dc-comments-post="'+esc(x.no||"")+'">'+cardCommentsHtml(x.comments)+'</div>':'<div data-dc-comments-post="'+esc(x.no||"")+'" hidden></div>';
+ const imgsHtml=(videosHtml+(dcImgs.length?'<div class="dc-imgs">'+dcImgs.map(imgFig).join("")+'</div>':""));
  const bodyHtml='<iframe class="dc-frame" src="'+esc(dcMobileUrl(x.url))+'" title="디시 원문" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  const pending=dcPending(x);
  const points=(x.points&&x.points.length)?x.points:(pending?[]:String(x.summary).split(/(?<=[.。])\s+/).filter(s=>s.trim().length>4));
  const summaryHtml=(pending?'<p class="sec-note">요약 준비 중</p>'
  :'<p class="sec-title" style="font-size:16px">요약</p><p class="sec-note" style="font-size:15px;color:var(--text)">'+esc(x.summary)+'</p>'
- +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>')+imgsHtml;
+ +'<p class="sec-title" style="font-size:16px;margin-top:16px">핵심 정리</p><ul style="margin:6px 0;padding-left:20px;line-height:1.65">'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>')+imgsHtml+commentsHtml;
  $("dcDetail").innerHTML='<div class="dc-head"><p class="sec-title" style="margin:0">'+esc(x.title)+'</p>'
  +'<p style="margin:6px 0 0"><span class="chip hot">추천 '+esc(x.recommend)+'</span><span class="chip">'+esc(x.category)+'</span><span class="chip">'+esc(x.date)+'</span>'+(x.unofficial?'<span class="chip">비공식 데이터 마이닝</span>':'')+(x.spoiler?'<span class="chip hot">스포일러 주의</span>':'')+'</p></div>'
  +dcLinkBtns(x)
@@ -1444,6 +1482,7 @@ function openDc(list,i){
  +'<div class="dc-summary" data-dcpane="sum" hidden>'+summaryHtml+'</div></div>'
  +'<p class="small dc-foot" style="margin:0">원문이 안 보이면 <a href="'+esc(x.url)+'" target="_blank" rel="noopener">여기서 열어주세요 ›</a></p>';
  document.querySelectorAll("#dcDetail .dc-imgs img").forEach(img=>{const swap=()=>{if(dcIsLogoImg(img)&&!img.dataset.dcFresh){const f=img.closest("figure");const u=img.dataset.dcImg;const n=+img.dataset.dcImgIdx||0;if(f&&u){if(!x.gif_images)x.gif_images=[];if(!x.gif_images.includes(u))x.gif_images.push(u);if(dcNativeGifOk()){f.innerHTML=dcGifPlaceholderHtml(x,n,"dc-gif-note")+'<figcaption>움짤</figcaption>';dcRequestFresh(x)}else f.innerHTML=dcGifNoteHtml()+'<figcaption>움짤</figcaption>'}}};if(img.complete&&img.naturalWidth)swap();else img.addEventListener("load",swap)});
+ if(dcNativeGifOk()&&(!(x.comments&&x.comments.length)||!(dcVideos.length||dcImgs.length)))dcRequestFresh({raw:x,images:dcImgs});
  document.querySelectorAll("[data-dctab]").forEach(btn=>btn.addEventListener("click",()=>{
   document.querySelectorAll("[data-dctab]").forEach(b=>b.classList.toggle("on",b===btn));
   document.querySelectorAll("[data-dcpane]").forEach(pane=>{pane.hidden=pane.dataset.dcpane!==btn.dataset.dctab});
