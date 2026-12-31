@@ -1,5 +1,5 @@
 {
- "notes": "앱 업데이트 파일을 앱 전용 폴더에 저장",
- "versionCode": 45,
- "versionName": "1.44"
+ "notes": "다운로드 재시도·단계 안내, 저장 방식 수정 포함",
+ "versionCode": 46,
+ "versionName": "1.45"
 }

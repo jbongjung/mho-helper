@@ -3,7 +3,6 @@
 *.jks
 keystore.pass
 *.idsig
-mho-app.apk
 .env
 .env.*
 __pycache__/
