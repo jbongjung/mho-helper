@@ -1107,10 +1107,13 @@ function cardCore(x){
  const raw=String(x.summary||x.detail||"").replace(/\s+/g," ").trim();
  const titleOnly=/제목만 확인/.test(raw);
  let t=raw.replace(/\s*\([^)]*(제목만 확인|본문 확인|미확인)[^)]*\)\s*$/,"");
+ /* 제목만 확인 글도 2문장까지 살린다. 예전엔 첫 문장만 남기고 한계 문장을
+    지워서 내용 없는 한 줄만 떴다. 한계(본문 미확인)는 카드에 솔직히 남긴다. */
  let sents=t.split(/(?<=[.。])\s+/).map(v=>v.trim()).filter(Boolean)
-  .filter(s=>!/본문(은|을)? 확인하지 못해|원문에서 확인하세요|참고만 하세요|공식 확인 전 제보로/.test(s));
+  .map(v=>v.replace(/\s*원문에서 확인하세요\.?$/,".").replace(/미확인이라\./,"미확인."))
+  .filter(s=>!/참고만 하세요|공식 확인 전 제보로/.test(s));
  if(!sents.length)sents=[t];
- return {text:cardText(sents.slice(0,titleOnly?1:2).join(" "),150),titleOnly};
+ return {text:cardText(sents.slice(0,2).join(" "),titleOnly?210:150),titleOnly};
 }
 /* 디시 그림 주소 토큰은 시간이 지나면 낡아 로고(550x350 logo.gif)로만 뜬다.
    2026-12-31 직접 확인: 저장된 로드 서브 주소는 로고, 원문 페이지에서
@@ -1195,7 +1198,7 @@ function cardMainHtml(x,i,idx){
  const fresh=dcFreshEntry(x,idx,ord>=0?ord:null);
  if(fresh&&(ord<0||fresh.t==="gif"||fresh.t==="mp4"||!fresh.t))return dcFreshMediaHtml(fresh,"nc-main-img",'data-card-image="'+i+'" data-card-img-idx="'+idx+'" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="'+idx+'" data-dc-fresh="1"');
  if((x.gifImages||[]).includes(u)&&dcNativeGifOk()){if(dcFreshCache[dcPostNo(x)])return dcGifNoteHtml();dcRequestFresh(x);return dcGifPlaceholderHtml(x,idx,"nc-gif-note")}
- return '<img class="nc-main-img" '+(i<3?'src="':'data-src="')+esc(u)+'" alt="원문 스크린샷" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-image="'+i+'" data-card-img-idx="'+idx+'" onerror="this.closest(\'.nc-images\').style.display=\'none\'">';
+ return '<img class="nc-main-img" '+(i<1?'src="':'data-src="')+esc(u)+'" alt="원문 스크린샷" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-image="'+i+'" data-card-img-idx="'+idx+'" onerror="this.closest(\'.nc-images\').style.display=\'none\'">';
 }
 function bindCardMain(card,x,i){
  const wrap=card.querySelector(".nc-main-wrap");if(!wrap)return;
@@ -1289,7 +1292,7 @@ function renderCardNews(){
   +'<div class="nc-top"><span class="chip hot">'+esc(x.kind)+'</span>'+(!seenSet.has(x.id)?'<span class="chip hot">NEW</span>':'')+(x.titleOnly?'<span class="chip">제목만 확인 · 미확인</span>':x.unverified?'<span class="chip">미확인 포함</span>':(x.raw&&!(x.images&&x.images.length)&&x.date?'<span class="chip">'+esc(x.date)+'</span>':''))+'</div>'
   +'<h3>'+esc(x.title)+'</h3>'
   +(x.images&&x.images.length?'<div class="nc-images"><div class="nc-main-wrap">'+cardMainHtml(x,i,0)+'</div>'
-    +(x.images.length>1?'<div class="nc-thumbs">'+x.images.slice(0,4).map((u,n)=>(x.gifImages||[]).includes(u)?'<button type="button" class="nc-thumb-gif" data-card-thumb="'+i+':'+n+'">움짤 '+(n+1)+'</button>':'<img '+(i<3?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="스크린샷 '+(n+1)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
+    +(x.images.length>1?'<div class="nc-thumbs">'+x.images.slice(0,4).map((u,n)=>(x.gifImages||[]).includes(u)?'<button type="button" class="nc-thumb-gif" data-card-thumb="'+i+':'+n+'">움짤 '+(n+1)+'</button>':'<img '+(i<1?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="스크린샷 '+(n+1)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
     :'')
   +'<p class="nc-summary">'+esc(x.summary)+'</p>'
   +(x.points&&x.points.length?'<p class="nc-meta">'+esc(x.points.join(" · "))+'</p>':'')
@@ -1346,8 +1349,10 @@ function moveCardNews(dir){
  const card=rail.children[cardNewsIndex];if(card)rail.scrollTo({left:card.offsetLeft-rail.offsetLeft,behavior:"smooth"});
  renderCardNewsDots();setTimeout(markVisibleCardSeen,450);
 }
-function loadCardImagesAround(idx){const rail=$("cardNewsRail");if(!rail)return;[...rail.children].forEach((c,i)=>{if(Math.abs(i-idx)>2)return;c.querySelectorAll("img[data-src],iframe[data-src]").forEach(img=>{img.src=img.dataset.src;img.removeAttribute("data-src")})})}
-function renderCardNewsDots(){loadCardImagesAround(cardNewsIndex);
+function loadCardImagesAround(idx){const rail=$("cardNewsRail");if(!rail)return;[...rail.children].forEach((c,i)=>{if(Math.abs(i-idx)>1)return;c.querySelectorAll("img[data-src],iframe[data-src]").forEach(img=>{img.src=img.dataset.src;img.removeAttribute("data-src")})})}
+let cardImgTimer=null;
+function scheduleCardImages(){clearTimeout(cardImgTimer);cardImgTimer=setTimeout(()=>loadCardImagesAround(cardNewsIndex),200)}
+function renderCardNewsDots(){scheduleCardImages();
  const dots=$("cardNewsDots");if(dots)[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cardNewsIndex));
  updateCardBadge();
  const prev=$("cardNewsPrev"),next=$("cardNewsNext");
