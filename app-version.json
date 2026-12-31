@@ -1,5 +1,5 @@
 {
- "notes": "디시 자체 동영상 플레이어 링크에서 실제 주소 추출",
- "versionCode": 47,
- "versionName": "1.46"
+ "notes": "동영상 플레이어 페이지를 숨은 브라우저로 열어 실제 주소 추출",
+ "versionCode": 48,
+ "versionName": "1.47"
 }
