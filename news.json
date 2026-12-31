@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T17:32:57+09:00",
+ "checked_at": "2027-01-01T02:28:47+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -13,7 +13,7 @@
   },
   "gamenavi_events": {
    "status": 200,
-   "bytes": 194598,
+   "bytes": 195569,
    "hash": "38a51ee20249169f"
   },
   "game8_dailies": {
@@ -923,6 +923,36 @@
    "images": []
   },
   {
+   "no": 44817,
+   "title": "아아, 이것은 '메인딜' 아케니아라고 한다...",
+   "date": "2026-12-31",
+   "recommend": "7",
+   "category": "일반",
+   "summary": "아케니아를 메인딜로 굴리는 기록 글이에요(개념글). 딜 수치·세팅은 본문이 열리지 않아 제목만 확인해 미확인이라, 아케니아 메인딜 실측 사례로만 봐주세요. (2026-12-31 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44817",
+   "images": []
+  },
+  {
+   "no": 44912,
+   "title": "가레나 웹 상점 공?략",
+   "date": "2026-12-31",
+   "recommend": "1",
+   "category": "정보",
+   "summary": "가레나 웹 상점을 쓰는 방법·이점을 정리한 정보 글이에요. 어떤 팩이 웹 상점에서 유리한지는 본문이 열리지 않아 제목만 확인해 미확인이라, 결제 전에 원문과 상점 가격을 같이 대조해주세요. (2026-12-31 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44912",
+   "images": []
+  },
+  {
+   "no": 44900,
+   "title": "광요코인 구제해주네",
+   "date": "2026-12-31",
+   "recommend": "1",
+   "category": "일반",
+   "summary": "광요코인(창광 코인)이 부족한 부분을 구제해준다는 글이에요. 어떤 교환·보상을 말하는지는 본문이 열리지 않아 제목만 확인해 미확인이라, 시즌 상점 교환 전에 원문을 확인해주세요. (2026-12-31 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44900",
+   "images": []
+  },
+  {
    "no": 45174,
    "title": "덧입기 오류있는 거 같네",
    "date": "2026-12-31",
@@ -1065,36 +1095,6 @@
    "category": "정보",
    "summary": "유미아 팁 개념글이에요(본문 확인). 검은병 생성과 게이지 증가는 별도 메커니즘이고, 3스킬 후 5초 안에 검은힘을 터뜨려야 게이지·병 페이백이 와요. 검은힘을 자주 놓치는 유저에게는 깨달음 〈기운 보충〉을 추천해요. (2026-12-31 본문 확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44940",
-   "images": []
-  },
-  {
-   "no": 44817,
-   "title": "아아, 이것은 '메인딜' 아케니아라고 한다...",
-   "date": "2026-12-31",
-   "recommend": "7",
-   "category": "일반",
-   "summary": "아케니아를 메인딜로 굴리는 기록 글이에요(개념글). 딜 수치·세팅은 본문이 열리지 않아 제목만 확인해 미확인이라, 아케니아 메인딜 실측 사례로만 봐주세요. (2026-12-31 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44817",
-   "images": []
-  },
-  {
-   "no": 44912,
-   "title": "가레나 웹 상점 공?략",
-   "date": "2026-12-31",
-   "recommend": "1",
-   "category": "정보",
-   "summary": "가레나 웹 상점을 쓰는 방법·이점을 정리한 정보 글이에요. 어떤 팩이 웹 상점에서 유리한지는 본문이 열리지 않아 제목만 확인해 미확인이라, 결제 전에 원문과 상점 가격을 같이 대조해주세요. (2026-12-31 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44912",
-   "images": []
-  },
-  {
-   "no": 44900,
-   "title": "광요코인 구제해주네",
-   "date": "2026-12-31",
-   "recommend": "1",
-   "category": "일반",
-   "summary": "광요코인(창광 코인)이 부족한 부분을 구제해준다는 글이에요. 어떤 교환·보상을 말하는지는 본문이 열리지 않아 제목만 확인해 미확인이라, 시즌 상점 교환 전에 원문을 확인해주세요. (2026-12-31 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44900",
    "images": []
   },
   {
@@ -4086,14 +4086,7 @@
   }
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [
-  "gamewith_latest",
-  "gamenavi_events",
-  "gamewith_monsters",
-  "gamewith_best_builds",
-  "gamewith_hero_build",
-  "gamewith_tier"
- ],
+ "changed_sources": [],
  "dc_leaks": [
   {
    "no": 44892,
@@ -5086,5 +5079,5 @@
    "gif_checked": true
   }
  ],
- "last_attempt_at": "2026-12-31T17:32:57+09:00"
+ "last_attempt_at": "2027-01-01T02:28:47+09:00"
 }
