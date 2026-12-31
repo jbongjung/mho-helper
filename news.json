@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T14:11:42+09:00",
+ "checked_at": "2026-12-31T17:32:57+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
@@ -8,13 +8,13 @@
   },
   "gamewith_latest": {
    "status": 200,
-   "bytes": 468671,
-   "hash": "3f630c6640388d34"
+   "bytes": 477072,
+   "hash": "736e212b6cfb2039"
   },
   "gamenavi_events": {
    "status": 200,
-   "bytes": 183935,
-   "hash": "1400e0e336469147"
+   "bytes": 194598,
+   "hash": "38a51ee20249169f"
   },
   "game8_dailies": {
    "status": 202,
@@ -24,7 +24,7 @@
   "gamewith_monsters": {
    "status": 200,
    "bytes": 576756,
-   "hash": "11c4ca6a4a7b808a"
+   "hash": "a2c1d934dea5d0a7"
   },
   "gamewith_adventurers": {
    "status": 200,
@@ -33,13 +33,13 @@
   },
   "gamewith_best_builds": {
    "status": 200,
-   "bytes": 534113,
-   "hash": "6c0fc5ab23043e91"
+   "bytes": 532527,
+   "hash": "75fa36b83beb6c96"
   },
   "gamewith_hero_build": {
    "status": 200,
-   "bytes": 279356,
-   "hash": "00db2445ffbd0c16"
+   "bytes": 279376,
+   "hash": "a3f036ba8b296a8f"
   },
   "gamewith_gacha": {
    "status": 200,
@@ -59,7 +59,7 @@
   "gamewith_tier": {
    "status": 200,
    "bytes": 360739,
-   "hash": "b48906afc7a8a1a5"
+   "hash": "9f62fbb10bd42a8b"
   },
   "gamewith_buddy_tier": {
    "status": 200,
@@ -4204,7 +4204,12 @@
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
  "changed_sources": [
-  "gamewith_monsters"
+  "gamewith_latest",
+  "gamenavi_events",
+  "gamewith_monsters",
+  "gamewith_best_builds",
+  "gamewith_hero_build",
+  "gamewith_tier"
  ],
  "dc_leaks": [
   {
@@ -5198,5 +5203,5 @@
    "gif_checked": true
   }
  ],
- "last_attempt_at": "2026-12-31T14:11:42+09:00"
+ "last_attempt_at": "2026-12-31T17:32:57+09:00"
 }
