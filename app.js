@@ -1156,7 +1156,7 @@ function dcNativeGifOk(){try{return !!(dcNativeCode()>=40&&typeof MhoNative.reso
    동영상이 안 붙었다. 사진 없는 카드 추출은 1.48부터만 요청하고 옛 앱이
    보낸 결과는 버린다. 움짤 주소 새로고침(사진 있는 글)은 기존 경로 그대로. */
 function dcNativeMediaOk(){try{return !!(dcNativeCode()>=49&&typeof MhoNative.resolveDcImages==="function")}catch(e){return false}}
-const dcFreshCache={},dcFreshPending={},dcFreshFailed={},dcCommentsCache={},dcFreshExpected={},dcFreshDiag={};
+const dcFreshCache={},dcFreshPending={},dcFreshFailed={},dcCommentsCache={},dcFreshExpected={},dcFreshDiag={},dcFreshAbsent={};
 /* 뽑은 결과·실패 시각을 localStorage에 남긴다. 예전엔 메모리뿐이라 앱을
    껐다 켜면 카드마다 원문을 다시 열어 오래 걸렸고, 실패한 카드는 캐시도
    안 돼 전체 코스를 반복했다. 성공은 6시간, 실패는 3분 기억한다
@@ -1164,10 +1164,11 @@ const dcFreshCache={},dcFreshPending={},dcFreshFailed={},dcCommentsCache={},dcFr
 const DC_FRESH_STORE="mho-dc-fresh-v5";
 function dcFreshSave(){
  try{
-  const now=Date.now(),out={m:{},c:{},f:{}};
+  const now=Date.now(),out={m:{},c:{},f:{},a:{}};
   Object.keys(dcFreshCache).slice(-40).forEach(k=>{if(dcFreshCache[k].length)out.m[k]={t:now,v:dcFreshCache[k]}});
   Object.keys(dcCommentsCache).slice(-40).forEach(k=>{out.c[k]={t:now,v:dcCommentsCache[k]}});
   Object.keys(dcFreshFailed).slice(-40).forEach(k=>{out.f[k]=dcFreshFailed[k]});
+  Object.keys(dcFreshAbsent).slice(-40).forEach(k=>{out.a[k]=dcFreshAbsent[k]});
   localStorage.setItem(DC_FRESH_STORE,JSON.stringify(out));
  }catch(e){}
 }
@@ -1178,9 +1179,22 @@ function dcFreshSave(){
   Object.entries(raw.m||{}).forEach(([k,e])=>{if(e&&now-e.t<6*3600*1000&&Array.isArray(e.v)&&e.v.length)dcFreshCache[k]=e.v});
   Object.entries(raw.c||{}).forEach(([k,e])=>{if(e&&now-e.t<6*3600*1000&&Array.isArray(e.v)&&e.v.length)dcCommentsCache[k]=e.v});
   Object.entries(raw.f||{}).forEach(([k,t])=>{if(now-t<3*60*1000)dcFreshFailed[k]=t});
+  Object.entries(raw.a||{}).forEach(([k,t])=>{if(now-t<6*3600*1000)dcFreshAbsent[k]=t});
  }catch(e){}
 })();
 function dcPostNo(x){return String((x&&x.raw&&x.raw.no)||(x&&x.no)||"")}
+/* 없음과 못 가져옴을 가른다. 본문영역을 실제로 읽었고(>=1) 플레이어링크와
+   실제주소가 둘 다 0이며 뽑힌 미디어도 없으면 그 글엔 동영상·사진이 없는
+   것이다. 이때는 빈 박스·확인 단계 문구 없이 요약+댓글만 남긴다.
+   플레이어링크가 있는데 실제주소가 0이면 있는 동영상을 못 뽑은 것이라
+   다시 가져오기 자리를 남긴다. 광고·추천 영역은 추출 범위 밖이라 세지 않는다. */
+function dcDiagAbsent(diag){
+ const s=String(diag||"");
+ const roots=[...s.matchAll(/본문영역\s*(\d+)/g)].map(m=>+m[1]);
+ const links=[...s.matchAll(/플레이어링크\s*(\d+)/g)].map(m=>+m[1]);
+ const addrs=[...s.matchAll(/실제주소\s*(\d+)/g)].map(m=>+m[1]);
+ return roots.some(n=>n>=1)&&links.length>0&&links.every(n=>n===0)&&addrs.every(n=>n===0);
+}
 function dcRequestFresh(x,force,needMedia,priority){
  const no=dcPostNo(x);if(!no||!dcNativeGifOk())return;
  if(needMedia&&!dcNativeMediaOk())return;
@@ -1256,11 +1270,15 @@ function dcApplyFresh(no,list){
    if(media.tagName==="VIDEO")media.addEventListener("error",()=>{dcFreshDiag[no]="확인 단계: 실제 주소는 뽑았는데 재생 실패";delete dcFreshCache[no];dcFreshFailed[no]=Date.now();dcFreshSave();dcApplyFresh(no,[])},{once:true});
    el.replaceWith(media);
   }else if(el.dataset.dcOptional!=null){
-   /* 빈 결과를 조용히 지우면 동영상·댓글 없이 글만 남는다. 다시 가져오기
-      자리를 남겨 사용자가 눌러 재시도할 수 있게 한다. */
+   if(dcFreshAbsent[no]){
+    /* 본문에 동영상·사진이 없는 글은 미디어 박스 자체를 뺀다. */
+    const wrap=el.closest(".nc-images");(wrap||el).remove();return;
+   }
+   /* 있는 동영상을 못 뽑은 경우만 다시 가져오기 자리를 남긴다. */
+   el.style.display="";
    el.innerHTML='동영상·댓글을 아직 못 가져왔어요<span>눌러서 다시 가져오기</span>'+(dcFreshDiag[no]?'<span>'+esc(dcFreshDiag[no])+'</span>':'');
    el.dataset.dcRetry="1";
-   el.onclick=e=>{e.stopPropagation();delete dcFreshFailed[no];el.innerHTML='동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span>';delete el.dataset.dcRetry;dcRequestFresh({raw:{no},images:[]},true,true,true)};
+   el.onclick=e=>{e.stopPropagation();delete dcFreshFailed[no];delete dcFreshAbsent[no];el.style.display="none";el.innerHTML='동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span>';delete el.dataset.dcRetry;dcRequestFresh({raw:{no},images:[]},true,true,true)};
   }else if(el.tagName!=="IMG"&&el.tagName!=="VIDEO"){
    el.outerHTML=dcGifNoteHtml();
   }
@@ -1290,8 +1308,9 @@ window.__mhoDcImages=function(no,urls,diag){if(diag)dcFreshDiag[String(no||"")]=
  /* 앱 1.43은 동영상을 찾으면 댓글을 기다리지 않고 먼저 보내고, 끝나면
     전체 결과를 다시 보낸다. 먼저 온 결과를 바로 붙이고, 뒤에 빈 결과가
     와도 이미 붙은 동영상을 지우지 않는다. */
- if(list.length){dcFreshCache[no]=list;delete dcFreshFailed[no];dcFreshSave()}
+ if(list.length){dcFreshCache[no]=list;delete dcFreshFailed[no];delete dcFreshAbsent[no];dcFreshSave()}
  else if(dcFreshCache[no]&&dcFreshCache[no].length){list=dcFreshCache[no]}
+ else if(dcFreshExpected[no]===0&&dcDiagAbsent(diag)){delete dcFreshPending[no];delete dcFreshFailed[no];dcFreshAbsent[no]=Date.now();dcFreshSave()}
  else{delete dcFreshPending[no];dcFreshFailed[no]=Date.now();dcFreshSave()}
  dcApplyFresh(no,list);
  if(dcCommentsCache[no])window.__mhoDcComments(no,dcCommentsCache[no]);
@@ -1312,7 +1331,7 @@ function cardMainHtml(x,i,idx){
 function bindCardMain(card,x,i){
  const wrap=card.querySelector(".nc-main-wrap");if(!wrap)return;
  const retry=wrap.querySelector("[data-dc-retry]");
- if(retry)retry.onclick=e=>{e.stopPropagation();delete dcFreshFailed[dcPostNo(x)];retry.innerHTML='동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span>';delete retry.dataset.dcRetry;dcRequestFresh(x,true,true,true)};
+ if(retry)retry.onclick=e=>{e.stopPropagation();delete dcFreshFailed[dcPostNo(x)];delete dcFreshAbsent[dcPostNo(x)];retry.style.display="none";retry.innerHTML='동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span>';delete retry.dataset.dcRetry;dcRequestFresh(x,true,true,true)};
  if(wrap.querySelector("video,iframe"))return; /* 동영상 조작이 원문 열기로 새지 않게 */
  wrap.onclick=()=>{markCardSeen(x.id,false);openDc([x.raw],0)};
  const img=wrap.querySelector("img.nc-main-img");
@@ -1355,6 +1374,8 @@ function cardNeedsNative(x,i){
  const noMedia=!(x.images&&x.images.length)&&!(x.videos&&x.videos.length)&&!(dcFreshCache[dcPostNo(x)]&&dcFreshCache[dcPostNo(x)].length);
  const noComments=!(x.comments&&x.comments.length)&&!(dcCommentsCache[dcPostNo(x)]&&dcCommentsCache[dcPostNo(x)].length);
  if(!noMedia&&!noComments)return false;
+ /* 미디어 없음이 확인된 글은 댓글까지 있으면 원문을 다시 열지 않는다. */
+ if(dcFreshAbsent[dcPostNo(x)]&&!noComments)return false;
  const hint=String(x.raw.category||"")+" "+String(x.title||"");
  return /기록|영상|움짤|클립|질문|있냐|추천|어떻게|뭐|왜/.test(hint)||noMedia;
 }
@@ -1428,8 +1449,8 @@ function renderCardNews(){
     :x.images&&x.images.length?'<div class="nc-images"><div class="nc-main-wrap">'+cardMainHtml(x,i,0)+'</div>'
     +(x.images.length>1?'<div class="nc-thumbs">'+x.images.slice(0,4).map((u,n)=>(x.gifImages||[]).includes(u)?'<button type="button" class="nc-thumb-gif" data-card-thumb="'+i+':'+n+'">움짤 '+(n+1)+'</button>':'<img '+(i<1?'src="'+esc(u)+'"':'data-src="'+esc(u)+'"')+' alt="스크린샷 '+(n+1)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card-thumb="'+i+':'+n+'" onerror="this.style.display=\'none\'">').join("")+'</div>':'')+'</div>'
     :(x.raw&&dcCardFreshEntry(x)?'<div class="nc-images"><div class="nc-main-wrap">'+dcFreshMediaHtml(dcCardFreshEntry(x),"nc-main-img",'data-card-image="'+i+'" data-card-img-idx="0" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="0" data-dc-fresh="1"',i>0)+'</div></div>'
-    :x.raw&&dcNativeMediaOk()?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="0" data-dc-optional="1"'+(dcFreshFailed[dcPostNo(x)]?' data-dc-retry="1">동영상·댓글을 아직 못 가져왔어요<span>눌러서 다시 가져오기</span>':'>동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span>')+'</div></div></div>'
-    :x.raw&&window.MhoNative?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note">동영상·댓글은 앱 1.43에서<span>업데이트하면 카드에 바로 붙어요</span></div></div></div>':''))
+    :x.raw&&dcNativeMediaOk()&&!dcFreshAbsent[dcPostNo(x)]?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note" data-dc-gif-post="'+esc(dcPostNo(x))+'" data-dc-gif-idx="0" data-dc-optional="1"'+(dcFreshFailed[dcPostNo(x)]?' data-dc-retry="1">동영상·댓글을 아직 못 가져왔어요<span>눌러서 다시 가져오기</span>':' style="display:none">동영상·사진 확인 중<span>원문에서 바로 가져오고 있어요</span>')+'</div></div></div>'
+    :x.raw&&window.MhoNative&&!dcFreshAbsent[dcPostNo(x)]?'<div class="nc-images"><div class="nc-main-wrap"><div class="nc-gif-note">동영상·댓글은 앱 1.43에서<span>업데이트하면 카드에 바로 붙어요</span></div></div></div>':''))
   +'<p class="nc-summary">'+esc(x.summary)+'</p>'
   +(x.raw?'<div class="nc-comments-wrap" data-dc-comments-post="'+esc(dcPostNo(x))+'"'+(x.comments&&x.comments.length?'':' hidden')+'>'+cardCommentsHtml(x.comments)+'</div>':'')
   +(x.points&&x.points.length?'<p class="nc-meta">'+esc(x.points.join(" · "))+'</p>':'')
