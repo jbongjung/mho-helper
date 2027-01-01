@@ -1,15 +1,15 @@
 {
- "checked_at": "2027-01-01T17:52:54+09:00",
+ "checked_at": "2027-01-02T02:40:48+09:00",
  "source_status": {
   "gamewith_events": {
    "status": 200,
-   "bytes": 233431,
-   "hash": "3e10a92962ec9f6e"
+   "bytes": 237199,
+   "hash": "e7b4810bd12210d4"
   },
   "gamewith_latest": {
    "status": 200,
-   "bytes": 477072,
-   "hash": "736e212b6cfb2039"
+   "bytes": 493091,
+   "hash": "a3226c4d2f86b53c"
   },
   "gamenavi_events": {
    "status": 200,
@@ -23,33 +23,33 @@
   },
   "gamewith_monsters": {
    "status": 200,
-   "bytes": 577388,
-   "hash": "7fe3260c51ef01ac"
+   "bytes": 578685,
+   "hash": "ae0764b149545cf9"
   },
   "gamewith_adventurers": {
    "status": 200,
-   "bytes": 270704,
-   "hash": "fc7cce098ac11c02"
+   "bytes": 272900,
+   "hash": "2f280bf4bdcd91b9"
   },
   "gamewith_best_builds": {
    "status": 200,
-   "bytes": 532527,
-   "hash": "75fa36b83beb6c96"
+   "bytes": 532428,
+   "hash": "97b2edced5200d08"
   },
   "gamewith_hero_build": {
    "status": 200,
-   "bytes": 279376,
-   "hash": "a3f036ba8b296a8f"
+   "bytes": 281572,
+   "hash": "dfa0f9ab1ec2902b"
   },
   "gamewith_gacha": {
    "status": 200,
-   "bytes": 195977,
-   "hash": "b3b57b59320efac0"
+   "bytes": 198173,
+   "hash": "e93d2eca165c0b38"
   },
   "gamewith_visage": {
    "status": 200,
-   "bytes": 211849,
-   "hash": "eb90fc1c905c23cd"
+   "bytes": 214045,
+   "hash": "b025f56f1076e894"
   },
   "mho_planner": {
    "status": 200,
@@ -58,28 +58,28 @@
   },
   "gamewith_tier": {
    "status": 200,
-   "bytes": 360739,
-   "hash": "9f62fbb10bd42a8b"
+   "bytes": 362887,
+   "hash": "987d3b208ced14ff"
   },
   "gamewith_buddy_tier": {
    "status": 200,
-   "bytes": 336349,
-   "hash": "7f0c151ad7d0b331"
+   "bytes": 338545,
+   "hash": "c6da64793ba579d6"
   },
   "gamewith_coupons": {
    "status": 200,
-   "bytes": 196273,
-   "hash": "d2848bff77b2e136"
+   "bytes": 198469,
+   "hash": "2c0246adc7e07b7d"
   },
   "gamewith_dailies": {
    "status": 200,
-   "bytes": 209586,
-   "hash": "15eae19351ac4f4d"
+   "bytes": 211782,
+   "hash": "7574bc62d07522a9"
   },
   "gamewith_endemic": {
    "status": 200,
-   "bytes": 390328,
-   "hash": "2d98051090c09aa4"
+   "bytes": 392524,
+   "hash": "431915c8f2fe35f6"
   },
   "dc_recommend": {
    "status": 200,
@@ -936,6 +936,66 @@
    "images": []
   },
   {
+   "no": 45469,
+   "title": "SkillWeave 2027-01-01 update",
+   "date": "2027-01-01",
+   "recommend": "12",
+   "category": "일반",
+   "summary": "SkillWeave 1월 1일 업데이트 안내 개념글이에요. 새 삽화 2종(루가 에알다 α/β), 신규 스킬 5종, 방어구 6종 등 시즌1 장비 데이터가 갱신됐다고 해요. (2027-01-01 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45469",
+   "images": []
+  },
+  {
+   "no": 45521,
+   "title": "SkillWeave 제작자인데",
+   "date": "2027-01-01",
+   "recommend": "11",
+   "category": "일반",
+   "summary": "세팅 계산 도구 SkillWeave 제작자가 도구 안내와 피드백을 받는 개념글이에요. 세팅 계산할 때 참고할 도구 소식이라 넣어뒀어요. (2027-01-01 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45521",
+   "images": []
+  },
+  {
+   "no": 45413,
+   "title": "유일무이속7 세팅 메모용",
+   "date": "2027-01-01",
+   "recommend": "6",
+   "category": "일반",
+   "summary": "유일무이·속성7 세팅을 메모한 글이에요(추천 6). 세팅 구성 수치는 본문을 확인 못 해 미확인이라, 속7 세팅 참고로 원문을 확인해주세요. (2027-01-01 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45413",
+   "images": []
+  },
+  {
+   "no": 45590,
+   "title": "범용헤보 구교복vs신교복",
+   "date": "2027-01-01",
+   "recommend": 3,
+   "category": "정보",
+   "summary": "범용 헤비보우건 구교복과 신교복 비교 글이에요. 구교복 113% 대비 신교복이 134%/140%+회심 9% 수준이라는 비교라, 헤보 세팅 교체 판단에 참고할 만해요. (2027-01-01 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45590",
+   "images": []
+  },
+  {
+   "no": 45527,
+   "title": "지배자 티켓 2개 일반 나머지 백전 다 박아도 괜찮을듯",
+   "date": "2027-01-01",
+   "recommend": "3",
+   "category": "정보",
+   "summary": "지배자 챌린지 티켓 운용 계산 글이에요. 지배자 난이도 개방에 지배자 무기 16강이 필요해, 티켓 수급을 감안하면 일반 2회 외 나머지는 백전에 쓰는 편이 낫다고 봐요. 긴퀘스트와 챌린지 티켓 수급은 나눠서 보라고 해요. (2027-01-01 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45527",
+   "images": []
+  },
+  {
+   "no": 45681,
+   "title": "굴그윽 보옥 정리",
+   "date": "2027-01-01",
+   "recommend": 1,
+   "category": "정보",
+   "summary": "굴그윽이 보옥을 먹지 않는다는 정리 글이에요. 삽살개(울프개) 사례와 비교해 보옥 판정을 설명해요. (2027-01-01 본문 확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45681",
+   "images": []
+  },
+  {
    "no": 45773,
    "title": "태도는 대충 광왕2 + 대응7이 맞을듯",
    "date": "2027-01-01",
@@ -1026,16 +1086,6 @@
    "images": []
   },
   {
-   "no": 45681,
-   "title": "굴그윽 보옥 정리",
-   "date": "2027-01-01",
-   "recommend": 1,
-   "category": "정보",
-   "summary": "굴그윽이 보옥을 먹지 않는다는 정리 글이에요. 삽살개(울프개) 사례와 비교해 보옥 판정을 설명해요. (2027-01-01 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45681",
-   "images": []
-  },
-  {
    "no": 45670,
    "title": "삽살개는 보옥 먹음",
    "date": "2027-01-01",
@@ -1073,66 +1123,6 @@
    "category": "일반",
    "summary": "프레야 범용 교복 세팅 공유 글이에요. 장비 구성 수치는 본문을 확인 못 해 미확인이라, 프레야 세팅 참고로 원문을 확인해주세요. (2027-01-01 제목만 확인·미확인)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45613",
-   "images": []
-  },
-  {
-   "no": 45590,
-   "title": "범용헤보 구교복vs신교복",
-   "date": "2027-01-01",
-   "recommend": 3,
-   "category": "정보",
-   "summary": "범용 헤비보우건 구교복과 신교복 비교 글이에요. 구교복 113% 대비 신교복이 134%/140%+회심 9% 수준이라는 비교라, 헤보 세팅 교체 판단에 참고할 만해요. (2027-01-01 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45590",
-   "images": []
-  },
-  {
-   "no": 44945,
-   "title": "[애드온] 아이루v1.1.1",
-   "date": "2026-12-31",
-   "recommend": 7,
-   "category": "일반",
-   "summary": "아이루 애드온 v1.1.1 업데이트 글이에요. 변경 내용은 본문을 확인 못 해 미확인이라, 애드온을 쓰면 원문을 확인해주세요. (2027-01-01 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44945",
-   "images": []
-  },
-  {
-   "no": 45469,
-   "title": "SkillWeave 2027-01-01 update",
-   "date": "2027-01-01",
-   "recommend": "12",
-   "category": "일반",
-   "summary": "SkillWeave 1월 1일 업데이트 안내 개념글이에요. 새 삽화 2종(루가 에알다 α/β), 신규 스킬 5종, 방어구 6종 등 시즌1 장비 데이터가 갱신됐다고 해요. (2027-01-01 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45469",
-   "images": []
-  },
-  {
-   "no": 45521,
-   "title": "SkillWeave 제작자인데",
-   "date": "2027-01-01",
-   "recommend": "11",
-   "category": "일반",
-   "summary": "세팅 계산 도구 SkillWeave 제작자가 도구 안내와 피드백을 받는 개념글이에요. 세팅 계산할 때 참고할 도구 소식이라 넣어뒀어요. (2027-01-01 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45521",
-   "images": []
-  },
-  {
-   "no": 45413,
-   "title": "유일무이속7 세팅 메모용",
-   "date": "2027-01-01",
-   "recommend": "6",
-   "category": "일반",
-   "summary": "유일무이·속성7 세팅을 메모한 글이에요(추천 6). 세팅 구성 수치는 본문을 확인 못 해 미확인이라, 속7 세팅 참고로 원문을 확인해주세요. (2027-01-01 제목만 확인·미확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45413",
-   "images": []
-  },
-  {
-   "no": 45527,
-   "title": "지배자 티켓 2개 일반 나머지 백전 다 박아도 괜찮을듯",
-   "date": "2027-01-01",
-   "recommend": "3",
-   "category": "정보",
-   "summary": "지배자 챌린지 티켓 운용 계산 글이에요. 지배자 난이도 개방에 지배자 무기 16강이 필요해, 티켓 수급을 감안하면 일반 2회 외 나머지는 백전에 쓰는 편이 낫다고 봐요. 긴퀘스트와 챌린지 티켓 수급은 나눠서 보라고 해요. (2027-01-01 본문 확인)",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45527",
    "images": []
   },
   {
@@ -1353,6 +1343,16 @@
    "category": "일반",
    "summary": "새해가 됐는데 상점 초회 구매 초기화가 안 된 상태라는 스크린샷 글이에요. 댓글에서는 05:00 이후에 초기화될 것이라는 반응이 나왔어요. (2027-01-01 본문 이미지·댓글 확인, 공식 확인 전)",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45188",
+   "images": []
+  },
+  {
+   "no": 44945,
+   "title": "[애드온] 아이루v1.1.1",
+   "date": "2026-12-31",
+   "recommend": 7,
+   "category": "일반",
+   "summary": "아이루 애드온 v1.1.1 업데이트 글이에요. 변경 내용은 본문을 확인 못 해 미확인이라, 애드온을 쓰면 원문을 확인해주세요. (2027-01-01 제목만 확인·미확인)",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=44945",
    "images": []
   },
   {
@@ -3667,7 +3667,21 @@
   }
  ],
  "dc_note": "개념글 정보·공략·소식을 넓게 추렸어요. 위 데이터 마이닝 섹션은 개념글이 아닌 신캐·시즌 비공식 정보 글이에요. 누르면 앱 안에서 원문을 바로 볼 수 있어요. 4시간마다 최신화해요.",
- "changed_sources": [],
+ "changed_sources": [
+  "gamewith_events",
+  "gamewith_latest",
+  "gamewith_monsters",
+  "gamewith_adventurers",
+  "gamewith_best_builds",
+  "gamewith_hero_build",
+  "gamewith_gacha",
+  "gamewith_visage",
+  "gamewith_tier",
+  "gamewith_buddy_tier",
+  "gamewith_coupons",
+  "gamewith_dailies",
+  "gamewith_endemic"
+ ],
  "dc_leaks": [
   {
    "no": 44892,
@@ -4660,5 +4674,5 @@
    "gif_checked": true
   }
  ],
- "last_attempt_at": "2027-01-01T17:52:54+09:00"
+ "last_attempt_at": "2027-01-02T02:40:48+09:00"
 }
