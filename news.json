@@ -916,34 +916,14 @@
  "note": "GitHub Actions가 4시간마다 공개 소스 접근 가능 여부와 종료 이벤트를 점검해 갱신합니다. 새 이벤트 본문 추가는 Muse 4시간 점검과 병행합니다.",
  "dc_posts": [
   {
-   "no": 45934,
-   "title": "빙속) 주인공 빙헤보 3돌 VS 스티리아 2돌",
+   "no": 45957,
+   "title": "겜알못 새끼 여태 버프 효율 개 똥으로 겜했었어",
    "category": "일반",
    "date": "2027-01-02",
    "recommend": 0,
    "images": [],
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45934",
-   "summary": "빙속성에서 주인공 빙헤보 3돌과 스티리아 2돌을 비교한 글이에요. 비교 수치는 본문이 열리지 않아 제목만 확인·미확인이라 원문에서 확인하세요. (2027-01-02 제목만 확인·미확인)"
-  },
-  {
-   "no": 45939,
-   "title": "그냥 이제 서브는 스탈린1 아케or프레야 돌격1 고정인가보네",
-   "category": "일반",
-   "date": "2027-01-02",
-   "recommend": 0,
-   "images": [],
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45939",
-   "summary": "서브 편성은 스티리아 1 + 아케니아 또는 프레야 돌격 1로 고정되는 것 같다는 의견 글이에요. 근거 수치는 본문이 열리지 않아 제목만 확인·미확인이라 원문에서 확인하세요. (2027-01-02 제목만 확인·미확인)"
-  },
-  {
-   "no": 45945,
-   "title": "풀돌 유미아 오우너의 탄광각 파밍법",
-   "category": "일반",
-   "date": "2027-01-02",
-   "recommend": 2,
-   "images": [],
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45945",
-   "summary": "풀돌 유미아 기준 탄광각 파밍법 글이에요. 파밍 대상·순서는 본문이 열리지 않아 제목만 확인·미확인이라 원문에서 확인하세요. (2027-01-02 제목만 확인·미확인)"
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45957",
+   "summary": "버프 효율을 잘못 알고 있었다는 깨달음 글이에요. 어떤 버프가 어떻게 겹치는지는 본문이 열리지 않아 제목만 확인·미확인이라 원문에서 확인하세요. (2027-01-02 제목만 확인·미확인)"
   },
   {
    "no": 45948,
@@ -956,14 +936,34 @@
    "summary": "미도리를 살리는 운용 방안을 제안한 글이에요. 구체 세팅·순서는 본문이 열리지 않아 제목만 확인·미확인이라 원문에서 확인하세요. (2027-01-02 제목만 확인·미확인)"
   },
   {
-   "no": 45957,
-   "title": "겜알못 새끼 여태 버프 효율 개 똥으로 겜했었어",
+   "no": 45945,
+   "title": "풀돌 유미아 오우너의 탄광각 파밍법",
+   "category": "일반",
+   "date": "2027-01-02",
+   "recommend": 2,
+   "images": [],
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45945",
+   "summary": "풀돌 유미아 기준 탄광각 파밍법 글이에요. 파밍 대상·순서는 본문이 열리지 않아 제목만 확인·미확인이라 원문에서 확인하세요. (2027-01-02 제목만 확인·미확인)"
+  },
+  {
+   "no": 45939,
+   "title": "그냥 이제 서브는 스탈린1 아케or프레야 돌격1 고정인가보네",
    "category": "일반",
    "date": "2027-01-02",
    "recommend": 0,
    "images": [],
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45957",
-   "summary": "버프 효율을 잘못 알고 있었다는 깨달음 글이에요. 어떤 버프가 어떻게 겹치는지는 본문이 열리지 않아 제목만 확인·미확인이라 원문에서 확인하세요. (2027-01-02 제목만 확인·미확인)"
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45939",
+   "summary": "서브 편성은 스티리아 1 + 아케니아 또는 프레야 돌격 1로 고정되는 것 같다는 의견 글이에요. 근거 수치는 본문이 열리지 않아 제목만 확인·미확인이라 원문에서 확인하세요. (2027-01-02 제목만 확인·미확인)"
+  },
+  {
+   "no": 45934,
+   "title": "빙속) 주인공 빙헤보 3돌 VS 스티리아 2돌",
+   "category": "일반",
+   "date": "2027-01-02",
+   "recommend": 0,
+   "images": [],
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=mhmobile&no=45934",
+   "summary": "빙속성에서 주인공 빙헤보 3돌과 스티리아 2돌을 비교한 글이에요. 비교 수치는 본문이 열리지 않아 제목만 확인·미확인이라 원문에서 확인하세요. (2027-01-02 제목만 확인·미확인)"
   },
   {
    "no": 45844,
